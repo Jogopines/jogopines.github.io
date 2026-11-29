@@ -410,23 +410,71 @@ input, select, textarea { font-size:16px; }
 #inventario .inv-filtros { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 8px; margin: 10px 0; }
 #inventario .inv-filtros label { display: grid; gap: 4px; min-width: 0; font-size: .78rem; font-weight: 800; }
 #inventario .inv-filtros input, #inventario .inv-filtros select { width: 100%; min-width: 0; font-size: 1rem; }
+#inventario .inv-tamanos {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 8px;
+}
+#inventario .inv-tamanos button {
+  padding: 5px 9px; border-radius: 999px; font-size: .83rem;
+  display: inline-flex; align-items: center; gap: 7px; text-align: left;
+}
+#inventario .inv-tamanos b {
+  font-size: .75rem; font-variant-numeric: tabular-nums;
+  border-radius: 999px; padding: 2px 6px; background: var(--fondo);
+}
+#inventario .inv-tamanos [aria-pressed="true"] {
+  border-color: var(--acento); color: var(--acento); background: #faeff0;
+}
+#inventario #invResultados { margin: 10px 0; }
+#inventario #invLista {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px; align-items: start;
+}
 #inventario .inv-fila {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 6px 13px;
-  padding: 10px 0; border-top: 1px solid var(--borde);
+  display: grid; grid-template-columns: 80px minmax(0, 1fr);
+  align-items: start; gap: 8px 11px; padding: 10px;
+  border: 1px solid var(--borde); border-radius: 11px;
 }
-#inventario .inv-fila:first-child { margin-top: 8px; }
 #inventario .inv-ficha { min-width: 0; overflow-wrap: anywhere; }
-#inventario .inv-ficha p, #inventario .inv-fila details { margin: 3px 0 0; font-size: .82rem; color: var(--suave); }
-#inventario .inv-estado {
-  border-radius: 99px; padding: 3px 8px; background: #e6efe6;
-  color: #345b49; font-weight: 800; font-size: .75rem; text-align: center;
+#inventario .inv-ficha p, #inventario .inv-fila details { margin: 4px 0 0; font-size: .82rem; color: var(--suave); }
+#inventario .inv-marcas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 4px 0; }
+#inventario .inv-tipo, #inventario .inv-estado {
+  border-radius: 99px; padding: 3px 8px; font-weight: 800; font-size: .73rem;
 }
+#inventario .inv-tipo { background: var(--fondo); color: var(--acento); }
+#inventario .inv-estado { background: #e6efe6; color: #345b49; }
 #inventario .inv-estado[data-estado="agotado"] { background: #f8e2e8; color: #7f3047; }
 #inventario .inv-estado[data-estado="camino"], #inventario .inv-estado[data-estado="escaso"] { background: #f4e8d6; color: #614625; }
-#inventario .inv-fila button { justify-self: end; padding: 5px 9px; font-size: .77rem; }
-#inventario .inv-fila details { grid-column: 1 / -1; }
+#inventario .inv-editar { margin-top: 8px; padding: 5px 8px; font-size: .77rem; }
+#inventario .inv-fila details { grid-column: 1 / -1; padding-top: 7px; border-top: 1px solid var(--borde); }
 #inventario .inv-fila details summary { cursor: pointer; font-weight: 750; }
-#inventario .inv-fila ul { padding-left: 18px; margin: 5px 0 0; }
+#inventario .inv-imagen {
+  display: grid; place-items: center; width: 100%; max-width: 100%; min-width: 0;
+  aspect-ratio: 1; background: var(--fondo); color: var(--suave);
+  border: 1px solid var(--borde); border-radius: 8px; overflow: hidden;
+}
+#inventario .inv-imagen button {
+  width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; border-radius: 0;
+  background: transparent; box-shadow: none; cursor: zoom-in;
+}
+#inventario .inv-imagen button:focus-visible { outline-offset: -3px; }
+#inventario .inv-imagen img { display: block; width: 100%; height: 100%; object-fit: contain; }
+#inventario .inv-foto-vacia { padding: 3px; text-align: center; font-size: .7rem; line-height: 1.15; }
+#inventario .inv-piezas {
+  list-style: none; padding: 0; margin: 6px 0 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(136px, 100%), 1fr)); gap: 6px;
+}
+#inventario .inv-piezas li {
+  display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 6px; align-items: center;
+  padding: 4px; border: 1px solid var(--borde); border-radius: 7px; overflow-wrap: anywhere;
+}
+#inventario .inv-piezas strong, #inventario .inv-piezas small { display: block; }
+#inventario .inv-piezas strong { color: var(--texto); }
+@media (max-width: 760px) {
+  #inventario #invLista { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 430px) {
+  #inventario .inv-fila { grid-template-columns: 64px minmax(0, 1fr); }
+}
 #inventario [hidden] { display: none !important; }
 @media (max-width: 700px) {
   #inventario { width: calc(100% - 16px); max-height: 94dvh; border-radius: 15px; }
@@ -690,6 +738,7 @@ input, select, textarea { font-size:16px; }
           <label>Categoría<select id="invCategoria"></select></label>
           <label>Mostrar<select id="invFiltro"></select></label>
         </div>
+        <div id="invTamanos" class="inv-tamanos" role="group" aria-label="Cantidad de piezas por ficha"></div>
         <p id="invResultados" class="inv-nota" role="status"></p>
         <div id="invLista"></div>
       </section>
@@ -2235,7 +2284,7 @@ iniciarMovil();
   const titulos = {
     todos: "Todas las fichas", disponibles: "Disponibles", packs: "Packs",
     camino: "En camino", agotados: "Agotados", bajo: "Stock bajo",
-    incompletos: "Packs incompletos", conFoto: "Con foto principal",
+    incompletos: "Packs incompletos", completos: "Packs con todas sus piezas", conFoto: "Con foto principal",
     sinFoto: "Sin foto principal", piezasSinFoto: "Piezas sin foto", fotoFalla: "Fotos que no abren"
   };
   const numero = valor => {
@@ -2245,9 +2294,15 @@ iniciarMovil();
   const listaPiezas = a => Array.isArray(a.piezas) ? a.piezas : [];
   const texto = v => String(v ?? "").trim();
   const clave = v => normTxt(v).replace(/[^\p{L}\p{N}\s]/gu, "").replace(/\s+/g, " ").trim();
+  const claveBusqueda = v => normTxt(v).replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
   const suma = filas => filas.reduce((n, fila) => n + fila.stock, 0);
   const nf = new Intl.NumberFormat("es-PA");
   const unidad = n => n === 1 ? "1 unidad" : `${nf.format(n)} unidades`;
+  const etiquetaPiezas = n => `${nf.format(n)} ${n === 1 ? "pieza" : "piezas"}`;
+  const etiquetaCompletos = n => `${nf.format(n)} ${n === 1 ? "pack completo armable" : "packs completos armables"}`;
+  const tamanoFicha = f => f.pack ? String(f.piezas.length) : "individual";
+  const crearContextoFotos = () => ({ archivos: new Map(), urls: new Map() });
+  let tamano = "", formatos = new Map(), contextoFotos = crearContextoFotos();
   let origen = "editor", catalogo, filas = [], categorias = [], urlFotos = document.baseURI;
   let peticion, revisar, avisoFuente, comprobaciones = new Map(), fuente = "";
   const nodo = (etiqueta, valor, clase) => {
@@ -2268,6 +2323,11 @@ iniciarMovil();
     return o;
   };
 
+  function urlTemporal(vista, archivo) {
+    if (!vista.urls.has(archivo)) vista.urls.set(archivo, URL.createObjectURL(archivo));
+    return vista.urls.get(archivo);
+  }
+
   function fichas(d) {
     return d.articulos.map(a => {
       const piezas = listaPiezas(a).map((p, i) => ({
@@ -2277,22 +2337,25 @@ iniciarMovil();
       const pack = piezas.length > 0;
       const stock = pack ? suma(piezas) : numero(a.cantidad ?? (origen === "web" ? 99 : 1));
       const variantes = piezas.filter(p => p.stock > 0).length;
+      const completos = pack ? Math.min(...piezas.map(p => p.stock)) : 0;
       const camino = !!a.enCamino;
       const alertas = [];
       if (stock > 0 && stock <= (pack ? 3 : 2)) alertas.push(pack ? "Pocas piezas" : "Pocas unidades");
-      if (pack && variantes > 0 && variantes <= 2) alertas.push("Pocos diseños");
+      if (pack && variantes > 0 && variantes <= 2 && variantes < piezas.length) alertas.push("Pocos diseños con stock");
+      if (pack && Number(a.precioPack) > 0 && completos > 0 && completos <= 2) {
+        alertas.push(completos === 1 ? "Último pack completo" : "Quedan 2 packs completos");
+      }
       return {
         articulo: a, nombre: texto(a.nombre) || "Sin nombre", categoria: texto(a.categoria) || "Sin categoría",
         foto: texto(a.imagen), piezas, pack, stock, variantes, camino, alertas,
-        agotado: stock === 0 && !camino, sinFotosPiezas: piezas.filter(p => !p.foto).length,
-        sets: pack && Number(a.precioPack) > 0 ? Math.min(...piezas.map(p => p.stock)) : null
+        agotado: stock === 0 && !camino, sinFotosPiezas: piezas.filter(p => !p.foto).length, completos
       };
     });
   }
 
-  const rutaFoto = ruta => {
+  const rutaFoto = (ruta, base = urlFotos) => {
     try {
-      const url = new URL(ruta, urlFotos);
+      const url = new URL(ruta, base);
       return /^(https?:|file:|blob:|data:)$/.test(url.protocol) ? url.href : "";
     } catch { return ""; }
   };
@@ -2307,6 +2370,7 @@ iniciarMovil();
       case "camino": return f.camino;
       case "agotados": return f.agotado;
       case "bajo": return f.alertas.length > 0;
+      case "completos": return f.pack && f.completos > 0;
       case "incompletos": return f.stock > 0 && f.pack && f.variantes < f.piezas.length;
       case "conFoto": return !!f.foto;
       case "sinFoto": return !f.foto;
@@ -2339,6 +2403,7 @@ iniciarMovil();
         selector.value = id;
         porCategoria.value = "";
         buscador.value = "";
+        tamano = "";
         detalle();
         $("invDetalleTitulo").scrollIntoView({ block: "nearest" });
       }, "inv-cifra");
@@ -2361,23 +2426,88 @@ iniciarMovil();
     }));
   }
 
+  function imagen(rutas, nombre) {
+    const marco = nodo("div", null, "inv-imagen");
+    const fuentes = [...new Set(rutas.filter(Boolean))];
+    const textoVacio = fuentes.length ? "Foto no disponible" : "Sin foto";
+    const aviso = nodo("span", textoVacio, "inv-foto-vacia");
+    if (!fuentes.length) {
+      marco.append(aviso);
+      return marco;
+    }
+
+    const img = nodo("img");
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    const vista = contextoFotos;
+    const enEditor = origen === "editor";
+    const base = urlFotos;
+    const ampliar = boton(null, () => abrirLightbox(img.src, nombre));
+    ampliar.setAttribute("aria-label", `Ampliar foto de ${nombre}`);
+    ampliar.disabled = true;
+    ampliar.append(img);
+    aviso.hidden = true;
+    marco.append(ampliar, aviso);
+
+    let siguiente = 0, respaldoLocal = false;
+    const cargar = () => {
+      respaldoLocal = false;
+      while (siguiente < fuentes.length) {
+        const ruta = fuentes[siguiente++];
+        const pendiente = enEditor && fotosPendientes.get(ruta);
+        const url = pendiente ? urlTemporal(vista, pendiente) : rutaFoto(ruta, base);
+        if (url) {
+          img.src = url;
+          return;
+        }
+      }
+      ampliar.hidden = true;
+      aviso.hidden = false;
+    };
+    img.addEventListener("load", () => { ampliar.disabled = false; });
+    img.addEventListener("error", async () => {
+      if (!marco.isConnected || vista !== contextoFotos) return;
+      const ruta = fuentes[siguiente - 1];
+      if (enEditor && carpeta && ruta && !respaldoLocal && !fotosPendientes.has(ruta)) {
+        try {
+          if (!vista.archivos.has(ruta)) vista.archivos.set(ruta, archivoEnRuta(ruta));
+          const archivo = await vista.archivos.get(ruta);
+          if (!marco.isConnected || vista !== contextoFotos) return;
+          const url = urlTemporal(vista, archivo);
+          respaldoLocal = true;
+          img.src = url;
+          return;
+        } catch {
+          if (!marco.isConnected || vista !== contextoFotos) return;
+        }
+      }
+      cargar();
+    });
+    cargar();
+    return marco;
+  }
+
   function fila(f, filtro) {
     const n = nodo("article", null, "inv-fila");
+    n.append(imagen([f.foto, ...f.piezas.map(p => p.foto)], f.nombre));
     const ficha = nodo("div", null, "inv-ficha");
-    const info = [f.categoria, unidad(f.stock)];
-    if (f.pack) info.push(`${f.variantes} de ${f.piezas.length} diseños disponibles`);
-    if (f.sets != null) info.push(`${f.sets} sets completos`);
-    if (!f.foto) info.push("Sin foto principal");
-    if (fotoFalla(f.foto)) info.push("Foto principal no abre");
-    if (f.sinFotosPiezas) info.push(`${f.sinFotosPiezas} piezas sin foto propia`);
-    ficha.append(nodo("strong", f.nombre), nodo("p", info.join(" · ")));
     const estado = f.stock > 0
       ? (f.camino ? "Disponible · más en camino" : "Disponible")
       : (f.camino ? "En camino · sin stock" : "Agotado");
     const marca = nodo("span", estado, "inv-estado");
     marca.dataset.estado = f.camino ? "camino" : f.agotado ? "agotado" : f.alertas.length ? "escaso" : "disponible";
-    n.append(ficha, marca);
-    if (f.alertas.length) ficha.append(nodo("p", f.alertas.join(" · ")));
+    const marcas = nodo("div", null, "inv-marcas");
+    marcas.append(nodo("span", f.pack ? `Pack de ${etiquetaPiezas(f.piezas.length)}` : "Individual", "inv-tipo"), marca);
+    ficha.append(nodo("strong", f.nombre), marcas, nodo("p", `${f.categoria} · ${unidad(f.stock)} en stock`));
+    if (f.pack) {
+      ficha.append(nodo("p", `${f.variantes} de ${f.piezas.length} diseños con stock · ${etiquetaCompletos(f.completos)}`));
+    }
+    const avisos = [...f.alertas];
+    if (!f.foto) avisos.push("Sin foto principal");
+    if (fotoFalla(f.foto)) avisos.push("Foto principal no abre");
+    if (f.sinFotosPiezas) avisos.push(`${etiquetaPiezas(f.sinFotosPiezas)} sin foto propia`);
+    if (avisos.length) ficha.append(nodo("p", avisos.join(" · ")));
     if (origen === "editor") {
       const abrir = boton("Editar ficha", () => {
         if (!datos.articulos.includes(f.articulo)) {
@@ -2386,35 +2516,63 @@ iniciarMovil();
         }
         dialogo.close();
         abrirFormulario(f.articulo);
-      });
+      }, "inv-editar");
       abrir.setAttribute("aria-label", `Editar ficha de ${f.nombre}`);
-      n.append(abrir);
+      ficha.append(abrir);
     }
+    n.append(ficha);
     if (f.pack) {
       const detalles = nodo("details");
       detalles.open = ["incompletos", "piezasSinFoto", "fotoFalla"].includes(filtro);
-      const piezas = nodo("ul");
-      piezas.append(...f.piezas.map(p => nodo("li", [
-        p.nombre, p.stock ? unidad(p.stock) : "Agotada",
-        !p.foto ? "Sin foto propia" : fotoFalla(p.foto) ? "Foto no abre" : ""
-      ].filter(Boolean).join(" · "))));
-      detalles.append(nodo("summary", "Ver piezas del pack"), piezas);
+      const piezas = nodo("ul", null, "inv-piezas");
+      for (const p of f.piezas) {
+        const li = nodo("li");
+        const info = nodo("div");
+        info.append(nodo("strong", p.nombre), nodo("small", p.stock ? unidad(p.stock) : "Agotada"));
+        li.append(imagen([p.foto], p.nombre), info);
+        piezas.append(li);
+      }
+      detalles.append(nodo("summary", `Ver sus ${etiquetaPiezas(f.piezas.length)}`), piezas);
       n.append(detalles);
     }
     return n;
   }
 
   function detalle() {
-    const filtro = selector.value || "todos", cat = porCategoria.value, q = clave(buscador.value);
-    const encontradas = filas.filter(f => {
-      if (cat && cat !== f.categoria || !coincide(f, filtro)) return false;
-      return !q || [f.nombre, f.articulo.alias, ...f.piezas.map(p => p.nombre)].some(t => clave(t).includes(q));
+    const filtro = selector.value || "todos", cat = porCategoria.value, q = claveBusqueda(buscador.value);
+    const candidatas = filas.filter(f => {
+      if ((cat && cat !== f.categoria) || !coincide(f, filtro)) return false;
+      return !q || [f.nombre, f.articulo.alias, ...f.piezas.map(p => p.nombre)].some(t => claveBusqueda(t).includes(q));
     });
-    const total = suma(encontradas);
-    $("invResultados").textContent = `${encontradas.length} ${encontradas.length === 1 ? "ficha" : "fichas"} · ${unidad(total)} en stock`;
+    const conteos = new Map();
+    for (const ficha of candidatas) {
+      const id = tamanoFicha(ficha);
+      conteos.set(id, (conteos.get(id) || 0) + 1);
+    }
+    formatos.forEach((b, id) => {
+      b.lastElementChild.textContent = nf.format(id === "" ? candidatas.length : conteos.get(id) || 0);
+      b.setAttribute("aria-pressed", String(id === tamano));
+    });
+    const encontradas = candidatas.filter(f => tamano === "" || tamano === tamanoFicha(f));
+    const packs = encontradas.filter(f => f.pack);
+    const fichasTexto = n => `${nf.format(n)} ${n === 1 ? "ficha" : "fichas"}`;
+    const partes = [fichasTexto(encontradas.length), `${unidad(suma(encontradas))} en stock`];
+    if (packs.length) partes.push(`${fichasTexto(packs.length)} de packs`, etiquetaCompletos(packs.reduce((n, f) => n + f.completos, 0)));
+    $("invResultados").textContent = partes.join(" · ");
     for (const b of $("invResumen").children) b.setAttribute("aria-pressed", String(b.dataset.filtro === filtro));
     $("invLista").replaceChildren(...(encontradas.length
       ? encontradas.map(f => fila(f, filtro)) : [nodo("p", "No hay fichas que coincidan.", "inv-nota")]));
+  }
+
+  function prepararFormatos() {
+    const tamanos = [...new Set([2, 3, 4, ...filas.filter(f => f.pack).map(f => f.piezas.length)])].sort((a, b) => a - b);
+    formatos = new Map([["", "Todos"], ["individual", "Individuales"], ...tamanos.map(n => [String(n), `Packs de ${etiquetaPiezas(n)}`])]
+      .map(([id, titulo]) => {
+        const b = boton(null, () => { tamano = id; detalle(); });
+        b.append(document.createTextNode(titulo), nodo("b"));
+        return [id, b];
+      }));
+    $("invTamanos").replaceChildren(...formatos.values());
   }
 
   function controles({ ocupado = false, datosListos = true, aviso = "" } = {}) {
@@ -2438,6 +2596,8 @@ iniciarMovil();
     porCategoria.replaceChildren(opcion("", "Todas"), ...categorias.map(c => opcion(c, c)));
     selector.replaceChildren(...Object.entries(titulos).filter(([id]) => id !== "fotoFalla").map(([id, t]) => opcion(id, t)));
     controles({ aviso: avisoFuente });
+    tamano = "";
+    prepararFormatos();
     resumen();
     tablaCategorias();
     detalle();
@@ -2446,6 +2606,8 @@ iniciarMovil();
     peticion?.abort();
     revisar?.abort();
     comprobaciones = new Map();
+    for (const url of contextoFotos.urls.values()) URL.revokeObjectURL(url);
+    contextoFotos = crearContextoFotos();
     dialogo.scrollTop = 0;
   }
   function mostrarEditor() {
@@ -2583,7 +2745,7 @@ iniciarMovil();
     const n = [...resultados.values()].filter(v => v === "fallo").length;
     const sinVerificar = [...resultados.values()].filter(v => v === "sin verificar").length;
     progreso.textContent = [avisoFuente, `Fotos comprobadas: ${rutas.length - sinVerificar}. ${n} rutas no abren.`, sinVerificar ? `${sinVerificar} quedaron sin verificar por demora.` : ""].filter(Boolean).join(" ");
-    if (n) { selector.value = "fotoFalla"; porCategoria.value = ""; buscador.value = ""; }
+    if (n) { selector.value = "fotoFalla"; porCategoria.value = ""; buscador.value = ""; tamano = ""; }
     detalle();
   }
 
@@ -2605,7 +2767,7 @@ iniciarMovil();
       tabla.createTHead().insertRow().append(nodo("th", "Artículo"), nodo("th", "Unidades"));
       const cuerpo = tabla.createTBody();
       for (const f of grupo) {
-        cuerpo.insertRow().append(nodo("td", f.nombre + (f.pack ? ` · Pack (${f.variantes} diseños disponibles)` : "")), nodo("td", nf.format(f.stock)));
+        cuerpo.insertRow().append(nodo("td", f.nombre + (f.pack ? ` · Pack de ${etiquetaPiezas(f.piezas.length)} (${etiquetaCompletos(f.completos)})` : "")), nodo("td", nf.format(f.stock)));
       }
       informe.append(nodo("h2", `${cat} · ${unidad(suma(grupo))}`), tabla);
     }
