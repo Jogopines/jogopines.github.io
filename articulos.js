@@ -8,7 +8,7 @@ const AJUSTES = {
     "Pedidos a través de Temu 🟧"
   ],
   "instagram": "https://www.instagram.com/jogopines/",
-  "whatsapp": "50766057804",
+  "whatsapp": "50760272744",
   "moneda": "$",
   "mostrarMedidas": true,
   "hojaUrl": "https://script.google.com/macros/s/AKfycbx-i-3nthBcRx0wQfJvWC5pmPZ7z76htroXg_zmi9bCbXWtWdbNjs1vLn_nhREPFYZo/exec",
