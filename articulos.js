@@ -24,7 +24,7 @@ const AJUSTES = {
     "activo": true,
     "numero": "6605-7804",
     "nombre": "",
-    "qr": "Fotos/JOGOYAPPY.png",
+    "qr": "Fotos/02_Pago_con_Yappy.png",
     "texto": "Escanea el QR o escribe el número. Luego, mándanos un \"Ya pagué\" y envíanos tu comprobante por WhatsApp."
   },
   "encargo": {
@@ -38,7 +38,7 @@ const AJUSTES = {
   "broche": {
     "activo": true,
     "precio": 0.25,
-    "cantidad": 117,
+    "cantidad": 55,
     "texto": "Broche trasero de mayor seguridad para evitar robos o pérdidas."
   },
   "colores": {
