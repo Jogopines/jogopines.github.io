@@ -326,7 +326,7 @@ input, select, textarea { font-size:16px; }
 .precio-control button { padding:0; height:34px; font-size:17px }
 .precio-control input { width:100%; min-width:0; padding-inline:4px; text-align:center; appearance:textfield }
 .precio-control input::-webkit-inner-spin-button { -webkit-appearance:none }
-.pz-fila { grid-template-columns:minmax(130px,1.3fr) minmax(110px,1fr) 124px 62px minmax(100px,1fr) 36px; min-width:635px }
+.pz-fila { grid-template-columns:minmax(130px,1.3fr) minmax(110px,1fr) 124px 124px minmax(100px,1fr) 36px; min-width:660px }
 @media(min-width:901px) {
   #tablaArt th:nth-child(4), #tablaArt td:nth-child(4),
   #tablaArt th:nth-child(5), #tablaArt td:nth-child(5) { width:134px }
@@ -623,7 +623,7 @@ input, select, textarea { font-size:16px; }
 
 <dialog id="formArt">
   <div class="form-art">
-    <h2 id="formTitulo">Agregar artículo</h2>
+    <h2 id="formTitulo" tabindex="-1">Agregar artículo</h2>
     <div class="form-hero">
       <div class="form-hero-campos">
         <label class="form-field">Nombre *
@@ -1414,8 +1414,10 @@ function abrirFormulario(item) {
     i.src = fotosPendientes.has(item.imagen) ? URL.createObjectURL(fotosPendientes.get(item.imagen)) : item.imagen; prev.textContent = ""; prev.appendChild(i);
   }
   $("fFotoNombre").textContent = "";
+  const focoInicial = item ? $("formTitulo") : $("fNombre");
+  $("formTitulo").toggleAttribute("autofocus", !!item);
   if (!$("formArt").open) $("formArt").showModal();
-  $("fNombre").focus();
+  focoInicial.focus({ preventScroll: true });
 }
 function parsePiezas(texto) {
   const re = /\s*([^:\n]+?)\s*[:\-–]\s*(\d+(?:[.,]\d+)?\s*[×xX]\s*\d+(?:[.,]\d+)?\s*cm)/g;
@@ -1466,9 +1468,10 @@ function renderPiezasForm() {
     const pre = document.createElement("input"); pre.type = "number"; pre.min = 0; pre.step = "0.01"; pre.placeholder = "= pin"; pre.value = p.precio ?? "";
     pre.addEventListener("input", () => { p.precio = pre.value.trim() === "" ? "" : Number(pre.value); });
     const can = campo(p, "cantidad", { tipo: "number", local: true, alCambiar: sincCantidadForm });
+    can.value = p.cantidad ?? 1;
     const x = document.createElement("button"); x.type = "button"; x.className = "x"; x.textContent = "✕"; x.title = "Quitar pieza";
     x.addEventListener("click", () => { fPz.splice(i, 1); renderPiezasForm(); });
-    fila.append(nom, med, controlPrecio(pre, () => $("fPrecio").value), can, campoFoto(p, "imagen", true), x);
+    fila.append(nom, med, controlPrecio(pre, () => $("fPrecio").value), controlNumerico(can, "Cantidad", 1), campoFoto(p, "imagen", true), x);
     cont.appendChild(fila);
   });
   sincCantidadForm();
