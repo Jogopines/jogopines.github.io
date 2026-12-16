@@ -192,9 +192,21 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
 .precio-control input { width:100%; min-width:0; padding-inline:4px; text-align:center; appearance:textfield }
 .precio-control input::-webkit-inner-spin-button { -webkit-appearance:none }
 .pz-fila { grid-template-columns:minmax(130px,1.3fr) minmax(110px,1fr) 124px 62px minmax(100px,1fr) 36px; min-width:635px }
+.celda-apilada { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.celda-apilada input, .celda-apilada select { width:100%; min-width:0; }
+.celda-precio-cant { display:grid; grid-template-columns:minmax(108px,1fr) 54px; gap:6px; align-items:center; }
+.celda-estados { display:flex; flex-direction:column; gap:3px; font-size:12px; white-space:nowrap; }
+.celda-estados label { display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:500; }
 @media(min-width:901px) {
-  #tablaArt th:nth-child(4), #tablaArt td:nth-child(4) { width:134px }
-  #tablaArt th:nth-child(9), #tablaArt td:nth-child(9) { width:185px }
+  .wrap, main { max-width:1180px; margin-inline:auto; }
+  #tablaArt { width:100%; table-layout:fixed; }
+  #tablaArt th:nth-child(1), #tablaArt td:nth-child(1) { width:34px; }
+  #tablaArt th:nth-child(2), #tablaArt td:nth-child(2) { width:152px; }
+  #tablaArt th:nth-child(3), #tablaArt td:nth-child(3) { width:auto; }
+  #tablaArt th:nth-child(4), #tablaArt td:nth-child(4) { width:156px; }
+  #tablaArt th:nth-child(5), #tablaArt td:nth-child(5) { width:186px; }
+  #tablaArt th:nth-child(6), #tablaArt td:nth-child(6) { width:110px; }
+  #tablaArt th:nth-child(7), #tablaArt td:nth-child(7) { width:76px; }
   .opciones[open] summary { font-size:.85rem }
 }
 @media(max-width:900px) {
@@ -402,7 +414,7 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
       </div>
       </div></details></div>
       <div class="tabla"><table id="tablaArt" data-fotos="l">
-        <thead><tr><th><input type="checkbox" id="selTodosArt" class="chk-seleccion" title="Seleccionar todos los artículos visibles"></th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Cantidad</th><th>Viene en camino</th><th>Broche</th><th class="medidas">Medidas</th><th>Foto</th><th>Descripción</th><th></th></tr></thead>
+        <thead><tr><th><input type="checkbox" id="selTodosArt" class="chk-seleccion" title="Seleccionar todos los artículos visibles"></th><th>Foto</th><th>Nombre y descripción</th><th>Categoría / Medida</th><th>Precio / Cant.</th><th>Estado</th><th></th></tr></thead>
         <tbody id="filas"></tbody>
       </table></div>
     </section>
@@ -1215,11 +1227,51 @@ function crearFila(a) {
 
   const caminoCont = document.createElement("div"); caminoCont.className = "chk-celda"; caminoCont.append(camino);
 
+  const colTexto = document.createElement("div");
+  colTexto.className = "celda-apilada";
+  const inpNom = campo(a, "nombre"); inpNom.style.fontWeight = "600";
+  const inpDesc = campo(a, "descripcion"); inpDesc.style.fontSize = "12.5px";
+  colTexto.append(inpNom, inpDesc);
+
+  const colCatMed = document.createElement("div");
+  colCatMed.className = "celda-apilada";
+  const inpMed = campo(a, "medidas"); inpMed.placeholder = "ej. 3 × 2.5 cm"; inpMed.classList.add("medidas");
+  colCatMed.append(sel, inpMed);
+
+  const colPrecioCant = document.createElement("div");
+  colPrecioCant.className = "celda-precio-cant";
+  colPrecioCant.append(
+    controlPrecio(campo(a, "precio", { tipo: "number", paso: "0.01", clase: "num" })),
+    cantidadCampo(a, marcar)
+  );
+
+  const verMed = document.createElement("input");
+  verMed.type = "checkbox"; verMed.checked = a.verMedidas !== false;
+  verMed.title = "Mostrar las medidas de este artículo";
+  verMed.addEventListener("change", () => { a.verMedidas = verMed.checked; cambio(); });
+
+  const colEstado = document.createElement("div");
+  colEstado.className = "celda-estados";
+  const mkLbl = (el, txt, cls) => {
+    const l = document.createElement("label");
+    if (cls) l.className = cls;
+    l.append(el, document.createTextNode(" " + txt));
+    return l;
+  };
+  colEstado.append(
+    mkLbl(camino, "En camino"),
+    mkLbl(chk, "Broche"),
+    mkLbl(verMed, "Ver med.", "medidas")
+  );
+
   tr.append(
-    celda(chkSel), celda(campo(a, "nombre")), celda(sel),
-    celda(controlPrecio(campo(a, "precio", { tipo: "number", paso: "0.01", clase: "num" }))),
-    celda(cantidadCampo(a, marcar)), celda(caminoCont),
-    celda(cc), tdMedidas(a), celda(campoFoto(a, "imagen")), celda(campo(a, "descripcion")), celda(acciones)
+    celda(chkSel),
+    celda(campoFoto(a, "imagen")),
+    celda(colTexto),
+    celda(colCatMed),
+    celda(colPrecioCant),
+    celda(colEstado),
+    celda(acciones)
   );
   marcar();
   return tr;
@@ -1248,7 +1300,7 @@ function renderArticulos() {
     const cerrado = cerrados.has(cat) && !q;          // al buscar, se abren todos los grupos
     const info = datos.categorias.find(c => c.nombre === cat);
     const cab = document.createElement("tr"); cab.className = "grupo-fila";
-    cab.innerHTML = `<td colspan="11"><button type="button" class="grupo-btn">${cerrado ? "▸" : "▾"} ${info && info.emoji ? escH(info.emoji) : ""} <b>${escH(cat)}</b> <span>${lista.length} artículo${lista.length === 1 ? "" : "s"}</span></button></td>`;
+    cab.innerHTML = `<td colspan="7"><button type="button" class="grupo-btn">${cerrado ? "▸" : "▾"} ${info && info.emoji ? escH(info.emoji) : ""} <b>${escH(cat)}</b> <span>${lista.length} artículo${lista.length === 1 ? "" : "s"}</span></button></td>`;
     cab.querySelector("button").addEventListener("click", () => { if (cerrados.has(cat)) cerrados.delete(cat); else cerrados.add(cat); renderArticulos(); });
     filas.appendChild(cab);
     if (!cerrado) lista.forEach(a => { visiblesActuales.push(a); filas.appendChild(crearFila(a)); });

@@ -359,6 +359,16 @@ input, select, textarea { font-size:16px; }
   #filas .grupo-btn { padding:6px 8px; font-size:.9rem; }
 
 }
+.fotos-extra-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.foto-extra-item { position: relative; width: 84px; border-radius: 10px; border: 1px solid var(--borde); overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.foto-extra-item.es-principal { border: 2px solid var(--acento, #7b2d42); }
+.foto-extra-item img { width: 100%; height: 64px; object-fit: cover; display: block; }
+.foto-extra-item .foto-quitar { position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; border: 0; background: rgba(0,0,0,.72); color: #fff; font-size: 11px; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.foto-extra-barra { display: flex; align-items: center; justify-content: space-between; gap: 2px; padding: 3px 4px; background: #f8f5f2; border-top: 1px solid var(--borde); font-size: 11px; font-weight: 700; }
+.foto-extra-barra button { border: 1px solid var(--borde); background: #fff; color: var(--texto, #2b211e); border-radius: 5px; width: 22px; height: 20px; cursor: pointer; padding: 0; font-size: 11px; line-height: 1; }
+.foto-extra-barra button:disabled { opacity: .35; cursor: default; }
+.foto-extra-barra span { flex: 1; text-align: center; font-size: 10px; color: #5c4b45; white-space: nowrap; }
+.foto-extra-item.es-principal .foto-extra-barra span { color: var(--acento, #7b2d42); }
 </style>
 <style>
 /* Inventario del catálogo */
@@ -635,7 +645,7 @@ input, select, textarea { font-size:16px; }
       </div>
       <div class="form-foto">
         <div class="form-prev" id="fPrev">📷</div>
-        <label class="btn-foto-grande">📁 Elegir foto<input type="file" id="fFoto" accept="image/*" hidden></label>
+        <label class="btn-foto-grande">📁 Elegir foto(s)<input type="file" id="fFoto" accept="image/avif,image/jpeg,image/png,image/webp,.avif,.jpg,.jpeg,.png,.webp,image/*" multiple hidden></label>
         <small id="fFotoNombre"></small>
       </div>
     </div>
@@ -648,6 +658,9 @@ input, select, textarea { font-size:16px; }
     <div class="form-datos-grid">
       <label class="form-cat">Categoría
         <select id="fCat"></select>
+      </label>
+      <label class="form-cat">Margen combo
+        <select id="fMargen"><option value="">Automático</option><option value="0">Protegido ($0)</option><option value="0.25">Estándar ($0.25)</option><option value="0.5">Alto ($0.50)</option></select>
       </label>
       <div class="form-control form-price">
         <span>Precio</span>
@@ -678,6 +691,14 @@ input, select, textarea { font-size:16px; }
     <label class="form-encargo"><input type="checkbox" id="fEncargo"> Permitir pedido especial si se agota</label>
     <small class="nota-camino-form">Si todavía quedan unidades, seguirán apareciendo como disponibles. Cuando recibas la reposición, desmarca «En camino».</small>
 
+    <details class="pz-box" id="fFotosExtraBox">
+      <summary>📷 Galería y orden de fotos (<span id="fFotosCount">0</span>)</summary>
+      <p class="pz-nota">Puedes subir 1 o varias fotos de golpe. La foto <b>#1 ★</b> es la principal; usa <b>◀</b> y <b>▶</b> para cambiar el orden.</p>
+      <div class="fotos-extra-grid" id="fFotosExtraLista"></div>
+      <div class="pz-barra" style="margin-top:8px">
+        <label class="btn-foto-grande" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">+ Agregar más fotos<input type="file" id="fFotoExtraAdd" accept="image/avif,image/jpeg,image/png,image/webp,.avif,.jpg,.jpeg,.png,.webp,image/*" multiple hidden></label>
+      </div>
+    </details>
     <details class="pz-box" id="fPiezasBox">
       <summary>📦 Piezas del pack (opcional)</summary>
       <p class="pz-nota">Si este artículo es un pack, escribe cuántos pines trae y presiona <b>Crear</b>: se crean campos vacíos con las guías tenues «Pin 1», «Pin 2», «Pin 3»... Escribe o pega directamente el nombre y completa las medidas. El cliente podrá elegir cuáles llevar y el precio cambia según su elección. Cada pieza cuesta el <b>Precio</b> de arriba (por pin), salvo que le pongas otro. La <b>cantidad</b> del artículo se calcula sola sumando las piezas disponibles.</p>
@@ -881,7 +902,8 @@ function normalizar(d) {
   aj.github = { ...AJUSTES_BASE.github, ...((d.ajustes || {}).github || {}) };
   const categorias = (d.categorias || []).map(c => typeof c === "string" ? { nombre: c, emoji: "" } : { nombre: c.nombre, emoji: c.emoji || "" });
   const articulos = (d.articulos || []).map(a => ({
-    nombre: "", categoria: categorias[0] ? categorias[0].nombre : "", precio: 0, cantidad: 1, broche: false, encargo: true, enCamino: false, piezas: [], precioPack: "", medidas: "", verMedidas: true, imagen: "", descripcion: "", ...a
+    nombre: "", categoria: categorias[0] ? categorias[0].nombre : "", precio: 0, cantidad: 1, broche: false, encargo: true, enCamino: false, piezas: [], precioPack: "", medidas: "", verMedidas: true, imagen: "", fotos: [], margen: "", descripcion: "", ...a,
+    fotos: Array.isArray(a.fotos) ? a.fotos.filter(Boolean) : []
   }));
   return { ajustes: aj, categorias, articulos };
 }
@@ -902,6 +924,8 @@ function articuloLimpio(a) {
     imagen: (a.imagen || "").trim(), descripcion: a.descripcion
   };
   if (a.alias) o.alias = a.alias;
+  if (Array.isArray(a.fotos) && a.fotos.length) o.fotos = a.fotos.filter(Boolean);
+  if (a.margen !== "" && a.margen != null) o.margen = Number(a.margen);
   if (Array.isArray(a.piezas) && a.piezas.length) {
     o.piezas = a.piezas.map(p => {
       const q = { nombre: p.nombre, medidas: p.medidas || "", imagen: (p.imagen || "").trim(), cantidad: p.cantidad ?? 1 };
@@ -1012,7 +1036,7 @@ const fotosPendientes = new Map();   // ruta -> archivo (se suben a GitHub al pr
 function rutaFotoValida(ruta) {
   const r=String(ruta||'').trim().replace(/\\/g,'/');
   const p=r.split('/');
-  if(p.length<2 || p[0].toLowerCase()!=='fotos' || p.some(x=>!x || x==='.' || x==='..' || /[?#:]/.test(x))) throw new Error('Usa una ruta relativa como Fotos/Pedido-02/pin.avif.');
+  if(p.length<2 || p[0].toLowerCase()!=='fotos' || p.some(x=>!x || x==='.' || x==='..' || /[?#:]/.test(x))) throw new Error('Usa una ruta relativa como Fotos/Subidas/foto.jpg (o .png / .avif).');
   return r;
 }
 async function archivoEnRuta(ruta) {
@@ -1062,7 +1086,7 @@ async function prepararFotosPublicacion(base,sha,pref) {
   const arbol=await gh(`${base}/git/trees/${sha}?recursive=1`);
   if(arbol.truncated)throw new Error('No se pudo comprobar el árbol completo del repositorio. Publica con GitHub Desktop.');
   const remoto=new Map(arbol.tree.filter(x=>x.type==='blob').map(x=>[x.path,x.sha]));
-  const rutas=new Set([datos.ajustes.logo,datos.ajustes.yappy?.qr,...datos.articulos.flatMap(a=>[a.imagen,...(a.piezas||[]).map(p=>p.imagen)])].filter(r=>r && /^fotos[\/]/i.test(r)));
+  const rutas=new Set([datos.ajustes.logo,datos.ajustes.yappy?.qr,...datos.articulos.flatMap(a=>[a.imagen,...(a.fotos||[]),...(a.piezas||[]).map(p=>p.imagen)])].filter(r=>r && /^fotos[\/]/i.test(r)));
   for(const rutaOriginal of rutas) {
     const ruta=rutaFotoValida(rutaOriginal);
     let archivo=fotosPendientes.get(ruta);
@@ -1131,17 +1155,39 @@ function abrirLightbox(src, titulo) { $("lbImg").src = src; $("lbTit").textConte
 $("lightbox").addEventListener("click", () => $("lightbox").close());
 function campoFoto(obj, clave, local) {
   const txt = campo(obj, clave, { local, alCambiar: v => mini.poner(v.trim()) });
-  txt.placeholder = "Fotos/Pedido-02/nombre.avif";
+  txt.placeholder = "Fotos/Subidas/nombre.jpg (o .png / .avif)";
   const mini = miniatura(obj[clave], () => obj.nombre || obj.titulo || "");
   const lbl = document.createElement("label"); lbl.textContent = "📁"; lbl.title = "Elegir foto de tu computadora";
-  const arch = document.createElement("input"); arch.type = "file"; arch.accept = "image/*"; arch.hidden = true;
+  const arch = document.createElement("input"); arch.type = "file"; arch.accept = "image/avif,image/jpeg,image/png,image/webp,.avif,.jpg,.jpeg,.png,.webp,image/*"; arch.hidden = true;
+  if (clave === "imagen" && !local) arch.multiple = true;
+  const badge = document.createElement("small");
+  badge.style.cssText = "font-size:11px;color:#7b2d42;font-weight:700;cursor:pointer;white-space:nowrap";
+  const pintarBadge = () => {
+    const n = (obj[clave] ? 1 : 0) + (!local && Array.isArray(obj.fotos) ? obj.fotos.filter(Boolean).length : 0);
+    badge.textContent = (!local && n > 1) ? ("📷 " + n) : "";
+  };
+  if (clave === "imagen" && !local) badge.addEventListener("click", () => abrirFormulario(obj));
+  pintarBadge();
   arch.addEventListener("change", async () => {
-    await elegirFoto(arch.files[0], ruta => { obj[clave] = ruta; txt.value = ruta; mini.poner(ruta); if (!local) cambio(); });
+    const files = [...(arch.files || [])];
     arch.value = "";
+    if (!files.length) return;
+    if (files.length === 1 || clave !== "imagen" || local) {
+      await elegirFoto(files[0], ruta => { obj[clave] = ruta; txt.value = ruta; mini.poner(ruta); pintarBadge(); if (!local) cambio(); });
+      return;
+    }
+    const rutas = [];
+    for (const f of files) {
+      await elegirFoto(f, ruta => { if (ruta && !rutas.includes(ruta)) rutas.push(ruta); });
+    }
+    if (rutas.length) {
+      obj.imagen = rutas[0]; obj.fotos = rutas.slice(1);
+      txt.value = rutas[0]; mini.poner(rutas[0]); pintarBadge(); cambio();
+    }
   });
   lbl.appendChild(arch);
   const campoDiv = document.createElement("div"); campoDiv.className = "foto-campo";
-  const fila2 = document.createElement("div"); if (clave !== "imagen") fila2.append(txt); fila2.append(lbl); campoDiv.append(fila2);
+  const fila2 = document.createElement("div"); if (clave !== "imagen") fila2.append(txt); fila2.append(lbl); if (clave === "imagen" && !local) fila2.append(badge); campoDiv.append(fila2);
   const cont = document.createElement("div"); cont.className = "foto-celda"; cont.append(mini, campoDiv);
   return cont;
 }
@@ -1376,11 +1422,11 @@ $("tamFotos").addEventListener("change", () => {
 $("agregar").addEventListener("click", () => abrirFormulario(null));
 
 /* ---------- Formulario para agregar / editar un artículo ---------- */
-let editando = null, fArchivo = null, ultimaCat = "", fPz = [];
+let editando = null, ultimaCat = "", fPz = [], fFotosExtra = [];
 let posicionFormulario = 0;
 function abrirFormulario(item) {
   if (!$("formArt").open) posicionFormulario = window.scrollY;
-  editando = item; fArchivo = null;
+  editando = item;
   $("formTitulo").textContent = item ? "Editar artículo" : "Agregar artículo";
   $("fOtro").hidden = !!item;
   $("fGuardar").textContent = item ? "Guardar cambios" : "Guardar artículo";
@@ -1403,17 +1449,17 @@ function abrirFormulario(item) {
   $("fBroche").checked = item ? !!item.broche : true;
   $("fEncargo").checked = item ? item.encargo !== false : true;
   $("fEnCamino").checked = item ? !!item.enCamino : false;
+  $("fMargen").value = (item && item.margen !== "" && item.margen != null) ? String(item.margen) : "";
+  fFotosExtra = [];
+  if (item && item.imagen) fFotosExtra.push(item.imagen);
+  if (item && Array.isArray(item.fotos)) item.fotos.filter(Boolean).forEach(r => { if (!fFotosExtra.includes(r)) fFotosExtra.push(r); });
+  $("fFotosExtraBox").open = fFotosExtra.length > 0;
+  renderFotosExtraForm();
   fPz = item && Array.isArray(item.piezas) ? item.piezas.map(p => ({ ...p })) : [];
   $("fPrecioPack").value = item && item.precioPack ? item.precioPack : "";
   $("fPegar").value = "";
   $("fPiezasBox").open = fPz.length > 0;
   renderPiezasForm();
-  const prev = $("fPrev"); prev.textContent = "📷";
-  if (item && item.imagen) {
-    const i = new Image(); i.onerror = () => { prev.textContent = "⚠️"; };
-    i.src = fotosPendientes.has(item.imagen) ? URL.createObjectURL(fotosPendientes.get(item.imagen)) : item.imagen; prev.textContent = ""; prev.appendChild(i);
-  }
-  $("fFotoNombre").textContent = "";
   const focoInicial = item ? $("formTitulo") : $("fNombre");
   $("formTitulo").toggleAttribute("autofocus", !!item);
   if (!$("formArt").open) $("formArt").showModal();
@@ -1491,13 +1537,55 @@ $("fCrearPiezas").addEventListener("click", () => {
   parsePiezas($("fPegar").value).forEach(p => fPz.push({ ...p, imagen: "", precio: "", cantidad: 1 }));
   $("fPegar").value = ""; renderPiezasForm();
 });
-$("fFoto").addEventListener("change", () => {
-  fArchivo = $("fFoto").files[0] || null;
-  if (!fArchivo) return;
-  const prev = $("fPrev"); prev.textContent = "";
-  const i = new Image(); i.src = URL.createObjectURL(fArchivo); prev.appendChild(i);
-  $("fFotoNombre").textContent = fArchivo.name;
-  $("fFoto").value = "";
+function srcFotoMovil(ruta) {
+  return fotosPendientes.has(ruta) ? URL.createObjectURL(fotosPendientes.get(ruta)) : ruta;
+}
+function actualizarPreviewPrincipal() {
+  const prev = $("fPrev");
+  const principal = fFotosExtra[0] || "";
+  if (!principal) { prev.textContent = "📷"; $("fFotoNombre").textContent = ""; return; }
+  prev.textContent = "";
+  const i = new Image(); i.onerror = () => { prev.textContent = "⚠️"; };
+  i.src = srcFotoMovil(principal); prev.appendChild(i);
+  $("fFotoNombre").textContent = fFotosExtra.length > 1 ? (fFotosExtra.length + " fotos · #1 Principal") : principal.split("/").pop();
+}
+function renderFotosExtraForm() {
+  const cont = $("fFotosExtraLista"); cont.innerHTML = "";
+  $("fFotosCount").textContent = String(fFotosExtra.length);
+  fFotosExtra.forEach((ruta, idx) => {
+    const item = document.createElement("div");
+    item.className = "foto-extra-item" + (idx === 0 ? " es-principal" : "");
+    const img = document.createElement("img");
+    img.src = srcFotoMovil(ruta); img.alt = "Foto " + (idx + 1);
+    const btnX = document.createElement("button");
+    btnX.type = "button"; btnX.className = "foto-quitar"; btnX.textContent = "✕";
+    btnX.addEventListener("click", () => { fFotosExtra.splice(idx, 1); renderFotosExtraForm(); });
+    const barra = document.createElement("div"); barra.className = "foto-extra-barra";
+    const btnIzq = document.createElement("button"); btnIzq.type = "button"; btnIzq.textContent = "◀"; btnIzq.disabled = idx === 0;
+    btnIzq.addEventListener("click", () => { [fFotosExtra[idx - 1], fFotosExtra[idx]] = [fFotosExtra[idx], fFotosExtra[idx - 1]]; renderFotosExtraForm(); });
+    const eti = document.createElement("span"); eti.textContent = idx === 0 ? "#1 ★" : "#" + (idx + 1);
+    const btnDer = document.createElement("button"); btnDer.type = "button"; btnDer.textContent = "▶"; btnDer.disabled = idx === fFotosExtra.length - 1;
+    btnDer.addEventListener("click", () => { [fFotosExtra[idx + 1], fFotosExtra[idx]] = [fFotosExtra[idx], fFotosExtra[idx + 1]]; renderFotosExtraForm(); });
+    barra.append(btnIzq, eti, btnDer);
+    item.append(img, btnX, barra);
+    cont.appendChild(item);
+  });
+  actualizarPreviewPrincipal();
+}
+async function agregarFotosAlFormulario(files) {
+  for (const f of files) {
+    await elegirFoto(f, ruta => { if (ruta && !fFotosExtra.includes(ruta)) fFotosExtra.push(ruta); });
+  }
+  if (fFotosExtra.length > 0) $("fFotosExtraBox").open = true;
+  renderFotosExtraForm();
+}
+$("fFotoExtraAdd").addEventListener("change", async () => {
+  const files = [...($("fFotoExtraAdd").files || [])]; $("fFotoExtraAdd").value = "";
+  if (files.length) await agregarFotosAlFormulario(files);
+});
+$("fFoto").addEventListener("change", async () => {
+  const files = [...($("fFoto").files || [])]; $("fFoto").value = "";
+  if (files.length) await agregarFotosAlFormulario(files);
 });
 async function guardarFormulario(otro) {
   const nombre = $("fNombre").value.trim();
@@ -1517,17 +1605,20 @@ async function guardarFormulario(otro) {
       cantidad: Math.max(0, Math.floor(Number($("fCantidad").value || 0))),
       descripcion: $("fDesc").value.trim(), medidas: $("fMedidas").value.trim(),
       verMedidas: $("fVerMedidas").checked, broche: $("fBroche").checked, encargo: $("fEncargo").checked,
-      enCamino: $("fEnCamino").checked
+      enCamino: $("fEnCamino").checked,
+      margen: $("fMargen").value === "" ? "" : Number($("fMargen").value)
     });
     const pz = fPz.map((p, k) => {
       const q = { nombre: nombresPz[k], medidas: (p.medidas || "").trim(), imagen: (p.imagen || "").trim(), cantidad: Math.max(0, Math.floor(Number(p.cantidad ?? 1) || 0)) };
       if (p.precio !== "" && p.precio != null) q.precio = Number(p.precio);
       return q;
     });
+    const listaFotos = fFotosExtra.filter(Boolean);
+    a.imagen = listaFotos[0] || "";
+    a.fotos = listaFotos.slice(1);
     a.piezas = pz;
     a.precioPack = pz.length && Number($("fPrecioPack").value) > 0 ? Number($("fPrecioPack").value) : "";
     if (pz.length) a.cantidad = pz.reduce((s, p) => s + p.cantidad, 0);
-    if (fArchivo && !await elegirFoto(fArchivo, ruta => { a.imagen = ruta; })) { $("fError").textContent="No se guardó: revisa la ubicación de la foto."; return; }
     if (!editando) datos.articulos.unshift(a);
     ultimaCat = a.categoria;
     if (!editando) cerrados.delete(a.categoria);
