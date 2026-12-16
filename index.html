@@ -1004,6 +1004,19 @@ button:active, .enlaces a:active { transform: scale(.95); }
   .deco-capi-izq svg, .deco-capi-der svg, .deco-pie .dp, .capy-carrito svg, .capy-tarjeta svg, .capi-parpado, .capi-zzz span { animation: none !important; }
   button, .enlaces a, .capy-tarjeta, .capy-carrito, .filtro-menu, .filtro-btn .f-flecha, .enlaces-menu, .enlaces-btn .f-flecha, .marca-giro { transition: none !important; }
 }
+
+.promo-barra { background: #FFFDF8; border: 1px solid #F0DFC6; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: .84rem; color: #5C4438; }
+.promo-barra.lista { background: #EEF8F1; border-color: #BFE3CA; color: #265D3B; }
+.promo-txt { display: flex; justify-content: space-between; align-items: center; gap: 8px; line-height: 1.35; }
+.promo-track { height: 7px; background: #EFE3D1; border-radius: 999px; overflow: hidden; margin-top: 7px; }
+.promo-barra.lista .promo-track { background: #D4EEDB; }
+.promo-fill { height: 100%; background: linear-gradient(90deg, #D9A962, var(--acento)); border-radius: 999px; transition: width .35s ease; }
+.promo-barra.lista .promo-fill { background: linear-gradient(90deg, #52B788, #2D8A56); }
+.desc-c { display: flex; justify-content: space-between; font-size: .92rem; color: #2D7A4D; font-weight: 600; margin-bottom: 4px; }
+.sub-bruto-c { display: flex; justify-content: space-between; font-size: .88rem; color: var(--suave); margin-bottom: 2px; }
+.btn-compartir-art { margin-left: auto; background: #FBF4EB; border: 1px solid #E8D5BD; color: #6E3B46; border-radius: 999px; padding: 5px 11px; font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: transform .15s ease, background .15s ease; }
+.btn-compartir-art:hover { background: #F6E9D9; transform: translateY(-1px); }
+.btn-compartir-art.ok { background: #E9F7EE; border-color: #B9E2C7; color: #24663E; }
 </style>
 </head>
 
@@ -1295,6 +1308,97 @@ function pintarCuadricula() {
   if (!cuadricula.children.length) cuadricula.innerHTML = '<div class="vacio"><svg class="capi-vacio" viewBox="0 0 200 110" aria-hidden="true"><use href="#capi-duerme"/></svg><p>No hay artículos que coincidan con este filtro.</p></div>';
 }
 
+/* ---------- Analítica simple (GoatCounter) y descuentos por combo ---------- */
+const analiticaCfg = AJUSTES.analitica || {};
+if (analiticaCfg.activo && analiticaCfg.goatcounter) {
+  const gcRaw = String(analiticaCfg.goatcounter).trim().replace(/^https?:\/\//i, "").replace(/\/count.*$/i, "").replace(/\/+$/, "");
+  const gcHost = gcRaw.includes(".") ? gcRaw : gcRaw + ".goatcounter.com";
+  if (gcHost && !document.querySelector('script[data-goatcounter]')) {
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://gc.zgo.at/count.js";
+    s.setAttribute("data-goatcounter", "https://" + gcHost + "/count");
+    document.head.appendChild(s);
+  }
+}
+function rastrear(ruta, titulo) {
+  try {
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({ path: ruta, title: titulo || ruta, event: true });
+    }
+  } catch (e) {}
+}
+
+function margenItemCents(it, c) {
+  if (!it || !c || !c.a || it.modo === "encargo") return 0;
+  const a = c.a;
+  if (a.margen !== "" && a.margen != null && Number.isFinite(Number(a.margen))) {
+    return Math.max(0, Math.round(Number(a.margen) * 100));
+  }
+  if (normTxt(a.categoria) === "ropa") return 0;
+  const unit = c.unidades > 0 ? c.subtotal / c.unidades : 0;
+  if (unit <= 1.25) return 0;
+  if (unit < 3) return 25;
+  return 50;
+}
+
+function calcularDescuentoCarrito(calc) {
+  const cfg = { activo: true, mostrarBarra: true, minimo1: 8, desc1: 0.5, minimo2: 10, desc6: 1, ...(AJUSTES.descuentos || {}) };
+  const subtotalBaseCents = Math.round(calc.reduce((s, x) => s + (x.c.subtotal || 0), 0) * 100);
+  const totalBrutoCents = Math.round(calc.reduce((s, x) => s + (x.c.total || 0), 0) * 100);
+  const unidades = calc.reduce((s, x) => s + (x.it.modo === "encargo" ? 0 : (x.c.unidades || 0)), 0);
+  let techoCents = calc.reduce((s, x) => s + margenItemCents(x.it, x.c) * (x.c.unidades || 0), 0);
+  techoCents = Math.floor(techoCents / 25) * 25;
+
+  const min1Cents = Math.max(0, Math.round((Number(cfg.minimo1) || 8) * 100));
+  const desc1Cents = Math.max(0, Math.round((Number(cfg.desc1) || 0.5) * 100));
+  const min2Cents = Math.max(min1Cents, Math.round((Number(cfg.minimo2) || 10) * 100));
+  const desc6Cents = Math.max(desc1Cents, Math.round((Number(cfg.desc6) || 1) * 100));
+
+  let metaCents = 0;
+  if (cfg.activo && unidades >= 3 && subtotalBaseCents >= min1Cents && techoCents >= 25) {
+    if (subtotalBaseCents >= min2Cents) {
+      const rem = totalBrutoCents % 100;
+      if (unidades >= 6) metaCents = Math.max(desc6Cents, rem);
+      else metaCents = rem > 0 ? rem : desc1Cents;
+    } else {
+      metaCents = desc1Cents;
+    }
+  }
+  let descCents = Math.min(metaCents, techoCents, totalBrutoCents);
+  descCents = Math.floor(descCents / 25) * 25;
+  const totalFinalCents = Math.max(0, totalBrutoCents - descCents);
+
+  let msg = "", pct = 0, aplicado = descCents > 0;
+  if (cfg.activo && cfg.mostrarBarra !== false && calc.length > 0 && techoCents >= 25) {
+    if (unidades < 3) {
+      pct = Math.min(85, Math.round((unidades / 3) * 60 + (Math.min(subtotalBaseCents, min1Cents) / Math.max(1, min1Cents)) * 25));
+      msg = `Lleva ${3 - unidades} pin${3 - unidades === 1 ? "" : "es"} más (desde ${precio(min1Cents / 100)}) para descuento combo`;
+    } else if (subtotalBaseCents < min1Cents) {
+      pct = Math.min(92, Math.round((subtotalBaseCents / Math.max(1, min1Cents)) * 90));
+      msg = `¡Ya tienes ${unidades} pines! Agrega ${precio((min1Cents - subtotalBaseCents) / 100)} más para -${precio(desc1Cents / 100)}`;
+    } else if (descCents > 0 && subtotalBaseCents < min2Cents) {
+      pct = 75;
+      msg = `🎉 ¡Descuento combo: -${precio(descCents / 100)}! Llega a ${precio(min2Cents / 100)} para redondeo al dólar`;
+    } else if (descCents > 0 && unidades < 6) {
+      pct = 88;
+      msg = `🎉 ¡Descuento aplicado: -${precio(descCents / 100)}! Con 6+ pines subes hasta -${precio(desc6Cents / 100)}`;
+    } else if (descCents > 0) {
+      pct = 100;
+      msg = `🎉 ¡Combo máximo aplicado: -${precio(descCents / 100)} de descuento!`;
+    }
+  }
+  return {
+    totalBruto: dinero(totalBrutoCents / 100),
+    desc: dinero(descCents / 100),
+    totalFinal: dinero(totalFinalCents / 100),
+    unidades,
+    msg,
+    pct,
+    aplicado
+  };
+}
+
 /* ---------- Cálculo de precios (lo usan la ventana del pin y el carrito) ---------- */
 function calcular(it) {
   const a = ARTICULOS.find(x => x.nombre === it.nombre);
@@ -1375,7 +1479,8 @@ function mensajePedido(items, tipo = "pedido", extra = {}) {
   const T = B ? (t => String(t ?? "")) : plano;
   const cs = items.map(it => ({ it, c: calcular(it) })).filter(x => x.c);
   const SEP = B ? "━━━━━━━━━━━━━━" : "-----------------------";
-  const total = dinero(cs.reduce((acc, x) => acc + x.c.total, 0));
+  const descInfo = calcularDescuentoCarrito(cs);
+  const total = descInfo.totalFinal;
   const hayEnc = cs.some(x => x.it.modo === "encargo");
   const tiempo = AJUSTES.encargo && AJUSTES.encargo.tiempo ? (B ? " · " : " - ") + AJUSTES.encargo.tiempo : "";
   const nombresTipo = { pedido: ["PEDIDO", "🧾"], cotizacion: ["COTIZACION", "💬"], yappy: ["PAGO CON YAPPY", "💛"] }[tipo] || ["PEDIDO", "🧾"];
@@ -1397,7 +1502,9 @@ function mensajePedido(items, tipo = "pedido", extra = {}) {
     L.push(it.modo === "encargo" ? `${B ? "   📦 " : ""}Pedido especial (agotado)${tiempo}` : `${B ? "   ✅ " : ""}Disponible`);
     L.push(`${B ? "   " : ""}Subtotal: *${precio(c.total)}*`, "");
   });
-  L.push(SEP, `*TOTAL: ${precio(total)}*`);
+  L.push(SEP);
+  if (descInfo.desc > 0) L.push(`Subtotal: ${precio(descInfo.totalBruto)}`, `${B ? "🎉 " : ""}Descuento combo: -${precio(descInfo.desc)}`);
+  L.push(`*TOTAL: ${precio(total)}*`);
   if (hayEnc) L.push("_Incluye cargo por pedido especial._");
   L.push("");
   if (tipo === "yappy") L.push(`Ya pagué ${precio(total)} con Yappy. Te envío el comprobante.`);
@@ -1457,12 +1564,13 @@ function pintarCarrito(abrir) {
   carrito = carrito.filter(it => calcular(it));
   guardarCarrito();
   const calc = carrito.map(it => ({ it, c: calcular(it) }));
-  const total = dinero(calc.reduce((s, x) => s + x.c.total, 0));
+  const descInfo = calcularDescuentoCarrito(calc);
+  const total = descInfo.totalFinal;
   const n = calc.reduce((s, x) => s + x.c.unidades, 0);
   btnCarrito.innerHTML = cartMascot + (n ? `🛒 ${n} · <b>${precio(total)}</b>` : "🛒 Carrito");
   panelCarrito.innerHTML = `
     <header><h2>🛒 Tu carrito</h2><button class="x-cerrar" data-a="cerrar" aria-label="Cerrar carrito">✕</button></header>
-    <div class="lista">${calc.length ? calc.map(x => itemHTML(x.it, x.c)).join("") : `<div class="vacio-c">
+    <div class="lista">${calc.length ? (descInfo.msg ? `<div class="promo-barra${descInfo.aplicado ? " lista" : ""}"><div class="promo-txt"><span>${esc(descInfo.msg)}</span></div><div class="promo-track"><div class="promo-fill" style="width:${descInfo.pct}%"></div></div></div>` : "") + calc.map(x => itemHTML(x.it, x.c)).join("") : `<div class="vacio-c">
       <div class="vacio-c-particulas" aria-hidden="true">
         <svg viewBox="0 0 24 24" style="left:12%;top:32%;color:#D9A962;animation-delay:-1s"><use href="#estrella"/></svg>
         <svg viewBox="0 0 24 24" style="right:14%;top:24%;color:#E598AE;animation-delay:-2.8s"><use href="#corazon"/></svg>
@@ -1481,6 +1589,7 @@ function pintarCarrito(abrir) {
       </div>
     </div>`}</div>
     ${calc.length ? `<footer>
+      ${descInfo.desc > 0 ? `<div class="sub-bruto-c"><span>Subtotal</span><span>${precio(descInfo.totalBruto)}</span></div><div class="desc-c"><span>🎉 Descuento combo</span><span>−${precio(descInfo.desc)}</span></div>` : ""}
       <div class="total-c"><span>Total</span><b>${precio(total)}</b></div>
       <button class="btn-add" data-a="recibo">🧾 Ver recibo y enviar</button>
       ${yappy.activo ? '<button class="btn-yappy" data-a="yappy">Pagar con Yappy</button>' : ""}
@@ -1525,8 +1634,10 @@ if (topY) topY.addEventListener("click", ev => { ev.preventDefault(); abrirYappy
 /* ---------- Pago con Yappy ---------- */
 const ventanaYappy = document.getElementById("ventanaYappy");
 function abrirYappy(pedido) {
+  rastrear("yappy-abrir", "Pago con Yappy");
   const items = (pedido || []).filter(it => calcular(it));
-  const total = dinero(items.reduce((s, it) => s + calcular(it).total, 0));
+  const calcY = items.map(it => ({ it, c: calcular(it) }));
+  const total = calcularDescuentoCarrito(calcY).totalFinal;
   const qr = yappy.qr
     ? `<img class="yappy-qr" src="${esc(yappy.qr)}" alt="QR de Yappy" onerror="this.outerHTML='<div class=yappy-qr-vacio>QR pendiente</div>'">`
     : '<div class="yappy-qr-vacio">QR pendiente</div>';
@@ -1588,6 +1699,7 @@ function abrirRecibo(pedido) {
     refrescar();
   }));
   q("rCerrar").addEventListener("click", () => ventanaRecibo.close());
+  if (q("rWsp")) q("rWsp").addEventListener("click", () => rastrear("whatsapp-pedido", "Enviar recibo por WhatsApp"));
   if (q("rYappy")) q("rYappy").addEventListener("click", () => { ventanaRecibo.close(); abrirYappy(lista); });
   q("rCopiar").addEventListener("click", async () => {
     const b = q("rCopiar");
@@ -1636,6 +1748,7 @@ function mensajeTemu(d, estilo) {
   return texto;
 }
 function abrirTemu() {
+  rastrear("temu-abrir", "Pedido personal Temu");
   fotosTemu.forEach(f => URL.revokeObjectURL(f.url)); fotosTemu = [];
   const d0 = new Date();
   const ref = "JT-" + String(d0.getDate()).padStart(2, "0") + String(d0.getMonth() + 1).padStart(2, "0") + "-" + Math.random().toString(36).slice(2, 5).toUpperCase();
@@ -1788,6 +1901,14 @@ function mostrarPedidoCompartido(items) {
   ventanaPedido.showModal();
 }
 function procesarPedidoEnlace() {
+  const ma = location.hash.match(/^#articulo=(.+)$/);
+  if (ma) {
+    const h = decodeURIComponent(ma[1]).trim();
+    const art = ARTICULOS.find(x => hashTxt(x.nombre, 5) === h);
+    try { history.replaceState(null, "", location.href.split("#")[0]); } catch (e) {}
+    if (art) abrir(art);
+    return;
+  }
   const m = location.hash.match(/^#pedido=(.+)$/);
   if (!m) return;
   try { history.replaceState(null, "", location.href.split("#")[0]); } catch (e) {}
@@ -1797,6 +1918,7 @@ ventanaPedido.addEventListener("click", e => { if (e.target === ventanaPedido) v
 
 /* ---------- Ventana del pin ---------- */
 function abrir(a) {
+  rastrear("articulo/" + hashTxt(a.nombre, 5), a.nombre);
   const e = estado(a);
   const esP = esPack(a);
   const stock = stockDe(a);
@@ -1852,7 +1974,7 @@ function abrir(a) {
     <label class="todos"><input type="checkbox" id="chkTodos"> Seleccionar todos los disponibles</label>`;
 
   detalle.innerHTML = `${fotoHTML(a)}
-    <div class="meta"><span class="cat">${esc((cat.emoji ? cat.emoji + " " : "") + (a.categoria || ""))}</span><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stock > 0 ? '<span class="estado camino">En camino</span>' : ""}</div>
+    <div class="meta"><span class="cat">${esc((cat.emoji ? cat.emoji + " " : "") + (a.categoria || ""))}</span><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stock > 0 ? '<span class="estado camino">En camino</span>' : ""}<button type="button" class="btn-compartir-art" id="btnCompartirArt" title="Copiar o compartir enlace de este artículo">🔗 Compartir</button></div>
     <h2>${esc(a.nombre)}</h2>
     <div class="precio">${precio(a.precio)}${esP ? " c/u" : ""}</div>
     <p>${esc(a.descripcion)}</p>
@@ -1862,6 +1984,25 @@ function abrir(a) {
     <div id="pedido"></div>
     <button class="cerrar" id="cerrar">Cerrar</button>`;
   document.getElementById("cerrar").addEventListener("click", () => ventana.close());
+  const btnComp = document.getElementById("btnCompartirArt");
+  if (btnComp) btnComp.addEventListener("click", async () => {
+    const linkArt = location.href.split("#")[0] + "#articulo=" + hashTxt(a.nombre, 5);
+    rastrear("compartir/" + hashTxt(a.nombre, 5), a.nombre);
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: a.nombre + " · " + negocio, text: `Mira este artículo en ${negocio}: ${a.nombre} (${precio(a.precio)})`, url: linkArt });
+        return;
+      } catch (err) { if (err && err.name === "AbortError") return; }
+    }
+    try {
+      await navigator.clipboard.writeText(linkArt);
+      btnComp.classList.add("ok");
+      btnComp.textContent = "¡Enlace copiado! ✓";
+      setTimeout(() => { btnComp.classList.remove("ok"); btnComp.textContent = "🔗 Compartir"; }, 2200);
+    } catch (err) {
+      prompt("Copia este enlace para compartir:", linkArt);
+    }
+  });
 
   const ped = document.getElementById("pedido");
   if (enCaminoSinStock) {
@@ -1965,6 +2106,7 @@ function abrir(a) {
     if (btnAdd) btnAdd.addEventListener("click", () => {
       const its = itemsActuales();
       if (!its.length) return;
+      rastrear("agregar-carrito/" + hashTxt(a.nombre, 5), a.nombre);
       its.forEach(it => agregarAlCarrito(it));
       ventana.close();
     });

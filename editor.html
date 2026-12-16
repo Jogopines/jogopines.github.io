@@ -483,6 +483,7 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
         <label>Nombre *<input id="fNombre" placeholder="ej. Pin Snoopy durmiendo"></label>
         <label>Nombre corto (solo editor)<input id="fAlias" placeholder="Ej. Cocodrilo Loki"></label>
         <label>Categoría<select id="fCat"></select></label>
+        <label>Margen para descuento combo<select id="fMargen"><option value="">Automático (según precio)</option><option value="0">Protegido ($0.00 · no aporta descuento)</option><option value="0.25">Estándar ($0.25 por unidad)</option><option value="0.5">Alto ($0.50 por unidad)</option></select></label>
         <div class="dos">
           <label>Precio<input id="fPrecio" type="number" min="0" step="0.01" placeholder="ej. 1.50"></label>
           <label>Cantidad<input id="fCantidad" type="number" min="0" step="1"></label>
@@ -680,6 +681,8 @@ const AJUSTES_BASE = {
   yappy: { activo: false, numero: "", nombre: "", qr: "Fotos/yappy-qr.png", texto: "Escanea el QR o envía el pago al número. Luego presiona «Ya pagué» para mandarnos tu comprobante por WhatsApp." },
   encargo: { activo: true, cargo: 1, modo: "pieza", maximo: 10, tiempo: "", texto: "Este pin está agotado por ahora, pero lo podemos conseguir para ti con un pedido especial." },
   broche: { activo: true, precio: 0.5, cantidad: 20, texto: "Broche trasero de mayor seguridad para evitar robos o pérdidas." },
+  descuentos: { activo: true, mostrarBarra: true, minimo1: 8, desc1: 0.5, minimo2: 10, desc6: 1 },
+  analitica: { activo: false, goatcounter: "" },
   colores: COLORES_BASE
 };
 
@@ -690,9 +693,11 @@ function normalizar(d) {
   aj.encargo = { ...AJUSTES_BASE.encargo, ...((d.ajustes || {}).encargo || {}) };
   aj.yappy = { ...AJUSTES_BASE.yappy, ...((d.ajustes || {}).yappy || {}) };
   aj.github = { ...AJUSTES_BASE.github, ...((d.ajustes || {}).github || {}) };
+  aj.descuentos = { ...AJUSTES_BASE.descuentos, ...((d.ajustes || {}).descuentos || {}) };
+  aj.analitica = { ...AJUSTES_BASE.analitica, ...((d.ajustes || {}).analitica || {}) };
   const categorias = (d.categorias || []).map(c => typeof c === "string" ? { nombre: c, emoji: "" } : { nombre: c.nombre, emoji: c.emoji || "" });
   const articulos = (d.articulos || []).map(a => ({
-    nombre: "", categoria: categorias[0] ? categorias[0].nombre : "", precio: 0, cantidad: 1, broche: false, encargo: true, enCamino: false, piezas: [], precioPack: "", medidas: "", verMedidas: true, imagen: "", descripcion: "", ...a
+    nombre: "", categoria: categorias[0] ? categorias[0].nombre : "", precio: 0, cantidad: 1, broche: false, encargo: true, enCamino: false, margen: "", piezas: [], precioPack: "", medidas: "", verMedidas: true, imagen: "", descripcion: "", ...a
   }));
   return { ajustes: aj, categorias, articulos };
 }
@@ -713,6 +718,7 @@ function articuloLimpio(a) {
     imagen: (a.imagen || "").trim(), descripcion: a.descripcion
   };
   if (a.alias) o.alias = a.alias;
+  if (a.margen !== "" && a.margen != null) o.margen = Number(a.margen);
   if (Array.isArray(a.piezas) && a.piezas.length) {
     o.piezas = a.piezas.map(p => {
       const q = { nombre: p.nombre, medidas: p.medidas || "", imagen: (p.imagen || "").trim(), cantidad: p.cantidad ?? 1 };
@@ -1200,6 +1206,7 @@ function abrirFormulario(item) {
   $("fBroche").checked = item ? !!item.broche : true;
   $("fEncargo").checked = item ? item.encargo !== false : true;
   $("fEnCamino").checked = item ? !!item.enCamino : false;
+  $("fMargen").value = (item && item.margen !== "" && item.margen != null) ? String(item.margen) : "";
   fPz = item && Array.isArray(item.piezas) ? item.piezas.map(p => ({ ...p })) : [];
   $("fPrecioPack").value = item && item.precioPack ? item.precioPack : "";
   $("fPegar").value = "";
@@ -1291,7 +1298,8 @@ async function guardarFormulario(otro) {
       cantidad: Math.max(0, Math.floor(Number($("fCantidad").value || 0))),
       descripcion: $("fDesc").value.trim(), medidas: $("fMedidas").value.trim(),
       verMedidas: $("fVerMedidas").checked, broche: $("fBroche").checked, encargo: $("fEncargo").checked,
-      enCamino: $("fEnCamino").checked
+      enCamino: $("fEnCamino").checked,
+      margen: $("fMargen").value === "" ? "" : Number($("fMargen").value)
     });
     const pz = fPz.map((p, k) => {
       const q = { nombre: nombresPz[k], medidas: (p.medidas || "").trim(), imagen: (p.imagen || "").trim(), cantidad: Math.max(0, Math.floor(Number(p.cantidad ?? 1) || 0)) };
@@ -1450,7 +1458,35 @@ function renderAjustes() {
     fila("Carrito de compras", carLbl, "El cliente puede ir sumando pines y ver el desglose y el total a un costado."),
     fila("Selección en packs", efecto, "Cómo se ve un pin del pack cuando el cliente lo marca."),
     fila("Publicar en GitHub", ghBox, "Con esto, el botón 🚀 Publicar sube tus cambios y fotos al sitio en un solo paso, sin reemplazar archivos."),
-    fila("Pago con Yappy", yBox, "Se muestra el QR y tu número; el cliente paga en su app de Yappy y te manda el comprobante por WhatsApp.")
+    fila("Pago con Yappy", yBox, "Se muestra el QR y tu número; el cliente paga en su app de Yappy y te manda el comprobante por WhatsApp."),
+    fila("Descuentos por combo (carrito)", (() => {
+      const dBox = document.createElement("div");
+      const dAct = document.createElement("input"); dAct.type = "checkbox"; dAct.checked = !!a.descuentos.activo;
+      dAct.addEventListener("change", () => { a.descuentos.activo = dAct.checked; cambio(); });
+      const dLbl = document.createElement("label"); dLbl.style.cssText = "display:flex;gap:8px;align-items:center;margin-bottom:8px";
+      dLbl.append(dAct, "Aplicar descuentos automáticos por combo en el carrito");
+      const bAct = document.createElement("input"); bAct.type = "checkbox"; bAct.checked = a.descuentos.mostrarBarra !== false;
+      bAct.addEventListener("change", () => { a.descuentos.mostrarBarra = bAct.checked; cambio(); });
+      const bLbl = document.createElement("label"); bLbl.style.cssText = "display:flex;gap:8px;align-items:center;margin-bottom:8px";
+      bLbl.append(bAct, "Mostrar barra de progreso del descuento en el carrito");
+      dBox.append(dLbl, bLbl,
+        fila("Mínimo tramo 1 (3+ pines)", campo(a.descuentos, "minimo1", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 8.00: desde 3 pines y $8.00 se descuenta el tramo 1."),
+        fila("Descuento tramo 1", campo(a.descuentos, "desc1", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 0.50 (baja $0.50, por ejemplo $8.00 → $7.50)."),
+        fila("Mínimo tramo 2 (redondeo al dólar)", campo(a.descuentos, "minimo2", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 10.00: desde $10.00 redondea al dólar entero (ej. $11.50 → $11.00)."),
+        fila("Descuento mínimo con 6+ pines", campo(a.descuentos, "desc6", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 1.00: con 6 o más pines desde $10.00, siempre respetando el margen protegido de cada pin.")
+      );
+      return dBox;
+    })(), "Calcula en múltiplos de $0.25 y protege automáticamente los pines de $1.00, Ropa y pedidos especiales. Puedes ajustar el margen individual de cualquier pin en su formulario (✏️)."),
+    fila("Analítica simple (visitas y clics)", (() => {
+      const anBox = document.createElement("div");
+      const anAct = document.createElement("input"); anAct.type = "checkbox"; anAct.checked = !!a.analitica.activo;
+      anAct.addEventListener("change", () => { a.analitica.activo = anAct.checked; cambio(); });
+      const anLbl = document.createElement("label"); anLbl.style.cssText = "display:flex;gap:8px;align-items:center;margin-bottom:8px";
+      anLbl.append(anAct, "Activar registro de visitas, clics y compartidos (GoatCounter)");
+      const gcIn = campo(a.analitica, "goatcounter"); gcIn.placeholder = "ej. jogopines (o jogopines.goatcounter.com)";
+      anBox.append(anLbl, fila("Código de GoatCounter", gcIn, "Crea una cuenta gratis en goatcounter.com, pon tu código aquí (ej. jogopines) y verás todas tus métricas en una sola pantalla."));
+      return anBox;
+    })(), "Sin cookies ni banners molestos. Registra visitas, pines vistos, enlaces compartidos, agregados al carrito y clics a WhatsApp/Yappy.")
   );
 }
 
