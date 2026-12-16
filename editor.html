@@ -37,7 +37,7 @@ input[type=color] { width: 56px; height: 36px; padding: 2px; }
 #conteo { color: var(--suave); font-size: .9rem; }
 .sticky-tools { position: sticky; top: var(--top-sticky-height, 0px); z-index: 10; background: var(--fondo); padding: 8px 0 10px; border-bottom: 1px solid var(--borde); box-shadow: 0 8px 14px rgba(58, 51, 80, .07); }
 .tabla { overflow-x: auto; }
-table { width: 100%; min-width: 1600px; table-layout: fixed; border-collapse: collapse; background: var(--tarjeta); border: 1px solid var(--borde); }
+table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; background: var(--tarjeta); border: 1px solid var(--borde); }
 th:nth-child(1), td:nth-child(1) { width: 2.5%; }
 th:nth-child(2), td:nth-child(2) { width: 14%; }
 th:nth-child(3), td:nth-child(3) { width: 120px; }
@@ -69,8 +69,9 @@ tr.agotado td { background: var(--agotado); }
 .x { padding: 6px 10px; color: var(--acento); }
 .acciones-fila { display: flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
 .acciones-fila button { flex: none; }
-.acciones-fila .editar-fila { width: 68px; min-width: 68px; padding: 6px 4px; font-size: .82rem; }
-.acciones-fila .quitar-fila { width: 36px; min-width: 36px; padding: 6px 3px; }
+.acciones-fila { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.acciones-fila .editar-fila { width: 58px; min-width: 58px; padding: 5px 4px; font-size: .8rem; }
+.acciones-fila .quitar-fila { width: 58px; min-width: 58px; padding: 4px 4px; font-size: .8rem; }
 
 .campo { display: grid; grid-template-columns: 210px 1fr; gap: 6px 16px; align-items: start; max-width: 800px; margin-bottom: 14px; }
 .campo > label { padding-top: 7px; font-weight: 600; }
@@ -130,7 +131,7 @@ dialog { max-height: 92vh; overflow-y: auto; }
 td { height: 1px; }
 .foto-celda { display: flex; gap: 8px; align-items: center; }
 .foto-celda .foto-campo { display: grid; gap: 6px; min-width: 0; flex: 1; }
-.foto-celda .foto-campo > div { display: flex; gap: 6px; align-items: center; }
+.foto-celda .foto-campo > div { display: flex; flex-direction: column; gap: 3px; align-items: center; }
 .foto-celda input { min-width: 0; }
 .foto-campo label { display: flex; align-items: center; justify-content: center; height: 36px; min-width: 36px; padding: 0 8px; }
 .tam-fotos { display: flex; gap: 6px; align-items: center; font-weight: 600; font-size: .9rem; }
@@ -192,21 +193,28 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
 .precio-control input { width:100%; min-width:0; padding-inline:4px; text-align:center; appearance:textfield }
 .precio-control input::-webkit-inner-spin-button { -webkit-appearance:none }
 .pz-fila { grid-template-columns:minmax(130px,1.3fr) minmax(110px,1fr) 124px 62px minmax(100px,1fr) 36px; min-width:635px }
-.celda-apilada { display:flex; flex-direction:column; gap:5px; min-width:0; }
-.celda-apilada input, .celda-apilada select { width:100%; min-width:0; }
-.celda-precio-cant { display:grid; grid-template-columns:minmax(108px,1fr) 54px; gap:6px; align-items:center; }
-.celda-estados { display:flex; flex-direction:column; gap:3px; font-size:12px; white-space:nowrap; }
+.celda-apilada { display:flex; flex-direction:column; gap:5px; min-width:0; width:100%; }
+.celda-apilada input, .celda-apilada select { width:100%; min-width:0; max-width:100%; }
+.celda-precio-cant { display:flex; flex-direction:column; gap:5px; min-width:0; width:100%; }
+.celda-precio-cant .precio-control { width:100%; grid-template-columns:28px minmax(0,1fr) 28px; gap:3px; }
+.celda-precio-cant .cant-linea { display:grid; grid-template-columns:28px minmax(0,1fr) 28px; align-items:center; gap:3px; font-size:11px; color:var(--suave,#6b5d57); font-weight:600; }
+.celda-precio-cant .cant-linea span { text-align:left; white-space:nowrap; }
+.celda-precio-cant .cant-linea input { width:100%; min-width:0; text-align:center; padding:4px 4px; }
+.celda-estados { display:flex; flex-direction:column; gap:4px; font-size:12px; white-space:nowrap; padding-left:2px; }
 .celda-estados label { display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:500; }
 @media(min-width:901px) {
-  .wrap, main { max-width:1180px; margin-inline:auto; }
-  #tablaArt { width:100%; table-layout:fixed; }
-  #tablaArt th:nth-child(1), #tablaArt td:nth-child(1) { width:34px; }
-  #tablaArt th:nth-child(2), #tablaArt td:nth-child(2) { width:152px; }
+  body { overflow-x:hidden; }
+  .wrap, main, header { max-width:1200px; margin-inline:auto; }
+  .tabla { overflow-x:auto; }
+  #tablaArt { width:100%; min-width:0 !important; table-layout:fixed; }
+  #tablaArt th, #tablaArt td { padding:8px 6px; vertical-align:middle; overflow:hidden; }
+  #tablaArt th:nth-child(1), #tablaArt td:nth-child(1) { width:32px; text-align:center; }
+  #tablaArt th:nth-child(2), #tablaArt td:nth-child(2) { width:calc(var(--mini, 96px) + 52px); }
   #tablaArt th:nth-child(3), #tablaArt td:nth-child(3) { width:auto; }
-  #tablaArt th:nth-child(4), #tablaArt td:nth-child(4) { width:156px; }
-  #tablaArt th:nth-child(5), #tablaArt td:nth-child(5) { width:186px; }
-  #tablaArt th:nth-child(6), #tablaArt td:nth-child(6) { width:110px; }
-  #tablaArt th:nth-child(7), #tablaArt td:nth-child(7) { width:76px; }
+  #tablaArt th:nth-child(4), #tablaArt td:nth-child(4) { width:146px; }
+  #tablaArt th:nth-child(5), #tablaArt td:nth-child(5) { width:124px; }
+  #tablaArt th:nth-child(6), #tablaArt td:nth-child(6) { width:104px; }
+  #tablaArt th:nth-child(7), #tablaArt td:nth-child(7) { width:68px; }
   .opciones[open] summary { font-size:.85rem }
 }
 @media(max-width:900px) {
@@ -1240,9 +1248,14 @@ function crearFila(a) {
 
   const colPrecioCant = document.createElement("div");
   colPrecioCant.className = "celda-precio-cant";
+  const cantLinea = document.createElement("div");
+  cantLinea.className = "cant-linea";
+  const cantLbl = document.createElement("span");
+  cantLbl.textContent = "Cant.";
+  cantLinea.append(cantLbl, cantidadCampo(a, marcar));
   colPrecioCant.append(
     controlPrecio(campo(a, "precio", { tipo: "number", paso: "0.01", clase: "num" })),
-    cantidadCampo(a, marcar)
+    cantLinea
   );
 
   const verMed = document.createElement("input");
