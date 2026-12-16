@@ -310,7 +310,7 @@ dialog { max-height: 92vh; max-height: 92dvh; overscroll-behavior: contain; }
 @keyframes pulso { 50% { transform: scale(1.03); } }
 
 /* ===== Decoración: capibaras y adornos (se puede apagar con decoracion: false en articulos.js) ===== */
-header { position: relative; overflow-x: clip; overflow-y: visible; z-index: 20; }
+header { position: relative; overflow: visible; z-index: 20; }
 .deco { position: absolute; pointer-events: none; user-select: none; }
 .deco svg { display: block; width: 100%; height: auto; }
 .deco-capi-izq, .deco-capi-der { display: none; bottom: 0; width: 150px; }
@@ -554,16 +554,9 @@ body { position:relative; isolation:isolate; background-image:none; }
   78%  { opacity: calc(var(--op, .75) * .72); transform: translate(var(--dx2, 72px), var(--dy2, -16px)) rotate(var(--rot2, 32deg)) scale(.92); }
   100% { opacity: 0; transform: translate(var(--dx3, 105px), var(--dy3, -44px)) rotate(var(--rot3, 45deg)) scale(.65); }
 }
-@keyframes capi-cuello {
-  0%, 56%, 100% { rotate: 0deg; translate: 0 0; }
-  65% { rotate: 2.1deg; translate: 0 -1.5px; }
-  74% { rotate: 1.2deg; translate: 0 -.8px; }
-  84% { rotate: -1deg; translate: 0 0; }
-}
-@keyframes capi-tarjeta-vivo {
-  0%, 62%, 100% { rotate: 0deg; translate: 0 0; }
-  72% { rotate: 1.8deg; translate: 0 -1.2px; }
-  82% { rotate: -.9deg; translate: 0 0; }
+@keyframes capi-fluido {
+  0%, 100% { rotate: -1.1deg; }
+  50%      { rotate: 1.1deg; }
 }
 @keyframes tarjeta-entra {
   from { opacity: 0; transform: translateY(10px) scale(.985); }
@@ -589,27 +582,25 @@ button, .enlaces a {
   transition: transform .15s cubic-bezier(.22, 1, .36, 1), box-shadow .15s ease, background .15s ease, border-color .15s ease;
 }
 
-/* ===== Animaciones naturales y tranquilas para capibaras ===== */
-.deco-capi-izq svg { transform-origin: 50% 88%; animation: capi-cuello 9.5s ease-in-out infinite; }
-.deco-capi-der svg { transform-origin: 50% 88%; animation: capi-cuello 11s ease-in-out -4.8s infinite; }
-.deco-pie .dp      { transform-origin: 50% 88%; animation: capi-cuello 11.5s ease-in-out -2.2s infinite; }
-.capy-carrito svg  { transform-origin: 50% 88%; animation: capi-cuello 8.5s ease-in-out -1.5s infinite; }
-.capy-tarjeta svg  { transform-origin: 50% 88%; animation: capi-tarjeta-vivo var(--capi-dur, 12s) ease-in-out var(--capi-delay, 0s) infinite; }
+/* ===== Animaciones fluidas, naturales y tranquilas para capibaras ===== */
+.deco-capi-izq svg { transform-origin: 50% 92%; animation: capi-fluido 8s cubic-bezier(.37, 0, .63, 1) infinite; }
+.deco-capi-der svg { transform-origin: 50% 92%; animation: capi-fluido 9.2s cubic-bezier(.37, 0, .63, 1) -4.6s infinite; }
+.deco-pie .dp      { transform-origin: 50% 92%; animation: capi-fluido 10s cubic-bezier(.37, 0, .63, 1) -2.5s infinite; }
+.capy-carrito svg  { transform-origin: 50% 92%; animation: capi-fluido 7.5s cubic-bezier(.37, 0, .63, 1) -1.5s infinite; }
 .capy-tarjeta, .capy-carrito {
-  transition: translate .34s cubic-bezier(.22, 1, .36, 1), scale .34s cubic-bezier(.22, 1, .36, 1);
+  transform-origin: 50% 92%;
+  transition: rotate .48s cubic-bezier(.22, 1, .36, 1);
 }
 @media (hover: hover) {
   .articulo:hover .capy-tarjeta, .articulo:focus-visible .capy-tarjeta {
-    translate: 0 -3px;
-    scale: 1.05;
+    rotate: 2deg;
   }
   .btn-carrito:hover .capy-carrito {
-    translate: 0 -2.5px;
-    scale: 1.05;
+    rotate: 2deg;
   }
   .enlaces a:hover, .btn-carrito:hover,
   dialog button:not(.cerrar):hover, .panel-carrito button:not(.cerrar):hover,
-  .filtro-btn:hover {
+  .filtro-btn:hover, .enlaces-btn:hover {
     transform: translateY(-1.5px);
   }
 }
@@ -689,11 +680,10 @@ button, .enlaces a {
   #topCarrito { display: flex; }
   .enlaces a.enlace-icono { width: 38px; height: 38px; }
   .enlaces-btn { padding: 7px 12px; font-size: .84rem; }
+  .enlaces-menu { left: auto; right: 0; transform: translate(0, -6px) scale(.97); }
+  .enlaces-drop.abierto .enlaces-menu { transform: translate(0, 0) scale(1); }
 }
-.btn-carrito.saltar .capy-carrito {
-  translate: 0 -5px;
-  scale: 1.1;
-}
+
 button:active, .enlaces a:active { transform: scale(.95); }
 
 /* ===== Filtros condensados en desplegables ===== */
