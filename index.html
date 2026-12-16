@@ -529,17 +529,19 @@ body { position:relative; isolation:isolate; background-image:none; }
 }
 /* El adorno de fondo de algunas capibaras respeta el color de su tarjeta. */
 /* ===== Animaciones suaves y microinteracciones ===== */
-@keyframes capi-flota {
-  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-  50% { transform: translateY(-4px) rotate(1.5deg); }
+@keyframes modal-entra {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to   { opacity: 1; transform: none; }
 }
-@keyframes capi-flota-inv {
-  0%, 100% { transform: scaleX(-1) translateY(0) rotate(-1.5deg); }
-  50% { transform: scaleX(-1) translateY(-4px) rotate(1.5deg); }
+@keyframes fondo-modal-entra {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
-@keyframes brillo-flota {
-  0%, 100% { transform: translateY(0) scale(1); opacity: .42; }
-  50% { transform: translateY(-6px) scale(1.16); opacity: .82; }
+@keyframes particula-desvanece {
+  0%   { opacity: 0; transform: translateY(8px) scale(.85); }
+  25%  { opacity: .78; }
+  75%  { opacity: .62; }
+  100% { opacity: 0; transform: translateY(-16px) scale(1.1); }
 }
 @keyframes tarjeta-entra {
   from { opacity: 0; transform: translateY(10px) scale(.985); }
@@ -555,27 +557,26 @@ body { position:relative; isolation:isolate; background-image:none; }
   70%  { transform: scale(.97); }
   100% { transform: scale(1); }
 }
-.deco-capi-izq svg { animation: capi-flota 4.4s ease-in-out infinite; transform-origin: center bottom; }
-.deco-capi-der svg { animation: capi-flota-inv 4.4s ease-in-out infinite -1.8s; transform-origin: center bottom; }
-.capy-tarjeta svg { animation: capi-flota 4.8s ease-in-out infinite; transform-origin: center bottom; }
-.capy-lugar-1 svg, .capy-lugar-4 svg, .capy-lugar-6 svg, .capy-lugar-8 svg { animation-name: capi-flota-inv; }
-.articulo:nth-child(2n) .capy-tarjeta svg { animation-delay: -1.4s; }
-.articulo:nth-child(3n) .capy-tarjeta svg { animation-delay: -2.7s; }
-.capy-carrito svg { animation: capi-flota 3.8s ease-in-out infinite; transform-origin: center bottom; }
-#ambiente .amb-brillo { animation: brillo-flota 4.6s ease-in-out infinite; }
-.articulo { animation: tarjeta-entra .36s cubic-bezier(.22,1,.36,1) both; }
+dialog[open] { animation: modal-entra .28s cubic-bezier(.22, 1, .36, 1) both; }
+dialog[open]::backdrop { animation: fondo-modal-entra .24s ease both; }
+#ambiente .amb-brillo { animation: particula-desvanece 2.8s ease-in-out infinite; }
+.articulo { animation: tarjeta-entra .34s cubic-bezier(.22, 1, .36, 1) both; }
 .articulo.sin-stock { animation-name: tarjeta-entra-agotada; }
-.btn-carrito.saltar { animation: carrito-salto .42s cubic-bezier(.22,1,.36,1); }
-.filtros button, .estados button, .redes a, .btn-carrito {
-  transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
+.btn-carrito.saltar { animation: carrito-salto .42s cubic-bezier(.22, 1, .36, 1); }
+button, .redes a {
+  transition: transform .15s cubic-bezier(.22, 1, .36, 1), box-shadow .15s ease, background .15s ease, border-color .15s ease;
 }
-.filtros button:active, .estados button:active, .redes a:active, .btn-carrito:active {
-  transform: scale(.96);
+@media (hover: hover) {
+  .filtros button:hover, .estados button:hover, .redes a:hover, .btn-carrito:hover,
+  dialog button:not(.cerrar):hover, .panel-carrito button:not(.cerrar):hover {
+    transform: translateY(-1.5px);
+  }
 }
+button:active, .redes a:active { transform: scale(.95); }
 @media (prefers-reduced-motion: reduce) {
-  .deco-capi-izq svg, .deco-capi-der svg, .capy-tarjeta svg, .capy-carrito svg,
-  #ambiente .amb-brillo, .articulo, .articulo.sin-stock, .btn-carrito.saltar { animation: none !important; }
-  .filtros button, .estados button, .redes a, .btn-carrito { transition: none !important; }
+  dialog[open], dialog[open]::backdrop, #ambiente .amb-brillo,
+  .articulo, .articulo.sin-stock, .btn-carrito.saltar { animation: none !important; }
+  button, .redes a { transition: none !important; }
 }
 </style>
 </head>
