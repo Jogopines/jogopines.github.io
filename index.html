@@ -310,7 +310,7 @@ dialog { max-height: 92vh; max-height: 92dvh; overscroll-behavior: contain; }
 @keyframes pulso { 50% { transform: scale(1.03); } }
 
 /* ===== Decoración: capibaras y adornos (se puede apagar con decoracion: false en articulos.js) ===== */
-header { position: relative; overflow: hidden; }
+header { position: relative; overflow-x: clip; overflow-y: visible; z-index: 20; }
 .deco { position: absolute; pointer-events: none; user-select: none; }
 .deco svg { display: block; width: 100%; height: auto; }
 .deco-capi-izq, .deco-capi-der { display: none; bottom: 0; width: 150px; }
@@ -377,16 +377,15 @@ body.sin-deco { background-image: none; }
   height: 1em;
   margin-inline: auto;
   font-size: 150px;
-  animation: marca-moderna 6.5s ease-in-out infinite;
-  transition: transform .3s cubic-bezier(.22, 1, .36, 1), filter .3s ease;
-  filter: drop-shadow(0 6px 14px rgba(138, 59, 78, .14));
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1), filter .55s ease;
+  filter: drop-shadow(0 4px 12px rgba(138, 59, 78, .12));
 }
 #marca:hover .marca-giro {
-  filter: drop-shadow(0 10px 20px rgba(138, 59, 78, .22));
-  scale: 1.04;
+  filter: drop-shadow(0 8px 18px rgba(138, 59, 78, .18));
+  transform: translateY(-2px) scale(1.02);
 }
 #marca:active .marca-giro {
-  scale: .97;
+  transform: scale(.985);
 }
 @media (max-width: 520px) { .marca-giro { font-size: 96px; } }
 #marca .marca-giro img {
@@ -549,15 +548,22 @@ body { position:relative; isolation:isolate; background-image:none; }
   to   { opacity: 1; }
 }
 @keyframes particula-desvanece {
-  0%   { opacity: 0; transform: translate(var(--dx0, 0px), var(--dy0, 0px)) rotate(var(--rot0, 0deg)) scale(.68); }
-  20%  { opacity: .82; }
-  50%  { opacity: .92; transform: translate(calc((var(--dx0, 0px) + var(--dx1, 12px)) * .5), calc((var(--dy0, 0px) + var(--dy1, -12px)) * .5)) rotate(calc((var(--rot0, 0deg) + var(--rot1, 14deg)) * .5)) scale(1.08); }
-  80%  { opacity: .55; }
-  100% { opacity: 0; transform: translate(var(--dx1, 18px), var(--dy1, -18px)) rotate(var(--rot1, 24deg)) scale(.7); }
+  0%   { opacity: 0; transform: translate(0px, 0px) rotate(var(--rot0, 0deg)) scale(.72); }
+  16%  { opacity: var(--op, .75); }
+  45%  { opacity: var(--op, .75); transform: translate(var(--dx1, 35px), var(--dy1, -28px)) rotate(var(--rot1, 18deg)) scale(1.04); }
+  78%  { opacity: calc(var(--op, .75) * .72); transform: translate(var(--dx2, 72px), var(--dy2, -16px)) rotate(var(--rot2, 32deg)) scale(.92); }
+  100% { opacity: 0; transform: translate(var(--dx3, 105px), var(--dy3, -44px)) rotate(var(--rot3, 45deg)) scale(.65); }
 }
-@keyframes capi-suave {
-  0%, 100% { translate: 0 0; }
-  50%      { translate: 0 -3px; }
+@keyframes capi-cuello {
+  0%, 56%, 100% { rotate: 0deg; translate: 0 0; }
+  65% { rotate: 2.1deg; translate: 0 -1.5px; }
+  74% { rotate: 1.2deg; translate: 0 -.8px; }
+  84% { rotate: -1deg; translate: 0 0; }
+}
+@keyframes capi-tarjeta-vivo {
+  0%, 62%, 100% { rotate: 0deg; translate: 0 0; }
+  72% { rotate: 1.8deg; translate: 0 -1.2px; }
+  82% { rotate: -.9deg; translate: 0 0; }
 }
 @keyframes tarjeta-entra {
   from { opacity: 0; transform: translateY(10px) scale(.985); }
@@ -583,27 +589,106 @@ button, .enlaces a {
   transition: transform .15s cubic-bezier(.22, 1, .36, 1), box-shadow .15s ease, background .15s ease, border-color .15s ease;
 }
 
-/* ===== Animaciones elegantes y sutiles para capibaras ===== */
-.deco-capi-izq { animation: capi-suave 6.5s ease-in-out infinite; }
-.deco-capi-der { animation: capi-suave 6.5s ease-in-out -3.2s infinite; }
-.deco-pie .dp  { animation: capi-suave 7.5s ease-in-out infinite; }
+/* ===== Animaciones naturales y tranquilas para capibaras ===== */
+.deco-capi-izq svg { transform-origin: 50% 88%; animation: capi-cuello 9.5s ease-in-out infinite; }
+.deco-capi-der svg { transform-origin: 50% 88%; animation: capi-cuello 11s ease-in-out -4.8s infinite; }
+.deco-pie .dp      { transform-origin: 50% 88%; animation: capi-cuello 11.5s ease-in-out -2.2s infinite; }
+.capy-carrito svg  { transform-origin: 50% 88%; animation: capi-cuello 8.5s ease-in-out -1.5s infinite; }
+.capy-tarjeta svg  { transform-origin: 50% 88%; animation: capi-tarjeta-vivo var(--capi-dur, 12s) ease-in-out var(--capi-delay, 0s) infinite; }
 .capy-tarjeta, .capy-carrito {
-  transition: translate .26s cubic-bezier(.22, 1, .36, 1), scale .26s cubic-bezier(.22, 1, .36, 1);
+  transition: translate .34s cubic-bezier(.22, 1, .36, 1), scale .34s cubic-bezier(.22, 1, .36, 1);
 }
 @media (hover: hover) {
   .articulo:hover .capy-tarjeta, .articulo:focus-visible .capy-tarjeta {
-    translate: 0 -4px;
-    scale: 1.07;
+    translate: 0 -3px;
+    scale: 1.05;
   }
   .btn-carrito:hover .capy-carrito {
-    translate: 0 -3px;
-    scale: 1.07;
+    translate: 0 -2.5px;
+    scale: 1.05;
   }
   .enlaces a:hover, .btn-carrito:hover,
   dialog button:not(.cerrar):hover, .panel-carrito button:not(.cerrar):hover,
   .filtro-btn:hover {
     transform: translateY(-1.5px);
   }
+}
+
+/* ===== Enlaces superiores condensados ===== */
+.enlaces { align-items: center; }
+.enlaces a.enlace-icono {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+.enlaces a.enlace-icono .icono-app { width: 22px; height: 22px; }
+.enlaces-drop { position: relative; }
+.enlaces-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--acento);
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  padding: 8px 15px;
+  cursor: pointer;
+}
+.enlaces-btn .f-flecha {
+  font-size: .72rem;
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+}
+.enlaces-drop.abierto .f-flecha { transform: rotate(180deg); }
+.enlaces-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  min-width: 210px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: 0 12px 30px rgba(58, 51, 80, .14);
+  display: grid;
+  gap: 3px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -6px) scale(.97);
+  transition: opacity .2s ease, transform .22s cubic-bezier(.22, 1, .36, 1), visibility 0s .2s;
+  z-index: 30;
+}
+.enlaces-drop.abierto .enlaces-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+  transition: opacity .2s ease, transform .22s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+}
+.enlaces-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: .9rem;
+  background: transparent;
+  color: var(--texto);
+}
+.enlaces-menu a:hover, .enlaces-menu a:focus-visible {
+  background: var(--fondo);
+  color: var(--acento);
+  transform: none;
+}
+@media (max-width: 520px) {
+  #topCarrito { display: flex; }
+  .enlaces a.enlace-icono { width: 38px; height: 38px; }
+  .enlaces-btn { padding: 7px 12px; font-size: .84rem; }
 }
 .btn-carrito.saltar .capy-carrito {
   translate: 0 -5px;
@@ -714,8 +799,8 @@ button:active, .enlaces a:active { transform: scale(.95); }
 @media (prefers-reduced-motion: reduce) {
   dialog[open], dialog[open]::backdrop, #ambiente .amb-brillo,
   .articulo, .articulo.sin-stock, .btn-carrito.saltar,
-  .deco-capi-izq, .deco-capi-der, .deco-pie .dp { animation: none !important; }
-  button, .enlaces a, .capy-tarjeta, .capy-carrito, .filtro-menu, .filtro-btn .f-flecha { transition: none !important; }
+  .deco-capi-izq svg, .deco-capi-der svg, .deco-pie .dp, .capy-carrito svg, .capy-tarjeta svg { animation: none !important; }
+  button, .enlaces a, .capy-tarjeta, .capy-carrito, .filtro-menu, .filtro-btn .f-flecha, .enlaces-menu, .enlaces-btn .f-flecha, .marca-giro { transition: none !important; }
 }
 </style>
 </head>
@@ -809,11 +894,15 @@ if (logo) {
 } else marcaTexto();
 document.getElementById("lineas").innerHTML = (lineas || []).map(t => `<p>${esc(t)}</p>`).join("");
 const enlaces = document.getElementById("enlaces");
-if (instagram) enlaces.innerHTML += `<a href="${esc(instagram)}" target="_blank" rel="noopener"><svg class="icono-app" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="ig-color" cx=".28" cy="1" r="1.2"><stop stop-color="#FFDC80"/><stop offset=".25" stop-color="#FCAF45"/><stop offset=".48" stop-color="#F77737"/><stop offset=".7" stop-color="#E1306C"/><stop offset=".9" stop-color="#C13584"/><stop offset="1" stop-color="#833AB4"/></radialGradient></defs><rect width="24" height="24" rx="5.4" fill="url(#ig-color)"/><g fill="none" stroke="#fff" stroke-width="1.7"><rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4.1"/><circle cx="12" cy="12" r="3.6"/></g><circle cx="17" cy="7" r="1" fill="#fff"/></svg>Instagram</a>`;
-if (whatsapp)  enlaces.innerHTML += `<a href="https://wa.me/${esc(whatsapp)}" target="_blank" rel="noopener"><svg class="icono-app" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" style="color:#25D366"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.5 1.4h0c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.2-3.4-8.4ZM12.1 21.7a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.3-.4a9.8 9.8 0 0 1-1.5-5.2C2.2 6.4 6.7 2 12.1 2S22 6.4 22 11.9s-4.4 9.8-9.9 9.8Zm5.4-7.4c-.3-.1-1.7-.8-2-.9-.2-.1-.4-.1-.6.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.1-.3 0-.4.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.2.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5 4.5.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.1-1.4-.1-.2-.3-.2-.6-.4Z"/></svg>WhatsApp</a>`;
-if (usaCarrito) enlaces.insertAdjacentHTML("beforeend", '<a href="#" id="topCarrito">🛒 Carrito</a>');
-if (yappy.activo) enlaces.insertAdjacentHTML("beforeend", '<a href="#" id="topYappy">💛 Pagar con Yappy</a>');
-if (temuCfg.activo) enlaces.insertAdjacentHTML("beforeend", `<a href="#" id="topTemu">${esc(temuCfg.boton)}</a>`);
+if (instagram) enlaces.innerHTML += `<a class="enlace-icono" href="${esc(instagram)}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="icono-app" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="ig-color" cx=".28" cy="1" r="1.2"><stop stop-color="#FFDC80"/><stop offset=".25" stop-color="#FCAF45"/><stop offset=".48" stop-color="#F77737"/><stop offset=".7" stop-color="#E1306C"/><stop offset=".9" stop-color="#C13584"/><stop offset="1" stop-color="#833AB4"/></radialGradient></defs><rect width="24" height="24" rx="5.4" fill="url(#ig-color)"/><g fill="none" stroke="#fff" stroke-width="1.7"><rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4.1"/><circle cx="12" cy="12" r="3.6"/></g><circle cx="17" cy="7" r="1" fill="#fff"/></svg></a>`;
+if (whatsapp)  enlaces.innerHTML += `<a class="enlace-icono" href="https://wa.me/${esc(whatsapp)}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="icono-app" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" style="color:#25D366"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.5 1.4h0c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.2-3.4-8.4ZM12.1 21.7a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.3-.4a9.8 9.8 0 0 1-1.5-5.2C2.2 6.4 6.7 2 12.1 2S22 6.4 22 11.9s-4.4 9.8-9.9 9.8Zm5.4-7.4c-.3-.1-1.7-.8-2-.9-.2-.1-.4-.1-.6.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.1-.3 0-.4.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.2.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5 4.5.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.1-1.4-.1-.2-.3-.2-.6-.4Z"/></svg></a>`;
+const extras = [];
+if (usaCarrito) extras.push('<a href="#" id="topCarrito" role="menuitem">🛒 Carrito</a>');
+if (yappy.activo) extras.push('<a href="#" id="topYappy" role="menuitem">💛 Pagar con Yappy</a>');
+if (temuCfg.activo) extras.push(`<a href="#" id="topTemu" role="menuitem">${esc(temuCfg.boton)}</a>`);
+if (extras.length) {
+  enlaces.insertAdjacentHTML("beforeend", `<div class="enlaces-drop" id="dropEnlaces"><button type="button" class="enlaces-btn" id="btnEnlaces" aria-haspopup="menu" aria-expanded="false">🛍️ Pedidos y pagos <span class="f-flecha" aria-hidden="true">▾</span></button><div class="enlaces-menu" role="menu">${extras.join("")}</div></div>`);
+}
 
 const cuadricula = document.getElementById("cuadricula");
 const filtrosEl  = document.getElementById("filtros");
@@ -838,16 +927,18 @@ const dropCat = document.getElementById("dropCat");
 const btnEstado = document.getElementById("btnEstado");
 const btnCat = document.getElementById("btnCat");
 
+const dropEnlaces = document.getElementById("dropEnlaces");
 function cerrarMenus(excepcion) {
-  [dropEstado, dropCat].forEach(d => {
+  [dropEstado, dropCat, dropEnlaces].filter(Boolean).forEach(d => {
     if (d !== excepcion) {
       d.classList.remove("abierto");
-      d.querySelector(".filtro-btn").setAttribute("aria-expanded", "false");
+      const b = d.querySelector("button");
+      if (b) b.setAttribute("aria-expanded", "false");
     }
   });
 }
-[dropEstado, dropCat].forEach(d => {
-  const b = d.querySelector(".filtro-btn");
+[dropEstado, dropCat, dropEnlaces].filter(Boolean).forEach(d => {
+  const b = d.querySelector("button");
   b.addEventListener("click", e => {
     e.stopPropagation();
     const abrir = !d.classList.contains("abierto");
@@ -856,6 +947,9 @@ function cerrarMenus(excepcion) {
     b.setAttribute("aria-expanded", String(abrir));
   });
 });
+if (dropEnlaces) {
+  dropEnlaces.querySelectorAll(".enlaces-menu a").forEach(a => a.addEventListener("click", () => cerrarMenus(null)));
+}
 document.addEventListener("click", () => cerrarMenus(null));
 document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarMenus(null); });
 
@@ -905,7 +999,8 @@ function decorarTarjeta(a) {
   const h=hashDecoracion(a.nombre);
   const {modelo,lugar}=composicionesCapy.get(a.nombre)||{modelo:h%12,lugar:(h>>>8)%10};
   const desplazamiento=((h>>>16)%15)-7, giro=((h>>>24)%13)-6;
-  return `<span class="capy-tarjeta capy-lugar-${lugar}" style="--capy-dx:${desplazamiento}px;--capy-giro:${giro}deg" aria-hidden="true"><svg viewBox="0 0 200 150" focusable="false"><use href="#capy-v2-${modelo}"/></svg></span>`;
+  const dur = (10 + (h % 5)).toFixed(1), delay = (-((h >>> 4) % 13)).toFixed(1);
+  return `<span class="capy-tarjeta capy-lugar-${lugar}" style="--capy-dx:${desplazamiento}px;--capy-giro:${giro}deg;--capi-dur:${dur}s;--capi-delay:${delay}s" aria-hidden="true"><svg viewBox="0 0 200 150" focusable="false"><use href="#capy-v2-${modelo}"/></svg></span>`;
 }
 const cartMascot = '<span class="capy-carrito" aria-hidden="true"><svg viewBox="0 0 200 150" focusable="false"><use href="#capy-v2-1"/></svg></span>';
 function estado(a) {
@@ -1795,14 +1890,24 @@ function pintarAmbiente() {
         piezas.push(`<svg class="amb-capy" viewBox="0 0 200 150" style="left:${x}px;top:${py}px;width:${ancho}px;height:${ancho*.75}px;transform:rotate(${rand()*40-20}deg) scaleX(${rand()<.5?-1:1});color:#B98960" focusable="false"><use href="#${modelo}"/></svg>`);
       } else {
         const ang = rand() * Math.PI * 2;
-        const dist = 22 + rand() * 34;
-        const dx0 = (rand() * 14 - 7).toFixed(1), dy0 = (rand() * 14 - 7).toFixed(1);
-        const dx1 = (Math.cos(ang) * dist).toFixed(1), dy1 = (Math.sin(ang) * dist).toFixed(1);
-        const rot0 = (rand() * 40 - 20).toFixed(1), rot1 = (Number(rot0) + rand() * 50 - 25).toFixed(1);
-        const dur = (2.0 + rand() * 2.4).toFixed(2);
-        const delay = (-rand() * 4.5).toFixed(2);
+        const dist = 70 + rand() * 110;
+        const perp = ang + (rand() < .5 ? 1 : -1) * (0.45 + rand() * 0.6);
+        const dx1 = (Math.cos(ang) * dist * 0.35 + Math.cos(perp) * 18).toFixed(1);
+        const dy1 = (Math.sin(ang) * dist * 0.35 + Math.sin(perp) * 18).toFixed(1);
+        const dx2 = (Math.cos(ang) * dist * 0.72 - Math.cos(perp) * 14).toFixed(1);
+        const dy2 = (Math.sin(ang) * dist * 0.72 - Math.sin(perp) * 14).toFixed(1);
+        const dx3 = (Math.cos(ang) * dist).toFixed(1);
+        const dy3 = (Math.sin(ang) * dist).toFixed(1);
+        const rot0 = (rand() * 40 - 20).toFixed(1);
+        const spin = rand() * 60 - 30;
+        const rot1 = (Number(rot0) + spin * 0.35).toFixed(1);
+        const rot2 = (Number(rot0) + spin * 0.7).toFixed(1);
+        const rot3 = (Number(rot0) + spin).toFixed(1);
+        const dur = (9.0 + rand() * 8.0).toFixed(2);
+        const delay = (-rand() * 16.0).toFixed(2);
+        const op = (0.48 + rand() * 0.38).toFixed(2);
         const col = ['#DCB272','#CDA8B5','#A3BD9E'][Math.floor(rand()*3)];
-        piezas.push(`<svg class="amb-brillo" viewBox="0 0 24 24" style="left:${x}px;top:${py}px;width:${ancho}px;height:${ancho}px;--dx0:${dx0}px;--dy0:${dy0}px;--dx1:${dx1}px;--dy1:${dy1}px;--rot0:${rot0}deg;--rot1:${rot1}deg;--dur:${dur}s;--delay:${delay}s;color:${col}" focusable="false"><use href="#${modelo}"/></svg>`);
+        piezas.push(`<svg class="amb-brillo" viewBox="0 0 24 24" style="left:${x}px;top:${py}px;width:${ancho}px;height:${ancho}px;--dx1:${dx1}px;--dy1:${dy1}px;--dx2:${dx2}px;--dy2:${dy2}px;--dx3:${dx3}px;--dy3:${dy3}px;--rot0:${rot0}deg;--rot1:${rot1}deg;--rot2:${rot2}deg;--rot3:${rot3}deg;--dur:${dur}s;--delay:${delay}s;--op:${op};color:${col}" focusable="false"><use href="#${modelo}"/></svg>`);
       }
     }
   }
