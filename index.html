@@ -794,7 +794,7 @@ button, .enlaces a {
   .capi-zzz span:nth-child(3) { font-size: 17px; }
 }
 .deco-pie .dp      { transform-origin: 50% 90%; animation: capi-vivo-fluido 10.2s cubic-bezier(.37, 0, .63, 1) -2.5s infinite; }
-.capy-carrito svg  { transform-origin: 50% 88%; animation: capi-vivo-fluido 7.2s cubic-bezier(.37, 0, .63, 1) -1.5s infinite; }
+.capy-carrito svg  { transform: scaleX(-1); transform-origin: 50% 88%; animation: capi-vivo-fluido 7.2s cubic-bezier(.37, 0, .63, 1) -1.5s infinite; }
 .capy-tarjeta svg  { transform-origin: 50% 90%; animation: capi-tarjeta-suave var(--capi-dur, 11s) cubic-bezier(.37, 0, .63, 1) var(--capi-delay, 0s) infinite; }
 .capi-parpado      { opacity: 0; animation: capi-parpadeo 8.5s linear infinite; }
 .deco-capi-der .capi-parpado { animation-delay: -3.7s; animation-duration: 9.8s; }
@@ -1198,7 +1198,7 @@ function decorarTarjeta(a) {
   const dur = (10 + (h % 5)).toFixed(1), delay = (-((h >>> 4) % 13)).toFixed(1);
   return `<span class="capy-tarjeta capy-lugar-${lugar}" style="--capy-dx:${desplazamiento}px;--capy-giro:${giro}deg;--capi-dur:${dur}s;--capi-delay:${delay}s" aria-hidden="true"><svg viewBox="0 0 200 150" focusable="false"><use href="#capy-v2-${modelo}"/></svg></span>`;
 }
-const cartMascot = '<span class="capy-carrito" aria-hidden="true"><svg viewBox="0 0 200 150" focusable="false"><use href="#capy-v2-4"/><g class="capi-parpado"><ellipse cx="109.6" cy="43.6" rx="8" ry="6" fill="#fcaf76"/><path d="M102.5 44 Q109.6 48 116.5 43.5" fill="none" stroke="#5b2c16" stroke-width="2.2" stroke-linecap="round"/></g></svg></span>';
+const cartMascot = '<span class="capy-carrito" aria-hidden="true"><svg viewBox="0 0 200 150" focusable="false"><use href="#capy-v2-5"/><g class="capi-parpado"><ellipse cx="105.9" cy="43.8" rx="8" ry="6" fill="#fcae76"/><path d="M98.8 44.2 Q105.9 48.2 112.8 43.7" fill="none" stroke="#5b2c16" stroke-width="2.2" stroke-linecap="round"/></g><path d="M72 72 Q102 85 130 72 Q132 82 126 86 Q102 95 74 86 Q68 82 72 72Z" fill="#8A3B4E" stroke="#5B2C16" stroke-width="2.6" stroke-linejoin="round"/><path d="M112 81 L122 104 L109 107 L101 84Z" fill="#8A3B4E" stroke="#5B2C16" stroke-width="2.4" stroke-linejoin="round"/><path d="M78 79 Q102 89 124 79" fill="none" stroke="#F4A6C0" stroke-width="2.4" stroke-linecap="round"/></svg></span>';
 function estado(a) {
   const c = stockDe(a);
   if (c <= 0 && a.enCamino) return { txt: "En camino", cls: "camino" };
@@ -2259,7 +2259,7 @@ pintarAmbiente();
   const caja = document.createElement('aside');
   caja.className = 'capi-asoma-cta';
   caja.setAttribute('aria-live', 'polite');
-  caja.innerHTML = `<span class="capi-asoma-img" aria-hidden="true"><svg viewBox="0 0 200 150"><use href="#capy-v2-3"/></svg></span><div class="capi-asoma-globo"><button type="button" class="capi-asoma-accion"></button><button type="button" class="capi-asoma-cerrar" aria-label="Cerrar aviso">✕</button></div>`;
+  caja.innerHTML = `<span class="capi-asoma-img" aria-hidden="true"><svg viewBox="0 0 200 150"><use href="#capy-v2-10"/><path d="M72 72 Q102 85 130 72 Q132 82 126 86 Q102 95 74 86 Q68 82 72 72Z" fill="#2FB26B" stroke="#5B2C16" stroke-width="2.6" stroke-linejoin="round"/><path d="M78 79 Q102 89 124 79" fill="none" stroke="#FFE9C7" stroke-width="2.4" stroke-linecap="round"/></svg></span><div class="capi-asoma-globo"><button type="button" class="capi-asoma-accion"></button><button type="button" class="capi-asoma-cerrar" aria-label="Cerrar aviso">✕</button></div>`;
   document.body.appendChild(caja);
 
   const avatarImg = caja.querySelector('.capi-asoma-img');
@@ -2293,9 +2293,9 @@ pintarAmbiente();
     timerOcultar = setTimeout(() => {
       ocultar();
       if (!silenciado) {
-        timerSiguiente = setTimeout(mostrarSiguiente, esUltimo ? 14000 : 6500);
+        timerSiguiente = setTimeout(mostrarSiguiente, esUltimo ? 5000 : 2500);
       }
-    }, 5800);
+    }, 4500);
   }
 
   btnCerrar.addEventListener('click', () => {
@@ -2304,7 +2304,7 @@ pintarAmbiente();
     ocultar();
   });
 
-  timerSiguiente = setTimeout(mostrarSiguiente, 2200);
+  timerSiguiente = setTimeout(mostrarSiguiente, 1000);
 })();
 </script>
 </body>
