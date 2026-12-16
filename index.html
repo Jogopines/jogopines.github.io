@@ -325,6 +325,84 @@ header { position: relative; overflow: visible; z-index: 20; }
 .e6 { top: 74px; right: 5%; width: 14px; color: var(--acento); opacity: .6; }
 .e2 svg, .e5 svg { animation-delay: -1.2s; } .e4 svg, .e6 svg { animation-delay: -2.1s; }
 @keyframes brillo { 0%, 100% { transform: scale(1); opacity: .55; } 50% { transform: scale(1.22); opacity: 1; } }
+/* ===== Capibara asistente con llamado a la acción (estilo YT/TV) ===== */
+.capi-asoma-cta {
+  position: fixed;
+  left: 0;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 19;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: min(320px, calc(100vw - 24px));
+  transform: translateX(-115%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .58s cubic-bezier(.22, 1, .36, 1), opacity .42s ease;
+}
+.capi-asoma-cta.visible {
+  transform: translateX(12px);
+  opacity: 1;
+  pointer-events: auto;
+}
+.capi-asoma-cta .capi-asoma-img {
+  width: 58px;
+  height: 44px;
+  flex: none;
+  filter: drop-shadow(0 4px 10px rgba(58, 51, 80, .14));
+  transform-origin: 50% 90%;
+  animation: capi-vivo-fluido 7.2s cubic-bezier(.37, 0, .63, 1) infinite;
+}
+.capi-asoma-cta .capi-asoma-img svg { width: 100%; height: 100%; display: block; }
+.capi-asoma-globo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--tarjeta);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 14px 14px 14px 4px;
+  padding: 7px 10px;
+  box-shadow: 0 8px 22px rgba(58, 51, 80, .14);
+  font-size: .8rem;
+  line-height: 1.25;
+}
+.capi-asoma-accion {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.capi-asoma-accion b {
+  display: block;
+  color: var(--acento);
+  font-size: .83rem;
+}
+.capi-asoma-cerrar {
+  background: none;
+  border: none;
+  color: var(--texto-suave);
+  font-size: .9rem;
+  cursor: pointer;
+  padding: 2px 4px;
+  line-height: 1;
+  flex: none;
+}
+.sin-deco .capi-asoma-cta { display: none !important; }
+@media (max-width: 520px) {
+  .capi-asoma-cta { bottom: calc(70px + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 24px); }
+  .capi-asoma-cta .capi-asoma-img { width: 50px; height: 38px; }
+  .capi-asoma-globo { padding: 8px 10px; font-size: .82rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .capi-asoma-cta { transition: opacity .25s ease; }
+  .capi-asoma-cta .capi-asoma-img { animation: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) { .deco-est svg { animation: none; } }
 @media (min-width: 900px) { .deco-capi-izq, .deco-capi-der { display: block; } }
 .deco-pie { display: flex; justify-content: center; align-items: flex-end; gap: 14px; margin-top: -34px; pointer-events: none; }
@@ -368,7 +446,22 @@ body.sin-deco { background-image: none; }
 
 /* Capy collection: 12 poses/accessories, reserved space around every product. */
 body.sin-deco { background-image: none; }
-#marca { perspective: 650px; }
+#marca { position: relative; perspective: 650px; padding-bottom: 14px; }
+#marca::after {
+  content: "";
+  display: block;
+  width: 112px;
+  height: 12px;
+  margin: 4px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(138, 59, 78, .22) 0%, rgba(138, 59, 78, 0) 72%);
+  animation: logo-sombra 5.4s cubic-bezier(.37, 0, .63, 1) infinite;
+  pointer-events: none;
+}
+@media (max-width: 520px) {
+  #marca { padding-bottom: 10px; }
+  #marca::after { width: 76px; height: 9px; margin-top: 2px; }
+}
 .marca-giro {
   position: relative;
   display: grid;
@@ -377,15 +470,24 @@ body.sin-deco { background-image: none; }
   height: 1em;
   margin-inline: auto;
   font-size: 150px;
-  transition: transform .55s cubic-bezier(.22, 1, .36, 1), filter .55s ease;
-  filter: drop-shadow(0 4px 12px rgba(138, 59, 78, .12));
+  animation: logo-levita 5.4s cubic-bezier(.37, 0, .63, 1) infinite;
+  transition: filter .5s ease, scale .5s cubic-bezier(.22, 1, .36, 1);
+  filter: drop-shadow(0 8px 16px rgba(138, 59, 78, .16));
+}
+@keyframes logo-levita {
+  0%, 100% { transform: translateY(0px) rotateX(2.5deg) rotateY(-4deg); }
+  50%      { transform: translateY(-6px) rotateX(-2.5deg) rotateY(4deg); }
+}
+@keyframes logo-sombra {
+  0%, 100% { transform: scale(1); opacity: .9; }
+  50%      { transform: scale(.82); opacity: .48; }
 }
 #marca:hover .marca-giro {
-  filter: drop-shadow(0 8px 18px rgba(138, 59, 78, .18));
-  transform: translateY(-2px) scale(1.02);
+  filter: drop-shadow(0 12px 22px rgba(138, 59, 78, .22));
+  scale: 1.025;
 }
 #marca:active .marca-giro {
-  transform: scale(.985);
+  scale: .98;
 }
 @media (max-width: 520px) { .marca-giro { font-size: 96px; } }
 #marca .marca-giro img {
@@ -436,10 +538,10 @@ body.sin-deco { background-image: none; }
   0%, 100% { transform: translateY(0px) rotateX(2deg) rotateY(-4deg); }
   50%      { transform: translateY(-4px) rotateX(-2deg) rotateY(4deg); }
 }
-@media (prefers-reduced-motion: reduce) { .marca-giro { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .marca-giro, #marca::after { animation: none !important; } }
 
 .icono-app { width: 21px; height: 21px; }
-.deco-capi-izq,.deco-capi-der { width: 164px; }
+.deco-capi-izq,.deco-capi-der { width: 184px; }
 .articulo { isolation: isolate; overflow: visible; padding-top: 37px; padding-bottom: 35px; }
 .capy-tarjeta { position:absolute; width:52px; height:39px; pointer-events:none; user-select:none; z-index:0; }
 .capy-tarjeta svg { display:block; width:100%; height:100%; }
@@ -455,7 +557,7 @@ body.sin-deco { background-image: none; }
 .sin-deco .capy-tarjeta,.sin-deco .capy-carrito { display:none; }
 .sin-deco .articulo { padding-top:10px; padding-bottom:14px; }
 @media(max-width:520px) {
-  .deco-capi-izq,.deco-capi-der { width:66px; }
+  .deco-capi-izq,.deco-capi-der { width:84px; top:10px; }
   .articulo { padding-top:32px; padding-bottom:30px; }
   .capy-tarjeta { width:45px; height:34px; }
   .capy-pos-2 { left:calc(50% - 22px); top:-7px; }
@@ -498,13 +600,13 @@ body::before { content:""; position:absolute; top:0; left:0; right:0; height:var
 /* Approved kawaii artwork: original pixels, mirrored only for direction. */
 .capy-tarjeta { width:60px; height:48px; }
 .articulo { padding-top:43px; padding-bottom:43px; }
-.capy-carrito { width:56px; height:44px; top:-36px; }
+.capy-carrito { width:66px; height:52px; top:-42px; }
 #ambiente .amb-capy { opacity:.18; }
-.deco-capi-der svg { transform:scaleX(-1); }
+/* .deco-capi-der ya invierte horizontalmente al capibara derecho */
 @media(max-width:520px) {
  .capy-tarjeta { width:49px; height:40px; }
  .articulo { padding-top:36px; padding-bottom:35px; }
- .capy-carrito { width:48px; height:38px; top:-30px; }
+ .capy-carrito { width:58px; height:46px; top:-36px; }
 }
 .sin-deco .articulo { padding-top:10px; padding-bottom:14px; }
 
@@ -568,9 +670,20 @@ body::before { content:""; position:absolute; top:0; left:0; right:0; height:var
   0%, 100% { rotate: -.7deg; }
   50%      { rotate: .7deg; }
 }
+@keyframes capi-duerme-respira {
+  0%, 100% { scale: 1 1; }
+  50%      { scale: 1.016 .986; }
+}
+@keyframes zzz-sube {
+  0%   { opacity: 0; transform: translate(0px, 2px) scale(.72) rotate(-6deg); filter: blur(.8px); }
+  22%  { opacity: .72; filter: blur(0px); }
+  55%  { opacity: .6; transform: translate(7px, -16px) scale(.95) rotate(6deg); }
+  85%  { opacity: .25; transform: translate(-4px, -30px) scale(1.06) rotate(-4deg); filter: blur(.6px); }
+  100% { opacity: 0; transform: translate(3px, -38px) scale(1.12) rotate(4deg); filter: blur(1.4px); }
+}
 @keyframes capi-parpadeo {
-  0%, 44%, 47%, 91%, 94%, 97%, 100% { opacity: 0; }
-  45.2%, 46%, 92.2%, 93%, 95.2%, 96% { opacity: 1; }
+  0%, 44.5%, 46.2%, 91.5%, 93.2%, 94.8%, 96.5%, 100% { opacity: 0; }
+  45.0%, 45.6%, 92.0%, 92.6%, 95.3%, 95.9% { opacity: 1; }
 }
 @keyframes tarjeta-entra {
   from { opacity: 0; transform: translateY(10px) scale(.985); }
@@ -598,7 +711,35 @@ button, .enlaces a {
 
 /* ===== Animaciones fluidas, naturales y tranquilas para capibaras ===== */
 .deco-capi-izq svg { transform-origin: 50% 88%; animation: capi-vivo-fluido 7.8s cubic-bezier(.37, 0, .63, 1) infinite; }
-.deco-capi-der svg { transform-origin: 50% 88%; animation: capi-vivo-fluido 9.0s cubic-bezier(.37, 0, .63, 1) -4.2s infinite; }
+.deco-capi-der svg { transform-origin: 50% 90%; animation: capi-duerme-respira 5.4s cubic-bezier(.37, 0, .63, 1) infinite; }
+.capi-zzz {
+  position: absolute;
+  top: -10px;
+  left: 56%;
+  width: 28px;
+  height: 44px;
+  pointer-events: none;
+  transform: scaleX(-1);
+}
+.capi-zzz span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--acento);
+  opacity: 0;
+  filter: blur(.2px);
+  animation: zzz-sube 3.9s ease-in-out infinite;
+}
+.capi-zzz span:nth-child(2) { font-size: 15px; animation-delay: -1.3s; }
+.capi-zzz span:nth-child(3) { font-size: 18px; animation-delay: -2.6s; }
+@media (max-width: 520px) {
+  .capi-zzz { top: -8px; left: 52%; }
+  .capi-zzz span { font-size: 10px; }
+  .capi-zzz span:nth-child(2) { font-size: 12px; }
+  .capi-zzz span:nth-child(3) { font-size: 14px; }
+}
 .deco-pie .dp      { transform-origin: 50% 90%; animation: capi-vivo-fluido 10.2s cubic-bezier(.37, 0, .63, 1) -2.5s infinite; }
 .capy-carrito svg  { transform-origin: 50% 88%; animation: capi-vivo-fluido 7.2s cubic-bezier(.37, 0, .63, 1) -1.5s infinite; }
 .capy-tarjeta svg  { transform-origin: 50% 90%; animation: capi-tarjeta-suave var(--capi-dur, 11s) cubic-bezier(.37, 0, .63, 1) var(--capi-delay, 0s) infinite; }
@@ -807,7 +948,7 @@ button:active, .enlaces a:active { transform: scale(.95); }
 @media (prefers-reduced-motion: reduce) {
   dialog[open], dialog[open]::backdrop, #ambiente .amb-brillo,
   .articulo, .articulo.sin-stock, .btn-carrito.saltar,
-  .deco-capi-izq svg, .deco-capi-der svg, .deco-pie .dp, .capy-carrito svg, .capy-tarjeta svg, .capi-parpado { animation: none !important; }
+  .deco-capi-izq svg, .deco-capi-der svg, .deco-pie .dp, .capy-carrito svg, .capy-tarjeta svg, .capi-parpado, .capi-zzz span { animation: none !important; }
   button, .enlaces a, .capy-tarjeta, .capy-carrito, .filtro-menu, .filtro-btn .f-flecha, .enlaces-menu, .enlaces-btn .f-flecha, .marca-giro { transition: none !important; }
 }
 </style>
@@ -818,13 +959,7 @@ button:active, .enlaces a:active { transform: scale(.95); }
 
 <header>
   <span class="deco deco-capi-izq" aria-hidden="true"><svg viewBox="0 0 200 150"><use href="#capi-sentado"/><g class="capi-parpado"><ellipse cx="107" cy="45.5" rx="8.5" ry="6" fill="#fcae76"/><path d="M99.5 46 Q107 50 114.5 45.5" fill="none" stroke="#5b2c16" stroke-width="2.2" stroke-linecap="round"/></g></svg></span>
-  <span class="deco deco-capi-der" aria-hidden="true"><svg viewBox="0 0 200 150"><use href="#capi-camina"/><g class="capi-parpado"><ellipse cx="109.6" cy="43.6" rx="8" ry="6" fill="#fcaf76"/><path d="M102.5 44 Q109.6 48 116.5 43.5" fill="none" stroke="#5b2c16" stroke-width="2.2" stroke-linecap="round"/></g></svg></span>
-  <span class="deco deco-est e1" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#estrella"/></svg></span>
-  <span class="deco deco-est e2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#corazon"/></svg></span>
-  <span class="deco deco-est e3" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#estrella"/></svg></span>
-  <span class="deco deco-est e4" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#corazon"/></svg></span>
-  <span class="deco deco-est e5" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#hoja"/></svg></span>
-  <span class="deco deco-est e6" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#pin"/></svg></span>
+  <span class="deco deco-capi-der" aria-hidden="true"><svg viewBox="0 0 200 110"><use href="#capi-duerme"/></svg><span class="capi-zzz" aria-hidden="true"><span>z</span><span>z</span><span>Z</span></span></span>
   <button type="button" id="marca" aria-label="Ir al inicio y mostrar todos los artículos" title="Volver al inicio"></button>
   <div class="lineas" id="lineas"></div>
   <div class="enlaces" id="enlaces"></div>
@@ -1921,7 +2056,7 @@ pintarAmbiente();
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const colores = ['#D9A962', '#C999AA', '#8EB389', '#B36B7D'];
+  const colores = ['#D9A962', '#E598AE', '#6BBF84', '#B36B7D', '#E86F66'];
   let w = 0, h = 0, dpr = 1, particulas = [];
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -2022,6 +2157,78 @@ pintarAmbiente();
   window.addEventListener('resize', redimensionar, { passive: true });
   redimensionar();
   cuadro();
+})();
+</script>
+<script>
+// Capibara asistente lateral estilo banner/CTA no intrusivo (3 mensajes rotativos).
+(() => {
+  if (document.body.classList.contains('sin-deco')) return;
+  const mensajes = [
+    {
+      titulo: "¡Hola! 👋",
+      texto: "Mira el catálogo",
+      accion: () => {
+        const el = document.querySelector('.barra-filtros');
+        if (el) el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
+      }
+    },
+    ...(temuCfg.activo ? [{
+      titulo: "¿Algo especial? 🛍️",
+      texto: "Pídelo por Temu",
+      accion: () => abrirTemu()
+    }] : []),
+    ...(whatsapp ? [{
+      titulo: "¿Dudas? 💬",
+      texto: "Escríbenos aquí",
+      accion: () => window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent('¡Hola! Vi el catálogo de Jogopines y quería consultar por un diseño.')}`, '_blank', 'noopener')
+    }] : [])
+  ];
+  if (!mensajes.length) return;
+
+  const caja = document.createElement('aside');
+  caja.className = 'capi-asoma-cta';
+  caja.setAttribute('aria-live', 'polite');
+  caja.innerHTML = `<span class="capi-asoma-img" aria-hidden="true"><svg viewBox="0 0 200 150"><use href="#capy-v2-3"/></svg></span><div class="capi-asoma-globo"><button type="button" class="capi-asoma-accion"></button><button type="button" class="capi-asoma-cerrar" aria-label="Cerrar aviso">✕</button></div>`;
+  document.body.appendChild(caja);
+
+  const btnAccion = caja.querySelector('.capi-asoma-accion');
+  const btnCerrar = caja.querySelector('.capi-asoma-cerrar');
+  let idx = 0, silenciado = false, timerOcultar = 0, timerSiguiente = 0;
+
+  function modalAbierto() {
+    return document.querySelector('dialog[open]') || (panelCarrito && panelCarrito.classList.contains('abierto'));
+  }
+
+  function ocultar() {
+    clearTimeout(timerOcultar);
+    caja.classList.remove('visible');
+  }
+
+  function mostrarSiguiente() {
+    if (silenciado || idx >= mensajes.length) return;
+    if (modalAbierto()) {
+      timerSiguiente = setTimeout(mostrarSiguiente, 5000);
+      return;
+    }
+    const m = mensajes[idx++];
+    btnAccion.innerHTML = `<b>${esc(m.titulo)}</b><span>${esc(m.texto)}</span>`;
+    btnAccion.onclick = () => { ocultar(); m.accion(); };
+    caja.classList.add('visible');
+    timerOcultar = setTimeout(() => {
+      ocultar();
+      if (idx < mensajes.length && !silenciado) {
+        timerSiguiente = setTimeout(mostrarSiguiente, 18000);
+      }
+    }, 6500);
+  }
+
+  btnCerrar.addEventListener('click', () => {
+    silenciado = true;
+    clearTimeout(timerSiguiente);
+    ocultar();
+  });
+
+  timerSiguiente = setTimeout(mostrarSiguiente, 4200);
 })();
 </script>
 </body>
