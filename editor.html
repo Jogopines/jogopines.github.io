@@ -195,16 +195,17 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
 .pz-fila { grid-template-columns:minmax(130px,1.3fr) minmax(110px,1fr) 124px 62px minmax(100px,1fr) 36px; min-width:635px }
 .celda-apilada { display:flex; flex-direction:column; gap:5px; min-width:0; width:100%; }
 .celda-apilada input, .celda-apilada select { width:100%; min-width:0; max-width:100%; }
-.celda-precio-cant { display:flex; flex-direction:column; gap:5px; min-width:0; width:100%; }
+.celda-precio-cant { display:flex; flex-direction:column; gap:3px; min-width:0; width:100%; }
 .celda-precio-cant .precio-control { width:100%; grid-template-columns:28px minmax(0,1fr) 28px; gap:3px; }
-.celda-precio-cant .cant-linea { display:grid; grid-template-columns:28px minmax(0,1fr) 28px; align-items:center; gap:3px; font-size:11px; color:var(--suave,#6b5d57); font-weight:600; }
-.celda-precio-cant .cant-linea span { text-align:left; white-space:nowrap; }
-.celda-precio-cant .cant-linea input { width:100%; min-width:0; text-align:center; padding:4px 4px; }
+.celda-precio-cant .precio-control button { height:28px; font-size:15px; }
+.celda-precio-cant .precio-control input { height:28px; padding:3px 4px; }
+.celda-precio-cant .cant-sub { font-size:10.5px; line-height:1; color:var(--suave,#6b5d57); font-weight:600; text-align:center; margin-top:2px; }
 .celda-estados { display:flex; flex-direction:column; gap:4px; font-size:12px; white-space:nowrap; padding-left:2px; }
 .celda-estados label { display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:500; }
 @media(min-width:901px) {
   body { overflow-x:hidden; }
-  .wrap, main, header { max-width:1200px; margin-inline:auto; }
+  .wrap, main, header, .layout { max-width:1280px; margin-inline:auto; }
+  .layout.con-previa { max-width:1480px; }
   .tabla { overflow-x:auto; }
   #tablaArt { width:100%; min-width:0 !important; table-layout:fixed; }
   #tablaArt th, #tablaArt td { padding:8px 6px; vertical-align:middle; overflow:hidden; }
@@ -677,6 +678,26 @@ function controlPrecio(input, precioBase = () => 0) {
   grupo.append(boton(-1), input, boton(1));
   return grupo;
 }
+function controlCantidad(input) {
+  const grupo = document.createElement("div");
+  grupo.className = "precio-control";
+  function boton(signo) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = signo < 0 ? "−" : "+";
+    b.title = (signo < 0 ? "Restar" : "Sumar") + " 1";
+    b.disabled = !!input.disabled;
+    b.addEventListener("click", () => {
+      if (input.disabled) return;
+      const antes = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : (Number(input.value) || 0);
+      input.value = String(Math.max(0, Math.floor(antes) + signo));
+      input.dispatchEvent(new Event("input", { bubbles:true }));
+    });
+    return b;
+  }
+  grupo.append(boton(-1), input, boton(1));
+  return grupo;
+}
 for (const id of ["fPrecio", "fPrecioPack"]) {
   const input = $(id);
   const label = input.parentElement;
@@ -684,6 +705,14 @@ for (const id of ["fPrecio", "fPrecioPack"]) {
   const contenedor = document.createElement("div");
   label.before(contenedor);
   contenedor.append(label, controlPrecio(input));
+}
+{
+  const input = $("fCantidad");
+  const label = input.parentElement;
+  label.htmlFor = "fCantidad";
+  const contenedor = document.createElement("div");
+  label.before(contenedor);
+  contenedor.append(label, controlCantidad(input));
 }
 function vincularDeslizadores(id) {
   const zona = $(id);
@@ -1248,14 +1277,17 @@ function crearFila(a) {
 
   const colPrecioCant = document.createElement("div");
   colPrecioCant.className = "celda-precio-cant";
-  const cantLinea = document.createElement("div");
-  cantLinea.className = "cant-linea";
+  const preLbl = document.createElement("span");
+  preLbl.className = "cant-sub";
+  preLbl.textContent = "Precio";
   const cantLbl = document.createElement("span");
-  cantLbl.textContent = "Cant.";
-  cantLinea.append(cantLbl, cantidadCampo(a, marcar));
+  cantLbl.className = "cant-sub";
+  cantLbl.textContent = "Cantidad";
   colPrecioCant.append(
+    preLbl,
     controlPrecio(campo(a, "precio", { tipo: "number", paso: "0.01", clase: "num" })),
-    cantLinea
+    cantLbl,
+    controlCantidad(cantidadCampo(a, marcar))
   );
 
   const verMed = document.createElement("input");
@@ -1454,8 +1486,11 @@ function parsePiezas(texto) {
 }
 function sincCantidadForm() {
   const hay = fPz.length > 0;
-  $("fCantidad").disabled = hay;
-  if (hay) $("fCantidad").value = fPz.reduce((s, p) => s + Math.max(0, Number(p.cantidad ?? 1) || 0), 0);
+  const inp = $("fCantidad");
+  inp.disabled = hay;
+  const grupo = inp.closest(".precio-control");
+  if (grupo) grupo.querySelectorAll("button").forEach(b => b.disabled = hay);
+  if (hay) inp.value = fPz.reduce((s, p) => s + Math.max(0, Number(p.cantidad ?? 1) || 0), 0);
 }
 function renderPiezasForm() {
   const cont = $("fPiezas"); cont.innerHTML = "";
