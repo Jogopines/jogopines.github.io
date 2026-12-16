@@ -1379,11 +1379,19 @@ function rastrear(ruta, titulo) {
 function margenItemCents(it, c) {
   if (!it || !c || !c.a || it.modo === "encargo") return 0;
   const a = c.a;
-  if (a.margen !== "" && a.margen != null && Number.isFinite(Number(a.margen))) {
-    return Math.max(0, Math.round(Number(a.margen) * 100));
-  }
   if (normTxt(a.categoria) === "ropa") return 0;
   const unit = c.unidades > 0 ? c.subtotal / c.unidades : 0;
+  if (a.margen !== "" && a.margen != null && Number.isFinite(Number(a.margen))) {
+    const m = Number(a.margen);
+    if (m <= 0) return 0; // 🔴 Protegido ($0.00)
+    if (m <= 0.25) return unit <= 1.25 ? 0 : 25; // 🟡 Estándar ($0.25)
+    // 🟢 Máxima calidad ($0.50 a $0.75 en cuartos según precio)
+    if (unit <= 1.25) return 0;
+    if (unit < 2.25) return 25;
+    if (unit >= 3) return 75;
+    return 50;
+  }
+  // ⚪ Automático (según precio, siempre en cuartos)
   if (unit <= 1.25) return 0;
   if (unit < 3) return 25;
   return 50;

@@ -202,6 +202,10 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
 .celda-precio-cant .cant-sub { font-size:10.5px; line-height:1; color:var(--suave,#6b5d57); font-weight:600; text-align:center; margin-top:2px; }
 .celda-estados { display:flex; flex-direction:column; gap:4px; font-size:12px; white-space:nowrap; padding-left:2px; }
 .celda-estados label { display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:500; }
+.semaforo-calidad { display:flex; align-items:center; gap:4px; margin-top:2px; }
+.semaforo-calidad button { width:24px; height:22px; padding:0; border-radius:999px; border:1px solid var(--borde,#ddd); background:#fff; cursor:pointer; font-size:12px; line-height:1; display:grid; place-items:center; opacity:.52; transition:transform .12s, opacity .12s, border-color .12s; }
+.semaforo-calidad button:hover { opacity:.92; transform:scale(1.06); }
+.semaforo-calidad button.activo { opacity:1; border:2px solid var(--acento,#7b2d42); background:#fff8f4; box-shadow:0 1px 4px rgba(0,0,0,.1); }
 @media(min-width:901px) {
   body { overflow-x:hidden; }
   .wrap, main, header { max-width:1200px; margin-inline:auto; }
@@ -513,7 +517,7 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
         <label>Nombre *<input id="fNombre" placeholder="ej. Pin Snoopy durmiendo"></label>
         <label>Nombre corto (solo editor)<input id="fAlias" placeholder="Ej. Cocodrilo Loki"></label>
         <label>Categoría<select id="fCat"></select></label>
-        <label>Calidad / Valor para descuento combo<select id="fMargen"><option value="">Automático (según precio)</option><option value="0">Básico / Protegido ($0 · sin descuento)</option><option value="0.25">Estándar ($0.25 de margen)</option><option value="0.5">Premium / Detallado ($0.50 de margen)</option></select></label>
+        <label>Calidad / Valor (semáforo combo)<select id="fMargen"><option value="">⚪ Automático (según precio)</option><option value="0">🔴 Protegido ($0.00 · sin descuento)</option><option value="0.25">🟡 Estándar ($0.25 por pin)</option><option value="0.5">🟢 Máxima calidad ($0.50–$0.75 según precio)</option></select></label>
         <div class="dos">
           <label>Precio<input id="fPrecio" type="number" min="0" step="0.01" placeholder="ej. 1.50"></label>
           <label>Cantidad<input id="fCantidad" type="number" min="0" step="1"></label>
@@ -1302,10 +1306,38 @@ function crearFila(a) {
     l.append(el, document.createTextNode(" " + txt));
     return l;
   };
+  const sem = document.createElement("div");
+  sem.className = "semaforo-calidad";
+  const nivs = [
+    ["0", "🔴", "Protegido ($0.00 · sin descuento)"],
+    ["0.25", "🟡", "Estándar ($0.25 de margen)"],
+    ["0.5", "🟢", "Máxima calidad ($0.50–$0.75 según precio)"]
+  ];
+  const pintarSem = () => {
+    const val = (a.margen !== "" && a.margen != null) ? String(a.margen) : "";
+    [...sem.children].forEach(btn => btn.classList.toggle("activo", btn.dataset.val === val));
+  };
+  nivs.forEach(([v, ico, tit]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = ico;
+    b.dataset.val = v;
+    b.title = tit + " (clic de nuevo para Automático)";
+    b.addEventListener("click", () => {
+      const actual = (a.margen !== "" && a.margen != null) ? String(a.margen) : "";
+      a.margen = actual === v ? "" : Number(v);
+      pintarSem();
+      cambio();
+    });
+    sem.appendChild(b);
+  });
+  pintarSem();
+
   colEstado.append(
     mkLbl(camino, "En camino"),
     mkLbl(chk, "Broche"),
-    mkLbl(verMed, "Ver med.", "medidas")
+    mkLbl(verMed, "Ver med.", "medidas"),
+    sem
   );
 
   tr.append(
