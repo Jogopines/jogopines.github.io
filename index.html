@@ -377,8 +377,16 @@ body.sin-deco { background-image: none; }
   height: 1em;
   margin-inline: auto;
   font-size: 150px;
-  transform-style: preserve-3d;
-  animation: girar-marca 16s linear infinite;
+  animation: marca-moderna 6.5s ease-in-out infinite;
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), filter .3s ease;
+  filter: drop-shadow(0 6px 14px rgba(138, 59, 78, .14));
+}
+#marca:hover .marca-giro {
+  filter: drop-shadow(0 10px 20px rgba(138, 59, 78, .22));
+  scale: 1.04;
+}
+#marca:active .marca-giro {
+  scale: .97;
 }
 @media (max-width: 520px) { .marca-giro { font-size: 96px; } }
 #marca .marca-giro img {
@@ -425,7 +433,10 @@ body.sin-deco { background-image: none; }
   transform-origin: center bottom;
   transform: rotateX(-40deg) translateY(100%);
 }
-@keyframes girar-marca { to { transform: rotateY(360deg); } }
+@keyframes marca-moderna {
+  0%, 100% { transform: translateY(0px) rotateX(2deg) rotateY(-4deg); }
+  50%      { transform: translateY(-4px) rotateX(-2deg) rotateY(4deg); }
+}
 @media (prefers-reduced-motion: reduce) { .marca-giro { animation: none; } }
 
 .icono-app { width: 21px; height: 21px; }
@@ -538,10 +549,15 @@ body { position:relative; isolation:isolate; background-image:none; }
   to   { opacity: 1; }
 }
 @keyframes particula-desvanece {
-  0%   { opacity: 0; transform: translateY(8px) scale(.85); }
-  25%  { opacity: .78; }
-  75%  { opacity: .62; }
-  100% { opacity: 0; transform: translateY(-16px) scale(1.1); }
+  0%   { opacity: 0; transform: translate(var(--dx0, 0px), var(--dy0, 0px)) rotate(var(--rot0, 0deg)) scale(.68); }
+  20%  { opacity: .82; }
+  50%  { opacity: .92; transform: translate(calc((var(--dx0, 0px) + var(--dx1, 12px)) * .5), calc((var(--dy0, 0px) + var(--dy1, -12px)) * .5)) rotate(calc((var(--rot0, 0deg) + var(--rot1, 14deg)) * .5)) scale(1.08); }
+  80%  { opacity: .55; }
+  100% { opacity: 0; transform: translate(var(--dx1, 18px), var(--dy1, -18px)) rotate(var(--rot1, 24deg)) scale(.7); }
+}
+@keyframes capi-suave {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -3px; }
 }
 @keyframes tarjeta-entra {
   from { opacity: 0; transform: translateY(10px) scale(.985); }
@@ -559,24 +575,147 @@ body { position:relative; isolation:isolate; background-image:none; }
 }
 dialog[open] { animation: modal-entra .28s cubic-bezier(.22, 1, .36, 1) both; }
 dialog[open]::backdrop { animation: fondo-modal-entra .24s ease both; }
-#ambiente .amb-brillo { animation: particula-desvanece 2.8s ease-in-out infinite; }
+#ambiente .amb-brillo { animation: particula-desvanece var(--dur, 2.8s) ease-in-out var(--delay, 0s) infinite; }
 .articulo { animation: tarjeta-entra .34s cubic-bezier(.22, 1, .36, 1) both; }
 .articulo.sin-stock { animation-name: tarjeta-entra-agotada; }
 .btn-carrito.saltar { animation: carrito-salto .42s cubic-bezier(.22, 1, .36, 1); }
-button, .redes a {
+button, .enlaces a {
   transition: transform .15s cubic-bezier(.22, 1, .36, 1), box-shadow .15s ease, background .15s ease, border-color .15s ease;
 }
+
+/* ===== Animaciones elegantes y sutiles para capibaras ===== */
+.deco-capi-izq { animation: capi-suave 6.5s ease-in-out infinite; }
+.deco-capi-der { animation: capi-suave 6.5s ease-in-out -3.2s infinite; }
+.deco-pie .dp  { animation: capi-suave 7.5s ease-in-out infinite; }
+.capy-tarjeta, .capy-carrito {
+  transition: translate .26s cubic-bezier(.22, 1, .36, 1), scale .26s cubic-bezier(.22, 1, .36, 1);
+}
 @media (hover: hover) {
-  .filtros button:hover, .estados button:hover, .redes a:hover, .btn-carrito:hover,
-  dialog button:not(.cerrar):hover, .panel-carrito button:not(.cerrar):hover {
+  .articulo:hover .capy-tarjeta, .articulo:focus-visible .capy-tarjeta {
+    translate: 0 -4px;
+    scale: 1.07;
+  }
+  .btn-carrito:hover .capy-carrito {
+    translate: 0 -3px;
+    scale: 1.07;
+  }
+  .enlaces a:hover, .btn-carrito:hover,
+  dialog button:not(.cerrar):hover, .panel-carrito button:not(.cerrar):hover,
+  .filtro-btn:hover {
     transform: translateY(-1.5px);
   }
 }
-button:active, .redes a:active { transform: scale(.95); }
+.btn-carrito.saltar .capy-carrito {
+  translate: 0 -5px;
+  scale: 1.1;
+}
+button:active, .enlaces a:active { transform: scale(.95); }
+
+/* ===== Filtros condensados en desplegables ===== */
+.barra-filtros {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 1180px;
+  margin: 18px auto 4px;
+  padding: 0 16px;
+  position: relative;
+  z-index: 15;
+}
+.filtro-drop { position: relative; }
+.filtro-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--texto);
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(58, 51, 80, .05);
+}
+.filtro-btn.activo {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #fff;
+}
+.filtro-btn .f-etiq { opacity: .78; font-weight: 500; }
+.filtro-btn .f-flecha {
+  font-size: .72rem;
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+  margin-left: 2px;
+}
+.filtro-drop.abierto .f-flecha { transform: rotate(180deg); }
+.filtro-btn:focus-visible { outline: 3px solid var(--borde); outline-offset: 2px; }
+.filtro-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  min-width: 195px;
+  max-height: 62vh;
+  overflow-y: auto;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: 0 12px 30px rgba(58, 51, 80, .14);
+  display: grid;
+  gap: 3px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -6px) scale(.97);
+  transition: opacity .2s ease, transform .22s cubic-bezier(.22, 1, .36, 1), visibility 0s .2s;
+  z-index: 25;
+}
+.filtro-drop.abierto .filtro-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+  transition: opacity .2s ease, transform .22s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+}
+.filtro-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 500;
+  color: var(--texto);
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.filtro-menu button:hover, .filtro-menu button:focus-visible {
+  background: var(--fondo);
+  outline: none;
+}
+.filtro-menu button.activo {
+  background: var(--acento);
+  color: #fff;
+  font-weight: 700;
+}
+@media (max-width: 520px) {
+  .barra-filtros { margin-top: 14px; gap: 8px; padding: 0 12px; }
+  .filtro-btn { padding: 7px 13px; font-size: .85rem; }
+  .filtro-menu { min-width: 175px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   dialog[open], dialog[open]::backdrop, #ambiente .amb-brillo,
-  .articulo, .articulo.sin-stock, .btn-carrito.saltar { animation: none !important; }
-  button, .redes a { transition: none !important; }
+  .articulo, .articulo.sin-stock, .btn-carrito.saltar,
+  .deco-capi-izq, .deco-capi-der, .deco-pie .dp { animation: none !important; }
+  button, .enlaces a, .capy-tarjeta, .capy-carrito, .filtro-menu, .filtro-btn .f-flecha { transition: none !important; }
 }
 </style>
 </head>
@@ -598,10 +737,16 @@ button:active, .redes a:active { transform: scale(.95); }
   <div class="enlaces" id="enlaces"></div>
 </header>
 
-<nav class="filtros filtros-estado" id="filtrosEstado" aria-label="Disponibilidad"></nav>
-<div class="filtros-pista" aria-hidden="true" hidden><span></span></div>
-<nav class="filtros" id="filtros" aria-label="Categorías"></nav>
-<div class="filtros-pista" aria-hidden="true" hidden><span></span></div>
+<nav class="barra-filtros" aria-label="Filtros del catálogo">
+  <div class="filtro-drop" id="dropEstado">
+    <button type="button" class="filtro-btn" id="btnEstado" aria-haspopup="listbox" aria-expanded="false"></button>
+    <div class="filtro-menu" id="filtrosEstado" role="listbox" aria-label="Disponibilidad"></div>
+  </div>
+  <div class="filtro-drop" id="dropCat">
+    <button type="button" class="filtro-btn" id="btnCat" aria-haspopup="listbox" aria-expanded="false"></button>
+    <div class="filtro-menu" id="filtros" role="listbox" aria-label="Categorías"></div>
+  </div>
+</nav>
 <main class="cuadricula" id="cuadricula"></main>
 <div class="deco-pie" aria-hidden="true"><svg class="mini m1" viewBox="0 0 24 24"><use href="#estrella"/></svg><svg class="dp" viewBox="0 0 200 110"><use href="#capi-duerme"/></svg><svg class="mini m2" viewBox="0 0 24 24"><use href="#corazon"/></svg></div>
 
@@ -645,25 +790,15 @@ const marcaTexto = () => { marca.innerHTML = `<h1>${esc(negocio)}</h1>`; };
 if (logo) {
   const img = new Image();
   img.alt = negocio;
-  const reverso = new Image();
-  reverso.alt = "";
-  reverso.setAttribute("aria-hidden", "true");
   const giro = document.createElement("span");
   giro.className = "marca-giro";
   let intento = 0;
   img.onerror = () => {
     if (intento++ > 0) { marcaTexto(); return; }
-    img.src = reverso.src = LOGO_RESPALDO;
+    img.src = LOGO_RESPALDO;
   };
-  img.src = reverso.src = logo;
-  for (let segmento = 0; segmento < 48; segmento++) {
-    const canto = document.createElement("span");
-    canto.className = "marca-canto";
-    canto.setAttribute("aria-hidden", "true");
-    canto.style.setProperty("--angulo", (segmento * 360 / 48) + "deg");
-    giro.appendChild(canto);
-  }
-  giro.append(img, reverso);
+  img.src = logo;
+  giro.append(img);
   marca.appendChild(giro);
   const icono = document.createElement("link");
   icono.rel = "icon";
@@ -698,31 +833,38 @@ let filtro = "Todo";
 const estadoInicial = "Todos";
 let filtroEstado = estadoInicial;
 
-for (const fila of [document.getElementById("filtrosEstado"), filtrosEl]) {
-  const pista = fila.nextElementSibling;
-  const indicador = pista.firstElementChild;
-  const actualizar = () => {
-    const ancho = fila.clientWidth;
-    const total = fila.scrollWidth;
-    const recorrido = total - ancho;
-    pista.hidden = recorrido <= 1;
-    if (pista.hidden) return;
-    const visible = Math.max(0.25, ancho / total);
-    const avance = Math.min(1, Math.max(0, fila.scrollLeft / recorrido));
-    indicador.style.width = (visible * 100) + "%";
-    indicador.style.transform = `translateX(${avance * (1 / visible - 1) * 100}%)`;
-  };
-  fila.addEventListener("scroll", actualizar, { passive: true });
-  new ResizeObserver(actualizar).observe(fila);
-  new MutationObserver(actualizar).observe(fila, { childList: true });
+const dropEstado = document.getElementById("dropEstado");
+const dropCat = document.getElementById("dropCat");
+const btnEstado = document.getElementById("btnEstado");
+const btnCat = document.getElementById("btnCat");
+
+function cerrarMenus(excepcion) {
+  [dropEstado, dropCat].forEach(d => {
+    if (d !== excepcion) {
+      d.classList.remove("abierto");
+      d.querySelector(".filtro-btn").setAttribute("aria-expanded", "false");
+    }
+  });
 }
+[dropEstado, dropCat].forEach(d => {
+  const b = d.querySelector(".filtro-btn");
+  b.addEventListener("click", e => {
+    e.stopPropagation();
+    const abrir = !d.classList.contains("abierto");
+    cerrarMenus(abrir ? d : null);
+    d.classList.toggle("abierto", abrir);
+    b.setAttribute("aria-expanded", String(abrir));
+  });
+});
+document.addEventListener("click", () => cerrarMenus(null));
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarMenus(null); });
+
 marca.addEventListener("click", () => {
   filtro = "Todo";
   filtroEstado = estadoInicial;
+  cerrarMenus(null);
   pintarFiltros();
   pintarFiltrosEstado();
-  filtrosEl.scrollLeft = 0;
-  document.getElementById("filtrosEstado").scrollLeft = 0;
   pintarCuadricula();
   window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
 });
@@ -784,18 +926,26 @@ function coincideEstado(a) {
 
 function pintarFiltrosEstado() {
   const cont = document.getElementById("filtrosEstado");
-  const desplazamiento = cont.scrollLeft;
+  const iconos = { Disponibles: "✅", "En camino": "🚚", Agotados: "📭", Todos: "✨" };
+  btnEstado.innerHTML = `<span class="f-etiq">Estado:</span> <span>${iconos[filtroEstado] || "✨"} ${esc(filtroEstado)}</span><span class="f-flecha" aria-hidden="true">▾</span>`;
+  btnEstado.classList.toggle("activo", filtroEstado !== estadoInicial);
   cont.innerHTML = "";
   ["Todos", "Disponibles", "En camino", "Agotados"].forEach(nombre => {
     const b = document.createElement("button");
     b.type = "button";
-    b.textContent = ({ Disponibles: "✅", "En camino": "🚚", Agotados: "📭", Todos: "✨" })[nombre] + " " + nombre;
-    b.setAttribute("aria-pressed", String(nombre === filtroEstado));
+    b.setAttribute("role", "option");
+    b.setAttribute("aria-selected", String(nombre === filtroEstado));
+    b.innerHTML = `<span>${iconos[nombre]} ${esc(nombre)}</span>` + (nombre === filtroEstado ? '<span aria-hidden="true">✓</span>' : "");
     if (nombre === filtroEstado) b.className = "activo";
-    b.addEventListener("click", () => { filtroEstado = nombre; pintarFiltrosEstado(); pintarCuadricula(); });
+    b.addEventListener("click", e => {
+      e.stopPropagation();
+      filtroEstado = nombre;
+      cerrarMenus(null);
+      pintarFiltrosEstado();
+      pintarCuadricula();
+    });
     cont.appendChild(b);
   });
-  cont.scrollLeft = desplazamiento;
 }
 
 function fotoHTML(a) {
@@ -807,18 +957,29 @@ function fotoHTML(a) {
 }
 
 function pintarFiltros() {
-  const desplazamiento = filtrosEl.scrollLeft;
+  const catActual = CATEGORIAS.find(x => x.nombre === filtro);
+  const iconoActual = filtro === "Todo" ? "✨" : (catActual && catActual.emoji ? catActual.emoji : "📌");
+  btnCat.innerHTML = `<span class="f-etiq">Categoría:</span> <span>${iconoActual} ${esc(filtro)}</span><span class="f-flecha" aria-hidden="true">▾</span>`;
+  btnCat.classList.toggle("activo", filtro !== "Todo");
   filtrosEl.innerHTML = "";
   ["Todo", ...nombresCat].forEach(cat => {
     const c = CATEGORIAS.find(x => x.nombre === cat);
+    const emo = cat === "Todo" ? "✨" : (c && c.emoji ? c.emoji : "📌");
     const b = document.createElement("button");
-    b.textContent = (cat === "Todo" ? "✨" : (c && c.emoji ? c.emoji : "📌")) + " " + cat;
-    b.setAttribute("aria-pressed", String(cat === filtro));
+    b.type = "button";
+    b.setAttribute("role", "option");
+    b.setAttribute("aria-selected", String(cat === filtro));
+    b.innerHTML = `<span>${emo} ${esc(cat)}</span>` + (cat === filtro ? '<span aria-hidden="true">✓</span>' : "");
     if (cat === filtro) b.className = "activo";
-    b.addEventListener("click", () => { filtro = cat; pintarFiltros(); pintarCuadricula(); });
+    b.addEventListener("click", e => {
+      e.stopPropagation();
+      filtro = cat;
+      cerrarMenus(null);
+      pintarFiltros();
+      pintarCuadricula();
+    });
     filtrosEl.appendChild(b);
   });
-  filtrosEl.scrollLeft = desplazamiento;
 }
 
 function pintarCuadricula() {
@@ -1630,7 +1791,19 @@ function pintarAmbiente() {
       const x=(k+rand()*.72)/6*Math.max(0,w-ancho);
       const py=Math.min(h-90,y+rand()*170);
       const modelo=capy?'capy-linea-'+Math.floor(rand()*12):(['estrella','corazon','hoja'][Math.floor(rand()*3)]);
-      piezas.push(`<svg class="${capy?'amb-capy':'amb-brillo'}" viewBox="${capy?'0 0 200 150':'0 0 24 24'}" style="left:${x}px;top:${py}px;width:${ancho}px;height:${capy?ancho*.75:ancho}px;transform:rotate(${rand()*40-20}deg) scaleX(${capy && rand()<.5?-1:1});animation-delay:-${rand()*5}s;color:${capy?'#B98960':['#DCB272','#CDA8B5','#A3BD9E'][Math.floor(rand()*3)]}" focusable="false"><use href="#${modelo}"/></svg>`);
+      if (capy) {
+        piezas.push(`<svg class="amb-capy" viewBox="0 0 200 150" style="left:${x}px;top:${py}px;width:${ancho}px;height:${ancho*.75}px;transform:rotate(${rand()*40-20}deg) scaleX(${rand()<.5?-1:1});color:#B98960" focusable="false"><use href="#${modelo}"/></svg>`);
+      } else {
+        const ang = rand() * Math.PI * 2;
+        const dist = 22 + rand() * 34;
+        const dx0 = (rand() * 14 - 7).toFixed(1), dy0 = (rand() * 14 - 7).toFixed(1);
+        const dx1 = (Math.cos(ang) * dist).toFixed(1), dy1 = (Math.sin(ang) * dist).toFixed(1);
+        const rot0 = (rand() * 40 - 20).toFixed(1), rot1 = (Number(rot0) + rand() * 50 - 25).toFixed(1);
+        const dur = (2.0 + rand() * 2.4).toFixed(2);
+        const delay = (-rand() * 4.5).toFixed(2);
+        const col = ['#DCB272','#CDA8B5','#A3BD9E'][Math.floor(rand()*3)];
+        piezas.push(`<svg class="amb-brillo" viewBox="0 0 24 24" style="left:${x}px;top:${py}px;width:${ancho}px;height:${ancho}px;--dx0:${dx0}px;--dy0:${dy0}px;--dx1:${dx1}px;--dy1:${dy1}px;--rot0:${rot0}deg;--rot1:${rot1}deg;--dur:${dur}s;--delay:${delay}s;color:${col}" focusable="false"><use href="#${modelo}"/></svg>`);
+      }
     }
   }
   ambiente.innerHTML=piezas.join('');
