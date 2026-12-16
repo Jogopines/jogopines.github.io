@@ -41,6 +41,18 @@ const AJUSTES = {
     "cantidad": 55,
     "texto": "Broche trasero de mayor seguridad para evitar robos o pérdidas."
   },
+  "descuentos": {
+    "activo": true,
+    "mostrarBarra": true,
+    "minimo1": 8,
+    "desc1": 0.5,
+    "minimo2": 10,
+    "desc6": 1
+  },
+  "analitica": {
+    "activo": true,
+    "goatcounter": "jogopines"
+  },
   "colores": {
     "fondo": "#FBF6EE",
     "cabecera": "#FBE9D0",
