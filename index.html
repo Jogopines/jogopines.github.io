@@ -528,6 +528,55 @@ body { position:relative; isolation:isolate; background-image:none; }
   border-color: var(--acento);
 }
 /* El adorno de fondo de algunas capibaras respeta el color de su tarjeta. */
+/* ===== Animaciones suaves y microinteracciones ===== */
+@keyframes capi-flota {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-4px) rotate(1.5deg); }
+}
+@keyframes capi-flota-inv {
+  0%, 100% { transform: scaleX(-1) translateY(0) rotate(-1.5deg); }
+  50% { transform: scaleX(-1) translateY(-4px) rotate(1.5deg); }
+}
+@keyframes brillo-flota {
+  0%, 100% { transform: translateY(0) scale(1); opacity: .42; }
+  50% { transform: translateY(-6px) scale(1.16); opacity: .82; }
+}
+@keyframes tarjeta-entra {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes tarjeta-entra-agotada {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to   { opacity: .6; transform: none; }
+}
+@keyframes carrito-salto {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.1) translateY(-4px); }
+  70%  { transform: scale(.97); }
+  100% { transform: scale(1); }
+}
+.deco-capi-izq svg { animation: capi-flota 4.4s ease-in-out infinite; transform-origin: center bottom; }
+.deco-capi-der svg { animation: capi-flota-inv 4.4s ease-in-out infinite -1.8s; transform-origin: center bottom; }
+.capy-tarjeta svg { animation: capi-flota 4.8s ease-in-out infinite; transform-origin: center bottom; }
+.capy-lugar-1 svg, .capy-lugar-4 svg, .capy-lugar-6 svg, .capy-lugar-8 svg { animation-name: capi-flota-inv; }
+.articulo:nth-child(2n) .capy-tarjeta svg { animation-delay: -1.4s; }
+.articulo:nth-child(3n) .capy-tarjeta svg { animation-delay: -2.7s; }
+.capy-carrito svg { animation: capi-flota 3.8s ease-in-out infinite; transform-origin: center bottom; }
+#ambiente .amb-brillo { animation: brillo-flota 4.6s ease-in-out infinite; }
+.articulo { animation: tarjeta-entra .36s cubic-bezier(.22,1,.36,1) both; }
+.articulo.sin-stock { animation-name: tarjeta-entra-agotada; }
+.btn-carrito.saltar { animation: carrito-salto .42s cubic-bezier(.22,1,.36,1); }
+.filtros button, .estados button, .redes a, .btn-carrito {
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
+}
+.filtros button:active, .estados button:active, .redes a:active, .btn-carrito:active {
+  transform: scale(.96);
+}
+@media (prefers-reduced-motion: reduce) {
+  .deco-capi-izq svg, .deco-capi-der svg, .capy-tarjeta svg, .capy-carrito svg,
+  #ambiente .amb-brillo, .articulo, .articulo.sin-stock, .btn-carrito.saltar { animation: none !important; }
+  .filtros button, .estados button, .redes a, .btn-carrito { transition: none !important; }
+}
 </style>
 </head>
 
@@ -773,6 +822,7 @@ function pintarFiltros() {
 
 function pintarCuadricula() {
   cuadricula.innerHTML = "";
+  let idxAnim = 0;
   ARTICULOS.forEach(a => {
     if (filtro !== "Todo" && a.categoria !== filtro) return;
     if (!coincideEstado(a)) return;
@@ -786,6 +836,7 @@ function pintarCuadricula() {
       ${esPack(a) ? '<div class="sub">📦 Pack · elige tus pines</div>' : ""}
       <div class="fila"><span class="precio">${precio(a.precio)}${esPack(a) ? " c/u" : ""}</span><span class="estados-art"><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stockDe(a) > 0 ? '<span class="estado camino">En camino</span>' : ""}</span></div>`;
     boton.addEventListener("click", () => abrir(a));
+    boton.style.animationDelay = Math.min(idxAnim++, 12) * 28 + "ms";
     cuadricula.appendChild(boton);
   });
   if (!cuadricula.children.length) cuadricula.innerHTML = '<div class="vacio"><svg class="capi-vacio" viewBox="0 0 200 110" aria-hidden="true"><use href="#capi-duerme"/></svg><p>No hay artículos que coincidan con este filtro.</p></div>';
@@ -923,6 +974,9 @@ function agregarAlCarrito(it) {
   if (previo) previo.cant += it.cant;
   else carrito.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...it });
   pintarCarrito(true);
+  btnCarrito.classList.remove("saltar");
+  void btnCarrito.offsetWidth;
+  btnCarrito.classList.add("saltar");
 }
 
 function abrirPanel(v) {
