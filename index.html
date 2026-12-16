@@ -176,7 +176,7 @@ dialog { max-height: 92vh; overflow-y: auto; }
 /* Carrito */
 .btn-carrito { position: fixed; right: 16px; bottom: 16px; z-index: 20; background: var(--acento); color: #fff; border: none;
   border-radius: 999px; padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, .2); }
-.panel-carrito { position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 100vw); z-index: 30; background: var(--tarjeta);
+.panel-carrito { position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 100vw); z-index: 30; background: var(--fondo);
   border-left: 1px solid var(--borde); box-shadow: -8px 0 24px rgba(0, 0, 0, .12); display: flex; flex-direction: column;
   transform: translateX(105%); visibility: hidden; transition: transform .25s, visibility 0s .25s; }
 .panel-carrito.abierto { transform: none; visibility: visible; transition: transform .25s; }
@@ -184,7 +184,60 @@ dialog { max-height: 92vh; overflow-y: auto; }
 .panel-carrito h2 { font-size: 1.15rem; }
 .x-cerrar, .x-item { background: none; border: none; font: inherit; font-size: 1.1rem; color: var(--texto-suave); cursor: pointer; padding: 4px 8px; }
 .panel-carrito .lista { flex: 1; overflow-y: auto; padding: 12px 16px; display: grid; gap: 12px; align-content: start; }
-.vacio-c { text-align: center; color: var(--texto-suave); padding: 40px 10px; }
+.vacio-c {
+  position: relative;
+  text-align: center;
+  color: var(--texto-suave);
+  padding: 38px 18px 28px;
+  margin: 12px 0;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(58, 51, 80, .06);
+  overflow: hidden;
+}
+.vacio-c .capi-vacio-wrap {
+  position: relative;
+  display: inline-block;
+  margin: 0 auto 10px;
+}
+.vacio-c .capi-vacio {
+  width: 136px;
+  margin: 0;
+  transform-origin: 50% 90%;
+  animation: capi-duerme-respira 5.4s cubic-bezier(.37, 0, .63, 1) infinite;
+}
+.vacio-c .capi-zzz {
+  top: -8px;
+  left: 62%;
+  transform: none;
+}
+.vacio-c-tit {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--texto);
+  margin-bottom: 6px;
+}
+.vacio-c-acciones {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+.vacio-c-particulas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .55;
+}
+.vacio-c-particulas svg {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  animation: zzz-sube 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vacio-c .capi-vacio, .vacio-c-particulas svg { animation: none !important; }
+}
 .item-c { border: 1px solid var(--borde); border-radius: 12px; padding: 10px 12px; background: var(--fondo); }
 .item-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .item-c .estado { display: inline-block; margin: 4px 0; }
@@ -349,6 +402,7 @@ header { position: relative; overflow: visible; z-index: 20; }
   width: 58px;
   height: 44px;
   flex: none;
+  cursor: pointer;
   filter: drop-shadow(0 4px 10px rgba(58, 51, 80, .14));
   transform-origin: 50% 90%;
   animation: capi-vivo-fluido 7.2s cubic-bezier(.37, 0, .63, 1) infinite;
@@ -541,7 +595,7 @@ body.sin-deco { background-image: none; }
 @media (prefers-reduced-motion: reduce) { .marca-giro, #marca::after { animation: none !important; } }
 
 .icono-app { width: 21px; height: 21px; }
-.deco-capi-izq,.deco-capi-der { width: 184px; }
+.deco-capi-izq,.deco-capi-der { width: 200px; }
 .articulo { isolation: isolate; overflow: visible; padding-top: 37px; padding-bottom: 35px; }
 .capy-tarjeta { position:absolute; width:52px; height:39px; pointer-events:none; user-select:none; z-index:0; }
 .capy-tarjeta svg { display:block; width:100%; height:100%; }
@@ -557,7 +611,7 @@ body.sin-deco { background-image: none; }
 .sin-deco .capy-tarjeta,.sin-deco .capy-carrito { display:none; }
 .sin-deco .articulo { padding-top:10px; padding-bottom:14px; }
 @media(max-width:520px) {
-  .deco-capi-izq,.deco-capi-der { width:84px; top:10px; }
+  .deco-capi-izq,.deco-capi-der { width:98px; top:8px; }
   .articulo { padding-top:32px; padding-bottom:30px; }
   .capy-tarjeta { width:45px; height:34px; }
   .capy-pos-2 { left:calc(50% - 22px); top:-7px; }
@@ -600,13 +654,13 @@ body::before { content:""; position:absolute; top:0; left:0; right:0; height:var
 /* Approved kawaii artwork: original pixels, mirrored only for direction. */
 .capy-tarjeta { width:60px; height:48px; }
 .articulo { padding-top:43px; padding-bottom:43px; }
-.capy-carrito { width:66px; height:52px; top:-42px; }
+.capy-carrito { width:74px; height:58px; top:-46px; }
 #ambiente .amb-capy { opacity:.18; }
 /* .deco-capi-der ya invierte horizontalmente al capibara derecho */
 @media(max-width:520px) {
  .capy-tarjeta { width:49px; height:40px; }
  .articulo { padding-top:36px; padding-bottom:35px; }
- .capy-carrito { width:58px; height:46px; top:-36px; }
+ .capy-carrito { width:68px; height:54px; top:-42px; }
 }
 .sin-deco .articulo { padding-top:10px; padding-bottom:14px; }
 
@@ -714,10 +768,10 @@ button, .enlaces a {
 .deco-capi-der svg { transform-origin: 50% 90%; animation: capi-duerme-respira 5.4s cubic-bezier(.37, 0, .63, 1) infinite; }
 .capi-zzz {
   position: absolute;
-  top: -10px;
-  left: 56%;
-  width: 28px;
-  height: 44px;
+  top: -4px;
+  left: 58%;
+  width: 34px;
+  height: 48px;
   pointer-events: none;
   transform: scaleX(-1);
 }
@@ -726,19 +780,18 @@ button, .enlaces a {
   bottom: 0;
   left: 0;
   font-weight: 800;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--acento);
   opacity: 0;
-  filter: blur(.2px);
-  animation: zzz-sube 3.9s ease-in-out infinite;
+  animation: zzz-sube 3.8s ease-in-out infinite;
 }
-.capi-zzz span:nth-child(2) { font-size: 15px; animation-delay: -1.3s; }
-.capi-zzz span:nth-child(3) { font-size: 18px; animation-delay: -2.6s; }
+.capi-zzz span:nth-child(2) { font-size: 17px; animation-delay: -1.26s; }
+.capi-zzz span:nth-child(3) { font-size: 21px; animation-delay: -2.52s; }
 @media (max-width: 520px) {
-  .capi-zzz { top: -8px; left: 52%; }
-  .capi-zzz span { font-size: 10px; }
-  .capi-zzz span:nth-child(2) { font-size: 12px; }
-  .capi-zzz span:nth-child(3) { font-size: 14px; }
+  .capi-zzz { top: -4px; left: 55%; }
+  .capi-zzz span { font-size: 12px; }
+  .capi-zzz span:nth-child(2) { font-size: 14px; }
+  .capi-zzz span:nth-child(3) { font-size: 17px; }
 }
 .deco-pie .dp      { transform-origin: 50% 90%; animation: capi-vivo-fluido 10.2s cubic-bezier(.37, 0, .63, 1) -2.5s infinite; }
 .capy-carrito svg  { transform-origin: 50% 88%; animation: capi-vivo-fluido 7.2s cubic-bezier(.37, 0, .63, 1) -1.5s infinite; }
@@ -1145,7 +1198,7 @@ function decorarTarjeta(a) {
   const dur = (10 + (h % 5)).toFixed(1), delay = (-((h >>> 4) % 13)).toFixed(1);
   return `<span class="capy-tarjeta capy-lugar-${lugar}" style="--capy-dx:${desplazamiento}px;--capy-giro:${giro}deg;--capi-dur:${dur}s;--capi-delay:${delay}s" aria-hidden="true"><svg viewBox="0 0 200 150" focusable="false"><use href="#capy-v2-${modelo}"/></svg></span>`;
 }
-const cartMascot = '<span class="capy-carrito" aria-hidden="true"><svg viewBox="0 0 200 150" focusable="false"><use href="#capy-v2-1"/><g class="capi-parpado"><ellipse cx="107.1" cy="45.1" rx="8" ry="6" fill="#fcae76"/><path d="M100 45.5 Q107.1 49.5 114 45" fill="none" stroke="#5b2c16" stroke-width="2.2" stroke-linecap="round"/></g></svg></span>';
+const cartMascot = '<span class="capy-carrito" aria-hidden="true"><svg viewBox="0 0 200 150" focusable="false"><use href="#capy-v2-4"/><g class="capi-parpado"><ellipse cx="109.6" cy="43.6" rx="8" ry="6" fill="#fcaf76"/><path d="M102.5 44 Q109.6 48 116.5 43.5" fill="none" stroke="#5b2c16" stroke-width="2.2" stroke-linecap="round"/></g></svg></span>';
 function estado(a) {
   const c = stockDe(a);
   if (c <= 0 && a.enCamino) return { txt: "En camino", cls: "camino" };
@@ -1409,7 +1462,24 @@ function pintarCarrito(abrir) {
   btnCarrito.innerHTML = cartMascot + (n ? `🛒 ${n} · <b>${precio(total)}</b>` : "🛒 Carrito");
   panelCarrito.innerHTML = `
     <header><h2>🛒 Tu carrito</h2><button class="x-cerrar" data-a="cerrar" aria-label="Cerrar carrito">✕</button></header>
-    <div class="lista">${calc.length ? calc.map(x => itemHTML(x.it, x.c)).join("") : '<p class="vacio-c"><svg class="capi-vacio" viewBox="0 0 200 110" aria-hidden="true"><use href="#capi-duerme"/></svg>Tu carrito está vacío.<br>Abre un pin y presiona «Agregar al carrito». Si es un set, puedes elegir los pines que quieras.</p>'}</div>
+    <div class="lista">${calc.length ? calc.map(x => itemHTML(x.it, x.c)).join("") : `<div class="vacio-c">
+      <div class="vacio-c-particulas" aria-hidden="true">
+        <svg viewBox="0 0 24 24" style="left:12%;top:32%;color:#D9A962;animation-delay:-1s"><use href="#estrella"/></svg>
+        <svg viewBox="0 0 24 24" style="right:14%;top:24%;color:#E598AE;animation-delay:-2.8s"><use href="#corazon"/></svg>
+        <svg viewBox="0 0 24 24" style="left:22%;bottom:28%;color:#8EB389;animation-delay:-4.2s"><use href="#estrella"/></svg>
+        <svg viewBox="0 0 24 24" style="right:20%;bottom:32%;color:#D9A962;animation-delay:-0.5s"><use href="#estrella"/></svg>
+      </div>
+      <div class="capi-vacio-wrap">
+        <svg class="capi-vacio" viewBox="0 0 200 110" aria-hidden="true"><use href="#capi-duerme"/></svg>
+        <span class="capi-zzz" aria-hidden="true"><span>z</span><span>z</span><span>Z</span></span>
+      </div>
+      <div class="vacio-c-tit">Tu carrito está descansando</div>
+      <p>Abre cualquier artículo y presiona «Agregar al carrito». En los sets puedes elegir tus pines uno por uno.</p>
+      <div class="vacio-c-acciones">
+        <button type="button" class="btn-add" data-a="cerrar">✨ Explorar catálogo</button>
+        ${temuCfg.activo ? '<button type="button" class="btn-yappy" data-a="temu">🛍️ Pedir diseño por Temu</button>' : ""}
+      </div>
+    </div>`}</div>
     ${calc.length ? `<footer>
       <div class="total-c"><span>Total</span><b>${precio(total)}</b></div>
       <button class="btn-add" data-a="recibo">🧾 Ver recibo y enviar</button>
@@ -1442,6 +1512,7 @@ panelCarrito.addEventListener("click", ev => {
   else if (acc === "vaciar") { if (confirm("¿Vaciar el carrito?")) { carrito = []; pintarCarrito(false); } }
   else if (acc === "yappy") abrirYappy(carrito);
   else if (acc === "recibo") abrirRecibo(carrito);
+  else if (acc === "temu") { abrirPanel(false); abrirTemu(); }
 });
 btnCarrito.addEventListener("click", () => abrirPanel(true));
 const topC = document.getElementById("topCarrito");
@@ -2191,6 +2262,7 @@ pintarAmbiente();
   caja.innerHTML = `<span class="capi-asoma-img" aria-hidden="true"><svg viewBox="0 0 200 150"><use href="#capy-v2-3"/></svg></span><div class="capi-asoma-globo"><button type="button" class="capi-asoma-accion"></button><button type="button" class="capi-asoma-cerrar" aria-label="Cerrar aviso">✕</button></div>`;
   document.body.appendChild(caja);
 
+  const avatarImg = caja.querySelector('.capi-asoma-img');
   const btnAccion = caja.querySelector('.capi-asoma-accion');
   const btnCerrar = caja.querySelector('.capi-asoma-cerrar');
   let idx = 0, silenciado = false, timerOcultar = 0, timerSiguiente = 0;
@@ -2205,21 +2277,25 @@ pintarAmbiente();
   }
 
   function mostrarSiguiente() {
-    if (silenciado || idx >= mensajes.length) return;
+    if (silenciado) return;
     if (modalAbierto()) {
-      timerSiguiente = setTimeout(mostrarSiguiente, 5000);
+      timerSiguiente = setTimeout(mostrarSiguiente, 3500);
       return;
     }
-    const m = mensajes[idx++];
+    const m = mensajes[idx % mensajes.length];
+    const esUltimo = (idx % mensajes.length) === mensajes.length - 1;
+    idx++;
     btnAccion.innerHTML = `<b>${esc(m.titulo)}</b><span>${esc(m.texto)}</span>`;
-    btnAccion.onclick = () => { ocultar(); m.accion(); };
+    const ejecutar = () => { ocultar(); m.accion(); };
+    btnAccion.onclick = ejecutar;
+    avatarImg.onclick = ejecutar;
     caja.classList.add('visible');
     timerOcultar = setTimeout(() => {
       ocultar();
-      if (idx < mensajes.length && !silenciado) {
-        timerSiguiente = setTimeout(mostrarSiguiente, 18000);
+      if (!silenciado) {
+        timerSiguiente = setTimeout(mostrarSiguiente, esUltimo ? 14000 : 6500);
       }
-    }, 6500);
+    }, 5800);
   }
 
   btnCerrar.addEventListener('click', () => {
@@ -2228,7 +2304,7 @@ pintarAmbiente();
     ocultar();
   });
 
-  timerSiguiente = setTimeout(mostrarSiguiente, 4200);
+  timerSiguiente = setTimeout(mostrarSiguiente, 2200);
 })();
 </script>
 </body>
