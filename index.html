@@ -1053,6 +1053,10 @@ button:active, .enlaces a:active { transform: scale(.95); }
 .yappy-paso3 { display: flex; align-items: center; gap: 10px; background: #EEF8F1; border: 1px solid #BFE3CA; border-radius: 14px; padding: 9px 11px; margin-bottom: 10px; font-size: .8rem; color: #1D6139; }
 .yappy-num-b { width: 24px; height: 24px; border-radius: 50%; background: #D4EEDB; color: #1D6139; font-weight: 800; font-size: .78rem; display: grid; place-items: center; flex-shrink: 0; }
 .btn-yappy-wsp { width: 100%; display: block; text-align: center; text-decoration: none; border-radius: 14px; padding: 12px 14px; background: linear-gradient(135deg, #259C58 0%, #1A7742 100%); color: #fff; font-weight: 800; font-size: .9rem; box-shadow: 0 8px 18px rgba(26, 119, 66, .24); }
+.galeria-thumbs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.galeria-thumb { width: 52px; height: 52px; border-radius: 10px; border: 2px solid transparent; padding: 0; overflow: hidden; background: #fff; cursor: pointer; opacity: .72; transition: opacity .15s, border-color .15s, transform .15s; }
+.galeria-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.galeria-thumb.activa { border-color: var(--acento); opacity: 1; transform: scale(1.04); }
 </style>
 </head>
 
@@ -2033,6 +2037,12 @@ function abrir(a) {
       <button type="button" class="btn-compartir-art" id="btnCompartirArt" title="Copiar o compartir enlace de este artículo">🔗 Compartir</button>
     </div>
     ${fotoHTML(a)}
+    ${(() => {
+      const listaF = [a.imagen, ...(Array.isArray(a.fotos) ? a.fotos : [])].map(x => String(x || "").trim()).filter(Boolean);
+      const unicas = [...new Set(listaF)];
+      if (unicas.length <= 1) return "";
+      return `<div class="galeria-thumbs" id="galeriaThumbs">${unicas.map((src, idx) => `<button type="button" class="galeria-thumb${idx === 0 ? " activa" : ""}" data-src="${esc(src)}" aria-label="Ver foto ${idx + 1}"><img src="${esc(src)}" alt=""></button>`).join("")}</div>`;
+    })()}
     <div class="meta"><span class="cat">${esc((cat.emoji ? cat.emoji + " " : "") + (a.categoria || ""))}</span><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stock > 0 ? '<span class="estado camino">En camino</span>' : ""}</div>
     <h2>${esc(a.nombre)}</h2>
     <p style="margin-top:4px">${esc(a.descripcion)}</p>
@@ -2041,6 +2051,16 @@ function abrir(a) {
     ${piezasHTML}
     <div id="pedido"></div>`;
   document.getElementById("cerrar").addEventListener("click", () => ventana.close());
+  const galCont = document.getElementById("galeriaThumbs");
+  if (galCont) {
+    galCont.addEventListener("click", ev => {
+      const btn = ev.target.closest(".galeria-thumb");
+      if (!btn) return;
+      const imgMain = detalle.querySelector(".foto img");
+      if (imgMain) imgMain.src = btn.dataset.src;
+      galCont.querySelectorAll(".galeria-thumb").forEach(b => b.classList.toggle("activa", b === btn));
+    });
+  }
   const btnComp = document.getElementById("btnCompartirArt");
   if (btnComp) btnComp.addEventListener("click", async () => {
     const linkArt = location.href.split("#")[0] + "#articulo=" + hashTxt(a.nombre, 5);
@@ -2087,7 +2107,7 @@ function abrir(a) {
       <div class="acciones-col">
         ${usaCarrito ? '<button class="btn-add btn-add-grad" id="btnAdd">🛒 Agregar al carrito</button>' : ""}
         ${(whatsapp || yappy.activo) ? `<div class="acciones-2col">
-          ${whatsapp ? `<a class="pedir mint" id="pedir" target="_blank" rel="noopener">${esEncargo ? "💬 Encargar por WA" : "💬 Por WhatsApp"}</a>` : ""}
+          ${whatsapp ? `<a class="pedir mint" id="pedir" target="_blank" rel="noopener">${esEncargo ? "💬 Encargar" : "💬 Escríbenos"}</a>` : ""}
           ${yappy.activo ? '<button class="btn-yappy gold" id="btnYappyItem">💛 Pagar con Yappy</button>' : ""}
         </div>` : ""}
       </div>
