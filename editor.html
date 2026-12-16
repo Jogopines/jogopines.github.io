@@ -513,7 +513,7 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
         <label>Nombre *<input id="fNombre" placeholder="ej. Pin Snoopy durmiendo"></label>
         <label>Nombre corto (solo editor)<input id="fAlias" placeholder="Ej. Cocodrilo Loki"></label>
         <label>Categoría<select id="fCat"></select></label>
-        <label>Margen para descuento combo<select id="fMargen"><option value="">Automático (según precio)</option><option value="0">Protegido ($0.00 · no aporta descuento)</option><option value="0.25">Estándar ($0.25 por unidad)</option><option value="0.5">Alto ($0.50 por unidad)</option></select></label>
+        <label>Calidad / Valor para descuento combo<select id="fMargen"><option value="">Automático (según precio)</option><option value="0">Básico / Protegido ($0 · sin descuento)</option><option value="0.25">Estándar ($0.25 de margen)</option><option value="0.5">Premium / Detallado ($0.50 de margen)</option></select></label>
         <div class="dos">
           <label>Precio<input id="fPrecio" type="number" min="0" step="0.01" placeholder="ej. 1.50"></label>
           <label>Cantidad<input id="fCantidad" type="number" min="0" step="1"></label>
@@ -747,7 +747,7 @@ const AJUSTES_BASE = {
   yappy: { activo: false, numero: "", nombre: "", qr: "Fotos/yappy-qr.png", texto: "Escanea el QR o envía el pago al número. Luego presiona «Ya pagué» para mandarnos tu comprobante por WhatsApp." },
   encargo: { activo: true, cargo: 1, modo: "pieza", maximo: 10, tiempo: "", texto: "Este pin está agotado por ahora, pero lo podemos conseguir para ti con un pedido especial." },
   broche: { activo: true, precio: 0.5, cantidad: 20, texto: "Broche trasero de mayor seguridad para evitar robos o pérdidas." },
-  descuentos: { activo: true, mostrarBarra: true, minimo1: 8, desc1: 0.5, minimo2: 10, desc6: 1 },
+  descuentos: { activo: true, mostrarBarra: true, minimo1: 8, desc1: 0.5, minimo2: 10, desc6: 1, redondear25: true },
   analitica: { activo: false, goatcounter: "" },
   colores: COLORES_BASE
 };
@@ -1726,9 +1726,14 @@ function renderAjustes() {
       dBox.append(dLbl, bLbl,
         fila("Mínimo tramo 1 (3+ pines)", campo(a.descuentos, "minimo1", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 8.00: desde 3 pines y $8.00 se descuenta el tramo 1."),
         fila("Descuento tramo 1", campo(a.descuentos, "desc1", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 0.50 (baja $0.50, por ejemplo $8.00 → $7.50)."),
-        fila("Mínimo tramo 2 (redondeo al dólar)", campo(a.descuentos, "minimo2", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 10.00: desde $10.00 redondea al dólar entero (ej. $11.50 → $11.00)."),
-        fila("Descuento mínimo con 6+ pines", campo(a.descuentos, "desc6", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 1.00: con 6 o más pines desde $10.00, siempre respetando el margen protegido de cada pin.")
+        fila("Mínimo tramo 2 (combo completo)", campo(a.descuentos, "minimo2", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 10.00: desde $10.00 (o 6+ pines) aplica el descuento máximo base."),
+        fila("Descuento máximo base", campo(a.descuentos, "desc6", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 1.00: tope base del combo, siempre respetando la calidad/margen de cada pin.")
       );
+      const r25Act = document.createElement("input"); r25Act.type = "checkbox"; r25Act.checked = a.descuentos.redondear25 !== false;
+      r25Act.addEventListener("change", () => { a.descuentos.redondear25 = r25Act.checked; cambio(); });
+      const r25Lbl = document.createElement("label"); r25Lbl.style.cssText = "display:flex;gap:8px;align-items:center;margin-top:8px";
+      r25Lbl.append(r25Act, "Redondear totales en .25 hacia abajo al dólar (ej. $10.25 → $9.00)");
+      dBox.append(r25Lbl);
       return dBox;
     })(), "Calcula en múltiplos de $0.25 y protege automáticamente los pines de $1.00, Ropa y pedidos especiales. Puedes ajustar el margen individual de cualquier pin en su formulario (✏️)."),
     fila("Analítica simple (visitas y clics)", (() => {

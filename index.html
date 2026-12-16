@@ -188,7 +188,8 @@ dialog { max-height: 92vh; overflow-y: auto; }
 .panel-carrito header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--borde); background: var(--cabecera); }
 .panel-carrito h2 { font-size: 1.15rem; }
 .x-cerrar, .x-item { background: none; border: none; font: inherit; font-size: 1.1rem; color: var(--texto-suave); cursor: pointer; padding: 4px 8px; }
-.panel-carrito .lista { flex: 1; overflow-y: auto; padding: 12px 16px; display: grid; gap: 12px; align-content: start; }
+.panel-carrito .lista { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
+.panel-carrito .lista > * { flex-shrink: 0; }
 .vacio-c {
   position: relative;
   text-align: center;
@@ -1016,7 +1017,7 @@ button:active, .enlaces a:active { transform: scale(.95); }
   button, .enlaces a, .capy-tarjeta, .capy-carrito, .filtro-menu, .filtro-btn .f-flecha, .enlaces-menu, .enlaces-btn .f-flecha, .marca-giro { transition: none !important; }
 }
 
-.promo-barra { background: #FFFDF8; border: 1px solid #F0DFC6; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: .84rem; color: #5C4438; }
+.promo-barra { background: #FFFDF8; border: 1px solid #F0DFC6; border-radius: 12px; padding: 10px 12px; margin-bottom: 0; flex-shrink: 0; font-size: .84rem; color: #5C4438; }
 .promo-barra.lista { background: #EEF8F1; border-color: #BFE3CA; color: #265D3B; }
 .promo-txt { display: flex; justify-content: space-between; align-items: center; gap: 8px; line-height: 1.35; }
 .promo-track { height: 7px; background: #EFE3D1; border-radius: 999px; overflow: hidden; margin-top: 7px; }
@@ -1389,7 +1390,7 @@ function margenItemCents(it, c) {
 }
 
 function calcularDescuentoCarrito(calc) {
-  const cfg = { activo: true, mostrarBarra: true, minimo1: 8, desc1: 0.5, minimo2: 10, desc6: 1, ...(AJUSTES.descuentos || {}) };
+  const cfg = { activo: true, mostrarBarra: true, minimo1: 8, desc1: 0.5, minimo2: 10, desc6: 1, redondear25: true, ...(AJUSTES.descuentos || {}) };
   const subtotalBaseCents = Math.round(calc.reduce((s, x) => s + (x.c.subtotal || 0), 0) * 100);
   const totalBrutoCents = Math.round(calc.reduce((s, x) => s + (x.c.total || 0), 0) * 100);
   const unidades = calc.reduce((s, x) => s + (x.it.modo === "encargo" ? 0 : (x.c.unidades || 0)), 0);
@@ -1403,16 +1404,14 @@ function calcularDescuentoCarrito(calc) {
 
   let metaCents = 0;
   if (cfg.activo && unidades >= 3 && subtotalBaseCents >= min1Cents && techoCents >= 25) {
-    if (subtotalBaseCents >= min2Cents) {
-      const rem = totalBrutoCents % 100;
-      if (unidades >= 6) metaCents = Math.max(desc6Cents, rem);
-      else metaCents = rem > 0 ? rem : desc1Cents;
-    } else {
-      metaCents = desc1Cents;
-    }
+    if (subtotalBaseCents >= min2Cents || unidades >= 6) metaCents = desc6Cents;
+    else metaCents = desc1Cents;
   }
   let descCents = Math.min(metaCents, techoCents, totalBrutoCents);
   descCents = Math.floor(descCents / 25) * 25;
+  if (cfg.redondear25 !== false && descCents >= 100 && (totalBrutoCents - descCents) % 100 === 25 && techoCents >= descCents + 25 && totalBrutoCents >= descCents + 25) {
+    descCents += 25;
+  }
   const totalFinalCents = Math.max(0, totalBrutoCents - descCents);
 
   let msg = "", pct = 0, aplicado = descCents > 0;
@@ -1422,16 +1421,13 @@ function calcularDescuentoCarrito(calc) {
       msg = `Lleva ${3 - unidades} pin${3 - unidades === 1 ? "" : "es"} más (desde ${precio(min1Cents / 100)}) para descuento combo`;
     } else if (subtotalBaseCents < min1Cents) {
       pct = Math.min(92, Math.round((subtotalBaseCents / Math.max(1, min1Cents)) * 90));
-      msg = `¡Ya tienes ${unidades} pines! Agrega ${precio((min1Cents - subtotalBaseCents) / 100)} más para -${precio(desc1Cents / 100)}`;
-    } else if (descCents > 0 && subtotalBaseCents < min2Cents) {
-      pct = 75;
-      msg = `🎉 ¡Descuento combo: -${precio(descCents / 100)}! Llega a ${precio(min2Cents / 100)} para redondeo al dólar`;
-    } else if (descCents > 0 && unidades < 6) {
-      pct = 88;
-      msg = `🎉 ¡Descuento aplicado: -${precio(descCents / 100)}! Con 6+ pines subes hasta -${precio(desc6Cents / 100)}`;
+      msg = `¡Ya tienes ${unidades} pines! Agrega ${precio((min1Cents - subtotalBaseCents) / 100)} más para descuento combo`;
+    } else if (descCents > 0 && subtotalBaseCents < min2Cents && unidades < 6) {
+      pct = 78;
+      msg = `🎉 ¡Descuento combo: -${precio(descCents / 100)}! Llega a ${precio(min2Cents / 100)} para subir hasta -${precio(desc6Cents / 100)}`;
     } else if (descCents > 0) {
       pct = 100;
-      msg = `🎉 ¡Combo máximo aplicado: -${precio(descCents / 100)} de descuento!`;
+      msg = `🎉 ¡Descuento combo aplicado: -${precio(descCents / 100)}!`;
     }
   }
   return {
