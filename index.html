@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <title>Jogopines</title>
 
 <style>
@@ -1163,6 +1165,27 @@ button:active, .enlaces a:active { transform: scale(.95); }
 }
 .t-c2-sec.plain { background: #fffdfb; border-color: var(--borde); color: var(--texto); }
 .t-c2-hint { text-align: center; font-size: .74rem; color: var(--texto-suave); }
+
+/* === Aviso de actualización automática === */
+.aviso-update {
+  position: fixed; left: 50%; top: 14px; transform: translateX(-50%) translateY(-16px);
+  z-index: 90; display: flex; align-items: center; gap: 10px;
+  max-width: min(94vw, 440px); width: max-content;
+  padding: 10px 12px 10px 14px; border-radius: 999px;
+  background: #352622; color: #fff8f0;
+  box-shadow: 0 10px 28px rgba(53,38,34,.28);
+  font-size: .84rem; opacity: 0; pointer-events: none;
+  transition: opacity .25s ease, transform .25s cubic-bezier(.22,1,.36,1);
+}
+.aviso-update.visible { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+.aviso-update button.upd-btn {
+  border: 0; border-radius: 999px; padding: 6px 12px;
+  background: #f6aa6b; color: #352622; font-weight: 800; font-size: .8rem; cursor: pointer; white-space: nowrap;
+}
+.aviso-update button.upd-x {
+  border: 0; background: transparent; color: rgba(255,248,240,.72);
+  font-size: .95rem; cursor: pointer; padding: 2px 4px; line-height: 1;
+}
 </style>
 </head>
 
@@ -2679,6 +2702,194 @@ pintarAmbiente();
   });
 
   timerSiguiente = setTimeout(mostrarSiguiente, 2500);
+})();
+</script>
+<script>
+(() => {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const BASE_MS = 120000;      // 2 minutos
+  const MAX_BACKOFF_MS = 600000; // 10 min si hay errores de red
+  const TIMEOUT_MS = 5000;
+  const GUARD_KEY = "jogopines_upd_guard";
+  const BACKUP_KEY = "jogopines_carrito_bak";
+  const MAX_AUTO_EN_10MIN = 2;
+
+  let firmaBase = null;
+  let avisoEl = null;
+  let firmaDescartada = null;
+  let fallosSeguidos = 0;
+  let timer = null;
+
+  // Control 1: Acceso seguro a Storage (navegación privada / restricciones)
+  function leerStorage(st, key) { try { return st.getItem(key); } catch (e) { return null; } }
+  function escribirStorage(st, key, val) { try { st.setItem(key, val); return true; } catch (e) { return false; } }
+
+  // Control 2: Respaldo automático del carrito antes de recargar
+  function respaldarCarrito() {
+    try {
+      const raw = leerStorage(localStorage, "jogopines_carrito");
+      if (raw && raw !== "[]") escribirStorage(localStorage, BACKUP_KEY, raw);
+    } catch (e) {}
+  }
+  function restaurarRespaldoSiVacio() {
+    try {
+      const actual = leerStorage(localStorage, "jogopines_carrito");
+      const bak = leerStorage(localStorage, BACKUP_KEY);
+      if ((!actual || actual === "[]") && bak && bak !== "[]") {
+        escribirStorage(localStorage, "jogopines_carrito", bak);
+      }
+      localStorage.removeItem(BACKUP_KEY);
+    } catch (e) {}
+  }
+  restaurarRespaldoSiVacio();
+
+  // Control 3: Petición HEAD con timeout para no colgar ni gastar datos
+  async function leerFirmaArchivo(archivo) {
+    if (navigator.onLine === false) return null;
+    const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    const tid = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, TIMEOUT_MS) : null;
+    try {
+      const url = archivo + (archivo.includes("?") ? "&" : "?") + "_ck=" + Date.now();
+      const opts = { method: "HEAD", cache: "no-store" };
+      if (ctrl) opts.signal = ctrl.signal;
+      const res = await fetch(url, opts);
+      if (!res.ok) return null;
+      return [
+        res.headers.get("etag") || "",
+        res.headers.get("last-modified") || "",
+        res.headers.get("content-length") || ""
+      ].join("|");
+    } catch (e) {
+      return null;
+    } finally {
+      if (tid) clearTimeout(tid);
+    }
+  }
+
+  async function obtenerFirma() {
+    try {
+      const [f1, f2] = await Promise.all([
+        leerFirmaArchivo("index.html"),
+        leerFirmaArchivo("articulos.js")
+      ]);
+      if (!f1 && !f2) return null;
+      const f = (f1 || "") + "::" + (f2 || "");
+      return f === "||::||" ? null : f;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Control 4: Detección de actividad del cliente (carrito, modales o texto escrito)
+  function hayActividadDelCliente() {
+    try {
+      if (document.querySelector("dialog[open], .panel-carrito.abierto")) return true;
+      const c = JSON.parse(leerStorage(localStorage, "jogopines_carrito") || "[]");
+      if (Array.isArray(c) && c.length > 0) return true;
+      const campos = document.querySelectorAll("#tTitulo, #tLink, #tColor, #tMedidas, #tNota, #rNota");
+      for (const el of campos) { if (el && String(el.value || "").trim()) return true; }
+    } catch (e) {
+      return true; // Ante cualquier duda, no interrumpir
+    }
+    return false;
+  }
+
+  // Control 5: Límite anti-bucle (máx. 2 auto-recargas cada 10 min)
+  function puedeAutoRecargar() {
+    try {
+      const testKey = "__jp_t";
+      if (!escribirStorage(sessionStorage, testKey, "1")) return false; // privacidad estricta -> solo aviso
+      sessionStorage.removeItem(testKey);
+      const ahora = Date.now();
+      const hist = JSON.parse(leerStorage(sessionStorage, GUARD_KEY) || "[]")
+        .filter(ts => typeof ts === "number" && (ahora - ts) < 600000);
+      if (hist.length >= MAX_AUTO_EN_10MIN) return false;
+      if (hist.length && (ahora - hist[hist.length - 1]) < 60000) return false;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function registrarAutoRecarga() {
+    try {
+      const ahora = Date.now();
+      const hist = JSON.parse(leerStorage(sessionStorage, GUARD_KEY) || "[]")
+        .filter(ts => typeof ts === "number" && (ahora - ts) < 600000);
+      hist.push(ahora);
+      escribirStorage(sessionStorage, GUARD_KEY, JSON.stringify(hist));
+    } catch (e) {}
+  }
+
+  function recargarLimpio(esAuto) {
+    respaldarCarrito();
+    if (esAuto) registrarAutoRecarga();
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set("v", String(Date.now()));
+      location.replace(u.toString());
+    } catch (e) {
+      location.reload();
+    }
+  }
+
+  function mostrarBanner(firmaNueva) {
+    if (firmaDescartada === firmaNueva || avisoEl) return;
+    avisoEl = document.createElement("div");
+    avisoEl.className = "aviso-update";
+    avisoEl.setAttribute("role", "status");
+    avisoEl.innerHTML = '<span>✨ Actualizamos el inventario</span><button type="button" class="upd-btn">Recargar</button><button type="button" class="upd-x" aria-label="Ahora no">Ahora no</button>';
+    avisoEl.querySelector(".upd-btn").addEventListener("click", () => recargarLimpio(false));
+    avisoEl.querySelector(".upd-x").addEventListener("click", () => {
+      firmaDescartada = firmaNueva;
+      avisoEl.classList.remove("visible");
+      setTimeout(() => { if (avisoEl) { avisoEl.remove(); avisoEl = null; } }, 280);
+    });
+    document.body.appendChild(avisoEl);
+    requestAnimationFrame(() => avisoEl && avisoEl.classList.add("visible"));
+  }
+
+  function programarSiguiente() {
+    if (timer) clearTimeout(timer);
+    const espera = fallosSeguidos >= 3
+      ? Math.min(MAX_BACKOFF_MS, BASE_MS * Math.pow(2, fallosSeguidos - 2))
+      : BASE_MS;
+    timer = setTimeout(() => { if (!document.hidden) revisar(); else programarSiguiente(); }, espera);
+  }
+
+  async function revisar() {
+    try {
+      const nueva = await obtenerFirma();
+      if (!nueva) {
+        fallosSeguidos++;
+        return;
+      }
+      fallosSeguidos = 0;
+      if (!firmaBase) { firmaBase = nueva; return; }
+      if (nueva === firmaBase) return;
+      if (!hayActividadDelCliente() && puedeAutoRecargar()) {
+        recargarLimpio(true);
+      } else {
+        mostrarBanner(nueva);
+      }
+    } catch (e) {
+      fallosSeguidos++;
+    } finally {
+      programarSiguiente();
+    }
+  }
+
+  try {
+    const u = new URL(location.href);
+    if (u.searchParams.has("v")) {
+      u.searchParams.delete("v");
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    }
+  } catch (e) {}
+
+  obtenerFirma().then(f => { firmaBase = f; }).finally(programarSiguiente);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) revisar(); });
+  window.addEventListener("online", () => { fallosSeguidos = 0; revisar(); });
 })();
 </script>
 </body>
