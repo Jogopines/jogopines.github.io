@@ -1064,6 +1064,105 @@ button:active, .enlaces a:active { transform: scale(.95); }
 .galeria-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .galeria-thumb.activa { border-color: var(--acento); opacity: 1; transform: scale(1.04); }
 .deco svg, .capy-tarjeta svg, .capi-asoma-img svg, .capy-carrito svg, .deco-pie svg, symbol { overflow: visible !important; }
+
+/* === M2: Medidas destacadas en franja (sin repetir en resumen) === */
+.medidas {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 10px; padding: 7px 11px; border-radius: 10px;
+  background: #fbf3e8; border-left: 3px solid var(--acento);
+  color: #54372d; font-size: .88rem; font-weight: 600;
+}
+.medidas b { color: #3d241b; font-weight: 800; }
+.pieza.con-med { flex-direction: column; align-items: stretch; gap: 0; }
+.pieza .pz-top { display: flex; align-items: center; gap: 12px; width: 100%; }
+.pieza .pz-med-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 7px; padding: 5px 9px; border-radius: 9px;
+  background: #fbf3e8; border-left: 3px solid var(--acento);
+  font-size: .79rem; color: #54372d; font-weight: 600;
+}
+.pieza .pz-med-bar b { color: #3d241b; font-weight: 800; }
+.resumen-pack, .resumen-lista, .lin { user-select: none; }
+
+/* === Capibaras con inclinación perezosa pero siempre apoyados en el borde === */
+.articulo { padding-top: 22px !important; padding-bottom: 22px !important; }
+.capy-tarjeta { transform-origin: 50% 90% !important; z-index: 4; }
+.capy-lugar-0 { top: -22px !important; left: 10px !important; }
+.capy-lugar-1 { top: -22px !important; right: 10px !important; }
+.capy-lugar-2 { top: -24px !important; left: 26% !important; }
+.capy-lugar-3 { bottom: -10px !important; left: 10px !important; }
+.capy-lugar-4 { bottom: -10px !important; right: 10px !important; }
+.capy-lugar-5 { top: -22px !important; left: calc(50% - 28px) !important; }
+.capy-lugar-6 { top: -24px !important; right: 20% !important; }
+.capy-lugar-7 { bottom: -10px !important; left: calc(50% - 28px) !important; }
+.capy-lugar-8 { top: -20px !important; right: 8px !important; }
+.capy-lugar-9 { top: -20px !important; left: 8px !important; }
+@media (max-width: 520px) {
+  .articulo { padding-top: 18px !important; padding-bottom: 18px !important; }
+  .capy-lugar-0, .capy-lugar-1, .capy-lugar-2, .capy-lugar-5, .capy-lugar-6, .capy-lugar-8, .capy-lugar-9 { top: -18px !important; }
+  .capy-lugar-3, .capy-lugar-4, .capy-lugar-7 { bottom: -9px !important; }
+}
+
+/* === Pedido por Temu: Variante C2 (Durazno y Salvia) === */
+#ventanaTemu { padding: 0; overflow: hidden; border-radius: 22px; border: 1.5px solid #edd3ba; }
+#detalleTemu { padding: 0 !important; }
+.t-c2 { display: flex; flex-direction: column; max-height: 90vh; background: var(--fondo); }
+.t-c2-head {
+  position: relative; overflow: hidden; padding: 14px 16px 12px;
+  background: linear-gradient(135deg, #ffe7d1 0%, #fff4e4 100%);
+  border-bottom: 1px solid #f0d6bc; flex: none;
+}
+.t-c2-spark { position: absolute; font-size: .95rem; opacity: .78; pointer-events: none; }
+.t-c2-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.t-c2-top h2 { font-size: 1.15rem; color: #9e4212; margin: 0; }
+.t-c2-x {
+  width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(53,38,34,.14);
+  background: rgba(255,255,255,.92); color: var(--texto-suave); font-weight: 700; cursor: pointer;
+}
+.t-c2-pill {
+  display: inline-flex; align-items: center; gap: 7px; margin-top: 8px;
+  padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.88);
+  border: 1px solid #edd2b5; font-size: .78rem; color: #5b4036; line-height: 1.25;
+}
+.t-c2-pill svg { width: 24px; height: 20px; flex: none; }
+.t-c2-body { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; flex: 1; }
+.t-c2-link-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-top: 4px; }
+.t-c2-paste {
+  border: 1px solid #f3c8a6; background: #fff0e3; color: #a9430d;
+  border-radius: 10px; padding: 0 12px; font-weight: 700; font-size: .82rem; cursor: pointer;
+}
+.t-c2-dos { grid-template-columns: 1fr 122px; gap: 8px; }
+.t-c2-step {
+  display: grid; grid-template-columns: 34px 1fr 34px; align-items: center;
+  border: 1px solid #dfd0be; background: #fff; border-radius: 10px; overflow: hidden; height: 38px; margin-top: 4px;
+}
+.t-c2-step button {
+  height: 100%; border: 0; background: #eaf6ee; color: #2c6e49;
+  font-weight: 800; font-size: 1.1rem; cursor: pointer; padding: 0;
+}
+.t-c2-step input {
+  border: 0 !important; margin: 0 !important; padding: 0 !important;
+  text-align: center; font-weight: 700; width: 100%; height: 100%; appearance: textfield;
+}
+.t-c2-step input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.t-c2-fotos-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.t-c2-foto-btn { border-color: #e06a2b !important; color: #b54d14 !important; font-size: .82rem; padding: 7px 12px; }
+.t-c2-foot {
+  background: #fff; border-top: 1px solid var(--borde);
+  padding: 11px 16px calc(11px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; gap: 7px; flex: none;
+}
+.t-c2-wsp {
+  background: #2c6e49 !important; color: #fff !important; border-radius: 12px;
+  padding: 11px 14px; font-weight: 700; text-align: center; text-decoration: none; display: block;
+}
+.t-c2-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.t-c2-sec {
+  border: 1px solid #ebd6ba; background: #fbf3e8; color: #64432a;
+  border-radius: 10px; padding: 8px 10px; font-weight: 600; font-size: .84rem; cursor: pointer;
+}
+.t-c2-sec.plain { background: #fffdfb; border-color: var(--borde); color: var(--texto); }
+.t-c2-hint { text-align: center; font-size: .74rem; color: var(--texto-suave); }
 </style>
 </head>
 
@@ -1464,7 +1563,7 @@ function calcular(it) {
     subtotal = usaPack ? Number(a.precioPack) : sel.reduce((s, i) => s + precioPieza(a, a.piezas[i]), 0);
     sel.forEach(i => {
       const p = a.piezas[i];
-      lineas.push({ t: p.nombre + (verMed(a) && p.medidas ? ` (${p.medidas})` : ""), v: usaPack ? "" : precio(precioPieza(a, p)) });
+      lineas.push({ t: p.nombre, v: usaPack ? "" : precio(precioPieza(a, p)) });
     });
     if (usaPack) lineas.push({ t: "Precio por llevar todo el pack", v: precio(subtotal) });
   } else {
@@ -1822,28 +1921,58 @@ function abrirTemu() {
   const ref = "JT-" + String(d0.getDate()).padStart(2, "0") + String(d0.getMonth() + 1).padStart(2, "0") + "-" + Math.random().toString(36).slice(2, 5).toUpperCase();
   const tiempo = temuCfg.tiempo ? ` Tiempo estimado: ${esc(temuCfg.tiempo)}.` : "";
   document.getElementById("detalleTemu").innerHTML = `
-    <h2>🛍️ Pedido personal por Temu</h2>
-    <p class="aviso-pedido">${esc(temuCfg.texto)}${tiempo}</p>
-    <label class="r-campo">¿Qué quieres pedir? *<input id="tTitulo" maxlength="120" placeholder="ej. Lámpara de luna para el cuarto"></label>
-    <label class="r-campo">Link del producto (opcional)<input id="tLink" type="url" inputmode="url" autocomplete="off" placeholder="Pega aquí el enlace de Temu"></label>
-    <div class="t-dos">
-      <label class="r-campo">Color o variante<input id="tColor" maxlength="60" placeholder="ej. rosa"></label>
-      <label class="r-campo">Cantidad<input id="tCant" type="number" min="1" max="99" value="1" inputmode="numeric"></label>
-    </div>
-    <label class="r-campo">Medidas o tamaño<input id="tMedidas" maxlength="80" placeholder="ej. 20 × 15 cm"></label>
-    <div class="r-campo">Fotos (opcional, hasta 3)
-      <div class="t-fotos" id="tFotos"></div>
-      <label class="btn-foto-t" id="tAgregar">📷 Agregar foto<input type="file" id="tArchivo" accept="image/*" multiple hidden></label>
-    </div>
-    <label class="r-campo">Detalles o preguntas<textarea id="tNota" rows="3" maxlength="400"></textarea></label>
-    <label class="r-campo">Tu nombre (opcional)<input id="tNombre" maxlength="40" autocomplete="name"></label>
-    <p class="aviso-pedido" id="tAviso"></p>
-    <div class="acciones-col">
-      ${whatsapp ? '<a class="pedir" id="tWsp" target="_blank" rel="noopener">Enviar por WhatsApp</a>' : ""}
-      <button class="btn-add" id="tCompartir" hidden>📷 Compartir con foto</button>
-      <div class="r-sec"><button class="link" id="tCopiar">Copiar solicitud</button></div>
-    </div>
-    <button class="cerrar" id="tCerrar">Cerrar</button>`;
+    <div class="t-c2">
+      <div class="t-c2-head">
+        <span class="t-c2-spark" style="top:8px;right:58px;color:#e08a4b;">✨</span>
+        <span class="t-c2-spark" style="bottom:10px;right:18px;color:#7fb08d;">✦</span>
+        <div class="t-c2-top">
+          <h2>🧡 Pedido por Temu</h2>
+          <button type="button" class="t-c2-x" id="tCerrarX" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="t-c2-pill">
+          <svg viewBox="0 0 200 150" aria-hidden="true"><use href="#capy-v2-10"/></svg>
+          <span>${esc(temuCfg.texto)}${temuCfg.tiempo ? ` · Est. <b>${esc(temuCfg.tiempo)}</b>` : ""}</span>
+        </div>
+      </div>
+      <div class="t-c2-body">
+        <label class="r-campo">Link del producto (opcional)
+          <span class="t-c2-link-row">
+            <input id="tLink" type="url" inputmode="url" autocomplete="off" placeholder="Pega aquí el link de Temu">
+            <button type="button" class="t-c2-paste" id="tPegar">Pegar</button>
+          </span>
+        </label>
+        <label class="r-campo">¿Qué quieres pedir? *<input id="tTitulo" maxlength="120" placeholder="ej. Lámpara de luna para el cuarto"></label>
+        <div class="t-dos t-c2-dos">
+          <label class="r-campo">Color o variante<input id="tColor" maxlength="60" placeholder="ej. rosa"></label>
+          <div class="r-campo">Cantidad
+            <div class="t-c2-step">
+              <button type="button" id="tCantMenos" aria-label="Quitar 1">−</button>
+              <input id="tCant" type="number" min="1" max="99" value="1" inputmode="numeric">
+              <button type="button" id="tCantMas" aria-label="Sumar 1">+</button>
+            </div>
+          </div>
+        </div>
+        <label class="r-campo">Medidas o tamaño<input id="tMedidas" maxlength="80" placeholder="ej. 20 × 15 cm"></label>
+        <div class="r-campo">Fotos (opcional, hasta 3)
+          <div class="t-c2-fotos-wrap">
+            <label class="btn-foto-t t-c2-foto-btn" id="tAgregar">📷 Agregar<input type="file" id="tArchivo" accept="image/*" multiple hidden></label>
+            <div class="t-fotos" id="tFotos"></div>
+          </div>
+        </div>
+        <label class="r-campo">Detalles o preguntas<textarea id="tNota" rows="2" maxlength="400" placeholder="Talla, modelo o nota..."></textarea></label>
+        <label class="r-campo">Tu nombre (opcional)<input id="tNombre" maxlength="40" autocomplete="name" placeholder="Tu nombre"></label>
+        <p class="aviso-pedido" id="tAviso"></p>
+      </div>
+      <div class="t-c2-foot">
+        ${whatsapp ? '<a class="pedir t-c2-wsp" id="tWsp" target="_blank" rel="noopener">💬 Enviar por WhatsApp</a>' : ""}
+        <button class="btn-add" id="tCompartir" hidden>📷 Compartir con foto</button>
+        <div class="t-c2-pair">
+          <button type="button" class="t-c2-sec" id="tCopiar">📋 Copiar</button>
+          <button type="button" class="t-c2-sec plain" id="tCerrar">Cerrar</button>
+        </div>
+        <small class="t-c2-hint">Te respondemos con el precio final y envío 🌿</small>
+      </div>
+    </div>`;
   const q = id => document.getElementById(id);
   try { q("tNombre").value = localStorage.getItem("jogopines_nombre") || ""; } catch (e) {}
   const datos = () => ({
@@ -1891,6 +2020,14 @@ function abrirTemu() {
     try { await navigator.clipboard.writeText(mensajeTemu(datos(), "bonito")); b.textContent = "¡Copiado!"; } catch (e) { b.textContent = "No se pudo copiar"; }
   });
   q("tCerrar").addEventListener("click", () => ventanaTemu.close());
+  if (q("tCerrarX")) q("tCerrarX").addEventListener("click", () => ventanaTemu.close());
+  if (q("tPegar")) q("tPegar").addEventListener("click", async () => {
+    try { const t = await navigator.clipboard.readText(); if (t) { q("tLink").value = t.trim(); refrescar(); } else q("tLink").focus(); }
+    catch (e) { q("tLink").focus(); }
+  });
+  const setCantT = d => { const el = q("tCant"); el.value = String(Math.max(1, Math.min(99, (parseInt(el.value, 10) || 1) + d))); refrescar(); };
+  if (q("tCantMenos")) q("tCantMenos").addEventListener("click", () => setCantT(-1));
+  if (q("tCantMas")) q("tCantMas").addEventListener("click", () => setCantT(1));
   pintarFotos(); refrescar();
   ventanaTemu.showModal();
 }
@@ -2012,7 +2149,7 @@ function abrir(a) {
   const hayBroche = conBroche && stockB > 0;
   const textoB = stockB0 === Infinity ? "" : stockB <= 0 ? "Agotados por ahora" : "Disponibles: " + stockB;
   const clsB = stockB <= 0 ? "agotado" : stockB <= 3 ? "pocas" : "disp";
-  const medidas = (!esP && verMed(a) && a.medidas) ? `<div class="medidas">📏 Medidas: ${esc(a.medidas)}</div>` : "";
+  const medidas = (!esP && verMed(a) && a.medidas) ? `<div class="medidas"><span>📏 Medidas reales</span><b>${esc(a.medidas)}</b></div>` : "";
   const hayAgotadas = esP && puedeEncargo && !a.enCamino && a.piezas.some(agotada);
   const consultaCamino = whatsapp ? `<a href="${esc(urlWsp("Hola, quisiera consultar cuándo estará disponible " + a.nombre + ". ¿Tienen una fecha estimada de llegada?"))}" target="_blank" rel="noopener">Consultar llegada por WhatsApp</a>` : ""; 
   const avisoCamino = a.enCamino ? `<div class="aviso-camino"><b>📦 ${stock > 0 ? "Más unidades vienen en camino" : "Este artículo viene en camino"}</b><p>${stock > 0 ? "Hay unidades disponibles para pedir y también viene una reposición." : "Todavía no está disponible para compra. Puedes consultarnos cuándo llegará."}</p>${consultaCamino}</div>` : "";
@@ -2031,11 +2168,15 @@ function abrir(a) {
       const img = p.imagen
         ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" data-e="${em}" onerror="this.outerHTML='<span class=emo>'+this.dataset.e+'</span>'">`
         : `<span class="emo">${em}</span>`;
-      return `<label class="pieza${libre ? "" : " off"}${ag ? " agot" : ""}" data-i="${i}">
-        <input type="checkbox" data-i="${i}"${libre ? "" : " disabled"}>
-        <span class="pz-img" style="background:${colorDe(a)}">${img}<i class="visto">✓</i></span>
-        <span class="pz-datos"><b>${esc(p.nombre)}</b>${verMed(a) && p.medidas ? `<small>📏 ${esc(p.medidas)}</small>` : ""}${nota ? `<small class="${ag ? "ag" : ""}">${nota}</small>` : ""}</span>
-        <span class="pz-precio">${precio(precioPieza(a, p))}</span>
+      const medBar = (verMed(a) && p.medidas) ? `<span class="pz-med-bar"><span>📏 Medidas reales</span><b>${esc(p.medidas)}</b></span>` : "";
+      return `<label class="pieza${libre ? "" : " off"}${ag ? " agot" : ""}${medBar ? " con-med" : ""}" data-i="${i}">
+        <span class="pz-top">
+          <input type="checkbox" data-i="${i}"${libre ? "" : " disabled"}>
+          <span class="pz-img" style="background:${colorDe(a)}">${img}<i class="visto">✓</i></span>
+          <span class="pz-datos"><b>${esc(p.nombre)}</b>${nota ? `<small class="${ag ? "ag" : ""}">${nota}</small>` : ""}</span>
+          <span class="pz-precio">${precio(precioPieza(a, p))}</span>
+        </span>
+        ${medBar}
       </label>`;
     }).join("")}
     </div>
