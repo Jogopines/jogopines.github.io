@@ -2697,6 +2697,16 @@ function syncCabecera() {
 }
 if (cabEl) { new ResizeObserver(syncCabecera).observe(cabEl); syncCabecera(); }
 
+function bolsaCapy(n, semilla) {
+  const bolsa = Array.from({length:n}, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) {
+    semilla = (Math.imul(semilla, 1664525) + 1013904223) >>> 0;
+    const j = semilla % (i + 1);
+    [bolsa[i], bolsa[j]] = [bolsa[j], bolsa[i]];
+  }
+  return bolsa;
+}
+
 let altoAmbiente = 0, anchoAmbiente = 0, frameAmbiente = 0;
 function pintarAmbiente() {
   frameAmbiente = 0;
