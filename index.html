@@ -73,9 +73,14 @@ header .lineas p:first-child { color: var(--texto); font-weight: 700; font-size:
 .articulo {
   background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px;
   padding: 10px 10px 14px; text-align: left; font: inherit; color: inherit; cursor: pointer;
-  transition: transform .15s, border-color .15s;
+  transition: transform .26s cubic-bezier(.22, 1, .36, 1), box-shadow .26s cubic-bezier(.22, 1, .36, 1), border-color .22s ease;
 }
-.articulo:hover, .articulo:focus-visible { transform: translateY(-3px); border-color: var(--acento); outline: none; }
+.articulo:hover, .articulo:focus-visible {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 24px -8px rgba(74, 48, 40, .18), 0 4px 10px -4px rgba(74, 48, 40, .10);
+  border-color: var(--acento);
+  outline: none;
+}
 .articulo.sin-stock { opacity: .6; }
 .articulo .nombre { margin-top: 10px; font-weight: 700; font-size: .95rem; line-height: 1.3; }
 .articulo .fila { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 4px; }
@@ -291,7 +296,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .articulo .nombre { overflow-wrap: anywhere; }
 .articulo .fila { flex-wrap: wrap; row-gap: 4px; }
 .articulo .estado { white-space: normal; text-align: center; line-height: 1.25; }
-@media (hover: none) { .articulo:hover { transform: none; } }
+@media (hover: none) { .articulo:hover { transform: none; box-shadow: none; } }
 
 /* Ventanas y textos largos */
 dialog { max-height: 92vh; max-height: 92dvh; overscroll-behavior: contain; }
@@ -734,14 +739,14 @@ body::before { content:""; position:absolute; top:0; left:0; right:0; height:var
 }
 @keyframes capi-panza-respira {
   0%, 100% { transform: scale(1, 1); }
-  45%      { transform: scale(1.018, 1.044); }
+  50%      { transform: scale(1.008, 1.02); }
 }
 @keyframes capi-duerme-respira {
   0%, 100% { transform: scale(1, 1); }
-  45%      { transform: scale(1.018, 1.052); }
+  50%      { transform: scale(1.008, 1.024); }
 }
-.capi-panza { transform-box: fill-box; transform-origin: 50% 94%; animation: capi-panza-respira 4.6s cubic-bezier(.37, 0, .63, 1) infinite; }
-.capi-panza-duerme { transform-box: fill-box; transform-origin: 70% 94%; animation: capi-duerme-respira 4.8s cubic-bezier(.37, 0, .63, 1) infinite; }
+.capi-panza { transform-box: fill-box; transform-origin: 50% 94%; animation: capi-panza-respira 6.8s cubic-bezier(.37, 0, .63, 1) infinite; }
+.capi-panza-duerme { transform-box: fill-box; transform-origin: 70% 94%; animation: capi-duerme-respira 7.4s cubic-bezier(.37, 0, .63, 1) infinite; }
 @keyframes zzz-sube {
   0%   { opacity: 0; transform: translate(0px, 2px) scale(.72) rotate(-6deg); filter: blur(.8px); }
   22%  { opacity: .72; filter: blur(0px); }
@@ -2707,28 +2712,39 @@ function bolsaCapy(n, semilla) {
   return bolsa;
 }
 
-let altoAmbiente = 0, anchoAmbiente = 0, frameAmbiente = 0;
+let altoAmbiente = 0, anchoAmbiente = 0, altoCabAmbiente = 0, frameAmbiente = 0;
 function pintarAmbiente() {
   frameAmbiente = 0;
   syncCabecera();
   const h = document.body.offsetHeight, w = document.body.clientWidth;
-  if (h === altoAmbiente && w === anchoAmbiente) return;
-  altoAmbiente=h; anchoAmbiente=w;
-  let seed=73925;
-  const rand=()=> { seed=(Math.imul(seed,1664525)+1013904223)>>>0; return seed/4294967296; };
-  const piezas=[];
-  for(let y=310;y<h;y+=230) {
-    const capySlots=bolsaCapy(6,Math.floor(rand()*4294967296)).slice(0,2);
-    for(let k=0;k<6;k++) {
+  const altoCab = cabEl ? cabEl.offsetHeight : 310;
+  if (h === altoAmbiente && w === anchoAmbiente && altoCab === altoCabAmbiente) return;
+  altoAmbiente = h; anchoAmbiente = w; altoCabAmbiente = altoCab;
+  let seed = 73925;
+  const rand = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+  const piezas = [];
+  // Un capibara sutil apoyado en el bordecito inferior de la zona amarilla, casi recto y sin cruzar la línea.
+  const anchoTop = 68;
+  const altoTop = anchoTop * 0.75;
+  const xTop = Math.max(12, Math.min(w - anchoTop - 12, w * 0.44 - anchoTop * 0.5));
+  const yTop = Math.max(8, altoCab - altoTop - 4);
+  const rotTop = (rand() * 6 - 3).toFixed(1);
+  piezas.push(`<svg class="amb-capy" viewBox="0 0 200 150" style="left:${xTop}px;top:${yTop}px;width:${anchoTop}px;height:${altoTop}px;transform:rotate(${rotTop}deg) scaleX(1);color:#B98960" focusable="false"><use href="#capy-linea-0"/></svg>`);
+  // El resto del mosaico inicia siempre debajo de la línea de la cabecera.
+  for (let y = altoCab + 28; y < h; y += 230) {
+    const capySlots = bolsaCapy(6, Math.floor(rand() * 4294967296)).slice(0, 2);
+    for (let k = 0; k < 6; k++) {
       if (!capySlots.includes(k)) continue;
-      const ancho=64+rand()*30;
-      const x=(k+rand()*.72)/6*Math.max(0,w-ancho);
-      const py=Math.min(h-90,y+rand()*170);
-      const modelo='capy-linea-'+Math.floor(rand()*12);
-      piezas.push(`<svg class="amb-capy" viewBox="0 0 200 150" style="left:${x}px;top:${py}px;width:${ancho}px;height:${ancho*.75}px;transform:rotate(${rand()*40-20}deg) scaleX(${rand()<.5?-1:1});color:#B98960" focusable="false"><use href="#${modelo}"/></svg>`);
+      const ancho = 64 + rand() * 30;
+      const alto = ancho * 0.75;
+      const x = (k + rand() * .72) / 6 * Math.max(0, w - ancho);
+      const py = Math.min(h - alto - 12, y + rand() * 150);
+      if (py < altoCab + 14) continue;
+      const modelo = 'capy-linea-' + Math.floor(rand() * 12);
+      piezas.push(`<svg class="amb-capy" viewBox="0 0 200 150" style="left:${x}px;top:${py}px;width:${ancho}px;height:${alto}px;transform:rotate(${(rand() * 24 - 12).toFixed(1)}deg) scaleX(${rand() < .5 ? -1 : 1});color:#B98960" focusable="false"><use href="#${modelo}"/></svg>`);
     }
   }
-  ambiente.innerHTML=piezas.join('');
+  ambiente.innerHTML = piezas.join('');
 }
 const observarAmbiente = new ResizeObserver(()=>{ if(!frameAmbiente)frameAmbiente=requestAnimationFrame(pintarAmbiente); });
 observarAmbiente.observe(document.body);
