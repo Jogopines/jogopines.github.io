@@ -1112,15 +1112,18 @@ button:active, .enlaces a:active { transform: scale(.95); }
   color: #54372d; font-size: .88rem; font-weight: 600;
 }
 .medidas b { color: #3d241b; font-weight: 800; }
-.pieza.con-med { flex-direction: column; align-items: stretch; gap: 0; }
-.pieza .pz-top { display: flex; align-items: center; gap: 12px; width: 100%; }
-.pieza .pz-med-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  margin-top: 7px; padding: 5px 9px; border-radius: 9px;
-  background: #fbf3e8; border-left: 3px solid var(--acento);
-  font-size: .79rem; color: #54372d; font-weight: 600;
+/* Cada pin conserva una columna flexible para el nombre y otra para el precio. */
+.piezas { grid-template-columns: minmax(0,1fr); }
+.pieza { display: block; min-width: 0; }
+.pieza .pz-top { display: grid; grid-template-columns: auto 56px minmax(0,1fr) auto; gap: 10px; align-items: center; }
+.pz-datos { min-width: 0; }
+.pz-med-bar { display: block; margin-top: 3px; font-size: .82rem; color: #675650; line-height: 1.35; overflow-wrap: anywhere; }
+.pz-precio { white-space: nowrap; }
+@media (max-width:480px) {
+  .pieza .pz-top { grid-template-columns: 20px 44px minmax(0,1fr) auto; gap: 7px; }
+  .pieza .pz-img { width: 44px; height: 44px; }
+  .pieza input[type=checkbox] { margin: 0; }
 }
-.pieza .pz-med-bar b { color: #3d241b; font-weight: 800; }
 .resumen-pack, .resumen-lista, .lin { user-select: none; }
 
 /* === Capibaras con inclinación perezosa pero siempre apoyados en el borde === */
@@ -1745,56 +1748,106 @@ function margenItemCents(it, c) {
   return 50;
 }
 
-function calcularDescuentoCarrito(calc) {
-  const cfg = { activo: true, mostrarBarra: true, minimo1: 8, desc1: 0.5, minimo2: 10, desc6: 1, redondear25: true, ...(AJUSTES.descuentos || {}) };
-  const subtotalBaseCents = Math.round(calc.reduce((s, x) => s + (x.c.subtotal || 0), 0) * 100);
-  const totalBrutoCents = Math.round(calc.reduce((s, x) => s + (x.c.total || 0), 0) * 100);
-  const unidades = calc.reduce((s, x) => s + (x.it.modo === "encargo" ? 0 : (x.c.unidades || 0)), 0);
-  let techoCents = calc.reduce((s, x) => s + margenItemCents(x.it, x.c) * (x.c.unidades || 0), 0);
-  techoCents = Math.floor(techoCents / 25) * 25;
-
-  const min1Cents = Math.max(0, Math.round((Number(cfg.minimo1) || 8) * 100));
-  const desc1Cents = Math.max(0, Math.round((Number(cfg.desc1) || 0.5) * 100));
-  const min2Cents = Math.max(min1Cents, Math.round((Number(cfg.minimo2) || 10) * 100));
-  const desc6Cents = Math.max(desc1Cents, Math.round((Number(cfg.desc6) || 1) * 100));
-
-  let metaCents = 0;
-  if (cfg.activo && unidades >= 3 && subtotalBaseCents >= min1Cents && techoCents >= 25) {
-    if (subtotalBaseCents >= min2Cents || unidades >= 6) metaCents = desc6Cents;
-    else metaCents = desc1Cents;
-  }
-  let descCents = Math.min(metaCents, techoCents, totalBrutoCents);
-  descCents = Math.floor(descCents / 25) * 25;
-  if (cfg.redondear25 !== false && descCents >= 100 && (totalBrutoCents - descCents) % 100 === 25 && techoCents >= descCents + 25 && totalBrutoCents >= descCents + 25) {
-    descCents += 25;
-  }
-  const totalFinalCents = Math.max(0, totalBrutoCents - descCents);
-
-  let msg = "", pct = 0, aplicado = descCents > 0;
-  if (cfg.activo && cfg.mostrarBarra !== false && calc.length > 0 && techoCents >= 25) {
-    if (unidades < 3) {
-      pct = Math.min(85, Math.round((unidades / 3) * 60 + (Math.min(subtotalBaseCents, min1Cents) / Math.max(1, min1Cents)) * 25));
-      msg = `Lleva ${3 - unidades} pin${3 - unidades === 1 ? "" : "es"} más (desde ${precio(min1Cents / 100)}) para descuento combo`;
-    } else if (subtotalBaseCents < min1Cents) {
-      pct = Math.min(92, Math.round((subtotalBaseCents / Math.max(1, min1Cents)) * 90));
-      msg = `¡Ya tienes ${unidades} pines! Agrega ${precio((min1Cents - subtotalBaseCents) / 100)} más para descuento combo`;
-    } else if (descCents > 0 && subtotalBaseCents < min2Cents && unidades < 6) {
-      pct = 78;
-      msg = `🎉 ¡Descuento combo: -${precio(descCents / 100)}! Llega a ${precio(min2Cents / 100)} para subir hasta -${precio(desc6Cents / 100)}`;
-    } else if (descCents > 0) {
-      pct = 100;
-      msg = `🎉 ¡Descuento combo aplicado: -${precio(descCents / 100)}!`;
+function agruparItemsPack(items) {
+  const out = [];
+  const grupos = new Map();
+  for (const it of (items || [])) {
+    if (!it) continue;
+    const a = ARTICULOS.find(x => x.nombre === it.nombre);
+    if (a && esPack(a) && it.modo !== "encargo" && Array.isArray(it.piezas)) {
+      const clave = it.nombre;
+      if (!grupos.has(clave)) {
+        const merged = { ...it, piezas: [...it.piezas], nb: Number(it.nb) || 0 };
+        grupos.set(clave, merged);
+        out.push(merged);
+      } else {
+        const g = grupos.get(clave);
+        g.piezas = [...new Set([...g.piezas, ...it.piezas])].sort((x, y) => x - y);
+        g.nb = (Number(g.nb) || 0) + (Number(it.nb) || 0);
+      }
+    } else {
+      out.push(it);
     }
   }
-  return {
-    totalBruto: dinero(totalBrutoCents / 100),
-    desc: dinero(descCents / 100),
-    totalFinal: dinero(totalFinalCents / 100),
-    unidades,
-    msg,
-    pct,
-    aplicado
+  return out;
+}
+
+function calcularDescuentoCarrito(calc) {
+  const cfg = AJUSTES.descuentos || {};
+  const cents = valor => Math.round(valor * 100);
+  const ajuste = (clave, defecto) => {
+    const valor = cfg[clave];
+    return valor != null && valor !== "" && Number.isFinite(Number(valor))
+      ? Math.max(0, cents(valor)) : cents(defecto);
   };
+  const min1 = ajuste("minimo1", 8), min2 = Math.max(min1, ajuste("minimo2", 10));
+  const desc1 = ajuste("desc1", 0.5), desc2 = Math.max(desc1, ajuste("desc6", 1));
+  const calcAgrupado = agruparItemsPack(calc.map(x => x.it)).map(it => ({ it, c: calcular(it) })).filter(x => x.c);
+  const hayEncargo = calcAgrupado.some(x => x.it.modo === "encargo");
+  const totalBruto = calcAgrupado.reduce((s, x) => s + cents(x.c.total), 0);
+  const ahorroPacks = calcAgrupado.reduce((s, x) => s + cents(x.c.ahorroPack || 0), 0);
+  const base = { n: 0, sub: 0, techo: 0, cedido: 0 };
+  const packs = [];
+  for (const { it, c } of calcAgrupado) {
+    if (it.modo === "encargo" || normTxt(c.a.categoria) === "ropa") continue;
+    const normal = dinero(c.subtotal + (c.ahorroPack || 0));
+    const bloque = { n: c.unidades, sub: cents(normal),
+      techo: margenItemCents(it, { ...c, subtotal: normal }) * c.unidades,
+      cedido: cents(c.ahorroPack || 0) };
+    if (bloque.cedido) packs.push(bloque);
+    else {
+      base.n += bloque.n;
+      base.sub += bloque.sub;
+      base.techo += bloque.techo;
+    }
+  }
+
+  // Conserva cada pack o valora sus piezas por separado para un único combo.
+  // Con los mismos umbrales alcanzados basta conservar la menor rebaja cedida.
+  let opciones = [base];
+  if (cfg.activo !== false) for (const p of packs) {
+    const estados = new Map();
+    const guardar = e => {
+      const clave = [Math.min(6,e.n), Math.min(min2,e.sub), Math.min(desc2,e.techo)].join("/");
+      if (!estados.has(clave) || estados.get(clave).cedido > e.cedido) estados.set(clave,e);
+    };
+    for (const e of opciones) {
+      guardar(e);
+      if (e.cedido + p.cedido < desc2) guardar({
+        n: e.n + p.n, sub: e.sub + p.sub, techo: e.techo + p.techo, cedido: e.cedido + p.cedido
+      });
+    }
+    opciones = [...estados.values()];
+  }
+  let extra = 0;
+  if (cfg.activo !== false) for (const e of opciones) {
+    if (e.n < 3 || e.sub < min1) continue;
+    const tramo = e.n >= 6 || e.sub >= min2 ? desc2 : desc1;
+    const combo = Math.floor(Math.min(tramo, e.techo, e.sub) / 25) * 25;
+    extra = Math.max(extra, combo - e.cedido);
+  }
+  const ahorroTotal = (extra + ahorroPacks) / 100;
+  let msg = "", pct = 0;
+  if (cfg.activo !== false && cfg.mostrarBarra !== false && base.techo > 0 && desc2 > 0) {
+    const faltan = Math.max(0, 3 - base.n);
+    const importe = Math.max(0, min1 - base.sub);
+    if (faltan || importe) {
+      const metas = [];
+      if (faltan) metas.push(faltan + (faltan === 1 ? " pin más" : " pines más"));
+      if (importe) metas.push(precio(importe / 100) + " más en pines");
+      msg = "Para alcanzar el primer tramo te falta" + (metas.length > 1 || faltan > 1 ? "n " : " ") + metas.join(" y ") + "." + (hayEncargo ? " (Los pines por encargo no suman para el combo.)" : "");
+      pct = Math.min(95, 100 * Math.min(base.n / 3, base.sub / Math.max(1,min1)));
+    } else if (base.sub < min2 && base.n < 6 && desc2 > desc1) {
+      msg = "Para el segundo tramo, llega a " + precio(min2 / 100) + " en pines o reúne 6 pines.";
+      pct = 78;
+    }
+  }
+  if (ahorroTotal && cfg.mostrarBarra !== false) {
+    msg = "Ahorras " + precio(ahorroTotal) + " en este pedido." + (msg && !packs.length ? " " + msg : "");
+    if (!pct || packs.length) pct = 100;
+  }
+  return { totalBruto: totalBruto / 100, desc: extra / 100, totalFinal: (totalBruto - extra) / 100,
+    ahorroTotal, unidades: base.n, msg, pct, aplicado: ahorroTotal > 0 };
 }
 
 /* ---------- Cálculo de precios (lo usan la ventana del pin y el carrito) ---------- */
@@ -1803,18 +1856,21 @@ function calcular(it) {
   if (!a) return null;
   const pe = AJUSTES.encargo || {};
   const lineas = [];
-  let unidades, subtotal;
+  let unidades, subtotal, ahorroPack = 0;
   if (esPack(a) && Array.isArray(it.piezas)) {
     const sel = it.piezas.filter(i => a.piezas[i]);
     if (!sel.length) return null;
     unidades = sel.length;
-    const usaPack = sel.length === a.piezas.length && Number(a.precioPack) > 0;
-    subtotal = usaPack ? Number(a.precioPack) : sel.reduce((s, i) => s + precioPieza(a, a.piezas[i]), 0);
+    const normal = dinero(sel.reduce((s, i) => s + precioPieza(a, a.piezas[i]), 0));
+    const usaPack = new Set(sel).size === a.piezas.length && sel.length === a.piezas.length &&
+      Number(a.precioPack) > 0 && Number(a.precioPack) < normal;
+    subtotal = usaPack ? Number(a.precioPack) : normal;
+    ahorroPack = dinero(normal - subtotal);
     sel.forEach(i => {
       const p = a.piezas[i];
       lineas.push({ t: p.nombre, v: usaPack ? "" : precio(precioPieza(a, p)) });
     });
-    if (usaPack) lineas.push({ t: "Precio por llevar todo el pack", v: precio(subtotal) });
+    if (usaPack) lineas.push({ t: "Por separado", v: precio(normal) }, { t: "Precio del pack", v: precio(subtotal) });
   } else {
     if (esPack(a)) return null;
     unidades = it.cant || 1;
@@ -1827,7 +1883,7 @@ function calcular(it) {
   const extra = Number(broche && broche.precio) || 0;
   const nb = it.nb || 0;
   if (nb > 0) lineas.push({ t: `${nb} broche${nb > 1 ? "s" : ""} de seguridad`, v: extra > 0 ? precio(extra * nb) : "" });
-  return { a, lineas, unidades, subtotal, cargo, nb, total: dinero(subtotal + cargo + extra * nb) };
+  return { a, lineas, unidades, subtotal, ahorroPack, cargo, nb, total: dinero(subtotal + cargo + extra * nb) };
 }
 
 function codigoPedido() {
@@ -1842,19 +1898,26 @@ const plano = t => String(t ?? "")
 
 /* ---------- Enlace que reconstruye el pedido en el catálogo ---------- */
 const hashTxt = (s, n) => { let h = 2166136261; const t = normTxt(s); for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36).padStart(7, "0").slice(-n); };
+function codigoArticulo(a) { return "v2" + hashDecoracion(a.nombre).toString(36); }
+function buscarCodigo(h) {
+  const actual = ARTICULOS.find(a => codigoArticulo(a) === h);
+  if (actual) return actual;
+  const anteriores = ARTICULOS.filter(a => hashTxt(a.nombre, 5) === h);
+  return anteriores.length === 1 ? anteriores[0] : null;
+}
 function codificarPedido(items) {
   return items.map(it => {
     const a = ARTICULOS.find(x => x.nombre === it.nombre);
     if (!a) return null;
     const cuerpo = it.piezas ? it.piezas.map(i => a.piezas[i] ? hashTxt(a.piezas[i].nombre, 4) : "").filter(Boolean).join(".") : String(it.cant || 1);
-    return [hashTxt(a.nombre, 5), it.modo === "encargo" ? "e" : "n", cuerpo, it.nb || 0].join("-");
+    return [codigoArticulo(a), it.modo === "encargo" ? "e" : "n", cuerpo, it.nb || 0].join("-");
   }).filter(Boolean).join("+");
 }
 const enlacePedido = items => location.href.split("#")[0] + "#pedido=" + codificarPedido(items);
 function decodificarPedido(txt) {
   return txt.split(/[~+]/).map(seg => {
     const [h, m, cuerpo = "", nb] = seg.split(/[_-]/);
-    const a = ARTICULOS.find(x => hashTxt(x.nombre, 5) === h);
+    const a = buscarCodigo(h);
     if (!a) return { faltante: true };
     const it = { nombre: a.nombre, modo: m === "e" ? "encargo" : "normal", nb: Number(nb) || 0 };
     if (esPack(a)) {
@@ -1875,7 +1938,7 @@ const sinAcentos = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "
 function mensajePedido(items, tipo = "pedido", extra = {}) {
   const B = extra.estilo === "bonito";
   const T = B ? (t => String(t ?? "")) : plano;
-  const cs = items.map(it => ({ it, c: calcular(it) })).filter(x => x.c);
+  const cs = agruparItemsPack(items).map(it => ({ it, c: calcular(it) })).filter(x => x.c);
   const SEP = B ? "━━━━━━━━━━━━━━" : "-----------------------";
   const descInfo = calcularDescuentoCarrito(cs);
   const total = descInfo.totalFinal;
@@ -1902,6 +1965,7 @@ function mensajePedido(items, tipo = "pedido", extra = {}) {
   });
   L.push(SEP);
   if (descInfo.desc > 0) L.push(`Subtotal: ${precio(descInfo.totalBruto)}`, `${B ? "🎉 " : ""}Descuento combo: -${precio(descInfo.desc)}`);
+  if (descInfo.ahorroTotal > 0) L.push(`Ahorras: ${precio(descInfo.ahorroTotal)} frente al precio por separado.`);
   L.push(`*TOTAL: ${precio(total)}*`);
   if (hayEnc) L.push("_Incluye cargo por pedido especial._");
   L.push("");
@@ -1918,6 +1982,13 @@ const urlWsp = msg => `https://wa.me/${whatsapp}?text=${encodeURIComponent(msg)}
 
 /* ---------- Carrito ---------- */
 const CLAVE_CARRITO = "jogopines_carrito_v1";
+const BACKUP_KEY = "jogopines_carrito_bak";
+try {
+  const actual = localStorage.getItem(CLAVE_CARRITO);
+  const respaldo = localStorage.getItem(BACKUP_KEY);
+  if (!actual && respaldo) localStorage.setItem(CLAVE_CARRITO, respaldo);
+  localStorage.removeItem(BACKUP_KEY);
+} catch (e) {}
 let carrito = [];
 try { carrito = JSON.parse(localStorage.getItem(CLAVE_CARRITO) || "[]"); if (!Array.isArray(carrito)) carrito = []; } catch (e) { carrito = []; }
 const guardarCarrito = () => { try { localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito)); } catch (e) {} };
@@ -1929,8 +2000,12 @@ const panelCarrito = document.getElementById("panelCarrito");
 
 function agregarAlCarrito(it) {
   const previo = !it.piezas && !it.nb && carrito.find(x => !x.piezas && !x.nb && x.nombre === it.nombre && x.modo === it.modo);
+  const previoPack = Array.isArray(it.piezas) && it.modo !== "encargo" && carrito.find(x => Array.isArray(x.piezas) && x.modo !== "encargo" && x.nombre === it.nombre);
   if (previo) previo.cant += it.cant;
-  else carrito.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...it });
+  else if (previoPack) {
+    previoPack.piezas = [...new Set([...previoPack.piezas, ...it.piezas])].sort((a, b) => a - b);
+    previoPack.nb = (Number(previoPack.nb) || 0) + (Number(it.nb) || 0);
+  } else carrito.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...it });
   pintarCarrito(true);
   btnCarrito.classList.remove("saltar");
   void btnCarrito.offsetWidth;
@@ -1957,18 +2032,73 @@ function itemHTML(it, c) {
   </div>`;
 }
 
+let avisoStockCarrito = "";
+function ajustarCarrito(lista) {
+  const usados = new Map();
+  let brochesLibres = Math.max(0, Number(broche?.cantidad ?? Infinity));
+  const resultado = [];
+  for (const original of lista) {
+    if (!original) continue;
+    const a = ARTICULOS.find(x => x.nombre === original.nombre);
+    if (!a) continue;
+    const it = { ...original };
+    const enc = it.modo === "encargo";
+    if (enc && !encargoPosible(a)) continue;
+    function reservar(indice, pedido, limite) {
+      const clave = JSON.stringify([it.nombre, it.modo, indice]);
+      const usadas = usados.get(clave) || 0;
+      const cantidad = Math.max(0, Math.min(Math.floor(Number(pedido) || 0), limite - usadas));
+      usados.set(clave, usadas + cantidad);
+      return cantidad;
+    }
+    if (esPack(a)) {
+      if (!Array.isArray(it.piezas)) continue;
+      it.piezas = [...new Set(it.piezas)].filter(i => {
+        const pieza = a.piezas[i];
+        return pieza && reservar(i, 1, enc ? 1 : cantPieza(pieza));
+      });
+      if (!it.piezas.length) continue;
+    } else {
+      if (it.piezas) continue;
+      it.cant = reservar(null, it.cant, enc ? Math.max(1, Number(AJUSTES.encargo?.maximo) || 10) : stockDe(a));
+      if (!it.cant) continue;
+    }
+    it.nb = broche?.activo && a.broche ? Math.min(brochesLibres, Math.max(0, Math.floor(Number(it.nb) || 0))) : 0;
+    brochesLibres -= it.nb;
+    resultado.push(it);
+  }
+  return resultado;
+}
+function sugerenciaDePin(calc, promo) {
+  if (!promo.msg || promo.unidades !== 4 || !promo.aplicado) return "";
+  let mejor = null;
+  for (const a of ARTICULOS) {
+    const enCalc = calc.filter(x => x.it && x.it.nombre === a.nombre && x.it.modo === "normal" && !x.it.piezas).reduce((s, x) => s + (x.c ? x.c.unidades : (x.it.cant || 0)), 0);
+    if (esPack(a) || normTxt(a.categoria) === "ropa" || stockDe(a) <= enCalc) continue;
+    const it = { nombre: a.nombre, modo: "normal", cant: 1 };
+    const oferta = calcularDescuentoCarrito([...calc, { it, c: calcular(it) }]);
+    const diferencia = dinero(oferta.totalFinal - promo.totalFinal);
+    if (oferta.desc > promo.desc && diferencia > 0 && (!mejor || diferencia < mejor.diferencia)) {
+      mejor = { nombre: a.nombre, diferencia };
+    }
+  }
+  return mejor ? "Con " + mejor.nombre + ", tu total sube solo " + precio(mejor.diferencia) + "." : "";
+}
 function pintarCarrito(abrir) {
   if (!usaCarrito) { btnCarrito.hidden = true; panelCarrito.hidden = true; return; }
-  carrito = carrito.filter(it => calcular(it));
+  const previo = JSON.stringify(carrito);
+  carrito = ajustarCarrito(carrito);
+  if (JSON.stringify(carrito) !== previo) avisoStockCarrito = "Ajustamos las cantidades a las existencias actuales.";
   guardarCarrito();
   const calc = carrito.map(it => ({ it, c: calcular(it) }));
   const descInfo = calcularDescuentoCarrito(calc);
   const total = descInfo.totalFinal;
+  const sugerencia = sugerenciaDePin(calc, descInfo);
   const n = calc.reduce((s, x) => s + x.c.unidades, 0);
   btnCarrito.innerHTML = cartMascot + (n ? `🛒 ${n} · <b>${precio(total)}</b>` : "🛒 Carrito");
   panelCarrito.innerHTML = `
     <header><h2>🛒 Tu carrito</h2><button class="x-cerrar" data-a="cerrar" aria-label="Cerrar carrito">✕</button></header>
-    <div class="lista">${calc.length ? (descInfo.msg ? `<div class="promo-barra${descInfo.aplicado ? " lista" : ""}"><div class="promo-txt"><span>${esc(descInfo.msg)}</span></div><div class="promo-track"><div class="promo-fill" style="width:${descInfo.pct}%"></div></div></div>` : "") + calc.map(x => itemHTML(x.it, x.c)).join("") : `<div class="vacio-c">
+    <div class="lista">${avisoStockCarrito ? `<p role="status">${avisoStockCarrito}</p>` : ""}${calc.length ? (descInfo.msg ? `<div class="promo-barra${descInfo.aplicado ? " lista" : ""}"><div class="promo-txt"><span>${esc(descInfo.msg)}${sugerencia ? " " + esc(sugerencia) : ""}</span></div><div class="promo-track"><div class="promo-fill" style="width:${descInfo.pct}%"></div></div></div>` : "") + calc.map(x => itemHTML(x.it, x.c)).join("") : `<div class="vacio-c">
       <div class="vacio-c-particulas" aria-hidden="true">
         <svg viewBox="0 0 24 24" style="left:12%;top:32%;color:#D9A962;animation-delay:-1s"><use href="#estrella"/></svg>
         <svg viewBox="0 0 24 24" style="right:14%;top:24%;color:#E598AE;animation-delay:-2.8s"><use href="#corazon"/></svg>
@@ -1988,6 +2118,7 @@ function pintarCarrito(abrir) {
     </div>`}</div>
     ${calc.length ? `<footer>
       ${descInfo.desc > 0 ? `<div class="sub-bruto-c"><span>Subtotal</span><span>${precio(descInfo.totalBruto)}</span></div><div class="desc-c"><span>🎉 Descuento combo</span><span>−${precio(descInfo.desc)}</span></div>` : ""}
+      ${descInfo.desc === 0 && descInfo.ahorroTotal > 0 ? `<div class="desc-c"><span>🎉 Ahorras (precio de pack)</span><span>${precio(descInfo.ahorroTotal)}</span></div>` : ""}
       <div class="total-c"><span>Total</span><b>${precio(total)}</b></div>
       <button class="btn-add" data-a="recibo">🧾 Ver recibo y enviar</button>
       ${yappy.activo ? '<button class="btn-yappy" data-a="yappy">Pagar con Yappy</button>' : ""}
@@ -2047,7 +2178,7 @@ function abrirYappy(pedido) {
     </div>
     <div class="yappy-top-grid">
       <div class="yappy-mini gold">
-        <small>1 · Envía el total${descY.desc > 0 ? " (con desc.)" : ""}</small>
+        <small>1 · Envía el total${descY.ahorroTotal > 0 ? " · ahorras " + precio(descY.ahorroTotal) : ""}</small>
         <b>${items.length ? precio(total) : "Según pedido"}</b>
       </div>
       <div class="yappy-mini">
@@ -2329,12 +2460,14 @@ function irAlArticulo(nombre) {
   setTimeout(() => t.classList.remove("resaltada"), 5000);
 }
 function mostrarPedidoCompartido(items) {
-  let total = 0;
+  const calc = items.map(it => ({ it, c: calcular(it) })).filter(x => x.c);
+  const promo = calcularDescuentoCarrito(calc);
+  const total = promo.totalFinal;
   const filas = items.map((it, k) => {
     if (it.faltante) return `<div class="item-c"><b>Artículo no encontrado</b><div class="lineas-c"><div class="lin"><span>Puede que haya cambiado de nombre o ya no esté en el catálogo.</span></div></div></div>`;
     const a = ARTICULOS.find(x => x.nombre === it.nombre);
     const c = calcular(it);
-    if (c) total += c.total;
+
     let estadoTxt, cls = "disp";
     if (it.piezas) {
       const libres = it.piezas.filter(i => cantPieza(a.piezas[i]) > 0).length;
@@ -2361,7 +2494,7 @@ function mostrarPedidoCompartido(items) {
     <h2>📋 Pedido del cliente</h2>
     <p class="aviso-pedido">Así quedó el pedido con los precios y la disponibilidad de este momento.</p>
     <div class="ped-lista">${filas}</div>
-    <div class="total-c"><span>Total (precios de hoy)</span><b>${precio(total)}</b></div>
+    <div class="total-c"><span>Total de hoy${promo.ahorroTotal ? " · ahorras " + precio(promo.ahorroTotal) : ""}</span><b>${precio(total)}</b></div>
     ${usaCarrito ? '<button class="btn-add" id="pCargar" style="margin-top:12px;width:100%">Cargar en el carrito</button>' : ""}
     <button class="cerrar" id="pCerrar">Cerrar</button>`;
   const cont = document.getElementById("detallePedido");
@@ -2379,9 +2512,10 @@ function procesarPedidoEnlace() {
   const ma = location.hash.match(/^#articulo=(.+)$/);
   if (ma) {
     const h = decodeURIComponent(ma[1]).trim();
-    const art = ARTICULOS.find(x => hashTxt(x.nombre, 5) === h);
+    const art = buscarCodigo(h);
     try { history.replaceState(null, "", location.href.split("#")[0]); } catch (e) {}
     if (art) abrir(art);
+    else mostrarPedidoCompartido([{ faltante: true }]);
     return;
   }
   const m = location.hash.match(/^#pedido=(.+)$/);
@@ -2449,7 +2583,10 @@ function abrir(a, elOrigen) {
   const cat = infoCat(a);
   const enCartN = esP ? piezasEnCarrito(a, "normal") : new Set();
   const enCartE = esP ? piezasEnCarrito(a, "encargo") : new Set();
-  const enCart = i => enCartN.has(i) || enCartE.has(i);
+  const enCart = i => {
+    if (cantPieza(a.piezas[i]) === 0) return enCartE.has(i);
+    return enCartN.has(i) && carrito.filter(it => it.nombre === a.nombre && it.modo === "normal" && it.piezas?.includes(i)).length >= cantPieza(a.piezas[i]);
+  };
   const agotada = p => cantPieza(p) <= 0;
   const topeCant = esEncargo ? Math.max(1, Number(pe.maximo) || 10) : stock;
   const maxCant = esP ? 0 : topeCant - unidadesEnCarrito(a, modo);
@@ -2482,15 +2619,14 @@ function abrir(a, elOrigen) {
       const img = p.imagen
         ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" data-e="${em}" onerror="this.outerHTML='<span class=emo>'+this.dataset.e+'</span>'">`
         : `<span class="emo">${em}</span>`;
-      const medBar = (verMed(a) && p.medidas) ? `<span class="pz-med-bar"><span>📏 Medidas reales</span><b>${esc(p.medidas)}</b></span>` : "";
+      const medBar = (verMed(a) && p.medidas) ? `<span class="pz-med-bar" aria-label="Medidas reales">${esc(p.medidas)}</span>` : "";
       return `<label class="pieza${libre ? "" : " off"}${ag ? " agot" : ""}${medBar ? " con-med" : ""}" data-i="${i}">
         <span class="pz-top">
           <input type="checkbox" data-i="${i}"${libre ? "" : " disabled"}>
           <span class="pz-img" style="background:${colorDe(a)}">${img}<i class="visto">✓</i></span>
-          <span class="pz-datos"><b>${esc(p.nombre)}</b>${nota ? `<small class="${ag ? "ag" : ""}">${nota}</small>` : ""}</span>
+          <span class="pz-datos"><b>${esc(p.nombre)}</b>${medBar}${nota ? `<small class="${ag ? "ag" : ""}">${nota}</small>` : ""}</span>
           <span class="pz-precio">${precio(precioPieza(a, p))}</span>
         </span>
-        ${medBar}
       </label>`;
     }).join("")}
     </div>
@@ -2528,7 +2664,7 @@ function abrir(a, elOrigen) {
   }
   const btnComp = document.getElementById("btnCompartirArt");
   if (btnComp) btnComp.addEventListener("click", async () => {
-    const linkArt = location.href.split("#")[0] + "#articulo=" + hashTxt(a.nombre, 5);
+    const linkArt = location.href.split("#")[0] + "#articulo=" + codigoArticulo(a);
     rastrear("compartir/" + hashTxt(a.nombre, 5), a.nombre);
     if (navigator.share) {
       try {
@@ -2611,10 +2747,11 @@ function abrir(a, elOrigen) {
       const its = itemsActuales();
       const hay = its.length > 0;
       const cs = its.map(it => ({ it, c: calcular(it) })).filter(x => x.c);
-      const total = dinero(cs.reduce((acc, x) => acc + x.c.total, 0));
+      const oferta = calcularDescuentoCarrito(cs);
+      const total = oferta.totalFinal;
       const hayEnc = its.some(it => it.modo === "encargo");
       document.getElementById("boxEnc").innerHTML = (esEncargo || (esP && hayEnc)) ? cajaEncargo : "";
-      document.getElementById("total").innerHTML = `${precio(total)}<small>${esP ? "Total seleccionado" : precio(a.precio) + " c/u"}</small>`;
+      document.getElementById("total").innerHTML = `${precio(total)}<small>${oferta.ahorroTotal ? "Ahorras " + precio(oferta.ahorroTotal) : esP ? "Total seleccionado" : precio(a.precio) + " c/u"}</small>`;
       const muchas = cs.length > 1;
       document.getElementById("desglose").innerHTML = (hay && (esP || (cs[0] && cs[0].c.lineas.length > 1)))
         ? cs.map(({ it, c }) => (muchas && it.modo === "encargo" ? '<div class="sub-tit">Por encargo (agotado)</div>' : "")
@@ -2717,15 +2854,18 @@ async function leerHoja(url) {
 function aplicarHoja(res, articulos, ajustes) {
   // Filas de la hoja: «Artículo» o «Pack | Pieza» (las de pieza llevan una barra vertical)
   const mapa = new Map();
+  const claves = articulos.map(a => normTxt(a.nombre));
+  const ambiguas = new Set(claves.filter((n,i) => claves.indexOf(n) !== i));
+  const clave = nombre => ambiguas.has(normTxt(nombre)) ? nombre.trim().normalize("NFC").toLowerCase() : normTxt(nombre);
   const filasPieza = [];
   res.datos.forEach(x => {
     const i = x.nombre.indexOf("|");
-    if (i > 0) filasPieza.push({ pack: normTxt(x.nombre.slice(0, i)), pieza: normTxt(x.nombre.slice(i + 1)), x });
-    else mapa.set(normTxt(x.nombre), x);
+    if (i > 0) filasPieza.push({ pack: clave(x.nombre.slice(0, i)), pieza: normTxt(x.nombre.slice(i + 1)), x });
+    else mapa.set(clave(x.nombre), x);
   });
   let coinciden = 0;
   articulos.forEach(a => {
-    const x = mapa.get(normTxt(a.nombre));
+    const x = mapa.get(clave(a.nombre));
     const esPk = Array.isArray(a.piezas) && a.piezas.length > 0;
     if (x) {
       coinciden++;
@@ -2733,7 +2873,7 @@ function aplicarHoja(res, articulos, ajustes) {
       if (x.precio != null && x.precio >= 0) a.precio = x.precio;
     }
     if (esPk) filasPieza.forEach(f => {
-      if (f.pack !== normTxt(a.nombre)) return;
+      if (f.pack !== clave(a.nombre)) return;
       const p = a.piezas.find(q => normTxt(q.nombre) === f.pieza);
       if (!p) return;
       if (f.x.cantidad != null) p.cantidad = Math.max(0, Math.floor(f.x.cantidad));
@@ -2750,7 +2890,13 @@ async function sincronizarHoja() {
   try { aplicarHoja(await leerHoja(AJUSTES.hojaUrl), ARTICULOS, AJUSTES); return true; }
   catch (err) { console.warn("No se pudo leer la hoja de inventario:", err.message); return false; }
 }
-const refrescar = () => { pintarFiltrosEstado(); pintarCuadricula(); pintarCarrito(false); };
+const refrescar = () => {
+  pintarFiltrosEstado(); pintarCuadricula(); pintarCarrito(false);
+  if (ventana.open && _origenVentanaEl?.dataset.nombre) {
+    const actual = ARTICULOS.find(a => a.nombre === _origenVentanaEl.dataset.nombre);
+    if (actual) abrir(actual, _origenVentanaEl);
+  }
+};
 const VERSION = "hecho con cariño por Jogopines 💛";
 document.body.insertAdjacentHTML("beforeend", `<p class="version">Catálogo ${VERSION}</p>`);
 console.info("Jogopines catálogo", VERSION);
@@ -3024,7 +3170,7 @@ pintarAmbiente();
   const MAX_BACKOFF_MS = 600000; // 10 min si hay errores de red
   const TIMEOUT_MS = 5000;
   const GUARD_KEY = "jogopines_upd_guard";
-  const BACKUP_KEY = "jogopines_carrito_bak";
+
   const MAX_AUTO_EN_10MIN = 2;
 
   let firmaBase = null;
@@ -3040,22 +3186,10 @@ pintarAmbiente();
   // Control 2: Respaldo automático del carrito antes de recargar
   function respaldarCarrito() {
     try {
-      const raw = leerStorage(localStorage, "jogopines_carrito");
+      const raw = leerStorage(localStorage, CLAVE_CARRITO);
       if (raw && raw !== "[]") escribirStorage(localStorage, BACKUP_KEY, raw);
     } catch (e) {}
   }
-  function restaurarRespaldoSiVacio() {
-    try {
-      const actual = leerStorage(localStorage, "jogopines_carrito");
-      const bak = leerStorage(localStorage, BACKUP_KEY);
-      if ((!actual || actual === "[]") && bak && bak !== "[]") {
-        escribirStorage(localStorage, "jogopines_carrito", bak);
-      }
-      localStorage.removeItem(BACKUP_KEY);
-    } catch (e) {}
-  }
-  restaurarRespaldoSiVacio();
-
   // Control 3: Petición HEAD con timeout para no colgar ni gastar datos
   async function leerFirmaArchivo(archivo) {
     if (navigator.onLine === false) return null;
@@ -3097,7 +3231,7 @@ pintarAmbiente();
   function hayActividadDelCliente() {
     try {
       if (document.querySelector("dialog[open], .panel-carrito.abierto")) return true;
-      const c = JSON.parse(leerStorage(localStorage, "jogopines_carrito") || "[]");
+      const c = JSON.parse(leerStorage(localStorage, CLAVE_CARRITO) || "[]");
       if (Array.isArray(c) && c.length > 0) return true;
       const campos = document.querySelectorAll("#tTitulo, #tLink, #tColor, #tMedidas, #tNota, #rNota");
       for (const el of campos) { if (el && String(el.value || "").trim()) return true; }

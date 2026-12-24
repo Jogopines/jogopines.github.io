@@ -353,7 +353,7 @@ window.JOGOPINES_ALIAS_BASE = [
     "alias": "swish, canasta basket, tiro limpio baloncesto, basketball hoop, triple perfecto"
   },
   {
-    "nombre": "Jet de combate  ✈️",
+    "nombre": "Jet de combate ✈️",
     "alias": "fighter jet, avion caza, jet militar, caza supersonico, avion de guerra"
   },
   {
@@ -545,7 +545,7 @@ window.JOGOPINES_ALIAS_BASE = [
     "alias": "spiderman peter uno dos tres, peter 1 peter 2 peter 3, tobey maguire, andrew garfield, tom holland, no way home, spiderman trio"
   },
   {
-    "nombre": "JoJo’s Bizarre Adventure ⭐JoJo’s Bizarre Adventure",
+    "nombre": "JoJo’s Bizarre Adventure ⭐",
     "alias": "jojos bizarre adventure, jojo, bruno bucciarati, to be continued, ゴゴゴ, josuke higashikata, jojo reference, joestar"
   },
   {

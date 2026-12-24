@@ -876,7 +876,7 @@ const AJUSTES_BASE = {
   yappy: { activo: false, numero: "", nombre: "", qr: "Fotos/yappy-qr.png", texto: "Escanea el QR o envía el pago al número. Luego presiona «Ya pagué» para mandarnos tu comprobante por WhatsApp." },
   encargo: { activo: true, cargo: 1, modo: "pieza", maximo: 10, tiempo: "", texto: "Este pin está agotado por ahora, pero lo podemos conseguir para ti con un pedido especial." },
   broche: { activo: true, precio: 0.5, cantidad: 20, texto: "Broche trasero de mayor seguridad para evitar robos o pérdidas." },
-  descuentos: { activo: true, mostrarBarra: true, minimo1: 8, desc1: 0.5, minimo2: 10, desc6: 1, redondear25: true },
+  descuentos: { activo: true, mostrarBarra: true, minimo1: 8, desc1: 0.5, minimo2: 10, desc6: 1 },
   analitica: { activo: false, goatcounter: "" },
   colores: COLORES_BASE
 };
@@ -1076,7 +1076,7 @@ async function prepararFotosPublicacion(base,sha,pref) {
   const arbol=await gh(`${base}/git/trees/${sha}?recursive=1`);
   if(arbol.truncated)throw new Error('No se pudo comprobar el árbol completo del repositorio. Publica con GitHub Desktop.');
   const remoto=new Map(arbol.tree.filter(x=>x.type==='blob').map(x=>[x.path,x.sha]));
-  const rutas=new Set([datos.ajustes.logo,datos.ajustes.yappy?.qr,...datos.articulos.flatMap(a=>[a.imagen,...(a.piezas||[]).map(p=>p.imagen)])].filter(r=>r && /^fotos[\/]/i.test(r)));
+  const rutas=new Set([datos.ajustes.logo,datos.ajustes.yappy?.qr,...datos.articulos.flatMap(a=>[a.imagen,...(a.fotos||[]),...(a.piezas||[]).map(p=>p.imagen)])].filter(r=>r && /^fotos[\/]/i.test(r)));
   for(const rutaOriginal of rutas) {
     const ruta=rutaFotoValida(rutaOriginal);
     let archivo=fotosPendientes.get(ruta);
@@ -1525,7 +1525,7 @@ async function guardarFormulario(otro) {
   const botones = [$("fGuardar"), $("fOtro"), $("fCancelar")];
   botones.forEach(b => { b.disabled = true; });
   try {
-    const a = editando || { imagen: "" };
+    const a = { ...(editando || { imagen: "" }) };
     Object.assign(a, {
       nombre, alias: $("fAlias").value.trim(), categoria: $("fCat").value,
       precio: Math.max(0, Number($("fPrecio").value || 0)),
@@ -1544,7 +1544,8 @@ async function guardarFormulario(otro) {
     a.precioPack = pz.length && Number($("fPrecioPack").value) > 0 ? Number($("fPrecioPack").value) : "";
     if (pz.length) a.cantidad = pz.reduce((s, p) => s + p.cantidad, 0);
     if (fArchivo && !await elegirFoto(fArchivo, ruta => { a.imagen = ruta; })) { $("fError").textContent="No se guardó: revisa la ubicación de la foto."; return; }
-    if (!editando) datos.articulos.unshift(a);
+    if (editando) Object.assign(editando, a);
+    else datos.articulos.unshift(a);
     ultimaCat = a.categoria;
     if (!editando) cerrados.delete(a.categoria);
     cambio(); renderArticulos();
