@@ -87,10 +87,19 @@ header .lineas p:first-child { color: var(--texto); font-weight: 700; font-size:
 .precio { color: var(--acento); font-weight: 700; }
 
 .foto {
+  position: relative;
   aspect-ratio: 1 / 1; width: 100%; border-radius: 12px; overflow: hidden;
   display: grid; place-items: center; font-size: 2.6rem;
 }
-.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto.cargando::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.45) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: fotoShimmer 1.3s ease-in-out infinite;
+}
+@keyframes fotoShimmer { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .foto.cargando::before { animation: none; } }
+.foto img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .estado { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
 .estado.disp    { background: var(--p2); color: #2F6B50; }
@@ -1649,12 +1658,18 @@ function pintarFiltrosEstado() {
   });
 }
 
-function fotoHTML(a) {
+function fotoHTML(a, prioridad) {
   const fondo = `background:${colorDe(a)}`;
   const e = esc(emojiDe(a));
   if (!a.imagen) return `<div class="foto" style="${fondo}">${e}</div>`;
-  return `<div class="foto" style="${fondo}"><img src="${esc(a.imagen)}" alt="${esc(a.nombre)}" data-e="${e}"
-          onerror="this.parentNode.textContent=this.dataset.e"></div>`;
+  const attrs = prioridad === "alta"
+    ? 'loading="eager" fetchpriority="high" decoding="async"'
+    : prioridad === "media"
+      ? 'loading="eager" decoding="async"'
+      : 'loading="lazy" decoding="async"';
+  return `<div class="foto cargando" style="${fondo}"><img src="${esc(a.imagen)}" alt="${esc(a.nombre)}" data-e="${e}" ${attrs}
+          onload="this.parentNode.classList.remove('cargando')"
+          onerror="this.parentNode.classList.remove('cargando');this.parentNode.textContent=this.dataset.e"></div>`;
 }
 
 function pintarFiltros() {
@@ -1689,14 +1704,16 @@ function pintarCuadricula() {
   const visibles = ARTICULOS.filter(a => (filtro === "Todo" || a.categoria === filtro) && coincideEstado(a));
   _ultimoColsCapy = columnasCuadricula();
   asignarComposicionesGrid(visibles, _ultimoColsCapy);
+  const cols = _ultimoColsCapy || 2;
   let idxAnim = 0;
-  visibles.forEach(a => {
+  visibles.forEach((a, idxFoto) => {
     const e = estado(a);
     const boton = document.createElement("button");
     boton.className = "articulo" + (e.cls === "agotado" ? " sin-stock" : "");
     boton.dataset.nombre = a.nombre;
     boton.dataset.categoria = a.categoria;
-    boton.innerHTML = `${decorarTarjeta(a)}${fotoHTML(a)}
+    const prio = idxFoto < cols ? "alta" : (idxFoto < cols * 2 ? "media" : "baja");
+    boton.innerHTML = `${decorarTarjeta(a)}${fotoHTML(a, prio)}
       <div class="nombre">${esc(a.nombre)}</div>
       ${esPack(a) ? '<div class="sub">📦 Pack · elige tus pines</div>' : ""}
       <div class="fila"><span class="precio">${precio(a.precio)}${esPack(a) ? " c/u" : ""}</span><span class="estados-art"><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stockDe(a) > 0 ? '<span class="estado camino">En camino</span>' : ""}</span></div>`;
@@ -2170,7 +2187,7 @@ function abrirYappy(pedido) {
   const descY = calcularDescuentoCarrito(calcY);
   const total = descY.totalFinal;
   const qr = yappy.qr
-    ? `<img class="yappy-qr" src="${esc(yappy.qr)}" alt="QR de Yappy" onerror="this.outerHTML='<div class=yappy-qr-vacio>QR pendiente</div>'">`
+    ? `<img class="yappy-qr" src="${esc(yappy.qr)}" alt="QR de Yappy" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=yappy-qr-vacio>QR pendiente</div>'">`
     : '<div class="yappy-qr-vacio">QR pendiente</div>';
   document.getElementById("detalleYappy").innerHTML = `
     <div class="modal-top-bar">
@@ -2618,7 +2635,7 @@ function abrir(a, elOrigen) {
       const nota = enCart(i) ? "En tu carrito" : ag ? (a.enCamino ? "En camino" : puedeEncargo ? "Agotado · se puede encargar" : "Agotado") : "";
       const em = esc(emojiDe(a));
       const img = p.imagen
-        ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" data-e="${em}" onerror="this.outerHTML='<span class=emo>'+this.dataset.e+'</span>'">`
+        ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" data-e="${em}" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=emo>'+this.dataset.e+'</span>'">`
         : `<span class="emo">${em}</span>`;
       const medBar = (verMed(a) && p.medidas) ? `<span class="pz-med-bar" aria-label="Medidas reales">${esc(p.medidas)}</span>` : "";
       return `<label class="pieza${libre ? "" : " off"}${ag ? " agot" : ""}${medBar ? " con-med" : ""}" data-i="${i}">
@@ -2638,12 +2655,12 @@ function abrir(a, elOrigen) {
       <button type="button" class="btn-x-circ" id="cerrar" aria-label="Cerrar">✕</button>
       <button type="button" class="btn-compartir-art" id="btnCompartirArt" title="Copiar o compartir enlace de este artículo">🔗 Compartir</button>
     </div>
-    ${fotoHTML(a)}
+    ${fotoHTML(a, "alta")}
     ${(() => {
       const listaF = [a.imagen, ...(Array.isArray(a.fotos) ? a.fotos : [])].map(x => String(x || "").trim()).filter(Boolean);
       const unicas = [...new Set(listaF)];
       if (unicas.length <= 1) return "";
-      return `<div class="galeria-thumbs" id="galeriaThumbs">${unicas.map((src, idx) => `<button type="button" class="galeria-thumb${idx === 0 ? " activa" : ""}" data-src="${esc(src)}" aria-label="Ver foto ${idx + 1}"><img src="${esc(src)}" alt=""></button>`).join("")}</div>`;
+      return `<div class="galeria-thumbs" id="galeriaThumbs">${unicas.map((src, idx) => `<button type="button" class="galeria-thumb${idx === 0 ? " activa" : ""}" data-src="${esc(src)}" aria-label="Ver foto ${idx + 1}"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`;
     })()}
     <div class="meta"><span class="cat">${esc((cat.emoji ? cat.emoji + " " : "") + (a.categoria || ""))}</span><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stock > 0 ? '<span class="estado camino">En camino</span>' : ""}</div>
     <h2>${esc(a.nombre)}</h2>
