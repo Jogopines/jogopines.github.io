@@ -3380,11 +3380,8 @@ pintarAmbiente();
       fallosSeguidos = 0;
       if (!firmaBase) { firmaBase = nueva; return; }
       if (nueva === firmaBase) return;
-      if (!hayActividadDelCliente() && puedeAutoRecargar()) {
-        recargarLimpio(true);
-      } else {
-        mostrarBanner(nueva);
-      }
+      // Solo avisar para que el cliente decida cuándo recargar (sin saltos automáticos)
+      mostrarBanner(nueva);
     } catch (e) {
       fallosSeguidos++;
     } finally {
