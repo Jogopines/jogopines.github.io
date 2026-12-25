@@ -47,7 +47,8 @@ const AJUSTES = {
     "minimo1": 8,
     "desc1": 0.5,
     "minimo2": 10,
-    "desc6": 1
+    "desc6": 1,
+    "redondear25": true
   },
   "analitica": {
     "activo": true,
@@ -68,11 +69,11 @@ const AJUSTES = {
 const CATEGORIAS = [{"nombre":"Música","emoji":"🎵"},{"nombre":"Anime","emoji":"🌸"},{"nombre":"Juegos","emoji":"🎮"},{"nombre":"Series","emoji":"📺"},{"nombre":"Películas","emoji":"🎬"},{"nombre":"Otros","emoji":"✨"},{"nombre":"Ropa","emoji":"👕"}];
 
 const ARTICULOS = [
-  {"nombre":"Baki Hanma – Espalda del Demonio 👹","categoria":"Ropa","precio":15,"cantidad":1,"broche":false,"medidas":"XL","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 12-26/10_Baki_Hanma_Espalda_HD.jpg","descripcion":"Cuando despierta la espalda del demonio, no hay rival que quede en pie 🔥","alias":"Baki, Baki Hanma, Hanma, Yujiro, Espalda del Demonio, Demon Back, anime, suéter","fotos":["Fotos/Pedido 12-26/09_Baki_Hanma_Frente_HD.jpg"]},
-  {"nombre":"Narsil y el Anillo Único 💍","categoria":"Ropa","precio":15,"cantidad":1,"broche":false,"medidas":"XL","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 12-26/08_Narsil_Espalda_HD.jpg","descripcion":"Un anillo para gobernarlos a todos... y una espada rota para arruinarle el plan ⚔️","alias":"Narsil, Señor de los Anillos, LOTR, Isildur, Sauron, suéter","fotos":["Fotos/Pedido 12-26/07_Narsil_Frente_HD.jpg"]},
-  {"nombre":"Forgive Them, Father... ✝️","categoria":"Ropa","precio":15,"cantidad":1,"broche":false,"medidas":"XL","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 12-26/06_Forgive_Them_Father_Espalda_HD.jpg","descripcion":"Nos perdonó, porque a veces ni nosotros sabemos lo que hacemos 🕊️","alias":"Forgive Them Father, corona de espinas, versículos, fe, cruz, suéter","fotos":["Fotos/Pedido 12-26/05_Forgive_Them_Father_Frente_HD.jpg"]},
-  {"nombre":"Escanor – León del Orgullo 🦁","categoria":"Ropa","precio":15,"cantidad":0,"broche":false,"medidas":"XL","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 12-26/03_Escanor_Frente_y_Espalda_HD.jpg","descripcion":"¿Quién lo decidió? Al mediodía nadie está por encima ☀️","alias":"Escanor, Nanatsu no Taizai, Seven Deadly Sins, The One, orgullo, suéter","fotos":["Fotos/Pedido 12-26/04_Escanor_Espalda_Lisa_HD.jpg"]},
-  {"nombre":"Mordecai and the Rigbys 🐦","categoria":"Ropa","precio":15,"cantidad":1,"broche":false,"medidas":"XL","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 12-26/01_Mordecai_Frente_HD.jpg","descripcion":"Todo por impresionar a Margarita con un cassette del futuro 🎸","alias":"Mordo, Rigby, Un Show Más, Regular Show, banda, suéter","fotos":["Fotos/Pedido 12-26/02_Mordecai_Espalda_HD.jpg"]},
+  {"nombre":"Baki Hanma – Espalda del Demonio 👹","categoria":"Ropa","precio":15,"cantidad":1,"broche":false,"medidas":"XL","verMedidas":true,"encargo":true,"enCamino":true,"imagen":"Fotos/Pedido 12-26/10_Baki_Hanma_Espalda_HD.jpg","descripcion":"Cuando despierta la espalda del demonio, no hay rival que quede en pie 🔥","alias":"Baki, Baki Hanma, Hanma, Yujiro, Espalda del Demonio, Demon Back, anime, suéter","fotos":["Fotos/Pedido 12-26/09_Baki_Hanma_Frente_HD.jpg"]},
+  {"nombre":"Narsil y el Anillo Único 💍","categoria":"Ropa","precio":15,"cantidad":1,"broche":false,"medidas":"XL","verMedidas":true,"encargo":true,"enCamino":true,"imagen":"Fotos/Pedido 12-26/08_Narsil_Espalda_HD.jpg","descripcion":"Un anillo para gobernarlos a todos... y una espada rota para arruinarle el plan ⚔️","alias":"Narsil, Señor de los Anillos, LOTR, Isildur, Sauron, suéter","fotos":["Fotos/Pedido 12-26/07_Narsil_Frente_HD.jpg"]},
+  {"nombre":"Forgive Them, Father... ✝️","categoria":"Ropa","precio":15,"cantidad":1,"broche":false,"medidas":"XL","verMedidas":true,"encargo":true,"enCamino":true,"imagen":"Fotos/Pedido 12-26/06_Forgive_Them_Father_Espalda_HD.jpg","descripcion":"Nos perdonó, porque a veces ni nosotros sabemos lo que hacemos 🕊️","alias":"Forgive Them Father, corona de espinas, versículos, fe, cruz, suéter","fotos":["Fotos/Pedido 12-26/05_Forgive_Them_Father_Frente_HD.jpg"]},
+  {"nombre":"Escanor – León del Orgullo 🦁","categoria":"Ropa","precio":15,"cantidad":1,"broche":false,"medidas":"XL","verMedidas":true,"encargo":true,"enCamino":true,"imagen":"Fotos/Pedido 12-26/03_Escanor_Frente_y_Espalda_HD.jpg","descripcion":"¿Quién lo decidió? Al mediodía nadie está por encima ☀️","alias":"Escanor, Nanatsu no Taizai, Seven Deadly Sins, The One, orgullo, suéter","fotos":["Fotos/Pedido 12-26/04_Escanor_Espalda_Lisa_HD.jpg"]},
+  {"nombre":"Mordecai and the Rigbys 🐦","categoria":"Ropa","precio":15,"cantidad":1,"broche":false,"medidas":"XL","verMedidas":true,"encargo":true,"enCamino":true,"imagen":"Fotos/Pedido 12-26/01_Mordecai_Frente_HD.jpg","descripcion":"Todo por impresionar a Margarita con un cassette del futuro 🎸","alias":"Mordo, Rigby, Un Show Más, Regular Show, banda, suéter","fotos":["Fotos/Pedido 12-26/02_Mordecai_Espalda_HD.jpg"]},
   {"nombre":"Flareon – Pokémon 🔥","categoria":"Anime","precio":2,"cantidad":3,"broche":true,"medidas":"","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 11-26/Scd0b328249bc4729b432883e36c02263g.avif","descripcion":"Dos versiones de este pequeño Pokémon de fuego para darle un toque especial a tu colección. ❤️","alias":"eeveelutions, evoluciones de eevee, jolteon, eevee, flareon fuego, sylveon, umbreon, leafeon, vaporeon, espeon, glaceon","margen":0,"piezas":[{"nombre":"Jolteon ⚡","medidas":"3.6 × 2.7","imagen":"Fotos/Pedido 11-26/Jolteon_Pin.avif","cantidad":1,"precio":2},{"nombre":"Eevee🌸","medidas":"3.6 × 2.7","imagen":"Fotos/Pedido 11-26/Flareon_Floral_Pin.avif","cantidad":0,"precio":2},{"nombre":"Flareon Fuego 🔥","medidas":"3.6 × 2.7","imagen":"Fotos/Pedido 11-26/Flareon_Fuego_Pin.avif","cantidad":1,"precio":2},{"nombre":"Sylveon 🎀","medidas":"3.6 × 2.7","imagen":"Fotos/Pedido 11-26/Sylveon_Pin.avif","cantidad":1,"precio":2},{"nombre":"Umbreon 🌙","medidas":"3.6 × 2.7","imagen":"Fotos/Pedido 11-26/Umbreon_Pin.avif","cantidad":0,"precio":2},{"nombre":"Leafeon 🍃","medidas":"3.6 × 2.7","imagen":"","cantidad":0,"precio":2},{"nombre":"Vaporeon 💧","medidas":"3.6 × 2.7","imagen":"","cantidad":0,"precio":2},{"nombre":"Espeon 🔮","medidas":"3.6 × 2.7","imagen":"","cantidad":0,"precio":2},{"nombre":"Glaceon ❄️","medidas":"3.6 × 2.7","imagen":"","cantidad":0,"precio":2}],"precioPack":15},
   {"nombre":"GOLB","categoria":"Series","precio":2,"cantidad":0,"broche":true,"medidas":"1.78 × 2.79 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 11-26/golb.avif","descripcion":"El caos tiene nombre, y es GOLB.","alias":"golb, entidad del caos, caos primordial, golb hora de aventura"},
   {"nombre":"Usa el cerebro 🧠🙃","categoria":"Otros","precio":2,"cantidad":1,"broche":true,"medidas":"3.2 × 2.8 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 11-26/plz.avif","descripcion":"No está de adorno.","alias":"no esta de adorno, piensa un poquito, usa el cerebro","margen":0.25},
@@ -141,7 +142,7 @@ const ARTICULOS = [
   {"nombre":"Pingüino en blanco y negro 🐧","categoria":"Otros","precio":2,"cantidad":1,"broche":true,"medidas":"2 × 3 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 11-26/29bf2750-156b-4315-8451-80805dadce42.avif","descripcion":"Un pequeño habitante del hielo con mucho estilo y su clásico esmoquin natural.","alias":"pinguino esmoquin, tuxedo penguin, pinguino minimalista, ave antartica, traje blanco negro","margen":0.25},
   {"nombre":"Universo cromático 🎨🪐","categoria":"Otros","precio":3,"cantidad":0,"broche":true,"medidas":"4.9 × 4.9 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 11-26/bb7a9ffa-f0b5-4462-8fcf-2d3789641501.avif","descripcion":"Toda la magia de combinar colores, girando alrededor de un pequeño Saturno.","alias":"saturno cromatico, rueda de colores, teoria del color, planeta colores, universo cromatico"},
   {"nombre":"Graduation Bear de Kanye West 🐻🎓","categoria":"Música","precio":8,"cantidad":0,"broche":true,"medidas":"","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 11-26/S089e39b3014948ea8ced55812e73fad1K.png_220x220.png_.avif","descripcion":"El oso más icónico de Ye, directo de la era Graduation. 🎶","alias":"graduation bear, kanye west, ye, dropout bear, oso graduacion, album graduation"},
-  {"nombre":"¡Pokémon en modo mini! ⚡","categoria":"Anime","precio":1,"cantidad":2,"broche":true,"medidas":"","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 11-26/Sa01379996c96461594476db9c86dcf33L.jpg_220x220q75.jpg_.avif","descripcion":"Un poquito de Pokémon nunca está de más. ⚡","alias":"psyduck, charmander, jigglypuff, bulbasaur, gengar, squirtle, pikachu, pokemon mini, pokemon chibi","margen":0,"piezas":[{"nombre":"Psyduck 💫","medidas":"","imagen":"Fotos/Pedido 11-26/Psyduck_Pin.avif","cantidad":1,"precio":1},{"nombre":"Charmander 🔥","medidas":"","imagen":"Fotos/Pedido 11-26/Charmander_Pin.avif","cantidad":0,"precio":1},{"nombre":"Jigglypuff 🎤","medidas":"","imagen":"Fotos/Pedido 11-26/Jigglypuff_Pin.avif","cantidad":0,"precio":1},{"nombre":"Bulbasaur 🌱","medidas":"","imagen":"Fotos/Pedido 11-26/Sdf973f046af346c6b7505addf348fa4fD.jpg_220x220q75.jpg_.avif","cantidad":0,"precio":1},{"nombre":"Gengar 👻","medidas":"","imagen":"Fotos/Pedido 11-26/Se0e65cc700684c5b95c5f2f949ef05c7r.jpg_220x220q75.jpg_.avif","cantidad":0,"precio":1},{"nombre":"Squirtle 💧","medidas":"","imagen":"Fotos/Pedido 11-26/Squirtle_Gafas_Pin.avif","cantidad":1,"precio":1},{"nombre":"Pikachu ⚡","medidas":"","imagen":"Fotos/Pedido 11-26/Pikachu_Pin.avif","cantidad":0,"precio":1}]},
+  {"nombre":"¡Pokémon en modo mini! ⚡","categoria":"Anime","precio":1,"cantidad":2,"broche":true,"medidas":"","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 11-26/Sa01379996c96461594476db9c86dcf33L.jpg_220x220q75.jpg_.avif","descripcion":"Un poquito de Pokémon nunca está de más. ⚡","alias":"psyduck, charmander, jigglypuff, bulbasaur, gengar, squirtle, pikachu, pokemon mini, pokemon chibi","margen":0,"piezas":[{"nombre":"Psyduck 💫","medidas":"","imagen":"Fotos/Pedido 11-26/Psyduck_Pin.avif","cantidad":1,"precio":1},{"nombre":"Charmander 🔥","medidas":"","imagen":"Fotos/Pedido 11-26/Charmander_Pin.avif","cantidad":0,"precio":1},{"nombre":"Jigglypuff 🎤","medidas":"","imagen":"Fotos/Pedido 11-26/Jigglypuff_Pin.avif","cantidad":0,"precio":1},{"nombre":"Bulbasaur 🌱","medidas":"","imagen":"Fotos/Pedido 11-26/Sdf973f046af346c6b7505addf348fa4fD.jpg_220x220q75.jpg_.avif","cantidad":0,"precio":1},{"nombre":"Gengar 👻","medidas":"","imagen":"Fotos/Pedido 11-26/Se0e65cc700684c5b95c5f2f949ef05c7r.jpg_220x220q75.jpg_.avif","cantidad":0,"precio":1},{"nombre":"Squirtle 💧","medidas":"","imagen":"Fotos/Pedido 11-26/Squirtle_Gafas_Pin.avif","cantidad":1,"precio":1},{"nombre":"Pikachu ⚡","medidas":"","imagen":"Fotos/Pedido 11-26/Pikachu_Pin.avif","cantidad":0,"precio":1}],"precioPack":10},
   {"nombre":"¡Los iniciales de Kanto! ⚡","categoria":"Anime","precio":2,"cantidad":1,"broche":true,"medidas":"4.5 × 3.5 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 11-26/Pokemon_Equipo_Clasico_Pin.avif","descripcion":"Cuatro favoritos, una sola aventura. ¡Atrápalos a todos! 🔴","alias":"iniciales kanto, kanto starters, bulbasaur charmander squirtle, pokemon primera generacion, starters pokemon","margen":0},
   {"nombre":"Dragon Ball Z 🐉","categoria":"Anime","precio":2,"cantidad":0,"broche":true,"medidas":"","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 11-26/S0c1ba8118b754b0890a55ac041d74addS.jpg_220x220q75.jpg_.avif","descripcion":"La Z que marcó una generación, entre transformaciones, batallas épicas y las siete esferas del dragón. 🐉","alias":"dragon ball z, dbz, guerreros z, saiyajin, esfera del dragon, logo dbz"},
   {"nombre":"South Park y sus locuras ❄️","categoria":"Series","precio":2,"cantidad":4,"broche":true,"medidas":"","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 11-26/South_Park_Pack_Pin.avif","descripcion":"Entre los planes de Cartman y las desgracias de Kenn, en South Park nunca hay un día tranquilo.","alias":"south park, cartman, kyle, kenny, butters, stan marsh, professor chaos, parque sur","margen":0,"piezas":[{"nombre":"Cartman 🧢","medidas":"3.0 × 2.8 cm","imagen":"Fotos/Pedido 11-26/Eric_Cartman_Pin.avif","cantidad":0,"precio":2},{"nombre":"Cartman mago 🪄","medidas":"","imagen":"","cantidad":0,"precio":2},{"nombre":"Profesor Caos (Butters) 🦹","medidas":"","imagen":"Fotos/Pedido 11-26/South_Park_Superheroe_Pin.avif","cantidad":0,"precio":2},{"nombre":"Kyle 🟢","medidas":"3.0 × 2.4 cm","imagen":"Fotos/Pedido 11-26/Kyle_Broflovski_Pin.avif","cantidad":1,"precio":2},{"nombre":"Kenny 🧡","medidas":"3.0 × 2.3 cm","imagen":"Fotos/Pedido 11-26/Kenny_McCormick_Pin.avif","cantidad":1,"precio":2},{"nombre":"Butters 💛","medidas":"","imagen":"Fotos/Pedido 11-26/Butters_Stotch_Pin.avif","cantidad":1,"precio":2},{"nombre":"Stan 🔵","medidas":"2.9 × 1.9 cm","imagen":"Fotos/Pedido 11-26/Stan_Marsh_Pin.avif","cantidad":1,"precio":2}],"precioPack":10},
@@ -161,7 +162,7 @@ const ARTICULOS = [
   {"nombre":"Bluey y Bingo en acción 🐾","categoria":"Series","precio":2,"cantidad":0,"broche":true,"medidas":"","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/398b4cd5186442209e67b66f8e4d1765-goods.avif","descripcion":"Entre juegos, ocurrencias y uno que otro concierto improvisado. 🎹","alias":"bluey, bingo heeler, blue heeler sisters, bluey teclado, bluey pensativa, bluey traviesa","piezas":[{"nombre":"Bluey pensativa 💙","medidas":"2.1 × 3.1 cm","imagen":"Fotos/Pedido 9-26/03_Bluey_pensativa.avif","cantidad":0,"precio":2},{"nombre":"Bluey haciendo travesuras 😜","medidas":"1.5 × 3 cm","imagen":"Fotos/Pedido 9-26/04_Bluey_jugando.avif","cantidad":0,"precio":2},{"nombre":"Bingo feliz 🧡","medidas":"2 × 2.8 cm","imagen":"Fotos/Pedido 9-26/02_Bingo_feliz.avif","cantidad":0,"precio":2},{"nombre":"Bluey con teclado 🎹","medidas":"2.5 × 3 cm","imagen":"Fotos/Pedido 9-26/01_Bluey_con_teclado.avif","cantidad":0,"precio":2}],"precioPack":6.5},
   {"nombre":"Nah, I'd Win 😎","categoria":"Anime","precio":2.25,"cantidad":0,"broche":true,"medidas":"2 × 2.8 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/32d5f5b4-0255-4e64-b1ad-1df82a879fa4.avif","descripcion":"Las últimas palabras antes de que todo saliera mal. 💀","alias":"nah id win, gojo, satoru gojo, jujutsu kaisen, confident gojo"},
   {"nombre":"Canasta perfecta 🏀","categoria":"Otros","precio":2,"cantidad":1,"broche":true,"medidas":"2.79 × 2.54 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/a5c93d5c-a25a-473f-84fc-58049c3952d4.avif","descripcion":"Nada como escuchar el balón entrando limpio en la red. 🔥","alias":"swish, canasta basket, tiro limpio baloncesto, basketball hoop, triple perfecto","margen":0},
-  {"nombre":"Jet de combate ✈️","categoria":"Otros","precio":2,"cantidad":0,"broche":true,"medidas":"3.2 × 2.2 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/76d9ae73-db4b-4913-a4ab-91282d6e3730.avif","descripcion":"Listo para despegar. 💨","alias":"fighter jet, avion caza, jet militar, caza supersonico, avion de guerra"},
+  {"nombre":"Jet de combate  ✈️","categoria":"Otros","precio":2,"cantidad":0,"broche":true,"medidas":"3.2 × 2.2 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/76d9ae73-db4b-4913-a4ab-91282d6e3730.avif","descripcion":"Listo para despegar. 💨","alias":"fighter jet, avion caza, jet militar, caza supersonico, avion de guerra"},
   {"nombre":"Dinosaurio de Chrome 🦖","categoria":"Juegos","precio":2,"cantidad":0,"broche":true,"medidas":"3 × 3.3 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/59bb7561a5324872a04330b9185716f1-goods.avif","descripcion":"Sin internet, pero con ganas de romper el récord. 🎮","alias":"chrome dino, dinosaurio chrome, juego sin internet, t rex sin conexion, chrome dinosaur game"},
   {"nombre":"La firma de Andy ✍️","categoria":"Películas","precio":2.5,"cantidad":0,"broche":true,"medidas":"","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/Andy Enamel Pins in Hand.avif","descripcion":"Los juguetes tienen dueño, y todos saben quién es. 🤠","alias":"toy story, firma de andy, andys toys, woody buzz, woody y buzz, toy story pin","piezas":[{"nombre":"Woody 🤠","medidas":"3.2 × 1.3 cm","imagen":"Fotos/Pedido 9-26/glossy_andy_capsule_enamel_pin.avif","cantidad":0,"precio":2.5},{"nombre":"Buzz 🚀","medidas":"3.2 × 2.1 cm","imagen":"Fotos/Pedido 9-26/andy_purple_enamel_pin.avif","cantidad":0,"precio":2.5}],"precioPack":4.25},
   {"nombre":"Las Chicas Superpoderosas 💗","categoria":"Series","precio":2.5,"cantidad":0,"broche":true,"medidas":"","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/177ed24b-1250-4b75-a7e1-71814757f731.avif","descripcion":"Azúcar, flores y muchos colores... ¡y una dosis extra de poder! 💥","alias":"powerpuff girls, chicas superpoderosas clasicas, azucar flores colores, bombon bellota burbuja, trio saltadilla","piezas":[{"nombre":"Bombón ❤️","medidas":"3.6 × 2.6 cm","imagen":"Fotos/Pedido 9-26/glossy_blossom_inspired_heart_pin.avif","cantidad":0,"precio":2.5},{"nombre":"Bellota 💚","medidas":"3.6 × 2.6 cm","imagen":"Fotos/Pedido 9-26/glossy_green_heart_enamel_pin.avif","cantidad":0,"precio":2.5},{"nombre":"Burbuja 💙","medidas":"3.6 × 2.6 cm","imagen":"Fotos/Pedido 9-26/bubbles_inspired_heart_enamel_pin.avif","cantidad":0,"precio":2.5}],"precioPack":6.5},
@@ -209,7 +210,7 @@ const ARTICULOS = [
   {"nombre":"Snoopy en modo Navidad🎄","categoria":"Series","precio":2.5,"cantidad":0,"broche":true,"medidas":"Corona: 3.1 × 3 cm Trineo: 3.2 × 3 cm Saco de regalos: 2.5 × 3 cm Árbol y regalos: 2.9 × 3 cm Árbol con adornos colgantes: 2.9 × 3.3 cm Con pajaritos: 2.3 × 3.2 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/1676d58939114fe7a4e640036d295326-goods.avif","descripcion":"Entre regalos y gorritos, Snoopy ya anda en modo navideño. 🎄🐾","alias":"snoopy navidad, snoopy corona, snoopy trineo, snoopy saco regalos, snoopy arbol navidad, snoopy pajaritos","piezas":[{"nombre":"Corona","medidas":"3.1 × 3 cm","imagen":"Fotos/Pedido 9-26/c4f9547e-858d-4995-bb10-80df8c98cc9a_converted.avif","cantidad":0,"precio":2},{"nombre":"Trineo","medidas":"3.2 × 3 cm","imagen":"Fotos/Pedido 9-26/0082a530-f9ad-4a34-a846-a584bd4c7cbb_converted.avif","cantidad":0,"precio":2},{"nombre":"Saco de regalos","medidas":"2.5 × 3 cm","imagen":"Fotos/Pedido 9-26/3f2a5bd0-b491-46fb-a0f8-57eaa713e287_converted.avif","cantidad":0,"precio":2},{"nombre":"Árbol y regalos","medidas":"2.9 × 3 cm","imagen":"Fotos/Pedido 9-26/9cbfbf32-60b1-485c-ad4f-1953a7294a5f_converted.avif","cantidad":0,"precio":2},{"nombre":"Árbol con adornos colgantes","medidas":"2.9 × 3.3 cm","imagen":"Fotos/Pedido 9-26/c0ce4cab-c78d-4823-96b2-5370950d6cea_converted.avif","cantidad":0,"precio":2},{"nombre":"Con pajaritos","medidas":"2.3 × 3.2 cm","imagen":"Fotos/Pedido 9-26/3e5c163e-47c6-48b6-9580-52a735c9adf2_converted.avif","cantidad":0,"precio":2}],"precioPack":10},
   {"nombre":"Cuarteto de Rápidos y Furiosos 🏎️","categoria":"Películas","precio":2.25,"cantidad":5,"broche":true,"medidas":"Mazda RX-7: 3.3 × 1.9 cm Toyota Supra: 3.5 × 1.8 cm Mitsubishi Eclipse: 3.7 × 2 cm Nissan Skyline GT-R R34: 3.8 × 1.8 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/fc720990-0c81-4968-90d0-6cb6f46b1e06.avif","descripcion":"Del 1/4 de milla al drift, puro estilo sobre ruedas. 🏎️🔥","alias":"fast furious, rapidos y furiosos, mazda rx7, toyota supra, mitsubishi eclipse, nissan skyline r34, brian oconnor, dom toretto","margen":0.5,"piezas":[{"nombre":"Mazda RX-7","medidas":"3.3 × 1.9 cm","imagen":"Fotos/Pedido 9-26/c3f86472-957f-4bb4-ae4a-f1649f45e264_converted.avif","cantidad":1,"precio":2.25},{"nombre":"Toyota Supra","medidas":"3.5 × 1.8 cm","imagen":"Fotos/Pedido 9-26/ac619d26-038e-49e5-9246-0baa9b8ae963_converted.avif","cantidad":2,"precio":2.25},{"nombre":"Mitsubishi Eclipse","medidas":"3.7 × 2 cm","imagen":"Fotos/Pedido 9-26/d1e672d2-c478-4f98-b900-a0707c91f449_converted.avif","cantidad":1,"precio":2.25},{"nombre":"Nissan Skyline GT-R R34","medidas":"3.8 × 1.8 cm","imagen":"Fotos/Pedido 9-26/5238a584-1fea-4a85-8171-191ab011674f_converted.avif","cantidad":1,"precio":2.25}],"precioPack":8},
   {"nombre":"Pack de 3 pines de Spider-Man 🕷️","categoria":"Películas","precio":2,"cantidad":0,"broche":true,"medidas":"Peter 1: 2.8 × 3.6 cm Peter 2: 4.1 × 3 cm Peter 3: 3.2 × 2.7 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/5bf81a60d411442cb720f9568baddfc6-goods.avif","descripcion":"Tu vecino arácnido de confianza, por triplicado. 🕷️","alias":"spiderman peter uno dos tres, peter 1 peter 2 peter 3, tobey maguire, andrew garfield, tom holland, no way home, spiderman trio","piezas":[{"nombre":"Peter 1","medidas":"2.8 × 3.6 cm","imagen":"Fotos/Pedido 9-26/download_converted.avif","cantidad":0,"precio":2},{"nombre":"Peter 2","medidas":"4.1 × 3 cm","imagen":"Fotos/Pedido 9-26/download (1)_converted.avif","cantidad":0,"precio":2},{"nombre":"Peter 3","medidas":"3.2 × 2.7 cm","imagen":"Fotos/Pedido 9-26/download (2)_converted.avif","cantidad":0,"precio":2}],"precioPack":5},
-  {"nombre":"JoJo’s Bizarre Adventure ⭐","categoria":"Anime","precio":2,"cantidad":0,"broche":true,"medidas":"","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/a80eae66a39d47009039242b928632e8-goods.avif","descripcion":"Seis formas de decir: ¿eso es una referencia a JoJo’s? ⭐","alias":"jojos bizarre adventure, jojo, bruno bucciarati, to be continued, ゴゴゴ, josuke higashikata, jojo reference, joestar","piezas":[{"nombre":"Bruno Bucciarati 🤐","medidas":"","imagen":"Fotos/Pedido 9-26/a9146228-36d2-4f7f-a03c-d289c81845ab_converted.avif","cantidad":0,"precio":2},{"nombre":"To Be Continued ⏪","medidas":"","imagen":"Fotos/Pedido 9-26/d494a3ff-e2fa-4bf0-9278-261748f4d58e_converted.avif","cantidad":0,"precio":2},{"nombre":"ゴゴゴ (JoJo) 💥","medidas":"","imagen":"Fotos/Pedido 9-26/f9f25231-0577-4e66-9c1d-bc3cb5a684e5_converted.avif","cantidad":0,"precio":2},{"nombre":"Is That a JoJo Reference? ⭐","medidas":"","imagen":"Fotos/Pedido 9-26/dc9a558b-a42c-49cc-8933-920c8eee3fe9_converted.avif","cantidad":0,"precio":2},{"nombre":"Josuke Higashikata 💜","medidas":"","imagen":"Fotos/Pedido 9-26/e9fb358e-f9a9-493c-afd6-d735a191dc3e_converted.avif","cantidad":0,"precio":2},{"nombre":"Emblema azul de JoJo 💙","medidas":"","imagen":"Fotos/Pedido 9-26/6f551e9a-b29e-4de2-94fa-4a05554ae549_converted.avif","cantidad":0,"precio":2}],"precioPack":10},
+  {"nombre":"JoJo’s Bizarre Adventure ⭐JoJo’s Bizarre Adventure","categoria":"Anime","precio":2,"cantidad":0,"broche":true,"medidas":"","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/a80eae66a39d47009039242b928632e8-goods.avif","descripcion":"Seis formas de decir: ¿eso es una referencia a JoJo’s? ⭐","alias":"jojos bizarre adventure, jojo, bruno bucciarati, to be continued, ゴゴゴ, josuke higashikata, jojo reference, joestar","piezas":[{"nombre":"Bruno Bucciarati 🤐","medidas":"","imagen":"Fotos/Pedido 9-26/a9146228-36d2-4f7f-a03c-d289c81845ab_converted.avif","cantidad":0,"precio":2},{"nombre":"To Be Continued ⏪","medidas":"","imagen":"Fotos/Pedido 9-26/d494a3ff-e2fa-4bf0-9278-261748f4d58e_converted.avif","cantidad":0,"precio":2},{"nombre":"ゴゴゴ (JoJo) 💥","medidas":"","imagen":"Fotos/Pedido 9-26/f9f25231-0577-4e66-9c1d-bc3cb5a684e5_converted.avif","cantidad":0,"precio":2},{"nombre":"Is That a JoJo Reference? ⭐","medidas":"","imagen":"Fotos/Pedido 9-26/dc9a558b-a42c-49cc-8933-920c8eee3fe9_converted.avif","cantidad":0,"precio":2},{"nombre":"Josuke Higashikata 💜","medidas":"","imagen":"Fotos/Pedido 9-26/e9fb358e-f9a9-493c-afd6-d735a191dc3e_converted.avif","cantidad":0,"precio":2},{"nombre":"Emblema azul de JoJo 💙","medidas":"","imagen":"Fotos/Pedido 9-26/6f551e9a-b29e-4de2-94fa-4a05554ae549_converted.avif","cantidad":0,"precio":2}],"precioPack":10},
   {"nombre":"Diario 3 de Gravity Falls 📓","categoria":"Series","precio":2,"cantidad":0,"broche":true,"medidas":"2.3 × 3.2 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/7470710d7deb468db6e5f75384828d81-goods.avif","descripcion":"Los secretos de Gravity Falls al alcance de tu mano. 📖","alias":"diario 3, journal 3, gravity falls journal, stanford pines, ford pines, secretos gravity falls"},
   {"nombre":"Pato 🐷","categoria":"Series","precio":2,"cantidad":0,"broche":true,"medidas":"2.3 × 3.2 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/a9eff318fb304dcf8425dd911da3f74a-goods.avif","descripcion":"El cerdito de Mabel, listo para acompañarte a todas partes. 🐷","alias":"waddles, pato cerdito mabel, cerdito de gravity falls, mabel pig, gravity falls pig"},
   {"nombre":"Dúo de ajolotes devorando hamburguesas 🍔","categoria":"Otros","precio":2,"cantidad":0,"broche":true,"medidas":"Ajolote izquierdo: 3 × 3.2 cm Ajolote derecho: 3.2 × 3 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/79ddbf43-dcda-4110-a007-0165a7450c38.avif","descripcion":"Compañeros de antojos, devorando hamburguesas. 🍔","alias":"ajolote hamburguesa, axolotl burger, ajolote atorado, ajolote degustador, ajolotes comida","piezas":[{"nombre":"Ajolote atorado","medidas":"3 × 3.2 cm","imagen":"Fotos/Pedido 9-26/e0d6c3ff-d9f2-4a25-b739-87d50dc1427e.avif","cantidad":0,"precio":2.5},{"nombre":"Ajolote degustador","medidas":"3.2 × 3 cm","imagen":"Fotos/Pedido 9-26/2dfbd310-7d5f-47ec-a0f7-271f3aea8ae7.avif","cantidad":0,"precio":2.5}],"precioPack":4},
@@ -222,5 +223,241 @@ const ARTICULOS = [
   {"nombre":"Medusas 🪼","categoria":"Series","precio":2,"cantidad":1,"broche":true,"medidas":"2.5 × 2.8 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/499796e2-064d-44e5-8e17-5ac777a9a993.avif","descripcion":"Flotando por los campos de medusas de Fondo de Bikini. 🪼","alias":"medusas fondo bikini, jellyfish fields, medusa azul rosa, medusas de bob esponja, jellyfish","margen":0,"piezas":[{"nombre":"Azúl","medidas":"2.5 × 2.8 cm","imagen":"Fotos/Pedido 9-26/3acf19d1-a7e1-491e-8b16-54d01474e00f.avif","cantidad":1,"precio":2},{"nombre":"Rosa","medidas":"2.5 × 2.8 cm","imagen":"Fotos/Pedido 9-26/25aadb21-96dd-427c-b055-be553f3d6ea6.avif","cantidad":0,"precio":2}]},
   {"nombre":"Kuromi con Baku 💜","categoria":"Series","precio":2.25,"cantidad":0,"broche":true,"medidas":"2.8 × 3.2 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/4a32d404b27a491da8a3bed923237ad3-goods.avif","descripcion":"Con su lazo negro y Baku entre brazos. 💜","alias":"kuromi, baku, kuromi sanrio, kuromi lazo negro, kuromi purple, kuromi con baku"},
   {"nombre":"Chimuelo y Furia Luminosa 🐉","categoria":"Películas","precio":2.5,"cantidad":0,"broche":true,"medidas":"4.57 × 3.56 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/21a349ea-6a60-4ca1-b7b5-0de8bb5a754e.avif","descripcion":"Dos dragones, un vuelo juntos. 🐉🖤","alias":"chimuelo, toothless, furia luminosa, light fury, how to train your dragon, desdentao, dragon blanco negro"},
-  {"nombre":"Oasis UK 🎸","categoria":"Música","precio":2,"cantidad":1,"broche":true,"medidas":"3.56 × 2.03 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/6562a222-3451-4fcd-a21f-4387c43e2cfa.avif","descripcion":"Oasis con todo el estilo británico. 🇬🇧🎸","alias":"oasis, liam gallagher, noel gallagher, wonderwall, britpop, oasis band, rock manchester","margen":0.5}
+  {"nombre":"Oasis UK 🎸","categoria":"Música","precio":2,"cantidad":1,"broche":true,"medidas":"3.56 × 2.03 cm","verMedidas":true,"encargo":true,"enCamino":false,"imagen":"Fotos/Pedido 9-26/6562a222-3451-4fcd-a21f-4387c43e2cfa.avif","descripcion":"Oasis con todo el estilo británico. 🇬🇧🎸","alias":"oasis, liam gallagher, noel gallagher, wonderwall, britpop, oasis band, rock manchester","margen":0.5},
+  {
+    "nombre": "Pack Pokémon · Kanto ⚡",
+    "categoria": "Packs",
+    "precio": 4.5,
+    "cantidad": 1,
+    "broche": false,
+    "medidas": "Pack de 3 pines",
+    "verMedidas": true,
+    "encargo": false,
+    "enCamino": false,
+    "imagen": "Fotos/Packs/pack_01_pokemon_kanto.jpg",
+    "descripcion": "Set curado de 3 pines metálicos de Kanto: Flareon, ¡Los iniciales de Kanto! y ¡Pokémon en modo mini! (incluye ahorro de $0.50 frente a compra individual).",
+    "alias": [
+      "pack pokemon",
+      "pokemon kanto",
+      "flareon",
+      "iniciales kanto",
+      "set pokemon"
+    ],
+    "fotos": [
+      "Fotos/Packs/pack_01_pokemon_kanto.jpg",
+      "Fotos/Pedido 11-26/Scd0b328249bc4729b432883e36c02263g.avif",
+      "Fotos/Pedido 11-26/Pokemon_Equipo_Clasico_Pin.avif",
+      "Fotos/Pedido 11-26/Sa01379996c96461594476db9c86dcf33L.jpg_220x220q75.jpg_.avif"
+    ]
+  },
+  {
+    "nombre": "Pack Harry Potter · Hogwarts 🪄",
+    "categoria": "Packs",
+    "precio": 7.5,
+    "cantidad": 1,
+    "broche": false,
+    "medidas": "Pack de 3 pines",
+    "verMedidas": true,
+    "encargo": false,
+    "enCamino": false,
+    "imagen": "Fotos/Packs/pack_02_harry_potter.jpg",
+    "descripcion": "Set curado de 3 pines metálicos de Harry Potter: Magia en Hogwarts, Order of the Phoenix y Riddikulus (ahorro de $0.75 frente a compra individual).",
+    "alias": [
+      "pack harry potter",
+      "hogwarts",
+      "orden del fenix",
+      "riddikulus",
+      "set magia"
+    ],
+    "fotos": [
+      "Fotos/Packs/pack_02_harry_potter.jpg",
+      "Fotos/Pedido 11-26/d070ab487404497f9c0a76f7cc451496-goods.avif",
+      "Fotos/Pedido 11-26/bb4290de-b8dc-4167-998a-6f2225cfac4a.avif",
+      "Fotos/Pedido 9-26/b5a505ba-e412-4459-b126-93d546866023.avif"
+    ]
+  },
+  {
+    "nombre": "Pack Cute & Sanrio 🎀",
+    "categoria": "Packs",
+    "precio": 5.5,
+    "cantidad": 2,
+    "broche": false,
+    "medidas": "Pack de 3 pines",
+    "verMedidas": true,
+    "encargo": false,
+    "enCamino": false,
+    "imagen": "Fotos/Packs/pack_03_cute_sanrio.jpg",
+    "descripcion": "Set curado de 3 pines kawaii: Hello Kitty y sus cinco encantos, Dulces momentos con Cinnamoroll y Los Escandalosos siempre juntos (ahorro de $0.50).",
+    "alias": [
+      "pack sanrio",
+      "pack cute",
+      "hello kitty",
+      "cinnamoroll",
+      "escandalosos"
+    ],
+    "fotos": [
+      "Fotos/Packs/pack_03_cute_sanrio.jpg",
+      "Fotos/Pedido 9-26/0053833e-1a2c-46de-87bc-795baa9b1c09.avif",
+      "Fotos/Pedido 11-26/0370a522b06b4cbbbfb4992cf1f290ce-goods.avif",
+      "Fotos/Pedido 11-26/bbb2b917-b192-4327-b845-9d7d30c630de.avif"
+    ]
+  },
+  {
+    "nombre": "Pack Humor Ácido 🌀",
+    "categoria": "Packs",
+    "precio": 5.5,
+    "cantidad": 1,
+    "broche": false,
+    "medidas": "Pack de 3 pines",
+    "verMedidas": true,
+    "encargo": false,
+    "enCamino": false,
+    "imagen": "Fotos/Packs/pack_04_humor_acido.jpg",
+    "descripcion": "Set curado de 3 pines de humor adulto y animación: South Park y sus locuras, Rick y Morty por el multiverso y You Might Be Drunk (ahorro de $0.50).",
+    "alias": [
+      "pack humor",
+      "south park",
+      "rick y morty",
+      "you might be drunk",
+      "animacion adulta"
+    ],
+    "fotos": [
+      "Fotos/Packs/pack_04_humor_acido.jpg",
+      "Fotos/Pedido 11-26/South_Park_Pack_Pin.avif",
+      "Fotos/Pedido 9-26/ff59699f-bb08-4ba6-b1dc-adcca5bc5200.avif",
+      "Fotos/Pedido 11-26/You_Might_Be_Drunk_Jogopines.avif"
+    ]
+  },
+  {
+    "nombre": "Pack Rock & Música 🎸",
+    "categoria": "Packs",
+    "precio": 6.75,
+    "cantidad": 1,
+    "broche": false,
+    "medidas": "Pack de 3 pines",
+    "verMedidas": true,
+    "encargo": false,
+    "enCamino": false,
+    "imagen": "Fotos/Packs/pack_05_rock_musica.jpg",
+    "descripcion": "Set curado de 3 pines musicales icónicos: Soda Stereo, Boys Don't Cry – The Cure y Muse (ahorro de $0.75 frente a compra individual).",
+    "alias": [
+      "pack rock",
+      "pack musica",
+      "soda stereo",
+      "the cure",
+      "muse"
+    ],
+    "fotos": [
+      "Fotos/Packs/pack_05_rock_musica.jpg",
+      "Fotos/Pedido 11-26/e3465000e716450383a85ba8aaa5b37d-goods.avif",
+      "Fotos/Pedido 11-26/53e63ac7-b0a1-4426-b38b-ae5be45fee52.avif",
+      "Fotos/Pedido 11-26/4d06da7eda5c474a97b817e68684dc46-goods.avif"
+    ]
+  },
+  {
+    "nombre": "Pack Tech / Sistemas 💻",
+    "categoria": "Packs",
+    "precio": 5.0,
+    "cantidad": 1,
+    "broche": false,
+    "medidas": "Pack de 3 pines",
+    "verMedidas": true,
+    "encargo": false,
+    "enCamino": false,
+    "imagen": "Fotos/Packs/pack_06_tech_sistemas.jpg",
+    "descripcion": "Set curado de 3 pines para amantes de la tecnología y programación: ChatGPT es mi terapeuta, No hay lugar como localhost e I'm Not a Robot (ahorro de $0.50).",
+    "alias": [
+      "pack tech",
+      "pack sistemas",
+      "utp",
+      "programacion",
+      "chatgpt",
+      "localhost"
+    ],
+    "fotos": [
+      "Fotos/Packs/pack_06_tech_sistemas.jpg",
+      "Fotos/Pedido 11-26/9e4f4a2b275849f0b48a43e3ac863c0c-goods.avif",
+      "Fotos/Pedido 11-26/39449d402cec44e598c0636c66cf1733-goods.avif",
+      "Fotos/Pedido 9-26/57685a1d-9fbe-419d-960b-d6e3950e18be.avif"
+    ]
+  },
+  {
+    "nombre": "Pack Espacio & Sci-Fi 🚀",
+    "categoria": "Packs",
+    "precio": 5.75,
+    "cantidad": 1,
+    "broche": false,
+    "medidas": "Pack de 3 pines",
+    "verMedidas": true,
+    "encargo": false,
+    "enCamino": false,
+    "imagen": "Fotos/Packs/pack_07_espacio_scifi.jpg",
+    "descripcion": "Set curado de 3 pines de espacio, aviación y ciencia ficción: Apollo 11 — 1969, Una galaxia muy, muy lejana y Piloto de combate (ahorro de $0.75).",
+    "alias": [
+      "pack espacio",
+      "sci-fi",
+      "apollo 11",
+      "star wars",
+      "piloto"
+    ],
+    "fotos": [
+      "Fotos/Packs/pack_07_espacio_scifi.jpg",
+      "Fotos/Pedido 11-26/d85600e9-ecf5-4250-95f3-0fd25dd69e3f.avif",
+      "Fotos/Pedido 11-26/43bcf3f167f54205a82a67036eb2a69a-goods.avif",
+      "Fotos/Pedido 11-26/4972a4b1a0311fd029bc1f6c881b1bff.avif"
+    ]
+  },
+  {
+    "nombre": "Pack Acción & Taquilla 💥",
+    "categoria": "Packs",
+    "precio": 6.0,
+    "cantidad": 1,
+    "broche": false,
+    "medidas": "Pack de 3 pines",
+    "verMedidas": true,
+    "encargo": false,
+    "enCamino": false,
+    "imagen": "Fotos/Packs/pack_08_accion_taquilla.jpg",
+    "descripcion": "Set curado de 3 pines de cine de acción y superhéroes: Cuarteto de Rápidos y Furiosos, Universo Marvel en acción y El Señor de la Noche (ahorro de $0.75).",
+    "alias": [
+      "pack accion",
+      "rapidos y furiosos",
+      "marvel",
+      "batman",
+      "cine"
+    ],
+    "fotos": [
+      "Fotos/Packs/pack_08_accion_taquilla.jpg",
+      "Fotos/Pedido 9-26/fc720990-0c81-4968-90d0-6cb6f46b1e06.avif",
+      "Fotos/Pedido 9-26/37581c627e964adfaa07b62bd381cd6e-goods.avif",
+      "Fotos/Pedido 11-26/e2d33764-a119-4945-9777-81f00075f3da.avif"
+    ]
+  },
+  {
+    "nombre": "Pack Gamer · Clásicos 🎮",
+    "categoria": "Packs",
+    "precio": 5.0,
+    "cantidad": 1,
+    "broche": false,
+    "medidas": "Pack de 3 pines",
+    "verMedidas": true,
+    "encargo": false,
+    "enCamino": false,
+    "imagen": "Fotos/Packs/pack_09_gamer_nintendo.jpg",
+    "descripcion": "Set curado de 3 pines de videojuegos: Mario mapache, Planta Piraña de Mario y Hollow Knight y los secretos de Hallownest (ahorro de $0.50).",
+    "alias": [
+      "pack gamer",
+      "mario bros",
+      "planta piraña",
+      "hollow knight",
+      "nintendo"
+    ],
+    "fotos": [
+      "Fotos/Packs/pack_09_gamer_nintendo.jpg",
+      "Fotos/Pedido 9-26/0691193273f04ed58f48a7cbbe361e93-goods.avif",
+      "Fotos/Pedido 9-26/dcd64056-7398-4a51-979b-4d66356d36cf.avif",
+      "Fotos/Pedido 9-26/552e04ec-0b24-45ba-9cde-e299470c95b0.avif"
+    ]
+  }
+
 ];
