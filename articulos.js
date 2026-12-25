@@ -66,7 +66,7 @@ const AJUSTES = {
   }
 };
 
-const CATEGORIAS = [{"nombre":"Música","emoji":"🎵"},{"nombre":"Anime","emoji":"🌸"},{"nombre":"Juegos","emoji":"🎮"},{"nombre":"Series","emoji":"📺"},{"nombre":"Películas","emoji":"🎬"},{"nombre":"Otros","emoji":"✨"},{"nombre":"Ropa","emoji":"👕"}];
+const CATEGORIAS = [{"nombre":"Música","emoji":"🎵"},{"nombre":"Anime","emoji":"🌸"},{"nombre":"Juegos","emoji":"🎮"},{"nombre":"Series","emoji":"📺"},{"nombre":"Películas","emoji":"🎬"},{"nombre":"Otros","emoji":"✨"},{"nombre":"Ropa","emoji":"👕"},{"nombre":"Packs","emoji":"🎁"}];
 
 const ARTICULOS = [
   {"nombre":"Baki Hanma – Espalda del Demonio 👹","categoria":"Ropa","precio":15,"cantidad":1,"broche":false,"medidas":"XL","verMedidas":true,"encargo":true,"enCamino":true,"imagen":"Fotos/Pedido 12-26/10_Baki_Hanma_Espalda_HD.jpg","descripcion":"Cuando despierta la espalda del demonio, no hay rival que quede en pie 🔥","alias":"Baki, Baki Hanma, Hanma, Yujiro, Espalda del Demonio, Demon Back, anime, suéter","fotos":["Fotos/Pedido 12-26/09_Baki_Hanma_Frente_HD.jpg"]},
@@ -236,13 +236,7 @@ const ARTICULOS = [
     "enCamino": false,
     "imagen": "Fotos/Packs/pack_01_pokemon_kanto.jpg",
     "descripcion": "Set curado de 3 pines metálicos de Kanto: Flareon, ¡Los iniciales de Kanto! y ¡Pokémon en modo mini! (incluye ahorro de $0.50 frente a compra individual).",
-    "alias": [
-      "pack pokemon",
-      "pokemon kanto",
-      "flareon",
-      "iniciales kanto",
-      "set pokemon"
-    ],
+    "alias": "pack pokemon, pokemon kanto, flareon, iniciales kanto, set pokemon",
     "fotos": [
       "Fotos/Packs/pack_01_pokemon_kanto.jpg",
       "Fotos/Pedido 11-26/Scd0b328249bc4729b432883e36c02263g.avif",
@@ -262,13 +256,7 @@ const ARTICULOS = [
     "enCamino": false,
     "imagen": "Fotos/Packs/pack_02_harry_potter.jpg",
     "descripcion": "Set curado de 3 pines metálicos de Harry Potter: Magia en Hogwarts, Order of the Phoenix y Riddikulus (ahorro de $0.75 frente a compra individual).",
-    "alias": [
-      "pack harry potter",
-      "hogwarts",
-      "orden del fenix",
-      "riddikulus",
-      "set magia"
-    ],
+    "alias": "pack harry potter, hogwarts, orden del fenix, riddikulus, set magia",
     "fotos": [
       "Fotos/Packs/pack_02_harry_potter.jpg",
       "Fotos/Pedido 11-26/d070ab487404497f9c0a76f7cc451496-goods.avif",
@@ -288,13 +276,7 @@ const ARTICULOS = [
     "enCamino": false,
     "imagen": "Fotos/Packs/pack_03_cute_sanrio.jpg",
     "descripcion": "Set curado de 3 pines kawaii: Hello Kitty y sus cinco encantos, Dulces momentos con Cinnamoroll y Los Escandalosos siempre juntos (ahorro de $0.50).",
-    "alias": [
-      "pack sanrio",
-      "pack cute",
-      "hello kitty",
-      "cinnamoroll",
-      "escandalosos"
-    ],
+    "alias": "pack sanrio, pack cute, hello kitty, cinnamoroll, escandalosos",
     "fotos": [
       "Fotos/Packs/pack_03_cute_sanrio.jpg",
       "Fotos/Pedido 9-26/0053833e-1a2c-46de-87bc-795baa9b1c09.avif",
@@ -314,13 +296,7 @@ const ARTICULOS = [
     "enCamino": false,
     "imagen": "Fotos/Packs/pack_04_humor_acido.jpg",
     "descripcion": "Set curado de 3 pines de humor adulto y animación: South Park y sus locuras, Rick y Morty por el multiverso y You Might Be Drunk (ahorro de $0.50).",
-    "alias": [
-      "pack humor",
-      "south park",
-      "rick y morty",
-      "you might be drunk",
-      "animacion adulta"
-    ],
+    "alias": "pack humor, south park, rick y morty, you might be drunk, animacion adulta",
     "fotos": [
       "Fotos/Packs/pack_04_humor_acido.jpg",
       "Fotos/Pedido 11-26/South_Park_Pack_Pin.avif",
@@ -340,13 +316,7 @@ const ARTICULOS = [
     "enCamino": false,
     "imagen": "Fotos/Packs/pack_05_rock_musica.jpg",
     "descripcion": "Set curado de 3 pines musicales icónicos: Soda Stereo, Boys Don't Cry – The Cure y Muse (ahorro de $0.75 frente a compra individual).",
-    "alias": [
-      "pack rock",
-      "pack musica",
-      "soda stereo",
-      "the cure",
-      "muse"
-    ],
+    "alias": "pack rock, pack musica, soda stereo, the cure, muse",
     "fotos": [
       "Fotos/Packs/pack_05_rock_musica.jpg",
       "Fotos/Pedido 11-26/e3465000e716450383a85ba8aaa5b37d-goods.avif",
@@ -366,14 +336,7 @@ const ARTICULOS = [
     "enCamino": false,
     "imagen": "Fotos/Packs/pack_06_tech_sistemas.jpg",
     "descripcion": "Set curado de 3 pines para amantes de la tecnología y programación: ChatGPT es mi terapeuta, No hay lugar como localhost e I'm Not a Robot (ahorro de $0.50).",
-    "alias": [
-      "pack tech",
-      "pack sistemas",
-      "utp",
-      "programacion",
-      "chatgpt",
-      "localhost"
-    ],
+    "alias": "pack tech, pack sistemas, utp, programacion, chatgpt, localhost",
     "fotos": [
       "Fotos/Packs/pack_06_tech_sistemas.jpg",
       "Fotos/Pedido 11-26/9e4f4a2b275849f0b48a43e3ac863c0c-goods.avif",
@@ -393,13 +356,7 @@ const ARTICULOS = [
     "enCamino": false,
     "imagen": "Fotos/Packs/pack_07_espacio_scifi.jpg",
     "descripcion": "Set curado de 3 pines de espacio, aviación y ciencia ficción: Apollo 11 — 1969, Una galaxia muy, muy lejana y Piloto de combate (ahorro de $0.75).",
-    "alias": [
-      "pack espacio",
-      "sci-fi",
-      "apollo 11",
-      "star wars",
-      "piloto"
-    ],
+    "alias": "pack espacio, sci-fi, apollo 11, star wars, piloto",
     "fotos": [
       "Fotos/Packs/pack_07_espacio_scifi.jpg",
       "Fotos/Pedido 11-26/d85600e9-ecf5-4250-95f3-0fd25dd69e3f.avif",
@@ -419,13 +376,7 @@ const ARTICULOS = [
     "enCamino": false,
     "imagen": "Fotos/Packs/pack_08_accion_taquilla.jpg",
     "descripcion": "Set curado de 3 pines de cine de acción y superhéroes: Cuarteto de Rápidos y Furiosos, Universo Marvel en acción y El Señor de la Noche (ahorro de $0.75).",
-    "alias": [
-      "pack accion",
-      "rapidos y furiosos",
-      "marvel",
-      "batman",
-      "cine"
-    ],
+    "alias": "pack accion, rapidos y furiosos, marvel, batman, cine",
     "fotos": [
       "Fotos/Packs/pack_08_accion_taquilla.jpg",
       "Fotos/Pedido 9-26/fc720990-0c81-4968-90d0-6cb6f46b1e06.avif",
@@ -445,13 +396,7 @@ const ARTICULOS = [
     "enCamino": false,
     "imagen": "Fotos/Packs/pack_09_gamer_nintendo.jpg",
     "descripcion": "Set curado de 3 pines de videojuegos: Mario mapache, Planta Piraña de Mario y Hollow Knight y los secretos de Hallownest (ahorro de $0.50).",
-    "alias": [
-      "pack gamer",
-      "mario bros",
-      "planta piraña",
-      "hollow knight",
-      "nintendo"
-    ],
+    "alias": "pack gamer, mario bros, planta piraña, hollow knight, nintendo",
     "fotos": [
       "Fotos/Packs/pack_09_gamer_nintendo.jpg",
       "Fotos/Pedido 9-26/0691193273f04ed58f48a7cbbe361e93-goods.avif",
