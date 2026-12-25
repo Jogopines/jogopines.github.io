@@ -751,7 +751,7 @@ const AJUSTES_BASE = {
   yappy: { activo: false, numero: "", nombre: "", qr: "Fotos/yappy-qr.png", texto: "Escanea el QR o envía el pago al número. Luego presiona «Ya pagué» para mandarnos tu comprobante por WhatsApp." },
   encargo: { activo: true, cargo: 1, modo: "pieza", maximo: 10, tiempo: "", texto: "Este pin está agotado por ahora, pero lo podemos conseguir para ti con un pedido especial." },
   broche: { activo: true, precio: 0.5, cantidad: 20, texto: "Broche trasero de mayor seguridad para evitar robos o pérdidas." },
-  descuentos: { activo: true, mostrarBarra: true, minimo1: 8, desc1: 0.5, minimo2: 10, desc6: 1 },
+  descuentos: { activo: true, mostrarBarra: true, minimo1: 8, desc1: 0.5, minimo2: 10, desc6: 1, redondear25: true },
   analitica: { activo: false, goatcounter: "" },
   colores: COLORES_BASE
 };
@@ -1758,9 +1758,14 @@ function renderAjustes() {
       dBox.append(dLbl, bLbl,
         fila("Mínimo tramo 1 (3+ pines)", campo(a.descuentos, "minimo1", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 8.00: desde 3 pines y $8.00 se descuenta el tramo 1."),
         fila("Descuento tramo 1", campo(a.descuentos, "desc1", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 0.50 (baja $0.50, por ejemplo $8.00 → $7.50)."),
-        fila("Mínimo tramo 2 (combo completo)", campo(a.descuentos, "minimo2", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 10.00: cumpliendo el primer tramo, desde $10.00 o con 6 pines aplica el descuento máximo base."),
+        fila("Mínimo tramo 2 (combo completo)", campo(a.descuentos, "minimo2", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 10.00: desde $10.00 (o 6+ pines) aplica el descuento máximo base."),
         fila("Descuento máximo base", campo(a.descuentos, "desc6", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 1.00: tope base del combo, siempre respetando la calidad/margen de cada pin.")
       );
+      const r25Act = document.createElement("input"); r25Act.type = "checkbox"; r25Act.checked = a.descuentos.redondear25 !== false;
+      r25Act.addEventListener("change", () => { a.descuentos.redondear25 = r25Act.checked; cambio(); });
+      const r25Lbl = document.createElement("label"); r25Lbl.style.cssText = "display:flex;gap:8px;align-items:center;margin-top:8px";
+      r25Lbl.append(r25Act, "Redondear totales en .25 hacia abajo al dólar (ej. $10.25 → $9.00)");
+      dBox.append(r25Lbl);
       return dBox;
     })(), "Calcula en múltiplos de $0.25 y protege automáticamente los pines de $1.00, Ropa y pedidos especiales. Puedes ajustar el margen individual de cualquier pin en su formulario (✏️)."),
     fila("Analítica simple (visitas y clics)", (() => {
@@ -1902,9 +1907,19 @@ const ghPrefijo = c => c.carpeta ? c.carpeta + "/" : "";
 function b64Texto(t) { let bin = ""; new TextEncoder().encode(t).forEach(b => { bin += String.fromCharCode(b); }); return btoa(bin); }
 const b64Archivo = f => new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = () => mal(r.error); r.readAsDataURL(f); });
 async function gh(ruta, op = {}) {
-  const r = await fetch("https://api.github.com" + ruta, { ...op, headers: {
-    "Accept": "application/vnd.github+json", "Authorization": "Bearer " + ghToken(), "X-GitHub-Api-Version": "2022-11-28",
-    ...(op.body ? { "Content-Type": "application/json" } : {}) } });
+  const ctrl = !op.signal && typeof AbortController === "function" ? new AbortController() : null;
+  const tid = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 25000) : null;
+  let r;
+  try {
+    r = await fetch("https://api.github.com" + ruta, { ...op, ...(ctrl ? { signal: ctrl.signal } : {}), headers: {
+      "Accept": "application/vnd.github+json", "Authorization": "Bearer " + ghToken(), "X-GitHub-Api-Version": "2022-11-28",
+      ...(op.body ? { "Content-Type": "application/json" } : {}) } });
+  } catch (e) {
+    if (e && e.name === "AbortError") throw new Error("GitHub tardó demasiado en responder (revisa tu conexión e intenta de nuevo).");
+    throw e;
+  } finally {
+    if (tid) clearTimeout(tid);
+  }
   if (!r.ok) {
     let m = ""; try { m = (await r.json()).message || ""; } catch (e) {}
     const pista = r.status === 401 ? " (el token no es válido o venció)"
@@ -2007,10 +2022,11 @@ async function publicarGitHub() {
     const padre = ref.object.sha;
     const commitPadre = await gh(`${base}/git/commits/${padre}`);
     // ¿Qué hay publicado ahora? (para no pisar cambios hechos en otro lado)
-    const f = await gh(`${base}/contents/${pref}articulos.js?ref=${padre}`);
-    if (!f.content || f.encoding !== "base64") throw new Error("No se pudo verificar el catálogo remoto. Vuelve a intentar la publicación.");
-    const remotoDatos = datosDeTexto(decodificarB64(f.content));
-    const remotoJSON = instantanea(remotoDatos);
+    let remotoDatos = null, remotoJSON = null;
+    try {
+      const f = await gh(`${base}/contents/${pref}articulos.js?ref=${ghRama(c)}`);
+      remotoDatos = datosDeTexto(decodificarB64(f.content)); remotoJSON = instantanea(remotoDatos);
+    } catch (er) { /* todavía no existe o no se pudo leer */ }
     const mio = instantanea();
     if (remotoJSON && remotoJSON !== snapshot && remotoJSON !== mio) {
       toast("Hay una versión distinta en GitHub…", "", 0);

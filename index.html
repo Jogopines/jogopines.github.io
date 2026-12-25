@@ -28,7 +28,7 @@
   --acento:      #8A3B4E;  /* botones y precios */
   --borde:       #EBDFD2;  /* líneas finas */
   /* 5 pasteles que se turnan como fondo de las fotos y las etiquetas */
-  --p1: #FFD9E2;  --p2: #D5F0E3;  --p3: #FFE9C7;  --p4: #D4E6FA;  --p5: #E6DCF7;
+  --p1: #FFD9E2;  --p2: #D5F0E3;  --p3: #FFE9C7;  --p5: #E6DCF7;
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -1369,7 +1369,7 @@ button:active, .enlaces a:active { transform: scale(.95); }
 
 <dialog id="ventana"><div class="detalle" id="detalle"></div></dialog>
 
-<button class="btn-carrito" id="btnCarrito" hidden></button>
+<button type="button" class="btn-carrito" id="btnCarrito" hidden></button>
 <aside class="panel-carrito" id="panelCarrito" aria-label="Carrito de compras"></aside>
 <dialog id="ventanaYappy"><div class="detalle" id="detalleYappy"></div></dialog>
 <dialog id="ventanaRecibo"><div class="detalle" id="detalleRecibo"></div></dialog>
@@ -2432,7 +2432,7 @@ function abrirTemu() {
     fotos: fotosTemu.length ? `${fotosTemu.length} foto${fotosTemu.length > 1 ? "s" : ""}` : "" });
   const compartible = () => !!(fotosTemu.length && navigator.canShare && navigator.canShare({ files: fotosTemu.map(f => f.file) }));
   const pintarFotos = () => {
-    q("tFotos").innerHTML = fotosTemu.map((f, i) => `<div class="t-foto"><img src="${f.url}" alt="Foto ${i + 1}"><button type="button" data-q="${i}" aria-label="Quitar foto">✕</button></div>`).join("");
+    q("tFotos").innerHTML = fotosTemu.map((f, i) => `<div class="t-foto"><img src="${esc(f.url)}" alt="Foto ${i + 1}"><button type="button" data-q="${i}" aria-label="Quitar foto">✕</button></div>`).join("");
     q("tAgregar").hidden = fotosTemu.length >= 3;
   };
   const refrescar = () => {
@@ -3329,7 +3329,13 @@ pintarAmbiente();
     respaldarCarrito();
     if (esAuto) registrarAutoRecarga();
     try {
-      await fetch("articulos.js", { cache: "reload" });
+      const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+      const tid = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 3000) : null;
+      try {
+        await fetch("articulos.js", { cache: "reload", ...(ctrl ? { signal: ctrl.signal } : {}) });
+      } finally {
+        if (tid) clearTimeout(tid);
+      }
     } catch (e) {}
     try {
       const u = new URL(location.href);
