@@ -24,7 +24,7 @@
   --cabecera:    #FBE9D0;  /* franja de arriba */
   --tarjeta:     #FFFFFF;  /* fondo de cada artículo */
   --texto:       #3A3350;  /* texto principal */
-  --texto-suave: #7B7490;  /* texto secundario */
+  --texto-suave: #625C75;  /* texto secundario */
   --acento:      #8A3B4E;  /* botones y precios */
   --borde:       #EBDFD2;  /* líneas finas */
   /* 5 pasteles que se turnan como fondo de las fotos y las etiquetas */
@@ -1235,10 +1235,10 @@ button:active, .enlaces a:active { transform: scale(.95); }
 .t-c2-card.peach .t-c2-badge { background: #ffd8b0; color: #8c360b; }
 .t-c2-card.sage  .t-c2-badge { background: #c5e6d1; color: #1e5436; }
 .t-c2-card.lavender .t-c2-badge { background: #d6c8ed; color: #4a3170; }
-.t-c2-sec-sub { font-size: .71rem; color: #8c6d5c; font-weight: 600; }
+.t-c2-sec-sub { font-size: .75rem; color: #6F5243; font-weight: 600; }
 .t-c2-pill-st {
   display: inline-flex; align-items: center; gap: 4px;
-  font-size: .68rem; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+  font-size: .75rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
   white-space: nowrap; letter-spacing: .01em;
 }
 .t-c2-pill-st .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
@@ -3258,11 +3258,9 @@ pintarAmbiente();
       if (ctrl) opts.signal = ctrl.signal;
       const res = await fetch(url, opts);
       if (!res.ok) return null;
-      return [
-        res.headers.get("etag") || "",
-        res.headers.get("last-modified") || "",
-        res.headers.get("content-length") || ""
-      ].join("|");
+      const lm = res.headers.get("last-modified") || "";
+      const ts = lm ? Date.parse(lm) : NaN;
+      return Number.isFinite(ts) ? ts : null;
     } catch (e) {
       return null;
     } finally {
@@ -3272,13 +3270,12 @@ pintarAmbiente();
 
   async function obtenerFirma() {
     try {
-      const [f1, f2] = await Promise.all([
+      const [t1, t2] = await Promise.all([
         leerFirmaArchivo("index.html"),
         leerFirmaArchivo("articulos.js")
       ]);
-      if (!f1 && !f2) return null;
-      const f = (f1 || "") + "::" + (f2 || "");
-      return f === "||::||" ? null : f;
+      if (t1 === null && t2 === null) return null;
+      return { t1: t1 || 0, t2: t2 || 0 };
     } catch (e) {
       return null;
     }
@@ -3379,9 +3376,10 @@ pintarAmbiente();
       }
       fallosSeguidos = 0;
       if (!firmaBase) { firmaBase = nueva; return; }
-      if (nueva === firmaBase) return;
-      // Solo avisar para que el cliente decida cuándo recargar (sin saltos automáticos)
-      mostrarBanner(nueva);
+      const hayNuevo = (nueva.t1 > firmaBase.t1 && firmaBase.t1 > 0) || (nueva.t2 > firmaBase.t2 && firmaBase.t2 > 0);
+      if (!hayNuevo) return;
+      // Solo avisar si realmente hay una fecha de modificación más reciente
+      mostrarBanner(nueva.t1 + ":" + nueva.t2);
     } catch (e) {
       fallosSeguidos++;
     } finally {
