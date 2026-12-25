@@ -13,6 +13,16 @@
 <meta property="og:title" content="Jogopines">
 <meta property="og:description" content="Pines, llaveros, ropa y encargos en David, Chiriquí. Envíos a todo Panamá.">
 <meta property="og:url" content="https://jogopines.github.io/">
+<meta property="og:image" content="https://jogopines.github.io/og_image_jogopines.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jogopines: pines, llaveros, ropa y encargos en David, Chiriquí">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jogopines">
+<meta name="twitter:description" content="Pines, llaveros, ropa y encargos en David, Chiriquí. Envíos a todo Panamá.">
+<meta name="twitter:image" content="https://jogopines.github.io/og_image_jogopines.png">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me;">
 <link rel="preload" href="articulos.js" as="script">
 
 <style>
@@ -1336,6 +1346,23 @@ button:active, .enlaces a:active { transform: scale(.95); }
   font-size: .8rem; font-weight: 600; cursor: pointer; padding: 4px 6px;
   line-height: 1; white-space: nowrap; flex: none;
 }
+
+/* ---------- Etiqueta "Recién llegado / Nuevo" ---------- */
+.badge-nuevo {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  background: var(--acento, #8A3B4E);
+  color: #FBF6EE;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(58, 51, 80, 0.22);
+  pointer-events: none;
+}
 </style>
 </head>
 
@@ -1422,7 +1449,9 @@ if (logo) {
 } else marcaTexto();
 document.getElementById("lineas").innerHTML = (lineas || []).map(t => `<p>${esc(t)}</p>`).join("");
 const enlaces = document.getElementById("enlaces");
-if (instagram) enlaces.innerHTML += `<a class="enlace-icono" href="${esc(instagram)}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="icono-app" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="ig-color" cx=".28" cy="1" r="1.2"><stop stop-color="#FFDC80"/><stop offset=".25" stop-color="#FCAF45"/><stop offset=".48" stop-color="#F77737"/><stop offset=".7" stop-color="#E1306C"/><stop offset=".9" stop-color="#C13584"/><stop offset="1" stop-color="#833AB4"/></radialGradient></defs><rect width="24" height="24" rx="5.4" fill="url(#ig-color)"/><g fill="none" stroke="#fff" stroke-width="1.7"><rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4.1"/><circle cx="12" cy="12" r="3.6"/></g><circle cx="17" cy="7" r="1" fill="#fff"/></svg></a>`;
+const urlSegura = u => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "";
+const igUrl = urlSegura(instagram);
+if (igUrl) enlaces.innerHTML += `<a class="enlace-icono" href="${esc(igUrl)}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="icono-app" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="ig-color" cx=".28" cy="1" r="1.2"><stop stop-color="#FFDC80"/><stop offset=".25" stop-color="#FCAF45"/><stop offset=".48" stop-color="#F77737"/><stop offset=".7" stop-color="#E1306C"/><stop offset=".9" stop-color="#C13584"/><stop offset="1" stop-color="#833AB4"/></radialGradient></defs><rect width="24" height="24" rx="5.4" fill="url(#ig-color)"/><g fill="none" stroke="#fff" stroke-width="1.7"><rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4.1"/><circle cx="12" cy="12" r="3.6"/></g><circle cx="17" cy="7" r="1" fill="#fff"/></svg></a>`;
 if (whatsapp)  enlaces.innerHTML += `<a class="enlace-icono" href="https://wa.me/${esc(whatsapp)}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="icono-app" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" style="color:#25D366"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.5 1.4h0c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.2-3.4-8.4ZM12.1 21.7a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.3-.4a9.8 9.8 0 0 1-1.5-5.2C2.2 6.4 6.7 2 12.1 2S22 6.4 22 11.9s-4.4 9.8-9.9 9.8Zm5.4-7.4c-.3-.1-1.7-.8-2-.9-.2-.1-.4-.1-.6.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.1-.3 0-.4.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.2.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5 4.5.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.1-1.4-.1-.2-.3-.2-.6-.4Z"/></svg></a>`;
 const extras = [];
 if (usaCarrito) extras.push('<a href="#" id="topCarrito" role="menuitem">🛒 Carrito</a>');
@@ -1647,8 +1676,11 @@ function estado(a) {
   return { txt: "Disponible", cls: "disp" };
 }
 
+const esNuevo = a => !!(a && (a.nuevo === true || a.recienLlegado === true));
+
 function coincideEstado(a) {
   const c = stockDe(a);
+  if (filtroEstado === "Nuevos") return esNuevo(a);
   if (filtroEstado === "Disponibles") return c > 0;
   if (filtroEstado === "En camino") return !!a.enCamino;
   if (filtroEstado === "Agotados") return c <= 0 && !a.enCamino;
@@ -1657,11 +1689,14 @@ function coincideEstado(a) {
 
 function pintarFiltrosEstado() {
   const cont = document.getElementById("filtrosEstado");
-  const iconos = { Disponibles: "✅", "En camino": "🚚", Agotados: "📭", Todos: "✨" };
+  const hayNuevos = ARTICULOS.some(esNuevo);
+  const iconos = { Nuevos: "🆕", Disponibles: "✅", "En camino": "🚚", Agotados: "📭", Todos: "✨" };
+  if (filtroEstado === "Nuevos" && !hayNuevos) filtroEstado = estadoInicial;
   btnEstado.innerHTML = `<span class="f-etiq">Estado:</span> <span>${iconos[filtroEstado] || "✨"} ${esc(filtroEstado)}</span><span class="f-flecha" aria-hidden="true">▾</span>`;
   btnEstado.classList.toggle("activo", filtroEstado !== estadoInicial);
   cont.innerHTML = "";
-  ["Todos", "Disponibles", "En camino", "Agotados"].forEach(nombre => {
+  const opciones = ["Todos", ...(hayNuevos ? ["Nuevos"] : []), "Disponibles", "En camino", "Agotados"];
+  opciones.forEach(nombre => {
     const b = document.createElement("button");
     b.type = "button";
     b.setAttribute("role", "option");
@@ -1741,7 +1776,7 @@ function pintarCuadricula(sinAnim = false) {
     boton.dataset.nombre = a.nombre;
     boton.dataset.categoria = a.categoria;
     const prio = idxFoto < cols ? "alta" : (idxFoto < cols * 2 ? "media" : "baja");
-    boton.innerHTML = `${decorarTarjeta(a)}${fotoHTML(a, prio)}
+    boton.innerHTML = `${decorarTarjeta(a)}${esNuevo(a) ? '<span class="badge-nuevo">✨ Nuevo</span>' : ""}${fotoHTML(a, prio)}
       <div class="nombre">${esc(a.nombre)}</div>
       ${esPack(a) ? '<div class="sub">📦 Pack · elige tus pines</div>' : ""}
       <div class="fila"><span class="precio">${precio(a.precio)}${esPack(a) ? " c/u" : ""}</span><span class="estados-art"><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stockDe(a) > 0 ? '<span class="estado camino">En camino</span>' : ""}</span></div>`;
