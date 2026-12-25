@@ -6,6 +6,14 @@
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <title>Jogopines</title>
+<meta name="description" content="Catálogo de Jogopines: pines, llaveros, ropa y encargos en David, Chiriquí con envíos a todo Panamá.">
+<meta name="theme-color" content="#FBF6EE">
+<link rel="canonical" href="https://jogopines.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jogopines">
+<meta property="og:description" content="Pines, llaveros, ropa y encargos en David, Chiriquí. Envíos a todo Panamá.">
+<meta property="og:url" content="https://jogopines.github.io/">
+<link rel="preload" href="articulos.js" as="script">
 
 <style>
 /* =====================================================
@@ -834,6 +842,7 @@ dialog[open]::backdrop { animation: fondo-modal-entra .24s ease both; }
 }
 #ambiente .amb-brillo { animation: particula-desvanece var(--dur, 2.8s) ease-in-out var(--delay, 0s) infinite; }
 .articulo { animation: tarjeta-entra .34s cubic-bezier(.22, 1, .36, 1) backwards; }
+.articulo.sin-anim { animation: none; }
 .articulo.sin-stock { animation-name: tarjeta-entra-agotada; }
 .btn-carrito.saltar { animation: carrito-salto .42s cubic-bezier(.22, 1, .36, 1); }
 button, .enlaces a {
@@ -1332,7 +1341,6 @@ button:active, .enlaces a:active { transform: scale(.95); }
   line-height: 1; white-space: nowrap; flex: none;
 }
 </style>
-<link rel="preload" href="articulos.js" as="script">
 </head>
 
 <body>
@@ -1723,7 +1731,7 @@ function pintarFiltros() {
 }
 
 let _ultimoColsCapy = 0;
-function pintarCuadricula() {
+function pintarCuadricula(sinAnim = false) {
   cuadricula.innerHTML = "";
   const visibles = ARTICULOS.filter(a => (filtro === "Todo" || a.categoria === filtro) && coincideEstado(a));
   _ultimoColsCapy = columnasCuadricula();
@@ -1742,7 +1750,7 @@ function pintarCuadricula() {
       ${esPack(a) ? '<div class="sub">📦 Pack · elige tus pines</div>' : ""}
       <div class="fila"><span class="precio">${precio(a.precio)}${esPack(a) ? " c/u" : ""}</span><span class="estados-art"><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stockDe(a) > 0 ? '<span class="estado camino">En camino</span>' : ""}</span></div>`;
     boton.addEventListener("click", () => abrir(a, boton));
-    boton.style.animationDelay = Math.min(idxAnim++, 12) * 28 + "ms";
+    if (sinAnim) boton.classList.add("sin-anim"); else boton.style.animationDelay = Math.min(idxAnim++, 12) * 28 + "ms";
     cuadricula.appendChild(boton);
   });
   if (!cuadricula.children.length) cuadricula.innerHTML = '<div class="vacio"><svg class="capi-vacio" viewBox="0 0 200 110" aria-hidden="true"><use href="#capi-duerme"/></svg><p>No hay artículos que coincidan con este filtro.</p></div>';
@@ -3317,9 +3325,12 @@ pintarAmbiente();
     } catch (e) {}
   }
 
-  function recargarLimpio(esAuto) {
+  async function recargarLimpio(esAuto) {
     respaldarCarrito();
     if (esAuto) registrarAutoRecarga();
+    try {
+      await fetch("articulos.js", { cache: "reload" });
+    } catch (e) {}
     try {
       const u = new URL(location.href);
       u.searchParams.set("v", String(Date.now()));
@@ -3385,7 +3396,7 @@ pintarAmbiente();
 
   obtenerFirma().then(f => { firmaBase = f; }).finally(programarSiguiente);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) revisar(); });
-  let _rzT; window.addEventListener("resize", () => { clearTimeout(_rzT); _rzT = setTimeout(() => { try { const n = columnasCuadricula(); if (n !== _ultimoColsCapy && typeof pintarCuadricula === "function") pintarCuadricula(); } catch(e){} }, 180); });
+  let _rzT; window.addEventListener("resize", () => { clearTimeout(_rzT); _rzT = setTimeout(() => { try { const n = columnasCuadricula(); if (n !== _ultimoColsCapy && typeof pintarCuadricula === "function") pintarCuadricula(true); } catch(e){} }, 180); });
   window.addEventListener("online", () => { fallosSeguidos = 0; revisar(); });
 })();
 </script>
