@@ -66,7 +66,7 @@ const AJUSTES = {
   }
 };
 
-const CATEGORIAS = [{"nombre":"Música","emoji":"🎵"},{"nombre":"Anime","emoji":"🌸"},{"nombre":"Juegos","emoji":"🎮"},{"nombre":"Series","emoji":"📺"},{"nombre":"Películas","emoji":"🎬"},{"nombre":"Otros","emoji":"✨"},{"nombre":"Ropa","emoji":"👕"},{"nombre":"Packs","emoji":"🎁"}];
+const CATEGORIAS = [{"nombre":"Packs","emoji":"🎁"},{"nombre":"Música","emoji":"🎵"},{"nombre":"Anime","emoji":"🌸"},{"nombre":"Juegos","emoji":"🎮"},{"nombre":"Series","emoji":"📺"},{"nombre":"Películas","emoji":"🎬"},{"nombre":"Otros","emoji":"✨"},{"nombre":"Ropa","emoji":"👕"}];
 
 const ARTICULOS = [
   {"nombre":"Baki Hanma – Espalda del Demonio 👹","categoria":"Ropa","precio":15,"cantidad":1,"broche":false,"medidas":"XL","verMedidas":true,"encargo":true,"enCamino":true,"imagen":"Fotos/Pedido 12-26/10_Baki_Hanma_Espalda_HD.jpg","descripcion":"Cuando despierta la espalda del demonio, no hay rival que quede en pie 🔥","alias":"Baki, Baki Hanma, Hanma, Yujiro, Espalda del Demonio, Demon Back, anime, suéter","fotos":["Fotos/Pedido 12-26/09_Baki_Hanma_Frente_HD.jpg"]},
