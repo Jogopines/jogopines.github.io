@@ -114,10 +114,9 @@ header .lineas p:first-child { color: var(--texto); font-weight: 700; font-size:
   position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block;
   opacity: 1; transform: scale(1);
   transition: opacity .52s cubic-bezier(.22, 1, .36, 1), transform .62s cubic-bezier(.22, 1, .36, 1);
-  will-change: opacity, transform;
 }
 .foto.cargando img {
-  opacity: 0; transform: scale(1.028);
+  opacity: 0; transform: scale(1.028); will-change: opacity, transform;
 }
 @media (prefers-reduced-motion: reduce) {
   .foto.cargando::before { animation: none; }
@@ -635,10 +634,6 @@ body.sin-deco { background-image: none; }
   transform-origin: center bottom;
   transform: rotateX(-40deg) translateY(100%);
 }
-@keyframes marca-moderna {
-  0%, 100% { transform: translateY(0px) rotateX(2deg) rotateY(-4deg); }
-  50%      { transform: translateY(-4px) rotateX(-2deg) rotateY(4deg); }
-}
 @media (prefers-reduced-motion: reduce) { .marca-giro, #marca::after { animation: none !important; } }
 
 .icono-app { width: 21px; height: 21px; }
@@ -675,7 +670,7 @@ body::before { content:""; position:absolute; top:0; left:0; right:0; height:var
 #ambiente { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; user-select:none; color:#BC8C60; }
 #ambiente svg { position:absolute; overflow:visible; }
 #ambiente .amb-capy { opacity:.21; }
-#ambiente .amb-brillo { opacity:.44; animation:brillo 4s ease-in-out infinite; }
+#ambiente .amb-brillo { opacity:.44; }
 .sin-deco #ambiente { display:none; }
 .capy-pos-2 { top:-20px; z-index:4; }
 
@@ -782,11 +777,11 @@ body::before { content:""; position:absolute; top:0; left:0; right:0; height:var
 .capi-panza { transform-box: fill-box; transform-origin: 50% 94%; animation: capi-panza-respira 6.8s cubic-bezier(.37, 0, .63, 1) infinite; }
 .capi-panza-duerme { transform-box: fill-box; transform-origin: 70% 94%; animation: capi-duerme-respira 7.4s cubic-bezier(.37, 0, .63, 1) infinite; }
 @keyframes zzz-sube {
-  0%   { opacity: 0; transform: translate(0px, 2px) scale(.72) rotate(-6deg); filter: blur(.8px); }
-  22%  { opacity: .72; filter: blur(0px); }
+  0%   { opacity: 0; transform: translate(0px, 2px) scale(.72) rotate(-6deg); }
+  22%  { opacity: .72; }
   55%  { opacity: .6; transform: translate(7px, -16px) scale(.95) rotate(6deg); }
-  85%  { opacity: .25; transform: translate(-4px, -30px) scale(1.06) rotate(-4deg); filter: blur(.6px); }
-  100% { opacity: 0; transform: translate(3px, -38px) scale(1.12) rotate(4deg); filter: blur(1.4px); }
+  85%  { opacity: .25; transform: translate(-4px, -30px) scale(1.06) rotate(-4deg); }
+  100% { opacity: 0; transform: translate(3px, -38px) scale(1.12) rotate(4deg); }
 }
 @keyframes capi-parpadeo {
   0%, 44.5%, 46.2%, 91.5%, 93.2%, 94.8%, 96.5%, 100% { opacity: 0; }
@@ -817,13 +812,14 @@ dialog[open]::backdrop { animation: fondo-modal-entra .24s ease both; }
   0%   { opacity: 1; transform: translate(0px, 0px) scale(1); }
   100% { opacity: 0; transform: translate(var(--ox, 0px), var(--oy, 0px)) scale(var(--s0, .55)); }
 }
+#ventana::backdrop { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 @keyframes ventana-backdrop-abre {
-  from { opacity: 0; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); }
-  to   { opacity: 1; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 @keyframes ventana-backdrop-cierra {
-  from { opacity: 1; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
-  to   { opacity: 0; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); }
+  from { opacity: 1; }
+  to   { opacity: 0; }
 }
 @keyframes ventana-info-entra {
   from { opacity: 0; transform: translateY(8px); }
@@ -1087,7 +1083,7 @@ button:active, .enlaces a:active { transform: scale(.95); }
 @media (prefers-reduced-motion: reduce) {
   dialog[open], dialog[open]::backdrop, #ambiente .amb-brillo,
   .articulo, .articulo.sin-stock, .btn-carrito.saltar,
-  .deco-capi-izq svg, .deco-capi-der svg, .deco-pie .dp, .capy-carrito svg, .capy-tarjeta svg, .capi-parpado, .capi-zzz span { animation: none !important; }
+  .deco-capi-izq svg, .deco-capi-der svg, .deco-pie .dp, .capy-carrito svg, .capy-tarjeta svg, .capi-parpado, .capi-panza, .capi-panza-duerme, .capi-zzz span { animation: none !important; }
   button, .enlaces a, .capy-tarjeta, .capy-carrito, .filtro-menu, .filtro-btn .f-flecha, .enlaces-menu, .enlaces-btn .f-flecha, .marca-giro { transition: none !important; }
 }
 
