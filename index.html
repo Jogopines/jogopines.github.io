@@ -3440,14 +3440,35 @@ pintarAmbiente();
     } catch (e) {}
   }
 
-  async function recargarLimpio(esAuto) {
+  const ACK_KEY = "jp_upd_ack";
+  function guardarFirmaVista(sig, cooldownMs) {
+    try {
+      escribirStorage(sessionStorage, ACK_KEY, JSON.stringify({
+        sig: sig || "",
+        hasta: Date.now() + (cooldownMs || 150000)
+      }));
+    } catch (e) {}
+  }
+  function firmaYaVista(sig) {
+    try {
+      const raw = leerStorage(sessionStorage, ACK_KEY);
+      if (!raw) return false;
+      const obj = JSON.parse(raw);
+      if (!obj || typeof obj !== "object") return false;
+      if (obj.hasta && Date.now() < obj.hasta) return true;
+      return obj.sig === sig;
+    } catch (e) { return false; }
+  }
+  async function recargarLimpio(esAuto, firmaNueva) {
     respaldarCarrito();
     if (esAuto) registrarAutoRecarga();
+    guardarFirmaVista(firmaNueva || "", 150000);
     try {
       const ctrl = typeof AbortController === "function" ? new AbortController() : null;
-      const tid = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 3000) : null;
+      const tid = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 3500) : null;
       try {
-        await fetch("articulos.js", { cache: "reload", ...(ctrl ? { signal: ctrl.signal } : {}) });
+        const opts = { cache: "reload", ...(ctrl ? { signal: ctrl.signal } : {}) };
+        await Promise.allSettled([fetch("index.html", opts), fetch("articulos.js", opts)]);
       } finally {
         if (tid) clearTimeout(tid);
       }
@@ -3462,14 +3483,15 @@ pintarAmbiente();
   }
 
   function mostrarBanner(firmaNueva) {
-    if (firmaDescartada === firmaNueva || avisoEl) return;
+    if (firmaDescartada === firmaNueva || firmaYaVista(firmaNueva) || avisoEl) return;
     avisoEl = document.createElement("div");
     avisoEl.className = "aviso-update";
     avisoEl.setAttribute("role", "status");
     avisoEl.innerHTML = '<span>✨ Actualizamos el inventario</span><button type="button" class="upd-btn">Recargar</button><button type="button" class="upd-x" aria-label="Ahora no">Ahora no</button>';
-    avisoEl.querySelector(".upd-btn").addEventListener("click", () => recargarLimpio(false));
+    avisoEl.querySelector(".upd-btn").addEventListener("click", () => recargarLimpio(false, firmaNueva));
     avisoEl.querySelector(".upd-x").addEventListener("click", () => {
       firmaDescartada = firmaNueva;
+      guardarFirmaVista(firmaNueva, 150000);
       avisoEl.classList.remove("visible");
       setTimeout(() => { if (avisoEl) { avisoEl.remove(); avisoEl = null; } }, 280);
     });
@@ -3496,8 +3518,10 @@ pintarAmbiente();
       if (!firmaBase) { firmaBase = nueva; return; }
       const hayNuevo = (nueva.t1 > firmaBase.t1 && firmaBase.t1 > 0) || (nueva.t2 > firmaBase.t2 && firmaBase.t2 > 0);
       if (!hayNuevo) return;
-      // Solo avisar si realmente hay una fecha de modificación más reciente
-      mostrarBanner(nueva.t1 + ":" + nueva.t2);
+      // Avanzar firmaBase al máximo para ignorar vaivenes entre nodos del CDN
+      const sig = Math.max(nueva.t1, firmaBase.t1) + ":" + Math.max(nueva.t2, firmaBase.t2);
+      firmaBase = { t1: Math.max(nueva.t1, firmaBase.t1), t2: Math.max(nueva.t2, firmaBase.t2) };
+      mostrarBanner(sig);
     } catch (e) {
       fallosSeguidos++;
     } finally {

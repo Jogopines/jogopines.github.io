@@ -9,7 +9,7 @@
 :root { --fondo:#FBF6EE; --tarjeta:#fff; --texto:#3A3350; --suave:#7B7490; --acento:#8A3B4E; --borde:#EBDFD2; --agotado:#FFE3E8; --ok:#2F6B50; --mal:#B3261E; }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
-html, body { overflow-x: hidden; max-width: 100%; }
+html, body { overflow-x: clip; max-width: 100%; }
 body { background: var(--fondo); color: var(--texto); font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; line-height: 1.4; }
 input, select, textarea, button { font: inherit; color: inherit; }
 input, select, textarea { width: 100%; border: 1px solid var(--borde); border-radius: 8px; padding: 6px 8px; background: var(--tarjeta); }
@@ -210,7 +210,7 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
 .semaforo-calidad button.activo { opacity:1; border:2px solid var(--acento,#7b2d42); background:#fff8f4; box-shadow:0 1px 4px rgba(0,0,0,.1); }
 @media(min-width:901px) {
   body { overflow-x:hidden; }
-  .wrap, main, header { max-width:1200px; margin-inline:auto; }
+  .wrap, main, header { max-width:100%; margin-inline:auto; }
   .tabla { overflow-x:auto; }
   #tablaArt { width:100%; min-width:0 !important; table-layout:fixed; }
   #tablaArt th, #tablaArt td { padding:8px 6px; vertical-align:middle; overflow:hidden; }
@@ -379,6 +379,185 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
 .foto-extra-barra button:disabled { opacity: .35; cursor: default; }
 .foto-extra-barra span { flex: 1; text-align: center; font-size: 10px; color: #5c4b45; white-space: nowrap; }
 .foto-extra-item.es-principal .foto-extra-barra span { color: var(--vino, #7b2d42); }
+
+/* === Diseño H2 Final: 2 filas, barra vino lateral, foto full-height y franja crema a la derecha === */
+@media (min-width: 901px) {
+  #tablaArt { border-collapse: separate; border-spacing: 0 10px; background: transparent; border: none; table-layout: fixed; width: 100%; }
+  #tablaArt thead th { background: #F5EBDD; border: none; padding: 8px 10px; font-size: .78rem; color: var(--suave); }
+  #tablaArt thead th:first-child { border-radius: 10px 0 0 10px; }
+  #tablaArt thead th:last-child { border-radius: 0 10px 10px 0; }
+  #tablaArt tr.grupo-fila td { background: #F5EBDD; border-top: 3px solid var(--acento); border-radius: 10px; padding: 0; }
+  #tablaArt tr.art-row td {
+    background: var(--tarjeta);
+    border-top: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
+    vertical-align: middle;
+    padding: 8px 10px;
+  }
+  #tablaArt tr.art-row.agotado td { background: var(--agotado); }
+  #tablaArt tr.art-row.fila-camino td { background: #EAF2FC; }
+  #tablaArt tr.art-row td:first-child {
+    border-left: 5px solid var(--acento);
+    border-radius: 12px 0 0 12px;
+    width: 38px;
+    text-align: center;
+    padding-left: 6px;
+    padding-right: 4px;
+  }
+  #tablaArt tr.art-row td.h2-foto-td {
+    width: calc(var(--mini, 96px) + 56px);
+    padding: 8px 10px;
+    border-right: 1px solid var(--borde);
+    vertical-align: middle;
+  }
+  #tablaArt tr.art-row td.h2-main-td {
+    border-right: 1px solid var(--borde);
+    border-radius: 0 12px 12px 0;
+    padding: 0;
+    vertical-align: stretch;
+  }
+  #tablaArt[data-fotos="s"] { --mini: 54px; }
+  #tablaArt[data-fotos="m"] { --mini: 82px; }
+  #tablaArt[data-fotos="l"] { --mini: 108px; }
+  #tablaArt[data-fotos="xl"] { --mini: 148px; }
+}
+.h2-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+.h2-top {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.45fr) minmax(135px, 0.72fr) minmax(205px, 0.92fr) auto;
+  align-items: center;
+  gap: 0;
+  padding: 9px 10px;
+}
+.h2-info, .h2-cat, .h2-pc, .h2-acts {
+  padding: 0 12px;
+  min-width: 0;
+}
+.h2-info { padding-left: 6px; display: flex; flex-direction: column; gap: 6px; }
+.h2-info input {
+  width: 100%;
+  border: 1px solid #DECFC0;
+  border-radius: 9px;
+  padding: 6px 10px;
+  background: #fff;
+}
+.h2-info input.h2-nombre { font-weight: 700; font-size: .95rem; }
+.h2-info input.h2-desc { font-size: .84rem; color: #524A68; }
+.h2-cat {
+  border-left: 1px solid #EDE1D4;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.h2-cat select, .h2-cat input {
+  width: 100%;
+  border: 1px solid #DECFC0;
+  border-radius: 9px;
+  padding: 6px 8px;
+  background: #fff;
+  font-size: .88rem;
+}
+.h2-pc {
+  border-left: 1px solid #EDE1D4;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: end;
+}
+.h2-pc-grp { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.h2-pc-grp .cant-sub { font-size: .74rem; font-weight: 700; color: var(--suave); text-align: center; }
+.h2-pc-grp .precio-control { grid-template-columns: 28px minmax(0, 1fr) 28px; gap: 3px; }
+.h2-pc-grp .precio-control button { height: 32px; font-size: 15px; border-radius: 8px; background: #FBF6EE; }
+.h2-pc-grp .precio-control input { height: 32px; padding: 3px 4px; font-weight: 700; border: 1px solid #DECFC0; border-radius: 8px; background: #fff; }
+.h2-acts {
+  border-left: 1px solid #EDE1D4;
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  padding-right: 4px;
+}
+.h2-acts .editar-fila, .h2-acts .quitar-fila {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  background: #fff;
+  font-size: .92rem;
+}
+.h2-acts .quitar-fila { color: #B3261E; border-color: #F0CFD3; background: #FFF5F6; }
+.h2-acts .quitar-fila:hover { background: #FFE3E8; }
+.h2-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 7px 14px;
+  background: #FBF3E7;
+  border-top: 1px solid #EDE1D4;
+  border-radius: 0 0 11px 0;
+}
+.h2-sem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.h2-sem button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid #DFD4C8;
+  background: #fff;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--texto);
+  opacity: .72;
+  transition: transform .12s, opacity .12s, border-color .12s, background .12s;
+}
+.h2-sem button:hover { opacity: 1; transform: translateY(-1px); }
+.h2-sem button.activo { opacity: 1; box-shadow: 0 1px 4px rgba(58, 51, 80, .14); }
+.h2-sem button[data-val="0"].activo { background: #FFE3E6; border: 2px solid #C62828; color: #8E1D1D; }
+.h2-sem button[data-val="0.25"].activo { background: #FFF4CC; border: 2px solid #D49B00; color: #745300; }
+.h2-sem button[data-val="0.5"].activo { background: #DCF5E7; border: 2px solid #1E8E5A; color: #145A38; }
+.h2-div-v { width: 1px; height: 20px; background: #DFD4C8; flex: none; }
+.h2-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.h2-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  font-size: .79rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  background: #fff;
+}
+.h2-chip input { width: 15px; height: 15px; margin: 0; accent-color: var(--acento); cursor: pointer; }
+.h2-chip.c-camino { background: #F4E9EB; border-color: #E3CFD4; }
+.h2-chip.c-broche { background: #FBF0DF; border-color: #EAD8BC; }
+.h2-chip.c-med { background: #F6E2E4; border-color: #E6C7CB; }
+.h2-chip.c-nuevo { background: #D5F0EA; border-color: #BCE3DA; }
+@media (max-width: 1120px) {
+  .h2-top { grid-template-columns: minmax(180px, 1.3fr) minmax(120px, 0.75fr) minmax(175px, 0.9fr) auto; }
+  .h2-info, .h2-cat, .h2-pc, .h2-acts { padding: 0 8px; }
+}
+@media (max-width: 900px) {
+  .h2-top { grid-template-columns: 1fr; gap: 8px; }
+  .h2-cat, .h2-pc, .h2-acts { border-left: none; border-top: 1px solid #EDE1D4; padding: 8px 0 0; }
+}
 </style>
 </head>
 <body>
@@ -428,7 +607,7 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
       </div>
       </div></details></div>
       <div class="tabla"><table id="tablaArt" data-fotos="l">
-        <thead><tr><th><input type="checkbox" id="selTodosArt" class="chk-seleccion" title="Seleccionar todos los artículos visibles"></th><th>Foto</th><th>Nombre y descripción</th><th>Categoría / Medida</th><th>Precio / Cant.</th><th>Estado</th><th></th></tr></thead>
+        <thead><tr><th style="width:38px"><input type="checkbox" id="selTodosArt" class="chk-seleccion" title="Seleccionar todos los artículos visibles"></th><th style="width:calc(var(--mini, 108px) + 56px)">Foto</th><th>Artículo · Categoría · Precio / Cantidad · Estado y semáforo</th></tr></thead>
         <tbody id="filas"></tbody>
       </table></div>
     </section>
@@ -1221,6 +1400,7 @@ function pintarChips() {
 
 function crearFila(a) {
   const tr = document.createElement("tr");
+  tr.className = "art-row";
   const stockFila = () => Array.isArray(a.piezas) && a.piezas.length
     ? a.piezas.reduce((s, p) => s + Math.max(0, Number(p.cantidad ?? 1) || 0), 0)
     : Math.max(0, Number(a.cantidad) || 0);
@@ -1238,6 +1418,17 @@ function crearFila(a) {
     actualizarBarraSeleccion();
   });
 
+  const tdSel = celda(chkSel);
+
+  const tdFoto = celda(campoFoto(a, "imagen"));
+  tdFoto.className = "h2-foto-td";
+
+  // Top strip: Info | Categoría/Medida | Precio/Cantidad | Acciones
+  const inpNom = campo(a, "nombre"); inpNom.className = "h2-nombre"; inpNom.placeholder = "Nombre del artículo";
+  const inpDesc = campo(a, "descripcion"); inpDesc.className = "h2-desc"; inpDesc.placeholder = "Descripción corta";
+  const infoDiv = document.createElement("div"); infoDiv.className = "h2-info";
+  infoDiv.append(inpNom, inpDesc);
+
   const sel = document.createElement("select");
   const nombres = datos.categorias.map(c => c.nombre);
   (nombres.includes(a.categoria) ? nombres : [...nombres, a.categoria]).forEach(c => {
@@ -1246,15 +1437,26 @@ function crearFila(a) {
     o.selected = c === a.categoria; sel.appendChild(o);
   });
   sel.addEventListener("change", () => { a.categoria = sel.value; cambio(); renderArticulos(); });
+  const inpMed = campo(a, "medidas"); inpMed.placeholder = "ej. 3 × 2.5 cm"; inpMed.classList.add("medidas");
+  const catDiv = document.createElement("div"); catDiv.className = "h2-cat";
+  catDiv.append(sel, inpMed);
 
-  const camino = document.createElement("input");
-  camino.type = "checkbox"; camino.className = "chk-camino"; camino.checked = !!a.enCamino;
-  camino.title = "Marcar si este artículo viene en camino";
-  camino.addEventListener("change", () => { a.enCamino = camino.checked; marcar(); cambio(); actualizarBarraSeleccion(); });
+  const pGrp = document.createElement("div"); pGrp.className = "h2-pc-grp";
+  const pLbl = document.createElement("span"); pLbl.className = "cant-sub"; pLbl.textContent = "Precio";
+  pGrp.append(pLbl, controlPrecio(campo(a, "precio", { tipo: "number", paso: "0.01", clase: "num" })));
 
-  const chk = document.createElement("input"); chk.type = "checkbox"; chk.checked = !!a.broche; chk.title = "Ofrece broche de seguridad";
-  chk.addEventListener("change", () => { a.broche = chk.checked; cambio(); });
-  const cc = document.createElement("div"); cc.className = "chk-celda"; cc.appendChild(chk);
+  const cGrp = document.createElement("div"); cGrp.className = "h2-pc-grp";
+  const cLbl = document.createElement("span"); cLbl.className = "cant-sub"; cLbl.textContent = "Cantidad";
+  cGrp.append(cLbl, controlCantidad(cantidadCampo(a, marcar)));
+
+  const pcDiv = document.createElement("div"); pcDiv.className = "h2-pc";
+  pcDiv.append(pGrp, cGrp);
+
+  const esPack = Array.isArray(a.piezas) && a.piezas.length;
+  const ed = document.createElement("button"); ed.className = "x editar-fila";
+  ed.textContent = esPack ? "✏️ 📦" + a.piezas.length : "✏️";
+  ed.title = esPack ? `Editar pack (${a.piezas.length} piezas)` : "Editar con el formulario completo (incluye Recién llegado y galería)";
+  ed.addEventListener("click", () => abrirFormulario(a));
 
   const x = document.createElement("button"); x.className = "x quitar-fila"; x.textContent = "✕"; x.title = "Quitar artículo";
   x.addEventListener("click", () => {
@@ -1264,70 +1466,26 @@ function crearFila(a) {
       cambio(); renderArticulos();
     }
   });
+  const actsDiv = document.createElement("div"); actsDiv.className = "h2-acts";
+  actsDiv.append(ed, x);
 
-  const esPack = Array.isArray(a.piezas) && a.piezas.length;
-  const ed = document.createElement("button"); ed.className = "x editar-fila"; ed.textContent = esPack ? "✏️ 📦" + a.piezas.length : "✏️";
-  ed.title = esPack ? `Editar pack (${a.piezas.length} piezas)` : "Editar con el formulario completo";
-  ed.addEventListener("click", () => abrirFormulario(a));
-  const acciones = document.createElement("div"); acciones.className = "acciones-fila"; acciones.append(ed, x);
+  const topRow = document.createElement("div"); topRow.className = "h2-top";
+  topRow.append(infoDiv, catDiv, pcDiv, actsDiv);
 
-  const caminoCont = document.createElement("div"); caminoCont.className = "chk-celda"; caminoCont.append(camino);
-
-  const colTexto = document.createElement("div");
-  colTexto.className = "celda-apilada";
-  const inpNom = campo(a, "nombre"); inpNom.style.fontWeight = "600";
-  const inpDesc = campo(a, "descripcion"); inpDesc.style.fontSize = "12.5px";
-  colTexto.append(inpNom, inpDesc);
-
-  const colCatMed = document.createElement("div");
-  colCatMed.className = "celda-apilada";
-  const inpMed = campo(a, "medidas"); inpMed.placeholder = "ej. 3 × 2.5 cm"; inpMed.classList.add("medidas");
-  colCatMed.append(sel, inpMed);
-
-  const colPrecioCant = document.createElement("div");
-  colPrecioCant.className = "celda-precio-cant";
-  const preLbl = document.createElement("span");
-  preLbl.className = "cant-sub";
-  preLbl.textContent = "Precio";
-  const cantLbl = document.createElement("span");
-  cantLbl.className = "cant-sub";
-  cantLbl.textContent = "Cantidad";
-  colPrecioCant.append(
-    preLbl,
-    controlPrecio(campo(a, "precio", { tipo: "number", paso: "0.01", clase: "num" })),
-    cantLbl,
-    controlCantidad(cantidadCampo(a, marcar))
-  );
-
-  const verMed = document.createElement("input");
-  verMed.type = "checkbox"; verMed.checked = a.verMedidas !== false;
-  verMed.title = "Mostrar las medidas de este artículo";
-  verMed.addEventListener("change", () => { a.verMedidas = verMed.checked; cambio(); });
-
-  const colEstado = document.createElement("div");
-  colEstado.className = "celda-estados";
-  const mkLbl = (el, txt, cls) => {
-    const l = document.createElement("label");
-    if (cls) l.className = cls;
-    l.append(el, document.createTextNode(" " + txt));
-    return l;
-  };
-  const sem = document.createElement("div");
-  sem.className = "semaforo-calidad";
+  // Bottom cream strip (to the right of the full-height photo): Semáforo + 4 pastel chips
+  const sem = document.createElement("div"); sem.className = "h2-sem";
   const nivs = [
-    ["0", "🔴", "Protegido ($0.00 · sin descuento)"],
-    ["0.25", "🟡", "Estándar ($0.25 de margen)"],
-    ["0.5", "🟢", "Máxima calidad ($0.50–$0.75 según precio)"]
+    ["0", "🔴 $0", "Protegido ($0.00 · sin descuento)"],
+    ["0.25", "🟡 -$0.25", "Estándar ($0.25 por pin si > $1.25)"],
+    ["0.5", "🟢 Máxima", "Máxima calidad ($0.50 en $2.25–$2.99 · $0.75 en $3.00+)"]
   ];
   const pintarSem = () => {
     const val = (a.margen !== "" && a.margen != null) ? String(a.margen) : "";
     [...sem.children].forEach(btn => btn.classList.toggle("activo", btn.dataset.val === val));
   };
-  nivs.forEach(([v, ico, tit]) => {
+  nivs.forEach(([v, txt, tit]) => {
     const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = ico;
-    b.dataset.val = v;
+    b.type = "button"; b.textContent = txt; b.dataset.val = v;
     b.title = tit + " (clic de nuevo para Automático)";
     b.addEventListener("click", () => {
       const actual = (a.margen !== "" && a.margen != null) ? String(a.margen) : "";
@@ -1339,32 +1497,33 @@ function crearFila(a) {
   });
   pintarSem();
 
-  const chkNuevo = document.createElement("input");
-  chkNuevo.type = "checkbox"; chkNuevo.checked = !!a.nuevo;
-  chkNuevo.title = "Mostrar insignia Nuevo";
-  chkNuevo.addEventListener("change", () => { a.nuevo = chkNuevo.checked; cambio(); });
-  const chkRec = document.createElement("input");
-  chkRec.type = "checkbox"; chkRec.checked = !!a.recienLlegado;
-  chkRec.title = "Mostrar como Recién llegado";
-  chkRec.addEventListener("change", () => { a.recienLlegado = chkRec.checked; cambio(); });
-  colEstado.append(
-    mkLbl(camino, "En camino"),
-    mkLbl(chk, "Broche"),
-    mkLbl(verMed, "Ver med.", "medidas"),
-    mkLbl(chkNuevo, "Nuevo"),
-    mkLbl(chkRec, "Recién lleg."),
-    sem
+  const divV = document.createElement("span"); divV.className = "h2-div-v";
+
+  const mkChip = (checked, label, cls, title, onChange) => {
+    const l = document.createElement("label"); l.className = "h2-chip " + cls; l.title = title;
+    const i = document.createElement("input"); i.type = "checkbox"; i.checked = !!checked;
+    i.addEventListener("change", () => onChange(i.checked));
+    l.append(i, document.createTextNode(label));
+    return l;
+  };
+  const chipsDiv = document.createElement("div"); chipsDiv.className = "h2-chips";
+  chipsDiv.append(
+    mkChip(a.enCamino, "En camino", "c-camino", "Marcar si viene en camino", v => { a.enCamino = v; marcar(); cambio(); actualizarBarraSeleccion(); }),
+    mkChip(a.broche, "Broche", "c-broche", "Ofrece broche de seguridad", v => { a.broche = v; cambio(); }),
+    mkChip(a.verMedidas !== false, "Ver med.", "c-med medidas", "Mostrar las medidas de este artículo", v => { a.verMedidas = v; cambio(); }),
+    mkChip(a.nuevo, "✨ Nuevo", "c-nuevo", "Mostrar insignia Nuevo en el catálogo", v => { a.nuevo = v; cambio(); })
   );
 
-  tr.append(
-    celda(chkSel),
-    celda(campoFoto(a, "imagen")),
-    celda(colTexto),
-    celda(colCatMed),
-    celda(colPrecioCant),
-    celda(colEstado),
-    celda(acciones)
-  );
+  const bottomRow = document.createElement("div"); bottomRow.className = "h2-bottom";
+  bottomRow.append(sem, divV, chipsDiv);
+
+  const card = document.createElement("div"); card.className = "h2-card";
+  card.append(topRow, bottomRow);
+
+  const tdMain = celda(card);
+  tdMain.className = "h2-main-td";
+
+  tr.append(tdSel, tdFoto, tdMain);
   marcar();
   return tr;
 }
@@ -1392,7 +1551,7 @@ function renderArticulos() {
     const cerrado = cerrados.has(cat) && !q;          // al buscar, se abren todos los grupos
     const info = datos.categorias.find(c => c.nombre === cat);
     const cab = document.createElement("tr"); cab.className = "grupo-fila";
-    cab.innerHTML = `<td colspan="7"><button type="button" class="grupo-btn">${cerrado ? "▸" : "▾"} ${info && info.emoji ? escH(info.emoji) : ""} <b>${escH(cat)}</b> <span>${lista.length} artículo${lista.length === 1 ? "" : "s"}</span></button></td>`;
+    cab.innerHTML = `<td colspan="3"><button type="button" class="grupo-btn">${cerrado ? "▸" : "▾"} ${info && info.emoji ? escH(info.emoji) : ""} <b>${escH(cat)}</b> <span>${lista.length} artículo${lista.length === 1 ? "" : "s"}</span></button></td>`;
     cab.querySelector("button").addEventListener("click", () => { if (cerrados.has(cat)) cerrados.delete(cat); else cerrados.add(cat); renderArticulos(); });
     filas.appendChild(cab);
     if (!cerrado) lista.forEach(a => { visiblesActuales.push(a); filas.appendChild(crearFila(a)); });
