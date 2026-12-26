@@ -2,7 +2,6 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jogopines · Editor móvil</title>
 <link rel="manifest" href="editor-movil.webmanifest">
@@ -289,10 +288,6 @@ input, select, textarea { font-size:16px; }
   .ficha-articulo .foto-celda .foto-campo { flex:0; }
   .ficha-articulo .foto-celda label { cursor:pointer; }
   .ficha-articulo .ficha-seleccion label { display:inline-flex; gap:5px; align-items:center; font-size:.75rem; min-height:38px; cursor:pointer; }
-.ficha-articulo .ficha-seleccion { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-.semaforo-calidad { display:inline-flex; align-items:center; gap:5px; }
-.semaforo-calidad button { width:30px; height:30px; min-height:30px !important; padding:0; border-radius:999px; border:1px solid var(--borde,#ddd); background:#fff; cursor:pointer; font-size:14px; line-height:1; display:grid; place-items:center; opacity:.52; }
-.semaforo-calidad button.activo { opacity:1; border:2px solid var(--acento,#7b2d42); background:#fff8f4; box-shadow:0 1px 4px rgba(0,0,0,.12); }
   .ficha-articulo .ficha-flag { display:flex; flex-direction:column; align-items:center; gap:4px; justify-content:center; min-height:44px; text-align:center; font-size:.75rem; font-weight:600; cursor:pointer; }
   .ficha-articulo .ficha-flag span { white-space:nowrap; }
   #filas .ficha-articulo .precio-control { grid-template-columns:36px minmax(0,1fr) 36px; }
@@ -654,9 +649,6 @@ input, select, textarea { font-size:16px; }
       <label class="form-cat">Categoría
         <select id="fCat"></select>
       </label>
-      <label class="form-cat">Calidad (semáforo combo)
-        <select id="fMargen"><option value="">⚪ Automático (según precio)</option><option value="0">🔴 Protegido ($0.00)</option><option value="0.25">🟡 Estándar ($0.25)</option><option value="0.5">🟢 Máxima ($0.50–$0.75)</option></select>
-      </label>
       <div class="form-control form-price">
         <span>Precio</span>
         <div class="form-stepper">
@@ -873,12 +865,10 @@ const COLORES_BASE = { fondo: "#FBF6EE", cabecera: "#FBE9D0", acento: "#8A3B4E",
 const COLORES_DEF = [["fondo", "Fondo de la página"], ["cabecera", "Franja de arriba"], ["acento", "Botones y precios"],
   ["p1", "Pastel 1 (rosa)"], ["p2", "Pastel 2 (menta)"], ["p3", "Pastel 3 (durazno)"], ["p4", "Pastel 4 (celeste)"], ["p5", "Pastel 5 (lila)"]];
 const AJUSTES_BASE = {
-  negocio: "Jogopines", logo: "Fotos/logo.png", lineas: [], instagram: "", whatsapp: "", moneda: "$", mostrarMedidas: false, hojaUrl: "", carrito: true, efectoPack: "elegidos", github: { usuario: "", repo: "", rama: "main", carpeta: "" },
+  negocio: "Jogopines", logo: "Fotos/logo.png", lineas: [], instagram: "", whatsapp: "", moneda: "$", mostrarMedidas: false, hojaUrl: "https://script.google.com/macros/s/AKfycbwQMJy4mirump4jOMY_vNPatQHKLPepsDNpSBemynQZvNNpVRDfnKFqA0-MqA1WasWaRA/exec", carrito: true, efectoPack: "elegidos", github: { usuario: "", repo: "", rama: "main", carpeta: "" },
   yappy: { activo: false, numero: "", nombre: "", qr: "Fotos/yappy-qr.png", texto: "Escanea el QR o envía el pago al número. Luego presiona «Ya pagué» para mandarnos tu comprobante por WhatsApp." },
   encargo: { activo: true, cargo: 1, modo: "pieza", maximo: 10, tiempo: "", texto: "Este pin está agotado por ahora, pero lo podemos conseguir para ti con un pedido especial." },
   broche: { activo: true, precio: 0.5, cantidad: 20, texto: "Broche trasero de mayor seguridad para evitar robos o pérdidas." },
-  descuentos: { activo: true, mostrarBarra: true, minimo1: 8, desc1: 0.5, minimo2: 10, desc6: 1, redondear25: true },
-  analitica: { activo: false, goatcounter: "" },
   colores: COLORES_BASE
 };
 
@@ -889,12 +879,9 @@ function normalizar(d) {
   aj.encargo = { ...AJUSTES_BASE.encargo, ...((d.ajustes || {}).encargo || {}) };
   aj.yappy = { ...AJUSTES_BASE.yappy, ...((d.ajustes || {}).yappy || {}) };
   aj.github = { ...AJUSTES_BASE.github, ...((d.ajustes || {}).github || {}) };
-  aj.descuentos = { ...AJUSTES_BASE.descuentos, ...((d.ajustes || {}).descuentos || {}) };
-  aj.analitica = { ...AJUSTES_BASE.analitica, ...((d.ajustes || {}).analitica || {}) };
   const categorias = (d.categorias || []).map(c => typeof c === "string" ? { nombre: c, emoji: "" } : { nombre: c.nombre, emoji: c.emoji || "" });
   const articulos = (d.articulos || []).map(a => ({
-    nombre: "", categoria: categorias[0] ? categorias[0].nombre : "", precio: 0, cantidad: 1, broche: false, encargo: true, enCamino: false, piezas: [], precioPack: "", medidas: "", verMedidas: true, imagen: "", fotos: [], margen: "", descripcion: "", ...a,
-    fotos: Array.isArray(a.fotos) ? a.fotos.filter(Boolean) : []
+    nombre: "", categoria: categorias[0] ? categorias[0].nombre : "", precio: 0, cantidad: 1, broche: false, encargo: true, enCamino: false, piezas: [], precioPack: "", medidas: "", verMedidas: true, imagen: "", descripcion: "", ...a
   }));
   return { ajustes: aj, categorias, articulos };
 }
@@ -915,8 +902,6 @@ function articuloLimpio(a) {
     imagen: (a.imagen || "").trim(), descripcion: a.descripcion
   };
   if (a.alias) o.alias = a.alias;
-  if (Array.isArray(a.fotos) && a.fotos.length) o.fotos = a.fotos.filter(Boolean);
-  if (a.margen !== "" && a.margen != null) o.margen = Number(a.margen);
   if (Array.isArray(a.piezas) && a.piezas.length) {
     o.piezas = a.piezas.map(p => {
       const q = { nombre: p.nombre, medidas: p.medidas || "", imagen: (p.imagen || "").trim(), cantidad: p.cantidad ?? 1 };
@@ -1336,7 +1321,7 @@ function crearFila(a) {
   const alias = campo(a, "alias");
   alias.placeholder = "Palabras clave";
   tr.append(
-    celdaFicha("seleccion", (() => { const w = casillaFila(chkSel, "Seleccionar"); const sem = document.createElement("div"); sem.className = "semaforo-calidad"; const nivs = [["0","🔴","Protegido ($0.00)"],["0.25","🟡","Estándar ($0.25)"],["0.5","🟢","Máxima ($0.50–$0.75)"]]; const pintar = () => { const v = (a.margen !== "" && a.margen != null) ? String(a.margen) : ""; [...sem.children].forEach(b => b.classList.toggle("activo", b.dataset.val === v)); }; nivs.forEach(([v, ico, tit]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = ico; b.dataset.val = v; b.title = tit; b.addEventListener("click", () => { const act = (a.margen !== "" && a.margen != null) ? String(a.margen) : ""; a.margen = act === v ? "" : Number(v); pintar(); cambio(); }); sem.appendChild(b); }); pintar(); w.appendChild(sem); return w; })()),
+    celdaFicha("seleccion", casillaFila(chkSel, "Seleccionar")),
     celdaFicha("nombre", campo(a, "nombre"), "Nombre"),
     celdaFicha("cat", sel, "Categoría"),
     celdaFicha("precio", controlPrecio(campo(a, "precio", { tipo: "number", paso: "0.01", clase: "num" })), "Precio"),
@@ -1418,7 +1403,6 @@ function abrirFormulario(item) {
   $("fBroche").checked = item ? !!item.broche : true;
   $("fEncargo").checked = item ? item.encargo !== false : true;
   $("fEnCamino").checked = item ? !!item.enCamino : false;
-  $("fMargen").value = (item && item.margen !== "" && item.margen != null) ? String(item.margen) : "";
   fPz = item && Array.isArray(item.piezas) ? item.piezas.map(p => ({ ...p })) : [];
   $("fPrecioPack").value = item && item.precioPack ? item.precioPack : "";
   $("fPegar").value = "";
@@ -1533,8 +1517,7 @@ async function guardarFormulario(otro) {
       cantidad: Math.max(0, Math.floor(Number($("fCantidad").value || 0))),
       descripcion: $("fDesc").value.trim(), medidas: $("fMedidas").value.trim(),
       verMedidas: $("fVerMedidas").checked, broche: $("fBroche").checked, encargo: $("fEncargo").checked,
-      enCamino: $("fEnCamino").checked,
-      margen: $("fMargen").value === "" ? "" : Number($("fMargen").value)
+      enCamino: $("fEnCamino").checked
     });
     const pz = fPz.map((p, k) => {
       const q = { nombre: nombresPz[k], medidas: (p.medidas || "").trim(), imagen: (p.imagen || "").trim(), cantidad: Math.max(0, Math.floor(Number(p.cantidad ?? 1) || 0)) };
@@ -1824,19 +1807,9 @@ const ghPrefijo = c => c.carpeta ? c.carpeta + "/" : "";
 function b64Texto(t) { let bin = ""; new TextEncoder().encode(t).forEach(b => { bin += String.fromCharCode(b); }); return btoa(bin); }
 const b64Archivo = f => new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = () => mal(r.error); r.readAsDataURL(f); });
 async function gh(ruta, op = {}) {
-  const ctrl = !op.signal && typeof AbortController === "function" ? new AbortController() : null;
-  const tid = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 25000) : null;
-  let r;
-  try {
-    r = await fetch("https://api.github.com" + ruta, { ...op, ...(ctrl ? { signal: ctrl.signal } : {}), headers: {
-      "Accept": "application/vnd.github+json", "Authorization": "Bearer " + ghToken(), "X-GitHub-Api-Version": "2022-11-28",
-      ...(op.body ? { "Content-Type": "application/json" } : {}) } });
-  } catch (e) {
-    if (e && e.name === "AbortError") throw new Error("GitHub tardó demasiado en responder (revisa tu conexión e intenta de nuevo).");
-    throw e;
-  } finally {
-    if (tid) clearTimeout(tid);
-  }
+  const r = await fetch("https://api.github.com" + ruta, { ...op, headers: {
+    "Accept": "application/vnd.github+json", "Authorization": "Bearer " + ghToken(), "X-GitHub-Api-Version": "2022-11-28",
+    ...(op.body ? { "Content-Type": "application/json" } : {}) } });
   if (!r.ok) {
     let m = ""; try { m = (await r.json()).message || ""; } catch (e) {}
     const pista = r.status === 401 ? " (el token no es válido o venció)"
@@ -2111,13 +2084,77 @@ async function publicarGitHub() {
     await gh(`${base}/git/refs/heads/${ghRama(c)}`, { method: "PATCH", body: JSON.stringify({ sha: nuevo.sha, force: false }) });
     const nFotos = archivos.filter(a => !a.ruta.endsWith("articulos.js")).length;
     fotosPendientes.clear(); snapshot = mio; sucio = false; pintarEstado();
-    toast(`✔ Publicado${nFotos ? " (con " + nFotos + " foto" + (nFotos > 1 ? "s" : "") + ")" : ""}. En 1 o 2 minutos se ve en <a href="${escH(urlSitio(c))}" target="_blank" rel="noopener">tu sitio</a> (recarga con Ctrl+F5).`, "ok", 15000, true);
+    let msgHoja = "";
+    if (datos.ajustes.hojaUrl && /script\.google\.com\/macros\//i.test(datos.ajustes.hojaUrl)) {
+      toast("Publicando… (5/5) sincronizando con Google Sheet", "", 0);
+      try {
+        await enviarAHoja(datos.ajustes.hojaUrl, datos.articulos, datos.ajustes);
+        msgHoja = " y Google Sheet sincronizada ✔";
+      } catch (eh) {
+        msgHoja = " (Sheet pendiente: " + eh.message + ")";
+      }
+    }
+    toast(`✔ Publicado${nFotos ? " (con " + nFotos + " foto" + (nFotos > 1 ? "s" : "") + ")" : ""}${msgHoja}. En la web se refleja en segundos.`, "ok", 15000, true);
   } catch (er) { toast("No se pudo publicar: " + er.message, "mal", 14000); }
   finally {
     $("layout").inert = layoutInerteAnterior;
     btn.disabled = false; btn.textContent = "🚀 Publicar";
   }
 }
+
+// --- Sincronización bidireccional automática con Google Sheets (doGet + doPost) ---
+async function enviarAHoja(url, articulos, ajustes) {
+  if (!url || !/script\.google\.com\/macros\//i.test(url)) return null;
+  const payload = {
+    action: "syncCatalog",
+    items: (articulos || []).map(a => ({
+      nombre: a.nombre,
+      categoria: a.categoria,
+      precio: a.precio,
+      cantidad: a.cantidad,
+      enCamino: !!a.enCamino,
+      imagen: a.imagen || "",
+      piezas: Array.isArray(a.piezas) ? a.piezas.map(p => ({
+        nombre: p.nombre,
+        medidas: p.medidas || "",
+        cantidad: p.cantidad,
+        precio: p.precio
+      })) : []
+    })),
+    broche: ajustes && ajustes.broche ? { cantidad: ajustes.broche.cantidad } : null
+  };
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+  if (!r.ok) throw new Error("respuesta " + r.status + " de Google Sheet");
+  const txt = await r.text();
+  try {
+    const j = JSON.parse(txt);
+    if (!j.ok) throw new Error(j.error || "la Sheet rechazó el cambio");
+    return j;
+  } catch (e) {
+    if (e.message && e.message.indexOf("Sheet") >= 0) throw e;
+    return { ok: true };
+  }
+}
+setTimeout(async () => {
+  try {
+    if (typeof datos === "undefined" || !datos.ajustes || !datos.ajustes.hojaUrl) return;
+    if (typeof sucio !== "undefined" && sucio) return;
+    const res = await leerHoja(datos.ajustes.hojaUrl);
+    if (res && res.datos && res.datos.length) {
+      aplicarHoja(res, datos.articulos, datos.ajustes);
+      if (typeof pintar === "function") pintar();
+      if (typeof pintarEstado === "function") pintarEstado();
+    }
+  } catch (err) {
+    console.warn("Auto-lectura inicial de Sheet omitida:", err && err.message ? err.message : err);
+  }
+}, 450);
+// --- Fin sincronización bidireccional ---
+
 $("publicar").addEventListener("click", () => publicarDesdeMovil());
 $("ghEstado").addEventListener("click", abrirGH);
 $("ghCerrar").addEventListener("click", () => $("dlgGH").close());
