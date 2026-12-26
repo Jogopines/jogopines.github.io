@@ -516,6 +516,19 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .foto-extra-barra button:disabled { opacity:.35; cursor:default; }
 .foto-extra-barra span { flex:1; text-align:center; font-size:10px; color:#5c4b45; white-space:nowrap; }
 .foto-extra-item.es-principal .foto-extra-barra span { color:var(--acento); }
+
+:root { --fondo:#F2EBE0; --tarjeta:#FCF9F5; --borde:#E2D6C8; }
+body { background: var(--fondo); }
+.chip[data-cat="Packs"] { background: #F6E2E4; border-color: #E4C4C8; color: #6B2A3A; }
+.chip[data-cat="Música"] { background: #E9E4F7; border-color: #D2C8EC; color: #43326B; }
+.chip[data-cat="Anime"] { background: #FDE7EC; border-color: #F2C9D3; color: #7C2B42; }
+.chip[data-cat="Juegos"] { background: #DCEBFA; border-color: #BED8F3; color: #1E4773; }
+.chip[data-cat="Series"] { background: #E3F1E7; border-color: #C4DFCC; color: #245638; }
+.chip[data-cat="Películas"] { background: #FCEBD6; border-color: #EDD3B2; color: #70471A; }
+.chip[data-cat="Otros"] { background: #EEEAE4; border-color: #D9D2C8; color: #4A433B; }
+.chip[data-cat="Ropa"] { background: #D5F0EA; border-color: #B4DDD4; color: #1B5449; }
+.chip.activo { background: #8A3B4E !important; border-color: #8A3B4E !important; color: #fff !important; }
+.h2-pack-nota { display:inline-flex; align-items:center; gap:4px; padding:4px 9px; border-radius:999px; background:#F6E2E4; border:1px solid #E4C4C8; color:#7D3346; font-size:.76rem; font-weight:700; }
 </style>
 </head>
 <body>
@@ -1273,6 +1286,7 @@ function pintarChips() {
   const crear = (clave, texto, n) => {
     const b = document.createElement("button"); b.type = "button";
     b.className = "chip" + (catFiltro === clave ? " activo" : "");
+    if (clave) b.dataset.cat = clave;
     b.innerHTML = `${escH(texto)}<small>${n}</small>`;
     b.addEventListener("click", () => { catFiltro = clave; seleccionados.clear(); renderArticulos(); });
     cont.appendChild(b);
@@ -1391,7 +1405,10 @@ function crearFila(a) {
       cr.addEventListener("change", () => { a.recienLlegado = cr.checked; cambio(); });
       const lr = document.createElement("label"); lr.append(cr, document.createTextNode("Recién lleg."));
       badges.append(ln, lr);
-      td.append(sem, badges);
+      if (normTxt(a.categoria) === "packs") {
+        const pk = document.createElement("span"); pk.className = "h2-pack-nota"; pk.textContent = "🎁 Pack promo";
+        td.append(pk, badges);
+      } else { td.append(sem, badges); }
       return td;
     })()
   );

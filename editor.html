@@ -558,6 +558,72 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
   .h2-top { grid-template-columns: 1fr; gap: 8px; }
   .h2-cat, .h2-pc, .h2-acts { border-left: none; border-top: 1px solid #EDE1D4; padding: 8px 0 0; }
 }
+
+/* === Pulido 2026-12-26: paleta más suave, sticky real y ajuste perfecto sin recorte === */
+:root { --fondo:#F2EBE0; --tarjeta:#FCF9F5; --borde:#E2D6C8; }
+body { background: var(--fondo); }
+.top { background: #F2EBE0; z-index: 40; padding: 10px 16px 0; }
+.sticky-tools {
+  position: sticky;
+  top: var(--top-sticky-height, 0px);
+  z-index: 30;
+  background: #F2EBE0;
+  padding: 6px 0 8px;
+  border-bottom: 1px solid var(--borde);
+  box-shadow: 0 6px 14px rgba(58, 51, 80, .09);
+}
+@media (min-width: 901px) {
+  .layout { padding-top: 10px; }
+  .tabla { overflow: visible !important; }
+  #tablaArt { table-layout: fixed; width: 100%; }
+  #tablaArt tr.art-row td.h2-foto-td {
+    width: calc(var(--mini, 96px) + 34px) !important;
+    padding: 8px !important;
+  }
+  #tablaArt tr.art-row td.h2-main-td {
+    overflow: hidden;
+  }
+  #tablaArt[data-fotos="s"] { --mini: 52px; }
+  #tablaArt[data-fotos="m"] { --mini: 76px; }
+  #tablaArt[data-fotos="l"] { --mini: 98px; }
+  #tablaArt[data-fotos="xl"] { --mini: 132px; }
+}
+/* Ajustar grid interior para que Precio, Cantidad, lápiz y X NUNCA se corten */
+.h2-top {
+  grid-template-columns: minmax(150px, 1.35fr) minmax(110px, 0.72fr) minmax(168px, 0.92fr) 84px !important;
+  padding: 8px 8px !important;
+}
+.h2-info, .h2-cat, .h2-pc, .h2-acts { padding: 0 8px !important; min-width: 0; }
+.h2-pc { gap: 6px !important; }
+.h2-pc-grp .precio-control { grid-template-columns: 24px minmax(0, 1fr) 24px !important; gap: 2px !important; }
+.h2-pc-grp .precio-control button { height: 30px !important; font-size: 14px !important; }
+.h2-pc-grp .precio-control input { height: 30px !important; font-size: .86rem !important; }
+.h2-acts { gap: 5px !important; padding-right: 2px !important; }
+.h2-acts .editar-fila, .h2-acts .quitar-fila { min-width: 32px !important; height: 32px !important; padding: 0 6px !important; }
+.h2-pack-nota {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #F6E2E4;
+  border: 1px solid #E4C4C8;
+  color: #7D3346;
+  font-size: .78rem;
+  font-weight: 700;
+}
+/* Colores pastel suaves por categoría (chips y etiquetas) */
+.chip[data-cat="Packs"] { background: #F6E2E4; border-color: #E4C4C8; color: #6B2A3A; }
+.chip[data-cat="Música"] { background: #E9E4F7; border-color: #D2C8EC; color: #43326B; }
+.chip[data-cat="Anime"] { background: #FDE7EC; border-color: #F2C9D3; color: #7C2B42; }
+.chip[data-cat="Juegos"] { background: #DCEBFA; border-color: #BED8F3; color: #1E4773; }
+.chip[data-cat="Series"] { background: #E3F1E7; border-color: #C4DFCC; color: #245638; }
+.chip[data-cat="Películas"] { background: #FCEBD6; border-color: #EDD3B2; color: #70471A; }
+.chip[data-cat="Otros"] { background: #EEEAE4; border-color: #D9D2C8; color: #4A433B; }
+.chip[data-cat="Ropa"] { background: #D5F0EA; border-color: #B4DDD4; color: #1B5449; }
+.chip.activo { background: #8A3B4E !important; border-color: #8A3B4E !important; color: #fff !important; }
+.foto-celda { gap: 4px !important; justify-content: center; }
+.foto-celda .foto-campo { flex: 0 0 auto !important; }
 </style>
 </head>
 <body>
@@ -607,7 +673,7 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
       </div>
       </div></details></div>
       <div class="tabla"><table id="tablaArt" data-fotos="l">
-        <thead><tr><th style="width:38px"><input type="checkbox" id="selTodosArt" class="chk-seleccion" title="Seleccionar todos los artículos visibles"></th><th style="width:calc(var(--mini, 108px) + 56px)">Foto</th><th>Artículo · Categoría · Precio / Cantidad · Estado y semáforo</th></tr></thead>
+        <thead><tr><th style="width:38px"><input type="checkbox" id="selTodosArt" class="chk-seleccion" title="Seleccionar todos los artículos visibles"></th><th style="width:calc(var(--mini, 98px) + 34px)">Foto</th><th>Artículo · Categoría · Precio / Cantidad · Estado y semáforo</th></tr></thead>
         <tbody id="filas"></tbody>
       </table></div>
     </section>
@@ -840,6 +906,7 @@ const actualizarAlturaCinta = () => document.documentElement.style.setProperty(
   "--top-sticky-height", Math.ceil(topEditor.getBoundingClientRect().height) + "px"
 );
 actualizarAlturaCinta();
+window.addEventListener('load', actualizarAlturaCinta, { passive: true });
 if ("ResizeObserver" in window) new ResizeObserver(actualizarAlturaCinta).observe(topEditor);
 else window.addEventListener("resize", actualizarAlturaCinta, { passive: true });
 
@@ -1388,6 +1455,7 @@ function pintarChips() {
   const crear = (clave, texto, n) => {
     const b = document.createElement("button"); b.type = "button";
     b.className = "chip" + (catFiltro === clave ? " activo" : "");
+    if (clave) b.dataset.cat = clave;
     b.innerHTML = `${escH(texto)}<small>${n}</small>`;
     b.addEventListener("click", () => { catFiltro = clave; seleccionados.clear(); renderArticulos(); });
     cont.appendChild(b);
@@ -1515,7 +1583,14 @@ function crearFila(a) {
   );
 
   const bottomRow = document.createElement("div"); bottomRow.className = "h2-bottom";
-  bottomRow.append(sem, divV, chipsDiv);
+  if (normTxt(a.categoria) === "packs") {
+    const pkBadge = document.createElement("span");
+    pkBadge.className = "h2-pack-nota";
+    pkBadge.textContent = "🎁 Pack en promo (sin semáforo)";
+    bottomRow.append(pkBadge, divV, chipsDiv);
+  } else {
+    bottomRow.append(sem, divV, chipsDiv);
+  }
 
   const card = document.createElement("div"); card.className = "h2-card";
   card.append(topRow, bottomRow);
