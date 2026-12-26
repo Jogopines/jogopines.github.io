@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Jogopines · Editor móvil</title>
 <link rel="manifest" href="editor-movil.webmanifest">
 <link rel="apple-touch-icon" href="Fotos/Jogopines_Original.png">
@@ -495,6 +496,26 @@ input, select, textarea { font-size:16px; }
   #invInforme th, #invInforme td { position: static; text-align: left; border-bottom: 1px solid #ddd; padding: 4px 5px; }
   #invInforme th:last-child, #invInforme td:last-child { text-align: right; }
 }
+
+html, body { overflow-x: hidden; max-width: 100%; }
+.semaforo-calidad { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:4px; }
+.semaforo-calidad button { width:34px; height:32px; padding:0; border-radius:999px; border:1px solid var(--borde); background:#fff; cursor:pointer; font-size:15px; line-height:1; display:grid; place-items:center; opacity:.55; transition:transform .12s, opacity .12s, border-color .12s; }
+.semaforo-calidad button.activo { opacity:1; border:2px solid var(--acento); background:#fff8f4; box-shadow:0 1px 4px rgba(0,0,0,.1); }
+.ficha-semaforo { grid-column: 1 / -1; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 0 2px; border-top:1px dashed var(--borde); font-size:.82rem; font-weight:700; color:var(--suave); }
+.ficha-badges-mov { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.ficha-badges-mov label { display:inline-flex; align-items:center; gap:4px; font-weight:600; font-size:.8rem; color:var(--texto); cursor:pointer; }
+.form-margen-lbl { display:block; font-weight:600; margin:10px 0 6px; }
+.form-margen-lbl select { margin-top:4px; width:100%; }
+.fotos-extra-grid { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.foto-extra-item { position:relative; width:82px; border-radius:10px; border:1px solid var(--borde); overflow:hidden; background:#fff; display:flex; flex-direction:column; }
+.foto-extra-item.es-principal { border:2px solid var(--acento); }
+.foto-extra-item img { width:100%; height:64px; object-fit:cover; display:block; }
+.foto-extra-item .foto-quitar { position:absolute; top:3px; right:3px; width:22px; height:22px; border-radius:50%; border:0; background:rgba(0,0,0,.72); color:#fff; font-size:11px; cursor:pointer; display:grid; place-items:center; padding:0; }
+.foto-extra-barra { display:flex; align-items:center; justify-content:space-between; gap:2px; padding:3px 4px; background:#f8f5f2; border-top:1px solid var(--borde); font-size:11px; font-weight:700; }
+.foto-extra-barra button { border:1px solid var(--borde); background:#fff; color:var(--texto); border-radius:5px; width:22px; height:22px; cursor:pointer; padding:0; font-size:11px; line-height:1; }
+.foto-extra-barra button:disabled { opacity:.35; cursor:default; }
+.foto-extra-barra span { flex:1; text-align:center; font-size:10px; color:#5c4b45; white-space:nowrap; }
+.foto-extra-item.es-principal .foto-extra-barra span { color:var(--acento); }
 </style>
 </head>
 <body>
@@ -674,10 +695,23 @@ input, select, textarea { font-size:16px; }
       <label class="form-flag"><span>Broche</span><input type="checkbox" id="fBroche"></label>
       <label class="form-flag"><span>Mostrar medidas</span><input type="checkbox" id="fVerMedidas"></label>
       <label class="form-flag"><span>En camino</span><input type="checkbox" id="fEnCamino"></label>
+      <label class="form-flag"><span>✨ Nuevo</span><input type="checkbox" id="fNuevo"></label>
+      <label class="form-flag"><span>🆕 Recién lleg.</span><input type="checkbox" id="fRecienLlegado"></label>
     </div>
+    <label class="form-margen-lbl">Calidad / Valor (semáforo combo)
+      <select id="fMargen"><option value="">⚪ Automático (según precio)</option><option value="0">🔴 Protegido ($0.00 · sin descuento)</option><option value="0.25">🟡 Estándar ($0.25 por pin)</option><option value="0.5">🟢 Máxima calidad ($0.50–$0.75 según precio)</option></select>
+    </label>
     <label class="form-encargo"><input type="checkbox" id="fEncargo"> Permitir pedido especial si se agota</label>
     <small class="nota-camino-form">Si todavía quedan unidades, seguirán apareciendo como disponibles. Cuando recibas la reposición, desmarca «En camino».</small>
 
+    <details class="pz-box" id="fFotosExtraBox">
+      <summary>📷 Galería y orden de fotos (<span id="fFotosCount">0</span>)</summary>
+      <p class="pz-nota">La foto <b>#1 ★</b> es la principal; usa <b>◀</b> y <b>▶</b> para cambiar el orden.</p>
+      <div class="fotos-extra-grid" id="fFotosExtraLista"></div>
+      <div class="pz-barra" style="margin-top:8px">
+        <label class="btn-foto-grande" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">+ Agregar fotos<input type="file" id="fFotoExtraAdd" accept="image/avif,image/jpeg,image/png,image/webp,.avif,.jpg,.jpeg,.png,.webp,image/*" multiple hidden></label>
+      </div>
+    </details>
     <details class="pz-box" id="fPiezasBox">
       <summary>📦 Piezas del pack (opcional)</summary>
       <p class="pz-nota">Si este artículo es un pack, escribe cuántos pines trae y presiona <b>Crear</b>: se crean campos vacíos con las guías tenues «Pin 1», «Pin 2», «Pin 3»... Escribe o pega directamente el nombre y completa las medidas. El cliente podrá elegir cuáles llevar y el precio cambia según su elección. Cada pieza cuesta el <b>Precio</b> de arriba (por pin), salvo que le pongas otro. La <b>cantidad</b> del artículo se calcula sola sumando las piezas disponibles.</p>
@@ -881,7 +915,7 @@ function normalizar(d) {
   aj.github = { ...AJUSTES_BASE.github, ...((d.ajustes || {}).github || {}) };
   const categorias = (d.categorias || []).map(c => typeof c === "string" ? { nombre: c, emoji: "" } : { nombre: c.nombre, emoji: c.emoji || "" });
   const articulos = (d.articulos || []).map(a => ({
-    nombre: "", categoria: categorias[0] ? categorias[0].nombre : "", precio: 0, cantidad: 1, broche: false, encargo: true, enCamino: false, piezas: [], precioPack: "", medidas: "", verMedidas: true, imagen: "", descripcion: "", ...a
+    nombre: "", categoria: categorias[0] ? categorias[0].nombre : "", precio: 0, cantidad: 1, broche: false, encargo: true, enCamino: false, nuevo: false, recienLlegado: false, margen: "", fotos: [], piezas: [], precioPack: "", medidas: "", verMedidas: true, imagen: "", descripcion: "", ...a
   }));
   return { ajustes: aj, categorias, articulos };
 }
@@ -902,6 +936,10 @@ function articuloLimpio(a) {
     imagen: (a.imagen || "").trim(), descripcion: a.descripcion
   };
   if (a.alias) o.alias = a.alias;
+  if (Array.isArray(a.fotos) && a.fotos.length) o.fotos = a.fotos.map(x => String(x || "").trim()).filter(Boolean);
+  if (a.margen !== "" && a.margen != null) o.margen = Number(a.margen);
+  if (a.nuevo) o.nuevo = true;
+  if (a.recienLlegado) o.recienLlegado = true;
   if (Array.isArray(a.piezas) && a.piezas.length) {
     o.piezas = a.piezas.map(p => {
       const q = { nombre: p.nombre, medidas: p.medidas || "", imagen: (p.imagen || "").trim(), cantidad: p.cantidad ?? 1 };
@@ -1330,7 +1368,32 @@ function crearFila(a) {
     celdaFicha("foto", campoFoto(a, "imagen")),
     celdaFicha("desc", campo(a, "descripcion", { multilinea: true }), "Descripción"),
     celdaFicha("acciones", acciones),
-    celdaFicha("alias", alias, "Alias de búsqueda")
+    celdaFicha("alias", alias, "Alias de búsqueda"),
+    (() => {
+      const td = document.createElement("td"); td.className = "ficha-semaforo";
+      const sem = document.createElement("div"); sem.className = "semaforo-calidad";
+      const nivs = [["0","🔴","Protegido ($0.00)"],["0.25","🟡","Estándar ($0.25)"],["0.5","🟢","Máxima ($0.50–$0.75)"]];
+      const pintarSem = () => {
+        const v = (a.margen !== "" && a.margen != null) ? String(a.margen) : "";
+        [...sem.children].forEach(btn => btn.classList.toggle("activo", btn.dataset.val === v));
+      };
+      nivs.forEach(([v, ico, tit]) => {
+        const b = document.createElement("button"); b.type = "button"; b.textContent = ico; b.dataset.val = v; b.title = tit;
+        b.addEventListener("click", () => { const cur = (a.margen !== "" && a.margen != null) ? String(a.margen) : ""; a.margen = cur === v ? "" : Number(v); pintarSem(); cambio(); });
+        sem.appendChild(b);
+      });
+      pintarSem();
+      const badges = document.createElement("div"); badges.className = "ficha-badges-mov";
+      const cn = document.createElement("input"); cn.type = "checkbox"; cn.checked = !!a.nuevo;
+      cn.addEventListener("change", () => { a.nuevo = cn.checked; cambio(); });
+      const ln = document.createElement("label"); ln.append(cn, document.createTextNode("Nuevo"));
+      const cr = document.createElement("input"); cr.type = "checkbox"; cr.checked = !!a.recienLlegado;
+      cr.addEventListener("change", () => { a.recienLlegado = cr.checked; cambio(); });
+      const lr = document.createElement("label"); lr.append(cr, document.createTextNode("Recién lleg."));
+      badges.append(ln, lr);
+      td.append(sem, badges);
+      return td;
+    })()
   );
   marcar();
   return tr;
@@ -1376,8 +1439,46 @@ $("tamFotos").addEventListener("change", () => {
 $("agregar").addEventListener("click", () => abrirFormulario(null));
 
 /* ---------- Formulario para agregar / editar un artículo ---------- */
-let editando = null, fArchivo = null, ultimaCat = "", fPz = [];
+let editando = null, fArchivo = null, ultimaCat = "", fPz = [], fFotosExtra = [];
 let posicionFormulario = 0;
+
+function renderFotosExtraForm() {
+  const cont = $("fFotosExtraLista");
+  if (!cont) return;
+  cont.innerHTML = "";
+  $("fFotosCount").textContent = String(fFotosExtra.length);
+  fFotosExtra.forEach((ruta, idx) => {
+    const item = document.createElement("div");
+    item.className = "foto-extra-item" + (idx === 0 ? " es-principal" : "");
+    const img = document.createElement("img");
+    img.src = (typeof fotosPendientes !== "undefined" && fotosPendientes.has(ruta)) ? URL.createObjectURL(fotosPendientes.get(ruta)) : ruta;
+    img.alt = "Foto " + (idx + 1);
+    const btnX = document.createElement("button");
+    btnX.type = "button"; btnX.className = "foto-quitar"; btnX.textContent = "✕"; btnX.title = "Quitar foto";
+    btnX.addEventListener("click", () => { fFotosExtra.splice(idx, 1); renderFotosExtraForm(); });
+    const barra = document.createElement("div"); barra.className = "foto-extra-barra";
+    const btnIzq = document.createElement("button"); btnIzq.type = "button"; btnIzq.textContent = "◀"; btnIzq.disabled = idx === 0;
+    btnIzq.addEventListener("click", () => { [fFotosExtra[idx - 1], fFotosExtra[idx]] = [fFotosExtra[idx], fFotosExtra[idx - 1]]; renderFotosExtraForm(); });
+    const eti = document.createElement("span"); eti.textContent = idx === 0 ? "#1 ★" : "#" + (idx + 1);
+    const btnDer = document.createElement("button"); btnDer.type = "button"; btnDer.textContent = "▶"; btnDer.disabled = idx === fFotosExtra.length - 1;
+    btnDer.addEventListener("click", () => { [fFotosExtra[idx + 1], fFotosExtra[idx]] = [fFotosExtra[idx], fFotosExtra[idx + 1]]; renderFotosExtraForm(); });
+    barra.append(btnIzq, eti, btnDer);
+    item.append(img, btnX, barra);
+    cont.appendChild(item);
+  });
+}
+if ($("fFotoExtraAdd")) {
+  $("fFotoExtraAdd").addEventListener("change", async () => {
+    const files = [...($("fFotoExtraAdd").files || [])];
+    $("fFotoExtraAdd").value = "";
+    for (const f of files) {
+      await elegirFoto(f, ruta => { if (ruta && !fFotosExtra.includes(ruta)) fFotosExtra.push(ruta); });
+    }
+    if (fFotosExtra.length > 0) $("fFotosExtraBox").open = true;
+    renderFotosExtraForm();
+  });
+}
+
 function abrirFormulario(item) {
   if (!$("formArt").open) posicionFormulario = window.scrollY;
   editando = item; fArchivo = null;
@@ -1403,6 +1504,14 @@ function abrirFormulario(item) {
   $("fBroche").checked = item ? !!item.broche : true;
   $("fEncargo").checked = item ? item.encargo !== false : true;
   $("fEnCamino").checked = item ? !!item.enCamino : false;
+  $("fNuevo").checked = item ? !!item.nuevo : false;
+  $("fRecienLlegado").checked = item ? !!item.recienLlegado : false;
+  $("fMargen").value = (item && item.margen !== "" && item.margen != null) ? String(item.margen) : "";
+  fFotosExtra = [];
+  if (item && item.imagen) fFotosExtra.push(item.imagen);
+  if (item && Array.isArray(item.fotos)) item.fotos.filter(Boolean).forEach(r => { if (!fFotosExtra.includes(r)) fFotosExtra.push(r); });
+  $("fFotosExtraBox").open = fFotosExtra.length > 0;
+  renderFotosExtraForm();
   fPz = item && Array.isArray(item.piezas) ? item.piezas.map(p => ({ ...p })) : [];
   $("fPrecioPack").value = item && item.precioPack ? item.precioPack : "";
   $("fPegar").value = "";
@@ -1517,7 +1626,10 @@ async function guardarFormulario(otro) {
       cantidad: Math.max(0, Math.floor(Number($("fCantidad").value || 0))),
       descripcion: $("fDesc").value.trim(), medidas: $("fMedidas").value.trim(),
       verMedidas: $("fVerMedidas").checked, broche: $("fBroche").checked, encargo: $("fEncargo").checked,
-      enCamino: $("fEnCamino").checked
+      enCamino: $("fEnCamino").checked,
+      nuevo: $("fNuevo").checked,
+      recienLlegado: $("fRecienLlegado").checked,
+      margen: $("fMargen").value === "" ? "" : Number($("fMargen").value)
     });
     const pz = fPz.map((p, k) => {
       const q = { nombre: nombresPz[k], medidas: (p.medidas || "").trim(), imagen: (p.imagen || "").trim(), cantidad: Math.max(0, Math.floor(Number(p.cantidad ?? 1) || 0)) };
@@ -1527,7 +1639,10 @@ async function guardarFormulario(otro) {
     a.piezas = pz;
     a.precioPack = pz.length && Number($("fPrecioPack").value) > 0 ? Number($("fPrecioPack").value) : "";
     if (pz.length) a.cantidad = pz.reduce((s, p) => s + p.cantidad, 0);
-    if (fArchivo && !await elegirFoto(fArchivo, ruta => { a.imagen = ruta; })) { $("fError").textContent="No se guardó: revisa la ubicación de la foto."; return; }
+    if (fArchivo && !await elegirFoto(fArchivo, ruta => { if (ruta) { fFotosExtra = [ruta, ...fFotosExtra.filter(r => r !== ruta)]; } })) { $("fError").textContent="No se guardó: revisa la ubicación de la foto."; return; }
+    const _listaFotos = fFotosExtra.filter(Boolean);
+    a.imagen = _listaFotos[0] || "";
+    a.fotos = _listaFotos.slice(1);
     if (!editando) datos.articulos.unshift(a);
     ultimaCat = a.categoria;
     if (!editando) cerrados.delete(a.categoria);
@@ -2146,7 +2261,7 @@ setTimeout(async () => {
     const res = await leerHoja(datos.ajustes.hojaUrl);
     if (res && res.datos && res.datos.length) {
       aplicarHoja(res, datos.articulos, datos.ajustes);
-      if (typeof pintar === "function") pintar();
+      if (typeof renderTodo === "function") renderTodo();
       if (typeof pintarEstado === "function") pintarEstado();
     }
   } catch (err) {
