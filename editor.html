@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Editor Jogopines</title>
 <style>
 :root { --fondo:#FBF6EE; --tarjeta:#fff; --texto:#3A3350; --suave:#7B7490; --acento:#8A3B4E; --borde:#EBDFD2; --agotado:#FFE3E8; --ok:#2F6B50; --mal:#B3261E; }
@@ -494,16 +493,6 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
         <label class="check"><input type="checkbox" id="fBroche"> Ofrece broche de seguridad</label>
         <label class="check"><input type="checkbox" id="fEncargo"> Permitir pedido especial si se agota</label>
         <label class="check"><input type="checkbox" id="fEnCamino"> Viene en camino</label>
-        <label class="campo" style="margin-top:8px"><span>Semáforo descuento</span>
-          <select id="fMargen">
-            <option value="">Automático</option>
-            <option value="0">🔴 Protegido ($0.00)</option>
-            <option value="0.25">🟡 Estándar ($0.25)</option>
-            <option value="0.5">🟢 Máxima ($0.50)</option>
-            <option value="0.75">🟢 Máxima ($0.75)</option>
-          </select>
-        </label>
-        <label class="check" style="margin-top:6px"><input type="checkbox" id="fNuevo"> ✨ Marcar como Nuevo</label>
         <small class="nota-camino-form">Si todavía quedan unidades, seguirán apareciendo como disponibles. Cuando recibas la reposición, desmarca esta casilla.</small>
       </div>
     </div>
@@ -724,10 +713,6 @@ function articuloLimpio(a) {
     imagen: (a.imagen || "").trim(), descripcion: a.descripcion
   };
   if (a.alias) o.alias = a.alias;
-  if (Array.isArray(a.fotos) && a.fotos.length) o.fotos = a.fotos.slice();
-  if (a.margen !== undefined && a.margen !== null && a.margen !== "") o.margen = Number(a.margen);
-  if (a.nuevo) o.nuevo = true;
-  if (a.recienLlegado) o.recienLlegado = true;
   if (Array.isArray(a.piezas) && a.piezas.length) {
     o.piezas = a.piezas.map(p => {
       const q = { nombre: p.nombre, medidas: p.medidas || "", imagen: (p.imagen || "").trim(), cantidad: p.cantidad ?? 1 };
@@ -1215,8 +1200,6 @@ function abrirFormulario(item) {
   $("fBroche").checked = item ? !!item.broche : true;
   $("fEncargo").checked = item ? item.encargo !== false : true;
   $("fEnCamino").checked = item ? !!item.enCamino : false;
-  if ($("fMargen")) $("fMargen").value = (item && item.margen !== undefined && item.margen !== null && item.margen !== "") ? String(item.margen) : "";
-  if ($("fNuevo")) $("fNuevo").checked = item ? !!(item.nuevo || item.recienLlegado) : false;
   fPz = item && Array.isArray(item.piezas) ? item.piezas.map(p => ({ ...p })) : [];
   $("fPrecioPack").value = item && item.precioPack ? item.precioPack : "";
   $("fPegar").value = "";
@@ -1308,12 +1291,8 @@ async function guardarFormulario(otro) {
       cantidad: Math.max(0, Math.floor(Number($("fCantidad").value || 0))),
       descripcion: $("fDesc").value.trim(), medidas: $("fMedidas").value.trim(),
       verMedidas: $("fVerMedidas").checked, broche: $("fBroche").checked, encargo: $("fEncargo").checked,
-      enCamino: $("fEnCamino").checked,
-      margen: ($("fMargen") && $("fMargen").value !== "") ? Number($("fMargen").value) : undefined,
-      nuevo: $("fNuevo") ? $("fNuevo").checked : false
+      enCamino: $("fEnCamino").checked
     });
-    if (a.margen === undefined) delete a.margen;
-    if (!a.nuevo) { delete a.nuevo; delete a.recienLlegado; }
     const pz = fPz.map((p, k) => {
       const q = { nombre: nombresPz[k], medidas: (p.medidas || "").trim(), imagen: (p.imagen || "").trim(), cantidad: Math.max(0, Math.floor(Number(p.cantidad ?? 1) || 0)) };
       if (p.precio !== "" && p.precio != null) q.precio = Number(p.precio);
@@ -1804,7 +1783,7 @@ setTimeout(async () => {
     const res = await leerHoja(datos.ajustes.hojaUrl);
     if (res && res.datos && res.datos.length) {
       aplicarHoja(res, datos.articulos, datos.ajustes);
-      if (typeof renderTodo === "function") renderTodo();
+      if (typeof pintar === "function") pintar();
       if (typeof pintarEstado === "function") pintarEstado();
     }
   } catch (err) {
