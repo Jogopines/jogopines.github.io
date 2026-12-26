@@ -497,7 +497,7 @@ input, select, textarea { font-size:16px; }
   #invInforme th:last-child, #invInforme td:last-child { text-align: right; }
 }
 
-html, body { overflow-x: hidden; max-width: 100%; }
+html, body { overflow-x: clip; max-width: 100%; }
 .semaforo-calidad { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:4px; }
 .semaforo-calidad button { width:34px; height:32px; padding:0; border-radius:999px; border:1px solid var(--borde); background:#fff; cursor:pointer; font-size:15px; line-height:1; display:grid; place-items:center; opacity:.55; transition:transform .12s, opacity .12s, border-color .12s; }
 .semaforo-calidad button.activo { opacity:1; border:2px solid var(--acento); background:#fff8f4; box-shadow:0 1px 4px rgba(0,0,0,.1); }
@@ -529,6 +529,110 @@ body { background: var(--fondo); }
 .chip[data-cat="Ropa"] { background: #D5F0EA; border-color: #B4DDD4; color: #1B5449; }
 .chip.activo { background: #8A3B4E !important; border-color: #8A3B4E !important; color: #fff !important; }
 .h2-pack-nota { display:inline-flex; align-items:center; gap:4px; padding:4px 9px; border-radius:999px; background:#F6E2E4; border:1px solid #E4C4C8; color:#7D3346; font-size:.76rem; font-weight:700; }
+
+/* === Diseño M1 · H2 Compacta para iPhone (2 tarjetas por pantalla) === */
+@media (max-width: 900px) {
+  #t-articulos { padding-bottom: 115px; }
+  #tablaArt, #tablaArt tbody { display: block; width: 100%; border: none; background: transparent; }
+  #tablaArt thead { display: none; }
+  #tablaArt tr.grupo-fila { display: block; margin: 10px 0 6px; border-radius: 10px; overflow: hidden; }
+  #tablaArt tr.grupo-fila td { display: block; width: 100%; padding: 0; border: none; }
+
+  #tablaArt tr.ficha-articulo {
+    display: flex !important;
+    flex-direction: column !important;
+    background: #FCF9F5 !important;
+    border: 1px solid #E2D6C8 !important;
+    border-left: 5px solid #8A3B4E !important;
+    border-radius: 14px !important;
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-shadow: 0 2px 8px rgba(58, 51, 80, .06) !important;
+    width: 100% !important;
+  }
+  #tablaArt tr.ficha-articulo.agotado { background: #FFF0F2 !important; }
+  #tablaArt tr.ficha-articulo.fila-camino { background: #EFF5FC !important; }
+  #tablaArt tr.ficha-articulo > td.m1-wrap-td {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    height: auto !important;
+  }
+}
+.m1-card { display: flex; flex-direction: column; width: 100%; }
+.m1-body { padding: 8px 9px 7px; display: flex; flex-direction: column; gap: 6px; }
+.m1-top { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; align-items: start; }
+.m1-foto-box { position: relative; width: 72px; height: 72px; border-radius: 10px; overflow: hidden; background: #F2EBE0; border: 1px solid #E2D6C8; }
+.m1-foto-box img.mini { width: 100% !important; height: 100% !important; object-fit: cover; border-radius: 0 !important; display: block; }
+.m1-foto-btn {
+  position: absolute; right: 2px; bottom: 2px;
+  width: 24px; height: 24px; border-radius: 7px;
+  background: rgba(255,255,255,.92); border: 1px solid #E2D6C8;
+  display: grid; place-items: center; font-size: 13px; cursor: pointer; padding: 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,.15);
+}
+.m1-sel-chk {
+  position: absolute; left: 3px; top: 3px;
+  width: 18px !important; height: 18px !important; margin: 0 !important;
+  accent-color: #8A3B4E; background: #fff; border-radius: 4px;
+}
+.m1-info { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.m1-name-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px; align-items: center; }
+.m1-name-row input {
+  width: 100%; border: 1px solid #DECFC0; border-radius: 8px;
+  padding: 5px 8px; font-size: .88rem; font-weight: 700; background: #fff; min-width: 0;
+}
+.m1-acts { display: flex; gap: 4px; }
+.m1-acts button {
+  min-width: 30px; height: 30px; padding: 0 6px; border-radius: 8px;
+  border: 1px solid #E2D6C8; background: #fff; font-size: .84rem; font-weight: 700;
+}
+.m1-acts button.m1-del { color: #B3261E; border-color: #F0CFD3; background: #FFF5F6; }
+.m1-desc {
+  width: 100%; border: 1px solid #DECFC0; border-radius: 8px;
+  padding: 4px 8px; font-size: .78rem; color: #524A68; background: #fff;
+  resize: none; line-height: 1.25; height: 34px;
+}
+.m1-mid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; align-items: end; }
+.m1-grp { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.m1-grp span { font-size: .7rem; font-weight: 700; color: var(--suave); }
+.m1-grp .precio-control { display: grid; grid-template-columns: 28px minmax(0, 1fr) 28px; gap: 3px; width: 100%; }
+.m1-grp .precio-control button { height: 30px; padding: 0; font-size: 15px; border-radius: 8px; background: #FBF6EE; border: 1px solid #DECFC0; }
+.m1-grp .precio-control input { height: 30px; padding: 2px 4px; font-size: .86rem; font-weight: 700; text-align: center; border: 1px solid #DECFC0; border-radius: 8px; background: #fff; min-width: 0; width: 100%; }
+.m1-catmed { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.m1-catmed select, .m1-catmed input {
+  width: 100%; height: 29px; padding: 2px 7px; font-size: .79rem;
+  border: 1px solid #DECFC0; border-radius: 8px; background: #fff; min-width: 0;
+}
+.m1-bottom {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px;
+  padding: 6px 9px; background: #FBF3E7; border-top: 1px solid #EDE1D4;
+}
+.m1-sem { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.m1-sem button {
+  display: inline-flex; align-items: center; gap: 3px;
+  height: 25px; padding: 0 7px; border-radius: 999px;
+  border: 1px solid #DFD4C8; background: #fff;
+  font-size: .72rem; font-weight: 700; color: var(--texto); opacity: .74;
+}
+.m1-sem button.activo { opacity: 1; box-shadow: 0 1px 3px rgba(58,51,80,.12); }
+.m1-sem button[data-val="0"].activo { background: #FFE3E6; border: 2px solid #C62828; color: #8E1D1D; }
+.m1-sem button[data-val="0.25"].activo { background: #FFF4CC; border: 2px solid #D49B00; color: #745300; }
+.m1-sem button[data-val="0.5"].activo { background: #DCF5E7; border: 2px solid #1E8E5A; color: #145A38; }
+.m1-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-left: auto; }
+.m1-chip {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 7px; border-radius: 999px; border: 1px solid #E2D6C8;
+  font-size: .71rem; font-weight: 600; background: #fff; cursor: pointer;
+}
+.m1-chip input { width: 13px !important; height: 13px !important; margin: 0 !important; accent-color: #8A3B4E; }
+.m1-chip.c-camino { background: #F4E9EB; border-color: #E3CFD4; }
+.m1-chip.c-broche { background: #FBF0DF; border-color: #EAD8BC; }
+.m1-chip.c-med { background: #F6E2E4; border-color: #E6C7CB; }
+.m1-chip.c-nuevo { background: #D5F0EA; border-color: #BCE3DA; }
 </style>
 </head>
 <body>
@@ -1319,99 +1423,124 @@ function crearFila(a) {
     tr.classList.toggle("fila-camino", stock <= 0 && !!a.enCamino);
   };
 
+  // Foto cuadrada + selector overlay + checkbox selección
+  const fotoBox = document.createElement("div"); fotoBox.className = "m1-foto-box";
+  const mini = miniatura(a.imagen, () => a.nombre || "");
   const chkSel = document.createElement("input");
-  chkSel.type = "checkbox"; chkSel.className = "chk-seleccion";
+  chkSel.type = "checkbox"; chkSel.className = "chk-seleccion m1-sel-chk";
   chkSel.checked = seleccionados.has(a); chkSel.title = "Seleccionar este artículo";
   chkSel.addEventListener("change", () => {
     if (chkSel.checked) seleccionados.add(a); else seleccionados.delete(a);
     actualizarBarraSeleccion();
   });
+  const btnFoto = document.createElement("label"); btnFoto.className = "m1-foto-btn"; btnFoto.textContent = "📁";
+  btnFoto.title = "Cambiar foto";
+  const arch = document.createElement("input"); arch.type = "file"; arch.accept = "image/avif,image/jpeg,image/png,image/webp,.avif,.jpg,.jpeg,.png,.webp,image/*"; arch.hidden = true;
+  arch.addEventListener("change", async () => {
+    const f = arch.files && arch.files[0]; arch.value = "";
+    if (!f) return;
+    await elegirFoto(f, ruta => { a.imagen = ruta; mini.poner(ruta); cambio(); });
+  });
+  btnFoto.appendChild(arch);
+  fotoBox.append(mini, chkSel, btnFoto);
 
+  // Nombre + ✏️ / ✕ + Descripción corta
+  const inpNom = campo(a, "nombre"); inpNom.placeholder = "Nombre del artículo";
+  const esPack = Array.isArray(a.piezas) && a.piezas.length;
+  const ed = document.createElement("button"); ed.type = "button"; ed.className = "x editar-fila";
+  ed.textContent = esPack ? "✏️" + a.piezas.length : "✏️";
+  ed.title = esPack ? `Editar pack (${a.piezas.length} piezas)` : "Editar completo (Alias, Recién lleg., fotos)";
+  ed.addEventListener("click", () => abrirFormulario(a));
+
+  const x = document.createElement("button"); x.type = "button"; x.className = "x quitar-fila m1-del"; x.textContent = "✕"; x.title = "Quitar artículo";
+  x.addEventListener("click", () => {
+    if (confirm(`¿Quitar "${a.nombre || "artículo sin nombre"}"?`)) {
+      datos.articulos = datos.articulos.filter(o => o !== a);
+      seleccionados.delete(a); cambio(); renderArticulos();
+    }
+  });
+  const acts = document.createElement("div"); acts.className = "m1-acts"; acts.append(ed, x);
+  const nameRow = document.createElement("div"); nameRow.className = "m1-name-row"; nameRow.append(inpNom, acts);
+
+  const inpDesc = document.createElement("textarea"); inpDesc.className = "m1-desc";
+  inpDesc.value = a.descripcion || ""; inpDesc.placeholder = "Descripción corta";
+  inpDesc.addEventListener("input", () => { a.descripcion = inpDesc.value; cambio(); });
+
+  const infoDiv = document.createElement("div"); infoDiv.className = "m1-info";
+  infoDiv.append(nameRow, inpDesc);
+
+  const topDiv = document.createElement("div"); topDiv.className = "m1-top";
+  topDiv.append(fotoBox, infoDiv);
+
+  // Precio + Cantidad side by side
+  const pGrp = document.createElement("div"); pGrp.className = "m1-grp";
+  const pLbl = document.createElement("span"); pLbl.textContent = "Precio";
+  pGrp.append(pLbl, controlPrecio(campo(a, "precio", { tipo: "number", paso: "0.01", clase: "num" })));
+
+  const cGrp = document.createElement("div"); cGrp.className = "m1-grp";
+  const cLbl = document.createElement("span"); cLbl.textContent = "Cantidad";
+  cGrp.append(cLbl, controlNumerico(cantidadCampo(a, marcar), "Cantidad", 1));
+
+  const midDiv = document.createElement("div"); midDiv.className = "m1-mid";
+  midDiv.append(pGrp, cGrp);
+
+  // Categoría + Medidas slim row
   const sel = document.createElement("select");
   const nombres = datos.categorias.map(c => c.nombre);
   (nombres.includes(a.categoria) ? nombres : [...nombres, a.categoria]).forEach(c => {
     const o = document.createElement("option"); o.value = c;
-    o.textContent = nombres.includes(c) ? c : c + " (no está en la lista)";
+    o.textContent = nombres.includes(c) ? c : c + " (fuera)";
     o.selected = c === a.categoria; sel.appendChild(o);
   });
   sel.addEventListener("change", () => { a.categoria = sel.value; cambio(); renderArticulos(); });
+  const inpMed = campo(a, "medidas"); inpMed.placeholder = "Medidas"; inpMed.classList.add("medidas");
+  const catMedDiv = document.createElement("div"); catMedDiv.className = "m1-catmed";
+  catMedDiv.append(sel, inpMed);
 
-  const camino = document.createElement("input");
-  camino.type = "checkbox"; camino.className = "chk-camino"; camino.checked = !!a.enCamino;
-  camino.title = "Marcar si este artículo viene en camino";
-  camino.addEventListener("change", () => { a.enCamino = camino.checked; marcar(); cambio(); actualizarBarraSeleccion(); });
+  const bodyDiv = document.createElement("div"); bodyDiv.className = "m1-body";
+  bodyDiv.append(topDiv, midDiv, catMedDiv);
 
-  const chk = document.createElement("input"); chk.type = "checkbox"; chk.checked = !!a.broche; chk.title = "Ofrece broche de seguridad";
-  chk.addEventListener("change", () => { a.broche = chk.checked; cambio(); });
-  const cc = casillaFila(chk, "Broche", "chk-celda ficha-flag");
+  // Franja crema inferior: semáforo (o Pack en promo) + 4 chips pastel
+  const bottomDiv = document.createElement("div"); bottomDiv.className = "m1-bottom";
+  if (normTxt(a.categoria) === "packs") {
+    const pk = document.createElement("span"); pk.className = "h2-pack-nota"; pk.textContent = "🎁 Pack en promo";
+    bottomDiv.appendChild(pk);
+  } else {
+    const sem = document.createElement("div"); sem.className = "m1-sem";
+    const nivs = [["0","🔴 $0","Protegido ($0.00)"],["0.25","🟡 -$0.25","Estándar ($0.25)"],["0.5","🟢 Máxima","Máxima ($0.50–$0.75)"]];
+    const pintarSem = () => {
+      const v = (a.margen !== "" && a.margen != null) ? String(a.margen) : "";
+      [...sem.children].forEach(btn => btn.classList.toggle("activo", btn.dataset.val === v));
+    };
+    nivs.forEach(([v, txt, tit]) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = txt; b.dataset.val = v; b.title = tit;
+      b.addEventListener("click", () => { const cur = (a.margen !== "" && a.margen != null) ? String(a.margen) : ""; a.margen = cur === v ? "" : Number(v); pintarSem(); cambio(); });
+      sem.appendChild(b);
+    });
+    pintarSem();
+    bottomDiv.appendChild(sem);
+  }
 
-  const x = document.createElement("button"); x.className = "x quitar-fila"; x.textContent = "✕"; x.title = "Quitar artículo";
-  x.addEventListener("click", () => {
-    if (confirm(`¿Quitar "${a.nombre || "artículo sin nombre"}"?`)) {
-      datos.articulos = datos.articulos.filter(o => o !== a);
-      seleccionados.delete(a);
-      cambio(); renderArticulos();
-    }
-  });
-
-  const esPack = Array.isArray(a.piezas) && a.piezas.length;
-  const ed = document.createElement("button"); ed.className = "x editar-fila"; ed.textContent = esPack ? "✏️ 📦" + a.piezas.length : "✏️";
-  ed.title = esPack ? `Editar pack (${a.piezas.length} piezas)` : "Editar con el formulario completo";
-  ed.addEventListener("click", () => abrirFormulario(a));
-  const acciones = document.createElement("div"); acciones.className = "acciones-fila"; acciones.append(ed, x);
-
-  const caminoCont = casillaFila(camino, "En camino", "chk-celda ficha-flag");
-  const celdaFicha = (clase, contenido, etiqueta) => {
-    const td = celda(contenido);
-    td.className = "ficha-" + clase;
-    if (etiqueta) {
-      td.dataset.campo = etiqueta;
-      if (contenido.matches("input, select, textarea")) contenido.setAttribute("aria-label", etiqueta);
-    }
-    return td;
+  const mkChip = (checked, label, cls, onChange) => {
+    const l = document.createElement("label"); l.className = "m1-chip " + cls;
+    const i = document.createElement("input"); i.type = "checkbox"; i.checked = !!checked;
+    i.addEventListener("change", () => onChange(i.checked));
+    l.append(i, document.createTextNode(label));
+    return l;
   };
-  const alias = campo(a, "alias");
-  alias.placeholder = "Palabras clave";
-  tr.append(
-    celdaFicha("seleccion", casillaFila(chkSel, "Seleccionar")),
-    celdaFicha("nombre", campo(a, "nombre"), "Nombre"),
-    celdaFicha("cat", sel, "Categoría"),
-    celdaFicha("precio", controlPrecio(campo(a, "precio", { tipo: "number", paso: "0.01", clase: "num" })), "Precio"),
-    celdaFicha("cantidad", controlNumerico(cantidadCampo(a, marcar), "Cantidad", 1), "Cantidad"),
-    celdaFicha("camino", caminoCont), celdaFicha("broche", cc), tdMedidas(a),
-    celdaFicha("foto", campoFoto(a, "imagen")),
-    celdaFicha("desc", campo(a, "descripcion", { multilinea: true }), "Descripción"),
-    celdaFicha("acciones", acciones),
-    celdaFicha("alias", alias, "Alias de búsqueda"),
-    (() => {
-      const td = document.createElement("td"); td.className = "ficha-semaforo";
-      const sem = document.createElement("div"); sem.className = "semaforo-calidad";
-      const nivs = [["0","🔴","Protegido ($0.00)"],["0.25","🟡","Estándar ($0.25)"],["0.5","🟢","Máxima ($0.50–$0.75)"]];
-      const pintarSem = () => {
-        const v = (a.margen !== "" && a.margen != null) ? String(a.margen) : "";
-        [...sem.children].forEach(btn => btn.classList.toggle("activo", btn.dataset.val === v));
-      };
-      nivs.forEach(([v, ico, tit]) => {
-        const b = document.createElement("button"); b.type = "button"; b.textContent = ico; b.dataset.val = v; b.title = tit;
-        b.addEventListener("click", () => { const cur = (a.margen !== "" && a.margen != null) ? String(a.margen) : ""; a.margen = cur === v ? "" : Number(v); pintarSem(); cambio(); });
-        sem.appendChild(b);
-      });
-      pintarSem();
-      const badges = document.createElement("div"); badges.className = "ficha-badges-mov";
-      const cn = document.createElement("input"); cn.type = "checkbox"; cn.checked = !!a.nuevo;
-      cn.addEventListener("change", () => { a.nuevo = cn.checked; cambio(); });
-      const ln = document.createElement("label"); ln.append(cn, document.createTextNode("Nuevo"));
-      const cr = document.createElement("input"); cr.type = "checkbox"; cr.checked = !!a.recienLlegado;
-      cr.addEventListener("change", () => { a.recienLlegado = cr.checked; cambio(); });
-      const lr = document.createElement("label"); lr.append(cr, document.createTextNode("Recién lleg."));
-      badges.append(ln, lr);
-      if (normTxt(a.categoria) === "packs") {
-        const pk = document.createElement("span"); pk.className = "h2-pack-nota"; pk.textContent = "🎁 Pack promo";
-        td.append(pk, badges);
-      } else { td.append(sem, badges); }
-      return td;
-    })()
+  const chipsDiv = document.createElement("div"); chipsDiv.className = "m1-chips";
+  chipsDiv.append(
+    mkChip(a.enCamino, "En camino", "c-camino", v => { a.enCamino = v; marcar(); cambio(); actualizarBarraSeleccion(); }),
+    mkChip(a.broche, "Broche", "c-broche", v => { a.broche = v; cambio(); }),
+    mkChip(a.verMedidas !== false, "Ver med.", "c-med medidas", v => { a.verMedidas = v; cambio(); }),
+    mkChip(a.nuevo, "✨ Nuevo", "c-nuevo", v => { a.nuevo = v; cambio(); })
   );
+  bottomDiv.appendChild(chipsDiv);
+
+  const card = document.createElement("div"); card.className = "m1-card";
+  card.append(bodyDiv, bottomDiv);
+  const td = celda(card); td.className = "m1-wrap-td"; td.colSpan = 12;
+  tr.appendChild(td);
   marcar();
   return tr;
 }
