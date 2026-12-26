@@ -360,6 +360,7 @@ input, select, textarea { font-size:16px; }
   #filas .grupo-btn { padding:6px 8px; font-size:.9rem; }
 
 }
+
 </style>
 <style>
 /* Inventario del catálogo */
@@ -633,6 +634,43 @@ body { background: var(--fondo); }
 .m1-chip.c-broche { background: #FBF0DF; border-color: #EAD8BC; }
 .m1-chip.c-med { background: #F6E2E4; border-color: #E6C7CB; }
 .m1-chip.c-nuevo { background: #D5F0EA; border-color: #BCE3DA; }
+
+/* === Pulido M1 2026-12-26: anti-zoom iOS Safari (16px) + seguro de texto al deslizar === */
+.opciones-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.opciones-row > .opciones { flex: 1 1 auto; }
+.btn-lock-texto {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 10px; border-radius: 999px;
+  border: 1px solid #E2D6C8; background: #fff;
+  color: var(--texto); font-size: .78rem; font-weight: 700;
+  white-space: nowrap; cursor: pointer;
+}
+.btn-lock-texto.activo {
+  background: #F6E2E4; border-color: #C998A3; color: #7D3346;
+}
+.m1-name-row input,
+.m1-desc,
+.m1-grp .precio-control input,
+.m1-catmed select,
+.m1-catmed input {
+  font-size: 16px !important;
+  line-height: 1.25;
+}
+.m1-name-row input { padding: 4px 8px; height: 32px; }
+.m1-desc { padding: 4px 8px; min-height: 36px; max-height: 68px; }
+.m1-grp .precio-control input { height: 34px; }
+.m1-catmed select, .m1-catmed input { height: 34px; }
+#tablaArt.texto-bloqueado .m1-lockable {
+  background: #FAF7F2 !important;
+  border-color: #E7DCCF !important;
+  color: #4A3D45;
+  touch-action: pan-y;
+  caret-color: transparent;
+}
+#tablaArt.texto-bloqueado .m1-lockable:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
 </style>
 </head>
 <body>
@@ -665,7 +703,7 @@ body { background: var(--fondo); }
       <input class="deslizador" data-desliza="chips" type="range" aria-label="Desplazar categorías" min="0" value="0" hidden>
       <div class="chips" id="chips"></div>
       <div class="herr principal-busqueda"><div class="busqueda"><input type="search" id="buscar" aria-label="Buscar por nombre o alias" placeholder="Nombre o alias…"><button type="button" id="borrarBusqueda" aria-label="Borrar búsqueda" hidden>×</button></div><button id="agregar" class="principal">+ Agregar artículo</button></div>
-      <details class="opciones" id="opcionesArt"><summary>Opciones</summary><div class="extras"><div class="herr">
+      <div class="opciones-row"><button type="button" id="btnLockTexto" class="btn-lock-texto activo" aria-pressed="true" title="Evita abrir el teclado por error al deslizar">🔒 Texto bloqueado</button><details class="opciones" id="opcionesArt"><summary>Opciones</summary><div class="extras"><div class="herr">
         
         <label class="tam-fotos">Fotos <select id="tamFotos"><option value="s">Pequeñas</option><option value="m">Medianas</option><option value="l" selected>Grandes</option><option value="xl">Muy grandes</option></select></label>
         
@@ -679,7 +717,7 @@ body { background: var(--fondo); }
         <button type="button" id="quitarCamino" disabled>✓ Quitar marca de seleccionados</button>
         <button type="button" id="limpiarSeleccion" disabled>Limpiar selección</button>
       </div>
-      </div></details></div>
+      </div></details></div></div>
       <div class="tabla"><table id="tablaArt" data-fotos="l">
         <thead><tr><th><input type="checkbox" id="selTodosArt" class="chk-seleccion" title="Seleccionar todos los artículos visibles"></th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Cantidad</th><th>Viene en camino</th><th>Broche</th><th class="medidas">Medidas</th><th>Foto</th><th>Descripción</th><th></th></tr></thead>
         <tbody id="filas"></tbody>
@@ -1046,6 +1084,8 @@ let datos = normalizar(JSON.parse(JSON.stringify({
 const soporta = false;
 let carpeta = null, conectado = false, sucio = false, ultimo = "", temporizador, tm;
 
+const DIAS_NUEVO = 14;
+const fechaMasDiasISO = dias => { const d = new Date(); d.setDate(d.getDate() + (dias || DIAS_NUEVO)); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 function articuloLimpio(a) {
   const o = {
     nombre: a.nombre, categoria: a.categoria, precio: a.precio, cantidad: a.cantidad, broche: !!a.broche,
@@ -1056,6 +1096,7 @@ function articuloLimpio(a) {
   if (Array.isArray(a.fotos) && a.fotos.length) o.fotos = a.fotos.map(x => String(x || "").trim()).filter(Boolean);
   if (a.margen !== "" && a.margen != null) o.margen = Number(a.margen);
   if (a.nuevo) o.nuevo = true;
+  if (a.nuevo && a.nuevoHasta) o.nuevoHasta = String(a.nuevoHasta).trim();
   if (a.recienLlegado) o.recienLlegado = true;
   if (Array.isArray(a.piezas) && a.piezas.length) {
     o.piezas = a.piezas.map(p => {
@@ -1446,6 +1487,8 @@ function crearFila(a) {
 
   // Nombre + ✏️ / ✕ + Descripción corta
   const inpNom = campo(a, "nombre"); inpNom.placeholder = "Nombre del artículo";
+  inpNom.classList.add("m1-lockable");
+  if (textoBloqueado) inpNom.readOnly = true;
   const esPack = Array.isArray(a.piezas) && a.piezas.length;
   const ed = document.createElement("button"); ed.type = "button"; ed.className = "x editar-fila";
   ed.textContent = esPack ? "✏️" + a.piezas.length : "✏️";
@@ -1462,7 +1505,8 @@ function crearFila(a) {
   const acts = document.createElement("div"); acts.className = "m1-acts"; acts.append(ed, x);
   const nameRow = document.createElement("div"); nameRow.className = "m1-name-row"; nameRow.append(inpNom, acts);
 
-  const inpDesc = document.createElement("textarea"); inpDesc.className = "m1-desc";
+  const inpDesc = document.createElement("textarea"); inpDesc.className = "m1-desc m1-lockable";
+  if (textoBloqueado) inpDesc.readOnly = true;
   inpDesc.value = a.descripcion || ""; inpDesc.placeholder = "Descripción corta";
   inpDesc.addEventListener("input", () => { a.descripcion = inpDesc.value; cambio(); });
 
@@ -1532,8 +1576,8 @@ function crearFila(a) {
   chipsDiv.append(
     mkChip(a.enCamino, "En camino", "c-camino", v => { a.enCamino = v; marcar(); cambio(); actualizarBarraSeleccion(); }),
     mkChip(a.broche, "Broche", "c-broche", v => { a.broche = v; cambio(); }),
-    mkChip(a.verMedidas !== false, "Ver med.", "c-med medidas", v => { a.verMedidas = v; cambio(); }),
-    mkChip(a.nuevo, "✨ Nuevo", "c-nuevo", v => { a.nuevo = v; cambio(); })
+    mkChip(a.verMedidas !== false, "Ver med.", "c-med", v => { a.verMedidas = v; cambio(); }),
+    mkChip(a.nuevo, "✨ Nuevo", "c-nuevo", v => { a.nuevo = v; if (v) a.nuevoHasta = fechaMasDiasISO(DIAS_NUEVO); else delete a.nuevoHasta; cambio(); })
   );
   bottomDiv.appendChild(chipsDiv);
 
@@ -1544,6 +1588,27 @@ function crearFila(a) {
   marcar();
   return tr;
 }
+
+let textoBloqueado = true;
+function aplicarBloqueoTexto() {
+  const tabla = document.getElementById("tablaArt");
+  if (tabla) tabla.classList.toggle("texto-bloqueado", textoBloqueado);
+  document.querySelectorAll(".m1-lockable").forEach(el => { el.readOnly = textoBloqueado; });
+  const btn = document.getElementById("btnLockTexto");
+  if (btn) {
+    btn.classList.toggle("activo", textoBloqueado);
+    btn.setAttribute("aria-pressed", textoBloqueado ? "true" : "false");
+    btn.textContent = textoBloqueado ? "🔒 Texto bloqueado" : "🔓 Editar texto";
+  }
+}
+document.addEventListener("click", (ev) => {
+  const btn = ev.target && ev.target.closest ? ev.target.closest("#btnLockTexto") : null;
+  if (!btn) return;
+  textoBloqueado = !textoBloqueado;
+  aplicarBloqueoTexto();
+});
+document.addEventListener("DOMContentLoaded", aplicarBloqueoTexto);
+setTimeout(aplicarBloqueoTexto, 50);
 
 function renderArticulos() {
   $("medTop").checked = !!datos.ajustes.mostrarMedidas;
@@ -1774,6 +1839,7 @@ async function guardarFormulario(otro) {
       verMedidas: $("fVerMedidas").checked, broche: $("fBroche").checked, encargo: $("fEncargo").checked,
       enCamino: $("fEnCamino").checked,
       nuevo: $("fNuevo").checked,
+      nuevoHasta: $("fNuevo").checked ? (a.nuevoHasta || fechaMasDiasISO(DIAS_NUEVO)) : "",
       recienLlegado: $("fRecienLlegado").checked,
       margen: $("fMargen").value === "" ? "" : Number($("fMargen").value)
     });
@@ -2384,11 +2450,22 @@ async function enviarAHoja(url, articulos, ajustes) {
     })),
     broche: ajustes && ajustes.broche ? { cantidad: ajustes.broche.cantidad } : null
   };
-  const r = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(payload)
-  });
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 8000);
+  let r;
+  try {
+    r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      signal: ctl.signal
+    });
+  } catch (err) {
+    if (err && err.name === "AbortError") throw new Error("tardó más de 8 s");
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
   if (!r.ok) throw new Error("respuesta " + r.status + " de Google Sheet");
   const txt = await r.text();
   try {

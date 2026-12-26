@@ -1031,6 +1031,8 @@ let datos = normalizar(JSON.parse(JSON.stringify({
 const soporta = "showDirectoryPicker" in window;
 let carpeta = null, conectado = false, sucio = false, ultimo = "", temporizador, tm;
 
+const DIAS_NUEVO = 14;
+const fechaMasDiasISO = dias => { const d = new Date(); d.setDate(d.getDate() + (dias || DIAS_NUEVO)); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 function articuloLimpio(a) {
   const o = {
     nombre: a.nombre, categoria: a.categoria, precio: a.precio, cantidad: a.cantidad, broche: !!a.broche,
@@ -1041,6 +1043,7 @@ function articuloLimpio(a) {
   if (Array.isArray(a.fotos) && a.fotos.length) o.fotos = a.fotos.map(x => String(x || "").trim()).filter(Boolean);
   if (a.margen !== "" && a.margen != null) o.margen = Number(a.margen);
   if (a.nuevo) o.nuevo = true;
+  if (a.nuevo && a.nuevoHasta) o.nuevoHasta = String(a.nuevoHasta).trim();
   if (a.recienLlegado) o.recienLlegado = true;
   if (Array.isArray(a.piezas) && a.piezas.length) {
     o.piezas = a.piezas.map(p => {
@@ -1579,7 +1582,7 @@ function crearFila(a) {
     mkChip(a.enCamino, "En camino", "c-camino", "Marcar si viene en camino", v => { a.enCamino = v; marcar(); cambio(); actualizarBarraSeleccion(); }),
     mkChip(a.broche, "Broche", "c-broche", "Ofrece broche de seguridad", v => { a.broche = v; cambio(); }),
     mkChip(a.verMedidas !== false, "Ver med.", "c-med medidas", "Mostrar las medidas de este artículo", v => { a.verMedidas = v; cambio(); }),
-    mkChip(a.nuevo, "✨ Nuevo", "c-nuevo", "Mostrar insignia Nuevo en el catálogo", v => { a.nuevo = v; cambio(); })
+    mkChip(a.nuevo, "✨ Nuevo", "c-nuevo", "Mostrar insignia Nuevo en el catálogo", v => { a.nuevo = v; if (v) a.nuevoHasta = fechaMasDiasISO(DIAS_NUEVO); else delete a.nuevoHasta; cambio(); })
   );
 
   const bottomRow = document.createElement("div"); bottomRow.className = "h2-bottom";
@@ -1836,6 +1839,7 @@ async function guardarFormulario(otro) {
       verMedidas: $("fVerMedidas").checked, broche: $("fBroche").checked, encargo: $("fEncargo").checked,
       enCamino: $("fEnCamino").checked,
       nuevo: $("fNuevo").checked,
+      nuevoHasta: $("fNuevo").checked ? (a.nuevoHasta || fechaMasDiasISO(DIAS_NUEVO)) : "",
       recienLlegado: $("fRecienLlegado").checked,
       margen: $("fMargen").value === "" ? "" : Number($("fMargen").value)
     });
