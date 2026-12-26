@@ -3,7 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jogopines</title>
+<title>Jogopines · Catálogo oficial</title>
+<meta name="description" content="Pines, llaveros, ropa y encargos en David, Chiriquí. Envíos a todo Panamá.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://jogopines.github.io data: blob:; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://*.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://jogopines.github.io https://*.goatcounter.com https://gc.zgo.at; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://*.goatcounter.com https://gc.zgo.at; frame-ancestors 'none'; base-uri 'self';">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jogopines · Catálogo oficial">
+<meta property="og:description" content="Pines, llaveros, ropa y encargos en David, Chiriquí · Envíos a todo Panamá.">
+<meta property="og:image" content="https://jogopines.github.io/og_image_jogopines.png">
+<meta property="og:url" content="https://jogopines.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jogopines · Catálogo oficial">
+<meta name="twitter:description" content="Pines, llaveros, ropa y encargos en David, Chiriquí · Envíos a todo Panamá.">
+<meta name="twitter:image" content="https://jogopines.github.io/og_image_jogopines.png">
 
 <style>
 /* =====================================================
@@ -519,6 +531,59 @@ body { position:relative; isolation:isolate; background-image:none; }
   background: #E9E4DC;
   border-color: #D9D0C5;
 }
+.articulo[data-categoria="Ropa"] {
+  background: #DCEEE8;
+  border-color: #C2DFD5;
+}
+/* ===== Packs curados ===== */
+.packs-curados { max-width: 1180px; margin: 22px auto 6px; padding: 0 16px; }
+.packs-curados h2 { font-size: 1.15rem; margin-bottom: 10px; color: var(--texto); display: flex; align-items: center; gap: 8px; }
+.packs-fila { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 12px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.pack-card {
+  flex: 0 0 210px; scroll-snap-align: start; cursor: pointer; text-align: left; font: inherit; color: inherit;
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px; padding: 10px;
+  display: flex; flex-direction: column; gap: 6px; transition: transform .15s ease, border-color .15s ease;
+}
+.pack-card:hover, .pack-card:focus-visible { border-color: var(--acento); transform: translateY(-2px); outline: none; }
+.pack-card .pc-img { position: relative; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background: var(--p3); display: grid; place-items: center; font-size: 2rem; }
+.pack-card .pc-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pack-card .pc-ahorro { position: absolute; top: 8px; left: 8px; background: var(--acento); color: #fff; font-size: .72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+.pack-card .pc-nom { font-weight: 700; font-size: .92rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pack-card .pc-meta { display: flex; justify-content: space-between; align-items: center; font-size: .82rem; color: var(--texto-suave); margin-top: auto; }
+.pack-card .pc-meta b { color: var(--acento); font-size: .95rem; }
+/* ===== Etiqueta Nuevo ===== */
+.foto { position: relative; }
+.badge-nuevo {
+  position: absolute; top: 8px; left: 8px; z-index: 2;
+  background: #8A3B4E; color: #fff; font-size: .7rem; font-weight: 700;
+  padding: 2px 8px; border-radius: 999px; box-shadow: 0 2px 6px rgba(58,51,80,.2);
+}
+/* ===== Barra de promos y combos ===== */
+.promo-franja {
+  max-width: 1180px; margin: 14px auto 0; padding: 10px 16px;
+  background: linear-gradient(90deg, #FBE9D0, #FFD9E2); border: 1px solid var(--borde);
+  border-radius: 14px; color: var(--texto); font-size: .9rem; font-weight: 600;
+  text-align: center;
+}
+.barra-promo {
+  background: #FBF6EE; border: 1px solid var(--borde); border-radius: 12px;
+  padding: 8px 10px; margin-bottom: 10px; font-size: .82rem; line-height: 1.35;
+}
+.barra-promo .bp-pista { height: 7px; background: #EBDFD2; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.barra-promo .bp-barra { height: 100%; background: var(--acento); border-radius: 999px; transition: width .25s ease; }
+.desc-linea { display: flex; justify-content: space-between; color: #2F6B50; font-weight: 700; font-size: .9rem; margin-bottom: 4px; }
+/* ===== Banner de actualización ===== */
+.banner-act {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 60;
+  background: var(--texto); color: #fff; padding: 10px 16px; border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22); display: flex; align-items: center; gap: 12px;
+  font-size: .88rem; max-width: calc(100% - 24px);
+}
+.banner-act button {
+  background: var(--cabecera); color: var(--texto); border: 0; border-radius: 999px;
+  padding: 5px 12px; font: inherit; font-weight: 700; cursor: pointer;
+}
+.banner-act button.x { background: transparent; color: #fff; padding: 2px 6px; }
 .articulo[data-categoria]:hover,
 .articulo[data-categoria]:focus-visible {
   border-color: var(--acento);
@@ -544,6 +609,8 @@ body { position:relative; isolation:isolate; background-image:none; }
   <div class="enlaces" id="enlaces"></div>
 </header>
 
+<div class="promo-franja" id="promoFranja" hidden></div>
+<section class="packs-curados" id="packsCurados" aria-label="Packs curados" hidden></section>
 <nav class="filtros filtros-estado" id="filtrosEstado" aria-label="Disponibilidad"></nav>
 <div class="filtros-pista" aria-hidden="true" hidden><span></span></div>
 <nav class="filtros" id="filtros" aria-label="Categorías"></nav>
@@ -620,7 +687,8 @@ if (logo) {
 } else marcaTexto();
 document.getElementById("lineas").innerHTML = (lineas || []).map(t => `<p>${esc(t)}</p>`).join("");
 const enlaces = document.getElementById("enlaces");
-if (instagram) enlaces.innerHTML += `<a href="${esc(instagram)}" target="_blank" rel="noopener"><svg class="icono-app" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="ig-color" cx=".28" cy="1" r="1.2"><stop stop-color="#FFDC80"/><stop offset=".25" stop-color="#FCAF45"/><stop offset=".48" stop-color="#F77737"/><stop offset=".7" stop-color="#E1306C"/><stop offset=".9" stop-color="#C13584"/><stop offset="1" stop-color="#833AB4"/></radialGradient></defs><rect width="24" height="24" rx="5.4" fill="url(#ig-color)"/><g fill="none" stroke="#fff" stroke-width="1.7"><rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4.1"/><circle cx="12" cy="12" r="3.6"/></g><circle cx="17" cy="7" r="1" fill="#fff"/></svg>Instagram</a>`;
+const urlSegura = u => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "";
+if (urlSegura(instagram)) enlaces.innerHTML += `<a href="${esc(urlSegura(instagram))}" target="_blank" rel="noopener noreferrer"><svg class="icono-app" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="ig-color" cx=".28" cy="1" r="1.2"><stop stop-color="#FFDC80"/><stop offset=".25" stop-color="#FCAF45"/><stop offset=".48" stop-color="#F77737"/><stop offset=".7" stop-color="#E1306C"/><stop offset=".9" stop-color="#C13584"/><stop offset="1" stop-color="#833AB4"/></radialGradient></defs><rect width="24" height="24" rx="5.4" fill="url(#ig-color)"/><g fill="none" stroke="#fff" stroke-width="1.7"><rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4.1"/><circle cx="12" cy="12" r="3.6"/></g><circle cx="17" cy="7" r="1" fill="#fff"/></svg>Instagram</a>`;
 if (whatsapp)  enlaces.innerHTML += `<a href="https://wa.me/${esc(whatsapp)}" target="_blank" rel="noopener"><svg class="icono-app" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" style="color:#25D366"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.5 1.4h0c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.2-3.4-8.4ZM12.1 21.7a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.3-.4a9.8 9.8 0 0 1-1.5-5.2C2.2 6.4 6.7 2 12.1 2S22 6.4 22 11.9s-4.4 9.8-9.9 9.8Zm5.4-7.4c-.3-.1-1.7-.8-2-.9-.2-.1-.4-.1-.6.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.1-.3 0-.4.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.2.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5 4.5.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.1-1.4-.1-.2-.3-.2-.6-.4Z"/></svg>WhatsApp</a>`;
 if (usaCarrito) enlaces.insertAdjacentHTML("beforeend", '<a href="#" id="topCarrito">🛒 Carrito</a>');
 if (yappy.activo) enlaces.insertAdjacentHTML("beforeend", '<a href="#" id="topYappy">💛 Pagar con Yappy</a>');
@@ -720,9 +788,11 @@ function estado(a) {
   return { txt: "Disponible", cls: "disp" };
 }
 
+const esNuevo = a => !!(a && (a.nuevo || a.recienLlegado));
 function coincideEstado(a) {
   const c = stockDe(a);
   if (filtroEstado === "Disponibles") return c > 0;
+  if (filtroEstado === "Nuevos") return esNuevo(a);
   if (filtroEstado === "En camino") return !!a.enCamino;
   if (filtroEstado === "Agotados") return c <= 0 && !a.enCamino;
   return true;
@@ -732,7 +802,9 @@ function pintarFiltrosEstado() {
   const cont = document.getElementById("filtrosEstado");
   const desplazamiento = cont.scrollLeft;
   cont.innerHTML = "";
-  ["Todos", "Disponibles", "En camino", "Agotados"].forEach(nombre => {
+  const hayNuevos = ARTICULOS.some(esNuevo);
+  const opcionesEstado = ["Todos", "Disponibles", ...(hayNuevos ? ["Nuevos"] : []), "En camino", "Agotados"];
+  opcionesEstado.forEach(nombre => {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = ({ Disponibles: "✅", "En camino": "🚚", Agotados: "📭", Todos: "✨" })[nombre] + " " + nombre;
@@ -747,9 +819,10 @@ function pintarFiltrosEstado() {
 function fotoHTML(a) {
   const fondo = `background:${colorDe(a)}`;
   const e = esc(emojiDe(a));
-  if (!a.imagen) return `<div class="foto" style="${fondo}">${e}</div>`;
-  return `<div class="foto" style="${fondo}"><img src="${esc(a.imagen)}" alt="${esc(a.nombre)}" data-e="${e}"
-          onerror="this.parentNode.textContent=this.dataset.e"></div>`;
+  const nuevoTag = esNuevo(a) ? '<span class="badge-nuevo">✨ Nuevo</span>' : "";
+  if (!a.imagen) return `<div class="foto" style="${fondo}">${nuevoTag}${e}</div>`;
+  return `<div class="foto" style="${fondo}">${nuevoTag}<img src="${esc(a.imagen)}" alt="${esc(a.nombre)}" data-e="${e}"
+          onerror="this.outerHTML=this.dataset.e"></div>`;
 }
 
 function pintarFiltros() {
@@ -941,18 +1014,121 @@ function itemHTML(it, c) {
   </div>`;
 }
 
+function colchonItem(a, precioUnit) {
+  const m = a && a.margen;
+  if (m !== undefined && m !== null && m !== "") {
+    const val = Number(m);
+    if (!Number.isFinite(val) || val <= 0) return 0; // 🔴 Protegido
+    if (val <= 0.25) return precioUnit > 1.25 ? 0.25 : 0; // 🟡 Estándar
+    if (precioUnit >= 3.0) return Math.min(val, 0.75); // 🟢 Máxima calidad $3.00+
+    if (precioUnit >= 2.25) return Math.min(val, 0.50); // 🟢 Máxima calidad $2.25-$2.99
+    return 0.25;
+  }
+  // Automático según precio en cuartos
+  if (precioUnit >= 3.0) return 0.75;
+  if (precioUnit >= 2.25) return 0.50;
+  if (precioUnit > 1.25) return 0.25;
+  return 0;
+}
+
+function calcularDescuentoCombo(calc) {
+  const cfg = AJUSTES.descuentos || {};
+  if (!cfg.activo || !calc.length) return { desc: 0, msg: "", pct: 0 };
+  const min1 = Number(cfg.minimo1) || 8;
+  const d1 = Number(cfg.desc1) || 0.5;
+  const min2 = Number(cfg.minimo2) || 10;
+  const d2 = Number(cfg.desc6) || 1;
+  let unidades = 0, subtotal = 0, colchon = 0;
+  calc.forEach(({ it, c }) => {
+    if (it.modo === "encargo" || !c.a || c.a.categoria === "Ropa") return;
+    unidades += c.unidades;
+    subtotal += c.subtotal;
+    const unit = c.unidades > 0 ? c.subtotal / c.unidades : 0;
+    colchon += colchonItem(c.a, unit) * c.unidades;
+  });
+  const redondearQ = v => Math.floor((v + 1e-9) * 4) / 4;
+  let meta = 0;
+  if (subtotal >= min2 || unidades >= 6) meta = d2;
+  else if (unidades >= 3 && subtotal >= min1) meta = d1;
+  let desc = Math.min(meta, redondearQ(colchon));
+  const bruto = dinero(calc.reduce((s, x) => s + x.c.total, 0));
+  if (cfg.redondear25 && desc > 0) {
+    const prov = dinero(bruto - desc);
+    if (Math.abs((prov % 1) - 0.25) < 0.01 && colchon >= desc + 0.25) {
+      desc = dinero(desc + 0.25);
+    }
+  }
+  let msg = "";
+  let pct = Math.min(100, Math.round((subtotal / min2) * 100));
+  if (meta >= d2) {
+    msg = desc > 0 ? `🎉 ¡Combo máximo aplicado! Ahorras ${precio(desc)}` : "🎉 ¡Alcanzaste el combo! Estos artículos tienen precio protegido.";
+    pct = 100;
+  } else if (meta >= d1) {
+    const falta = Math.max(0, min2 - subtotal);
+    msg = `✨ ¡Ahorras ${precio(desc)}! Te faltan ${precio(falta)} (o llegar a 6 pines) para ahorrar hasta ${precio(d2)}.`;
+  } else {
+    const falta = Math.max(0, min1 - subtotal);
+    msg = `💡 Lleva 3+ pines desde ${precio(min1)} para ahorrar hasta ${precio(d1)} (te faltan ${precio(falta)}).`;
+  }
+  return { desc: dinero(desc), msg, pct };
+}
+
+function pintarFranjaPromo() {
+  const el = document.getElementById("promoFranja");
+  if (!el) return;
+  const cfg = AJUSTES.descuentos || {};
+  if (!cfg.activo || !cfg.mostrarBarra) { el.hidden = true; return; }
+  el.textContent = `🎁 Combo: 3+ pines desde ${precio(cfg.minimo1 || 8)} (−${precio(cfg.desc1 || 0.5)}) · Desde ${precio(cfg.minimo2 || 10)} o 6+ pines (−${precio(cfg.desc6 || 1)})`;
+  el.hidden = false;
+}
+
+function pintarPacksCurados() {
+  const cont = document.getElementById("packsCurados");
+  if (!cont) return;
+  const packs = ARTICULOS.filter(a => esPack(a) && stockDe(a) > 0).map(a => {
+    const suma = a.piezas.reduce((s, p) => s + precioPieza(a, p), 0);
+    const pp = Number(a.precioPack) || 0;
+    const ahorro = pp > 0 && suma > pp ? dinero(suma - pp) : 0;
+    return { a, pp, ahorro };
+  }).sort((x, y) => y.ahorro - x.ahorro || stockDe(y.a) - stockDe(x.a)).slice(0, 12);
+  if (!packs.length) { cont.hidden = true; return; }
+  cont.innerHTML = `<h2>✨ Packs curados</h2><div class="packs-fila">${packs.map(({ a, pp, ahorro }) => {
+    const img = a.imagen ? `<img src="${esc(a.imagen)}" alt="${esc(a.nombre)}" loading="lazy">` : esc(emojiDe(a));
+    const badge = ahorro > 0 ? `<span class="pc-ahorro">Ahorras ${precio(ahorro)}</span>` : "";
+    const prec = pp > 0 ? precio(pp) + " pack" : precio(a.precio) + " c/u";
+    return `<button type="button" class="pack-card" data-nombre="${esc(a.nombre)}">
+      <div class="pc-img">${badge}${img}</div>
+      <div class="pc-nom">${esc(a.nombre)}</div>
+      <div class="pc-meta"><span>${a.piezas.length} pines</span><b>${prec}</b></div>
+    </button>`;
+  }).join("")}</div>`;
+  cont.querySelectorAll(".pack-card").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const a = ARTICULOS.find(x => x.nombre === btn.dataset.nombre);
+      if (a) abrir(a);
+    });
+  });
+  cont.hidden = false;
+}
+
 function pintarCarrito(abrir) {
   if (!usaCarrito) { btnCarrito.hidden = true; panelCarrito.hidden = true; return; }
   carrito = carrito.filter(it => calcular(it));
   guardarCarrito();
   const calc = carrito.map(it => ({ it, c: calcular(it) }));
-  const total = dinero(calc.reduce((s, x) => s + x.c.total, 0));
+  const subtotalBruto = dinero(calc.reduce((s, x) => s + x.c.total, 0));
+  const combo = calcularDescuentoCombo(calc);
+  const total = dinero(Math.max(0, subtotalBruto - combo.desc));
   const n = calc.reduce((s, x) => s + x.c.unidades, 0);
   btnCarrito.innerHTML = cartMascot + (n ? `🛒 ${n} · <b>${precio(total)}</b>` : "🛒 Carrito");
+  const barraHTML = (AJUSTES.descuentos && AJUSTES.descuentos.activo && combo.msg)
+    ? `<div class="barra-promo"><div>${esc(combo.msg)}</div><div class="bp-pista"><div class="bp-barra" style="width:${combo.pct}%"></div></div></div>` : "";
   panelCarrito.innerHTML = `
     <header><h2>🛒 Tu carrito</h2><button class="x-cerrar" data-a="cerrar" aria-label="Cerrar carrito">✕</button></header>
     <div class="lista">${calc.length ? calc.map(x => itemHTML(x.it, x.c)).join("") : '<p class="vacio-c"><svg class="capi-vacio" viewBox="0 0 200 110" aria-hidden="true"><use href="#capi-duerme"/></svg>Tu carrito está vacío.<br>Abre un pin y presiona «Agregar al carrito». Si es un set, puedes elegir los pines que quieras.</p>'}</div>
     ${calc.length ? `<footer>
+      ${barraHTML}
+      ${combo.desc > 0 ? `<div class="desc-linea"><span>Descuento por combo</span><span>−${precio(combo.desc)}</span></div>` : ""}
       <div class="total-c"><span>Total</span><b>${precio(total)}</b></div>
       <button class="btn-add" data-a="recibo">🧾 Ver recibo y enviar</button>
       ${yappy.activo ? '<button class="btn-yappy" data-a="yappy">Pagar con Yappy</button>' : ""}
@@ -1532,7 +1708,45 @@ async function sincronizarHoja() {
   try { aplicarHoja(await leerHoja(AJUSTES.hojaUrl), ARTICULOS, AJUSTES); return true; }
   catch (err) { console.warn("No se pudo leer la hoja de inventario:", err.message); return false; }
 }
-const refrescar = () => { pintarFiltrosEstado(); pintarCuadricula(); pintarCarrito(false); };
+const refrescar = () => { pintarFranjaPromo(); pintarPacksCurados(); pintarFiltrosEstado(); pintarCuadricula(); pintarCarrito(false); };
+
+// Analítica GoatCounter (opcional según AJUSTES.analitica)
+if (AJUSTES.analitica && AJUSTES.analitica.activo && AJUSTES.analitica.goatcounter) {
+  const gc = document.createElement("script");
+  gc.async = true;
+  gc.dataset.goatcounter = `https://${encodeURIComponent(AJUSTES.analitica.goatcounter)}.goatcounter.com/count`;
+  gc.src = "https://gc.zgo.at/count.js";
+  document.head.appendChild(gc);
+}
+
+// Banner de actualización sin recarga silenciosa (last-modified estricto, timeout 3s)
+(function vigilarActualizacion() {
+  let lmInicial = null, avisado = false;
+  async function revisar() {
+    if (avisado || document.hidden || !/^https?:/i.test(location.protocol)) return;
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 3000);
+    try {
+      const r = await fetch("articulos.js", { method: "HEAD", cache: "no-store", signal: ctl.signal });
+      const lm = r.headers.get("last-modified");
+      if (!lm) return;
+      if (!lmInicial) { lmInicial = lm; return; }
+      if (lm !== lmInicial) {
+        avisado = true;
+        const b = document.createElement("div");
+        b.className = "banner-act";
+        b.setAttribute("role", "status");
+        b.innerHTML = '<span>Actualizamos el inventario</span><button type="button" id="btnRecargarInv">Recargar</button><button type="button" class="x" aria-label="Cerrar">✕</button>';
+        b.querySelector("#btnRecargarInv").addEventListener("click", () => location.reload());
+        b.querySelector(".x").addEventListener("click", () => b.remove());
+        document.body.appendChild(b);
+      }
+    } catch (e) {} finally { clearTimeout(t); }
+  }
+  setTimeout(revisar, 2500);
+  setInterval(revisar, 120000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) revisar(); });
+})();
 const VERSION = "hecho con cariño por Jogopines 💛";
 document.body.insertAdjacentHTML("beforeend", `<p class="version">Catálogo ${VERSION}</p>`);
 console.info("Jogopines catálogo", VERSION);
