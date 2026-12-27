@@ -3,13 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Editor Jogopines</title>
 <style>
 :root { --fondo:#FBF6EE; --tarjeta:#fff; --texto:#3A3350; --suave:#7B7490; --acento:#8A3B4E; --borde:#EBDFD2; --agotado:#FFE3E8; --ok:#2F6B50; --mal:#B3261E; }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
-html, body { overflow-x: clip; max-width: 100%; }
 body { background: var(--fondo); color: var(--texto); font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; line-height: 1.4; }
 input, select, textarea, button { font: inherit; color: inherit; }
 input, select, textarea { width: 100%; border: 1px solid var(--borde); border-radius: 8px; padding: 6px 8px; background: var(--tarjeta); }
@@ -39,7 +37,7 @@ input[type=color] { width: 56px; height: 36px; padding: 2px; }
 #conteo { color: var(--suave); font-size: .9rem; }
 .sticky-tools { position: sticky; top: var(--top-sticky-height, 0px); z-index: 10; background: var(--fondo); padding: 8px 0 10px; border-bottom: 1px solid var(--borde); box-shadow: 0 8px 14px rgba(58, 51, 80, .07); }
 .tabla { overflow-x: auto; }
-table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; background: var(--tarjeta); border: 1px solid var(--borde); }
+table { width: 100%; min-width: 1600px; table-layout: fixed; border-collapse: collapse; background: var(--tarjeta); border: 1px solid var(--borde); }
 th:nth-child(1), td:nth-child(1) { width: 2.5%; }
 th:nth-child(2), td:nth-child(2) { width: 14%; }
 th:nth-child(3), td:nth-child(3) { width: 120px; }
@@ -71,9 +69,8 @@ tr.agotado td { background: var(--agotado); }
 .x { padding: 6px 10px; color: var(--acento); }
 .acciones-fila { display: flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
 .acciones-fila button { flex: none; }
-.acciones-fila { display: flex; flex-direction: column; gap: 4px; align-items: center; }
-.acciones-fila .editar-fila { width: 58px; min-width: 58px; padding: 5px 4px; font-size: .8rem; }
-.acciones-fila .quitar-fila { width: 58px; min-width: 58px; padding: 4px 4px; font-size: .8rem; }
+.acciones-fila .editar-fila { width: 68px; min-width: 68px; padding: 6px 4px; font-size: .82rem; }
+.acciones-fila .quitar-fila { width: 36px; min-width: 36px; padding: 6px 3px; }
 
 .campo { display: grid; grid-template-columns: 210px 1fr; gap: 6px 16px; align-items: start; max-width: 800px; margin-bottom: 14px; }
 .campo > label { padding-top: 7px; font-weight: 600; }
@@ -133,7 +130,7 @@ dialog { max-height: 92vh; overflow-y: auto; }
 td { height: 1px; }
 .foto-celda { display: flex; gap: 8px; align-items: center; }
 .foto-celda .foto-campo { display: grid; gap: 6px; min-width: 0; flex: 1; }
-.foto-celda .foto-campo > div { display: flex; flex-direction: column; gap: 3px; align-items: center; }
+.foto-celda .foto-campo > div { display: flex; gap: 6px; align-items: center; }
 .foto-celda input { min-width: 0; }
 .foto-campo label { display: flex; align-items: center; justify-content: center; height: 36px; min-width: 36px; padding: 0 8px; }
 .tam-fotos { display: flex; gap: 6px; align-items: center; font-weight: 600; font-size: .9rem; }
@@ -195,32 +192,9 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
 .precio-control input { width:100%; min-width:0; padding-inline:4px; text-align:center; appearance:textfield }
 .precio-control input::-webkit-inner-spin-button { -webkit-appearance:none }
 .pz-fila { grid-template-columns:minmax(130px,1.3fr) minmax(110px,1fr) 124px 62px minmax(100px,1fr) 36px; min-width:635px }
-.celda-apilada { display:flex; flex-direction:column; gap:5px; min-width:0; width:100%; }
-.celda-apilada input, .celda-apilada select { width:100%; min-width:0; max-width:100%; }
-.celda-precio-cant { display:flex; flex-direction:column; gap:3px; min-width:0; width:100%; }
-.celda-precio-cant .precio-control { width:100%; grid-template-columns:28px minmax(0,1fr) 28px; gap:3px; }
-.celda-precio-cant .precio-control button { height:28px; font-size:15px; }
-.celda-precio-cant .precio-control input { height:28px; padding:3px 4px; }
-.celda-precio-cant .cant-sub { font-size:10.5px; line-height:1; color:var(--suave,#6b5d57); font-weight:600; text-align:center; margin-top:2px; }
-.celda-estados { display:flex; flex-direction:column; gap:4px; font-size:12px; white-space:nowrap; padding-left:2px; }
-.celda-estados label { display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:500; }
-.semaforo-calidad { display:flex; align-items:center; gap:4px; margin-top:2px; }
-.semaforo-calidad button { width:24px; height:22px; padding:0; border-radius:999px; border:1px solid var(--borde,#ddd); background:#fff; cursor:pointer; font-size:12px; line-height:1; display:grid; place-items:center; opacity:.52; transition:transform .12s, opacity .12s, border-color .12s; }
-.semaforo-calidad button:hover { opacity:.92; transform:scale(1.06); }
-.semaforo-calidad button.activo { opacity:1; border:2px solid var(--acento,#7b2d42); background:#fff8f4; box-shadow:0 1px 4px rgba(0,0,0,.1); }
 @media(min-width:901px) {
-  body { overflow-x:clip; }
-  .wrap, main, header { max-width:100%; margin-inline:auto; }
-  .tabla { overflow-x:auto; }
-  #tablaArt { width:100%; min-width:0 !important; table-layout:fixed; }
-  #tablaArt th, #tablaArt td { padding:8px 6px; vertical-align:middle; overflow:hidden; }
-  #tablaArt th:nth-child(1), #tablaArt td:nth-child(1) { width:32px; text-align:center; }
-  #tablaArt th:nth-child(2), #tablaArt td:nth-child(2) { width:calc(var(--mini, 96px) + 52px); }
-  #tablaArt th:nth-child(3), #tablaArt td:nth-child(3) { width:auto; }
-  #tablaArt th:nth-child(4), #tablaArt td:nth-child(4) { width:146px; }
-  #tablaArt th:nth-child(5), #tablaArt td:nth-child(5) { width:124px; }
-  #tablaArt th:nth-child(6), #tablaArt td:nth-child(6) { width:104px; }
-  #tablaArt th:nth-child(7), #tablaArt td:nth-child(7) { width:68px; }
+  #tablaArt th:nth-child(4), #tablaArt td:nth-child(4) { width:134px }
+  #tablaArt th:nth-child(9), #tablaArt td:nth-child(9) { width:185px }
   .opciones[open] summary { font-size:.85rem }
 }
 @media(max-width:900px) {
@@ -369,261 +343,6 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
   #invInforme th, #invInforme td { position: static; text-align: left; border-bottom: 1px solid #ddd; padding: 4px 5px; }
   #invInforme th:last-child, #invInforme td:last-child { text-align: right; }
 }
-.fotos-extra-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-.foto-extra-item { position: relative; width: 88px; border-radius: 10px; border: 1px solid var(--borde); overflow: hidden; background: #fff; display: flex; flex-direction: column; }
-.foto-extra-item.es-principal { border: 2px solid var(--vino, #7b2d42); }
-.foto-extra-item img { width: 100%; height: 68px; object-fit: cover; display: block; }
-.foto-extra-item .foto-quitar { position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; border: 0; background: rgba(0,0,0,.72); color: #fff; font-size: 11px; cursor: pointer; display: grid; place-items: center; padding: 0; }
-.foto-extra-barra { display: flex; align-items: center; justify-content: space-between; gap: 2px; padding: 3px 4px; background: #f8f5f2; border-top: 1px solid var(--borde); font-size: 11px; font-weight: 700; }
-.foto-extra-barra button { border: 1px solid var(--borde); background: #fff; color: var(--tinta, #2b211e); border-radius: 5px; width: 22px; height: 20px; cursor: pointer; padding: 0; font-size: 11px; line-height: 1; }
-.foto-extra-barra button:disabled { opacity: .35; cursor: default; }
-.foto-extra-barra span { flex: 1; text-align: center; font-size: 10px; color: #5c4b45; white-space: nowrap; }
-.foto-extra-item.es-principal .foto-extra-barra span { color: var(--vino, #7b2d42); }
-
-/* === Diseño H2 Final: 2 filas, barra vino lateral, foto full-height y franja crema a la derecha === */
-@media (min-width: 901px) {
-  #tablaArt { border-collapse: separate; border-spacing: 0 10px; background: transparent; border: none; table-layout: fixed; width: 100%; }
-  #tablaArt thead th { background: #F5EBDD; border: none; padding: 8px 10px; font-size: .78rem; color: var(--suave); }
-  #tablaArt thead th:first-child { border-radius: 10px 0 0 10px; }
-  #tablaArt thead th:last-child { border-radius: 0 10px 10px 0; }
-  #tablaArt tr.grupo-fila td { background: #F5EBDD; border-top: 3px solid var(--acento); border-radius: 10px; padding: 0; }
-  #tablaArt tr.art-row td {
-    background: var(--tarjeta);
-    border-top: 1px solid var(--borde);
-    border-bottom: 1px solid var(--borde);
-    vertical-align: middle;
-    padding: 8px 10px;
-  }
-  #tablaArt tr.art-row.agotado td { background: var(--agotado); }
-  #tablaArt tr.art-row.fila-camino td { background: #EAF2FC; }
-  #tablaArt tr.art-row td:first-child {
-    border-left: 5px solid var(--acento);
-    border-radius: 12px 0 0 12px;
-    width: 38px;
-    text-align: center;
-    padding-left: 6px;
-    padding-right: 4px;
-  }
-  #tablaArt tr.art-row td.h2-foto-td {
-    width: calc(var(--mini, 96px) + 56px);
-    padding: 8px 10px;
-    border-right: 1px solid var(--borde);
-    vertical-align: middle;
-  }
-  #tablaArt tr.art-row td.h2-main-td {
-    border-right: 1px solid var(--borde);
-    border-radius: 0 12px 12px 0;
-    padding: 0;
-    vertical-align: stretch;
-  }
-  #tablaArt[data-fotos="s"] { --mini: 54px; }
-  #tablaArt[data-fotos="m"] { --mini: 82px; }
-  #tablaArt[data-fotos="l"] { --mini: 108px; }
-  #tablaArt[data-fotos="xl"] { --mini: 148px; }
-}
-.h2-card {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  min-width: 0;
-}
-.h2-top {
-  display: grid;
-  grid-template-columns: minmax(220px, 1.45fr) minmax(135px, 0.72fr) minmax(205px, 0.92fr) auto;
-  align-items: center;
-  gap: 0;
-  padding: 9px 10px;
-}
-.h2-info, .h2-cat, .h2-pc, .h2-acts {
-  padding: 0 12px;
-  min-width: 0;
-}
-.h2-info { padding-left: 6px; display: flex; flex-direction: column; gap: 6px; }
-.h2-info input {
-  width: 100%;
-  border: 1px solid #DECFC0;
-  border-radius: 9px;
-  padding: 6px 10px;
-  background: #fff;
-}
-.h2-info input.h2-nombre { font-weight: 700; font-size: .95rem; }
-.h2-info input.h2-desc { font-size: .84rem; color: #524A68; }
-.h2-cat {
-  border-left: 1px solid #EDE1D4;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.h2-cat select, .h2-cat input {
-  width: 100%;
-  border: 1px solid #DECFC0;
-  border-radius: 9px;
-  padding: 6px 8px;
-  background: #fff;
-  font-size: .88rem;
-}
-.h2-pc {
-  border-left: 1px solid #EDE1D4;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  align-items: end;
-}
-.h2-pc-grp { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.h2-pc-grp .cant-sub { font-size: .74rem; font-weight: 700; color: var(--suave); text-align: center; }
-.h2-pc-grp .precio-control { grid-template-columns: 28px minmax(0, 1fr) 28px; gap: 3px; }
-.h2-pc-grp .precio-control button { height: 32px; font-size: 15px; border-radius: 8px; background: #FBF6EE; }
-.h2-pc-grp .precio-control input { height: 32px; padding: 3px 4px; font-weight: 700; border: 1px solid #DECFC0; border-radius: 8px; background: #fff; }
-.h2-acts {
-  border-left: 1px solid #EDE1D4;
-  display: flex;
-  flex-direction: row;
-  gap: 6px;
-  align-items: center;
-  justify-content: center;
-  padding-right: 4px;
-}
-.h2-acts .editar-fila, .h2-acts .quitar-fila {
-  min-width: 36px;
-  height: 36px;
-  padding: 0 8px;
-  border-radius: 10px;
-  border: 1px solid var(--borde);
-  background: #fff;
-  font-size: .92rem;
-}
-.h2-acts .quitar-fila { color: #B3261E; border-color: #F0CFD3; background: #FFF5F6; }
-.h2-acts .quitar-fila:hover { background: #FFE3E8; }
-.h2-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  padding: 7px 14px;
-  background: #FBF3E7;
-  border-top: 1px solid #EDE1D4;
-  border-radius: 0 0 11px 0;
-}
-.h2-sem {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.h2-sem button {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 28px;
-  padding: 0 10px;
-  border-radius: 999px;
-  border: 1px solid #DFD4C8;
-  background: #fff;
-  font-size: .78rem;
-  font-weight: 700;
-  color: var(--texto);
-  opacity: .72;
-  transition: transform .12s, opacity .12s, border-color .12s, background .12s;
-}
-.h2-sem button:hover { opacity: 1; transform: translateY(-1px); }
-.h2-sem button.activo { opacity: 1; box-shadow: 0 1px 4px rgba(58, 51, 80, .14); }
-.h2-sem button[data-val="0"].activo { background: #FFE3E6; border: 2px solid #C62828; color: #8E1D1D; }
-.h2-sem button[data-val="0.25"].activo { background: #FFF4CC; border: 2px solid #D49B00; color: #745300; }
-.h2-sem button[data-val="0.5"].activo { background: #DCF5E7; border: 2px solid #1E8E5A; color: #145A38; }
-.h2-div-v { width: 1px; height: 20px; background: #DFD4C8; flex: none; }
-.h2-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.h2-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--borde);
-  font-size: .79rem;
-  font-weight: 600;
-  cursor: pointer;
-  user-select: none;
-  background: #fff;
-}
-.h2-chip input { width: 15px; height: 15px; margin: 0; accent-color: var(--acento); cursor: pointer; }
-.h2-chip.c-camino { background: #F4E9EB; border-color: #E3CFD4; }
-.h2-chip.c-broche { background: #FBF0DF; border-color: #EAD8BC; }
-.h2-chip.c-med { background: #F6E2E4; border-color: #E6C7CB; }
-.h2-chip.c-nuevo { background: #D5F0EA; border-color: #BCE3DA; }
-@media (max-width: 1120px) {
-  .h2-top { grid-template-columns: minmax(180px, 1.3fr) minmax(120px, 0.75fr) minmax(175px, 0.9fr) auto; }
-  .h2-info, .h2-cat, .h2-pc, .h2-acts { padding: 0 8px; }
-}
-@media (max-width: 900px) {
-  .h2-top { grid-template-columns: 1fr; gap: 8px; }
-  .h2-cat, .h2-pc, .h2-acts { border-left: none; border-top: 1px solid #EDE1D4; padding: 8px 0 0; }
-}
-
-/* === Pulido 2026-12-26: paleta más suave, sticky real y ajuste perfecto sin recorte === */
-:root { --fondo:#F2EBE0; --tarjeta:#FCF9F5; --borde:#E2D6C8; }
-body { background: var(--fondo); }
-.top { background: #F2EBE0; z-index: 40; padding: 10px 16px 0; }
-.sticky-tools {
-  position: sticky;
-  top: var(--top-sticky-height, 0px);
-  z-index: 30;
-  background: #F2EBE0;
-  padding: 6px 0 8px;
-  border-bottom: 1px solid var(--borde);
-  box-shadow: 0 6px 14px rgba(58, 51, 80, .09);
-}
-@media (min-width: 901px) {
-  .layout { padding-top: 10px; }
-  .tabla { overflow: visible !important; }
-  #tablaArt { table-layout: fixed; width: 100%; }
-  #tablaArt tr.art-row td.h2-foto-td {
-    width: calc(var(--mini, 96px) + 34px) !important;
-    padding: 8px !important;
-  }
-  #tablaArt tr.art-row td.h2-main-td {
-    overflow: hidden;
-  }
-  #tablaArt[data-fotos="s"] { --mini: 52px; }
-  #tablaArt[data-fotos="m"] { --mini: 76px; }
-  #tablaArt[data-fotos="l"] { --mini: 98px; }
-  #tablaArt[data-fotos="xl"] { --mini: 132px; }
-}
-/* Ajustar grid interior para que Precio, Cantidad, lápiz y X NUNCA se corten */
-.h2-top {
-  grid-template-columns: minmax(150px, 1.35fr) minmax(110px, 0.72fr) minmax(168px, 0.92fr) 84px !important;
-  padding: 8px 8px !important;
-}
-.h2-info, .h2-cat, .h2-pc, .h2-acts { padding: 0 8px !important; min-width: 0; }
-.h2-pc { gap: 6px !important; }
-.h2-pc-grp .precio-control { grid-template-columns: 24px minmax(0, 1fr) 24px !important; gap: 2px !important; }
-.h2-pc-grp .precio-control button { height: 30px !important; font-size: 14px !important; }
-.h2-pc-grp .precio-control input { height: 30px !important; font-size: .86rem !important; }
-.h2-acts { gap: 5px !important; padding-right: 2px !important; }
-.h2-acts .editar-fila, .h2-acts .quitar-fila { min-width: 32px !important; height: 32px !important; padding: 0 6px !important; }
-.h2-pack-nota {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 11px;
-  border-radius: 999px;
-  background: #F6E2E4;
-  border: 1px solid #E4C4C8;
-  color: #7D3346;
-  font-size: .78rem;
-  font-weight: 700;
-}
-/* Colores pastel suaves por categoría (chips y etiquetas) */
-.chip[data-cat="Packs"] { background: #F6E2E4; border-color: #E4C4C8; color: #6B2A3A; }
-.chip[data-cat="Música"] { background: #E9E4F7; border-color: #D2C8EC; color: #43326B; }
-.chip[data-cat="Anime"] { background: #FDE7EC; border-color: #F2C9D3; color: #7C2B42; }
-.chip[data-cat="Juegos"] { background: #DCEBFA; border-color: #BED8F3; color: #1E4773; }
-.chip[data-cat="Series"] { background: #E3F1E7; border-color: #C4DFCC; color: #245638; }
-.chip[data-cat="Películas"] { background: #FCEBD6; border-color: #EDD3B2; color: #70471A; }
-.chip[data-cat="Otros"] { background: #EEEAE4; border-color: #D9D2C8; color: #4A433B; }
-.chip[data-cat="Ropa"] { background: #D5F0EA; border-color: #B4DDD4; color: #1B5449; }
-.chip.activo { background: #8A3B4E !important; border-color: #8A3B4E !important; color: #fff !important; }
-.foto-celda { gap: 4px !important; justify-content: center; }
-.foto-celda .foto-campo { flex: 0 0 auto !important; }
 </style>
 </head>
 <body>
@@ -673,7 +392,7 @@ body { background: var(--fondo); }
       </div>
       </div></details></div>
       <div class="tabla"><table id="tablaArt" data-fotos="l">
-        <thead><tr><th style="width:38px"><input type="checkbox" id="selTodosArt" class="chk-seleccion" title="Seleccionar todos los artículos visibles"></th><th style="width:calc(var(--mini, 98px) + 34px)">Foto</th><th>Artículo · Categoría · Precio / Cantidad · Estado y semáforo</th></tr></thead>
+        <thead><tr><th><input type="checkbox" id="selTodosArt" class="chk-seleccion" title="Seleccionar todos los artículos visibles"></th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Cantidad</th><th>Viene en camino</th><th>Broche</th><th class="medidas">Medidas</th><th>Foto</th><th>Descripción</th><th></th></tr></thead>
         <tbody id="filas"></tbody>
       </table></div>
     </section>
@@ -757,14 +476,13 @@ body { background: var(--fondo); }
     <div class="form-cuerpo">
       <div class="form-foto">
         <div class="form-prev" id="fPrev">📷</div>
-        <label class="btn-foto-grande">📁 Elegir foto(s)<input type="file" id="fFoto" accept="image/avif,image/jpeg,image/png,image/webp,.avif,.jpg,.jpeg,.png,.webp,image/*" multiple hidden></label>
+        <label class="btn-foto-grande">📁 Elegir foto<input type="file" id="fFoto" accept="image/*" hidden></label>
         <small id="fFotoNombre"></small>
       </div>
       <div class="form-campos">
         <label>Nombre *<input id="fNombre" placeholder="ej. Pin Snoopy durmiendo"></label>
         <label>Nombre corto (solo editor)<input id="fAlias" placeholder="Ej. Cocodrilo Loki"></label>
         <label>Categoría<select id="fCat"></select></label>
-        <label>Calidad / Valor (semáforo combo)<select id="fMargen"><option value="">⚪ Automático (según precio)</option><option value="0">🔴 Protegido ($0.00 · sin descuento)</option><option value="0.25">🟡 Estándar ($0.25 por pin)</option><option value="0.5">🟢 Máxima calidad ($0.50–$0.75 según precio)</option></select></label>
         <div class="dos">
           <label>Precio<input id="fPrecio" type="number" min="0" step="0.01" placeholder="ej. 1.50"></label>
           <label>Cantidad<input id="fCantidad" type="number" min="0" step="1"></label>
@@ -775,19 +493,9 @@ body { background: var(--fondo); }
         <label class="check"><input type="checkbox" id="fBroche"> Ofrece broche de seguridad</label>
         <label class="check"><input type="checkbox" id="fEncargo"> Permitir pedido especial si se agota</label>
         <label class="check"><input type="checkbox" id="fEnCamino"> Viene en camino</label>
-        <label class="check"><input type="checkbox" id="fNuevo"> ✨ Nuevo (insignia en catálogo)</label>
-        <label class="check"><input type="checkbox" id="fRecienLlegado"> 🆕 Recién llegado</label>
         <small class="nota-camino-form">Si todavía quedan unidades, seguirán apareciendo como disponibles. Cuando recibas la reposición, desmarca esta casilla.</small>
       </div>
     </div>
-    <details class="pz-box" id="fFotosExtraBox">
-      <summary>📷 Galería y orden de fotos (<span id="fFotosCount">0</span>)</summary>
-      <p class="pz-nota">Puedes subir 1 o varias fotos de golpe. La foto <b>#1 ★</b> es la principal; usa <b>◀</b> y <b>▶</b> para cambiar el orden.</p>
-      <div class="fotos-extra-grid" id="fFotosExtraLista"></div>
-      <div class="pz-barra" style="margin-top:8px">
-        <label class="btn-foto-grande" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">+ Agregar más fotos<input type="file" id="fFotoExtraAdd" accept="image/avif,image/jpeg,image/png,image/webp,.avif,.jpg,.jpeg,.png,.webp,image/*" multiple hidden></label>
-      </div>
-    </details>
     <details class="pz-box" id="fPiezasBox">
       <summary>📦 Piezas del pack (opcional)</summary>
       <p class="pz-nota">Si este artículo es un pack, escribe cuántos pines trae y presiona <b>Crear</b>: se crean campos vacíos con las guías tenues «Pin 1», «Pin 2», «Pin 3»... Escribe o pega directamente el nombre y completa las medidas. El cliente podrá elegir cuáles llevar y el precio cambia según su elección. Cada pieza cuesta el <b>Precio</b> de arriba (por pin), salvo que le pongas otro. La <b>cantidad</b> del artículo se calcula sola sumando las piezas disponibles.</p>
@@ -906,7 +614,6 @@ const actualizarAlturaCinta = () => document.documentElement.style.setProperty(
   "--top-sticky-height", Math.ceil(topEditor.getBoundingClientRect().height) + "px"
 );
 actualizarAlturaCinta();
-window.addEventListener('load', actualizarAlturaCinta, { passive: true });
 if ("ResizeObserver" in window) new ResizeObserver(actualizarAlturaCinta).observe(topEditor);
 else window.addEventListener("resize", actualizarAlturaCinta, { passive: true });
 
@@ -931,26 +638,6 @@ function controlPrecio(input, precioBase = () => 0) {
   grupo.append(boton(-1), input, boton(1));
   return grupo;
 }
-function controlCantidad(input) {
-  const grupo = document.createElement("div");
-  grupo.className = "precio-control";
-  function boton(signo) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = signo < 0 ? "−" : "+";
-    b.title = (signo < 0 ? "Restar" : "Sumar") + " 1";
-    b.disabled = !!input.disabled;
-    b.addEventListener("click", () => {
-      if (input.disabled) return;
-      const antes = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : (Number(input.value) || 0);
-      input.value = String(Math.max(0, Math.floor(antes) + signo));
-      input.dispatchEvent(new Event("input", { bubbles:true }));
-    });
-    return b;
-  }
-  grupo.append(boton(-1), input, boton(1));
-  return grupo;
-}
 for (const id of ["fPrecio", "fPrecioPack"]) {
   const input = $(id);
   const label = input.parentElement;
@@ -958,14 +645,6 @@ for (const id of ["fPrecio", "fPrecioPack"]) {
   const contenedor = document.createElement("div");
   label.before(contenedor);
   contenedor.append(label, controlPrecio(input));
-}
-{
-  const input = $("fCantidad");
-  const label = input.parentElement;
-  label.htmlFor = "fCantidad";
-  const contenedor = document.createElement("div");
-  label.before(contenedor);
-  contenedor.append(label, controlCantidad(input));
 }
 function vincularDeslizadores(id) {
   const zona = $(id);
@@ -997,12 +676,10 @@ const COLORES_BASE = { fondo: "#FBF6EE", cabecera: "#FBE9D0", acento: "#8A3B4E",
 const COLORES_DEF = [["fondo", "Fondo de la página"], ["cabecera", "Franja de arriba"], ["acento", "Botones y precios"],
   ["p1", "Pastel 1 (rosa)"], ["p2", "Pastel 2 (menta)"], ["p3", "Pastel 3 (durazno)"], ["p4", "Pastel 4 (celeste)"], ["p5", "Pastel 5 (lila)"]];
 const AJUSTES_BASE = {
-  negocio: "Jogopines", logo: "Fotos/logo.png", lineas: [], instagram: "", whatsapp: "", moneda: "$", mostrarMedidas: false, hojaUrl: "", carrito: true, efectoPack: "elegidos", github: { usuario: "", repo: "", rama: "main", carpeta: "" },
+  negocio: "Jogopines", logo: "Fotos/logo.png", lineas: [], instagram: "", whatsapp: "", moneda: "$", mostrarMedidas: false, hojaUrl: "https://script.google.com/macros/s/AKfycbwQMJy4mirump4jOMY_vNPatQHKLPepsDNpSBemynQZvNNpVRDfnKFqA0-MqA1WasWaRA/exec", carrito: true, efectoPack: "elegidos", github: { usuario: "", repo: "", rama: "main", carpeta: "" },
   yappy: { activo: false, numero: "", nombre: "", qr: "Fotos/yappy-qr.png", texto: "Escanea el QR o envía el pago al número. Luego presiona «Ya pagué» para mandarnos tu comprobante por WhatsApp." },
   encargo: { activo: true, cargo: 1, modo: "pieza", maximo: 10, tiempo: "", texto: "Este pin está agotado por ahora, pero lo podemos conseguir para ti con un pedido especial." },
   broche: { activo: true, precio: 0.5, cantidad: 20, texto: "Broche trasero de mayor seguridad para evitar robos o pérdidas." },
-  descuentos: { activo: true, mostrarBarra: true, minimo1: 8, desc1: 0.5, minimo2: 10, desc6: 1 },
-  analitica: { activo: false, goatcounter: "" },
   colores: COLORES_BASE
 };
 
@@ -1013,11 +690,9 @@ function normalizar(d) {
   aj.encargo = { ...AJUSTES_BASE.encargo, ...((d.ajustes || {}).encargo || {}) };
   aj.yappy = { ...AJUSTES_BASE.yappy, ...((d.ajustes || {}).yappy || {}) };
   aj.github = { ...AJUSTES_BASE.github, ...((d.ajustes || {}).github || {}) };
-  aj.descuentos = { ...AJUSTES_BASE.descuentos, ...((d.ajustes || {}).descuentos || {}) };
-  aj.analitica = { ...AJUSTES_BASE.analitica, ...((d.ajustes || {}).analitica || {}) };
   const categorias = (d.categorias || []).map(c => typeof c === "string" ? { nombre: c, emoji: "" } : { nombre: c.nombre, emoji: c.emoji || "" });
   const articulos = (d.articulos || []).map(a => ({
-    nombre: "", categoria: categorias[0] ? categorias[0].nombre : "", precio: 0, cantidad: 1, broche: false, encargo: true, enCamino: false, nuevo: false, recienLlegado: false, margen: "", fotos: [], piezas: [], precioPack: "", medidas: "", verMedidas: true, imagen: "", descripcion: "", ...a
+    nombre: "", categoria: categorias[0] ? categorias[0].nombre : "", precio: 0, cantidad: 1, broche: false, encargo: true, enCamino: false, piezas: [], precioPack: "", medidas: "", verMedidas: true, imagen: "", descripcion: "", ...a
   }));
   return { ajustes: aj, categorias, articulos };
 }
@@ -1031,8 +706,6 @@ let datos = normalizar(JSON.parse(JSON.stringify({
 const soporta = "showDirectoryPicker" in window;
 let carpeta = null, conectado = false, sucio = false, ultimo = "", temporizador, tm;
 
-const DIAS_NUEVO = 14;
-const fechaMasDiasISO = dias => { const d = new Date(); d.setDate(d.getDate() + (dias || DIAS_NUEVO)); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 function articuloLimpio(a) {
   const o = {
     nombre: a.nombre, categoria: a.categoria, precio: a.precio, cantidad: a.cantidad, broche: !!a.broche,
@@ -1040,11 +713,6 @@ function articuloLimpio(a) {
     imagen: (a.imagen || "").trim(), descripcion: a.descripcion
   };
   if (a.alias) o.alias = a.alias;
-  if (Array.isArray(a.fotos) && a.fotos.length) o.fotos = a.fotos.map(x => String(x || "").trim()).filter(Boolean);
-  if (a.margen !== "" && a.margen != null) o.margen = Number(a.margen);
-  if (a.nuevo) o.nuevo = true;
-  if (a.nuevo && a.nuevoHasta) o.nuevoHasta = String(a.nuevoHasta).trim();
-  if (a.recienLlegado) o.recienLlegado = true;
   if (Array.isArray(a.piezas) && a.piezas.length) {
     o.piezas = a.piezas.map(p => {
       const q = { nombre: p.nombre, medidas: p.medidas || "", imagen: (p.imagen || "").trim(), cantidad: p.cantidad ?? 1 };
@@ -1151,17 +819,17 @@ function limpiarNombre(n) {
   const base = i > 0 ? n.slice(0, i) : n;
   return base.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "foto";
 }
-async function reducir(file, max = 1600) {
-  if (/\.(avif|webp)$/i.test(file.name)) {
-    return { blob: file, ext: /\.webp$/i.test(file.name) ? ".webp" : ".avif" };
+async function reducir(file, max = 900) {
+  if (/\.avif$/i.test(file.name)) {
+    return { blob: file, ext: ".avif" };
   }
   const bmp = await createImageBitmap(file);
   const f = Math.min(1, max / Math.max(bmp.width, bmp.height));
   const c = document.createElement("canvas");
   c.width = Math.round(bmp.width * f); c.height = Math.round(bmp.height * f);
   c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
-  const png = file.type === "image/png" || /\.png$/i.test(file.name);
-  const blob = await new Promise(r => c.toBlob(r, png ? "image/png" : "image/jpeg", 0.92));
+  const png = file.type === "image/png";   // el PNG conserva transparencia
+  const blob = await new Promise(r => c.toBlob(r, png ? "image/png" : "image/jpeg", 0.85));
   return { blob, ext: png ? ".png" : ".jpg" };
 }
 const fotosPendientes = new Map();   // ruta -> archivo (se suben a GitHub al presionar Publicar)
@@ -1169,7 +837,7 @@ const fotosPendientes = new Map();   // ruta -> archivo (se suben a GitHub al pr
 function rutaFotoValida(ruta) {
   const r=String(ruta||'').trim().replace(/\\/g,'/');
   const p=r.split('/');
-  if(p.length<2 || p[0].toLowerCase()!=='fotos' || p.some(x=>!x || x==='.' || x==='..' || /[?#:]/.test(x))) throw new Error('Usa una ruta relativa como Fotos/Subidas/foto.jpg (o .png / .avif).');
+  if(p.length<2 || p[0].toLowerCase()!=='fotos' || p.some(x=>!x || x==='.' || x==='..' || /[?#:]/.test(x))) throw new Error('Usa una ruta relativa como Fotos/Pedido-02/pin.avif.');
   return r;
 }
 async function archivoEnRuta(ruta) {
@@ -1192,44 +860,9 @@ async function igualesFotos(a,b) {
   const u=new Uint8Array(x),v=new Uint8Array(y);
   return u.every((n,i)=>n===v[i]);
 }
-function extImagen(file) {
-  const m = (file.name || '').match(/\.(avif|jpe?g|png|webp)$/i);
-  if (m) return '.' + m[1].toLowerCase().replace('jpeg', 'jpg');
-  if (file.type === 'image/png') return '.png';
-  if (file.type === 'image/avif') return '.avif';
-  if (file.type === 'image/webp') return '.webp';
-  if (file.type === 'image/jpeg') return '.jpg';
-  return '';
-}
-async function guardarFotoEnSubidas(file) {
-  const ext = extImagen(file);
-  if (!ext) throw new Error('Formato no compatible. Usa JPG, PNG, AVIF o WebP.');
-  const base = limpiarNombre(file.name);
-  const dirFotos = await carpeta.getDirectoryHandle('Fotos', { create: true });
-  const dirSub = await dirFotos.getDirectoryHandle('Subidas', { create: true });
-  let nombre = base + ext;
-  let n = 2;
-  while (true) {
-    try {
-      const h = await dirSub.getFileHandle(nombre);
-      const existente = await h.getFile();
-      if (await igualesFotos(existente, file)) return 'Fotos/Subidas/' + nombre;
-      nombre = base + '-' + (n++) + ext;
-    } catch (e) {
-      break;
-    }
-  }
-  const hNuevo = await dirSub.getFileHandle(nombre, { create: true });
-  const w = await hNuevo.createWritable();
-  await w.write(file);
-  await w.close();
-  return 'Fotos/Subidas/' + nombre;
-}
 async function elegirFoto(file,alRuta) {
   if(!file)return false;
   try {
-    const ext = extImagen(file);
-    if (!ext && !/^image\//i.test(file.type || '')) throw new Error('Selecciona una imagen JPG, PNG, AVIF o WebP.');
     let ruta='';
     if(conectado) {
       const candidatas=[];
@@ -1241,12 +874,9 @@ async function elegirFoto(file,alRuta) {
         ruta=prompt('Esta imagen aparece en varias carpetas. Copia la ruta que quieres usar:\n'+iguales.join('\n'),iguales[0]);
         if(ruta===null)return false;
         if(!iguales.includes(ruta.trim()))throw new Error('Selecciona una de las rutas encontradas.');
-      } else {
-        ruta = await guardarFotoEnSubidas(file);
-      }
+      } else throw new Error('Primero coloca esta foto dentro de Fotos o de una de sus subcarpetas en el repositorio conectado. Luego selecciónala otra vez.');
     } else {
-      const nombreLimpio = limpiarNombre(file.name) + (ext || '.jpg');
-      ruta=prompt('Conecta la carpeta del repositorio para guardarla automáticamente. O escribe la ruta dentro del sitio:', 'Fotos/Subidas/'+nombreLimpio);
+      ruta=prompt('Conecta la carpeta del repositorio para reconocer la ubicación automáticamente. O escribe la ruta completa de la foto dentro del sitio:', 'Fotos/Pedido-02/'+file.name);
       if(ruta===null)return false;
     }
     ruta=rutaFotoValida(ruta);
@@ -1260,7 +890,7 @@ async function prepararFotosPublicacion(base,sha,pref) {
   const arbol=await gh(`${base}/git/trees/${sha}?recursive=1`);
   if(arbol.truncated)throw new Error('No se pudo comprobar el árbol completo del repositorio. Publica con GitHub Desktop.');
   const remoto=new Map(arbol.tree.filter(x=>x.type==='blob').map(x=>[x.path,x.sha]));
-  const rutas=new Set([datos.ajustes.logo,datos.ajustes.yappy?.qr,...datos.articulos.flatMap(a=>[a.imagen,...(a.fotos||[]),...(a.piezas||[]).map(p=>p.imagen)])].filter(r=>r && /^fotos[\/]/i.test(r)));
+  const rutas=new Set([datos.ajustes.logo,datos.ajustes.yappy?.qr,...datos.articulos.flatMap(a=>[a.imagen,...(a.piezas||[]).map(p=>p.imagen)])].filter(r=>r && /^fotos[\/]/i.test(r)));
   for(const rutaOriginal of rutas) {
     const ruta=rutaFotoValida(rutaOriginal);
     let archivo=fotosPendientes.get(ruta);
@@ -1324,47 +954,17 @@ function abrirLightbox(src, titulo) { $("lbImg").src = src; $("lbTit").textConte
 $("lightbox").addEventListener("click", () => $("lightbox").close());
 function campoFoto(obj, clave, local) {
   const txt = campo(obj, clave, { local, alCambiar: v => mini.poner(v.trim()) });
-  txt.placeholder = "Fotos/Subidas/nombre.jpg (o .png / .avif)";
+  txt.placeholder = "Fotos/Pedido-02/nombre.avif";
   const mini = miniatura(obj[clave], () => obj.nombre || obj.titulo || "");
-  const lbl = document.createElement("label"); lbl.textContent = "📁"; lbl.title = (clave === "imagen" && !local) ? "Elegir una o varias fotos (en el orden que las selecciones)" : "Elegir foto de tu computadora";
-  const arch = document.createElement("input"); arch.type = "file"; arch.accept = "image/avif,image/jpeg,image/png,image/webp,.avif,.jpg,.jpeg,.png,.webp,image/*"; arch.hidden = true;
-  if (clave === "imagen" && !local) arch.multiple = true;
-  const badge = document.createElement("small");
-  badge.style.cssText = "font-size:11px;color:#7b2d42;font-weight:700;cursor:pointer;white-space:nowrap";
-  const pintarBadge = () => {
-    const n = (obj[clave] ? 1 : 0) + (!local && Array.isArray(obj.fotos) ? obj.fotos.filter(Boolean).length : 0);
-    badge.textContent = (!local && n > 1) ? ("📷 " + n) : "";
-    badge.title = n > 1 ? "Tiene " + n + " fotos (clic para ordenar)" : "";
-  };
-  if (clave === "imagen" && !local) {
-    badge.addEventListener("click", () => abrirFormulario(obj));
-  }
-  pintarBadge();
+  const lbl = document.createElement("label"); lbl.textContent = "📁"; lbl.title = "Elegir foto de tu computadora";
+  const arch = document.createElement("input"); arch.type = "file"; arch.accept = "image/*"; arch.hidden = true;
   arch.addEventListener("change", async () => {
-    const files = [...(arch.files || [])];
+    await elegirFoto(arch.files[0], ruta => { obj[clave] = ruta; txt.value = ruta; mini.poner(ruta); if (!local) cambio(); });
     arch.value = "";
-    if (!files.length) return;
-    if (files.length === 1 || clave !== "imagen" || local) {
-      await elegirFoto(files[0], ruta => { obj[clave] = ruta; txt.value = ruta; mini.poner(ruta); pintarBadge(); if (!local) cambio(); });
-      return;
-    }
-    const rutas = [];
-    for (const f of files) {
-      await elegirFoto(f, ruta => { if (ruta && !rutas.includes(ruta)) rutas.push(ruta); });
-    }
-    if (rutas.length) {
-      obj.imagen = rutas[0];
-      obj.fotos = rutas.slice(1);
-      txt.value = rutas[0];
-      mini.poner(rutas[0]);
-      pintarBadge();
-      cambio();
-      mensaje("Vinculadas " + rutas.length + " fotos (la #1 es la principal). Puedes reordenarlas con ✏️.");
-    }
   });
   lbl.appendChild(arch);
   const campoDiv = document.createElement("div"); campoDiv.className = "foto-campo";
-  const fila2 = document.createElement("div"); if (clave !== "imagen") fila2.append(txt); fila2.append(lbl); if (clave === "imagen" && !local) fila2.append(badge); campoDiv.append(fila2);
+  const fila2 = document.createElement("div"); if (clave !== "imagen") fila2.append(txt); fila2.append(lbl); campoDiv.append(fila2);
   const cont = document.createElement("div"); cont.className = "foto-celda"; cont.append(mini, campoDiv);
   return cont;
 }
@@ -1458,7 +1058,6 @@ function pintarChips() {
   const crear = (clave, texto, n) => {
     const b = document.createElement("button"); b.type = "button";
     b.className = "chip" + (catFiltro === clave ? " activo" : "");
-    if (clave) b.dataset.cat = clave;
     b.innerHTML = `${escH(texto)}<small>${n}</small>`;
     b.addEventListener("click", () => { catFiltro = clave; seleccionados.clear(); renderArticulos(); });
     cont.appendChild(b);
@@ -1471,7 +1070,6 @@ function pintarChips() {
 
 function crearFila(a) {
   const tr = document.createElement("tr");
-  tr.className = "art-row";
   const stockFila = () => Array.isArray(a.piezas) && a.piezas.length
     ? a.piezas.reduce((s, p) => s + Math.max(0, Number(p.cantidad ?? 1) || 0), 0)
     : Math.max(0, Number(a.cantidad) || 0);
@@ -1489,17 +1087,6 @@ function crearFila(a) {
     actualizarBarraSeleccion();
   });
 
-  const tdSel = celda(chkSel);
-
-  const tdFoto = celda(campoFoto(a, "imagen"));
-  tdFoto.className = "h2-foto-td";
-
-  // Top strip: Info | Categoría/Medida | Precio/Cantidad | Acciones
-  const inpNom = campo(a, "nombre"); inpNom.className = "h2-nombre"; inpNom.placeholder = "Nombre del artículo";
-  const inpDesc = campo(a, "descripcion"); inpDesc.className = "h2-desc"; inpDesc.placeholder = "Descripción corta";
-  const infoDiv = document.createElement("div"); infoDiv.className = "h2-info";
-  infoDiv.append(inpNom, inpDesc);
-
   const sel = document.createElement("select");
   const nombres = datos.categorias.map(c => c.nombre);
   (nombres.includes(a.categoria) ? nombres : [...nombres, a.categoria]).forEach(c => {
@@ -1508,26 +1095,15 @@ function crearFila(a) {
     o.selected = c === a.categoria; sel.appendChild(o);
   });
   sel.addEventListener("change", () => { a.categoria = sel.value; cambio(); renderArticulos(); });
-  const inpMed = campo(a, "medidas"); inpMed.placeholder = "ej. 3 × 2.5 cm"; inpMed.classList.add("medidas");
-  const catDiv = document.createElement("div"); catDiv.className = "h2-cat";
-  catDiv.append(sel, inpMed);
 
-  const pGrp = document.createElement("div"); pGrp.className = "h2-pc-grp";
-  const pLbl = document.createElement("span"); pLbl.className = "cant-sub"; pLbl.textContent = "Precio";
-  pGrp.append(pLbl, controlPrecio(campo(a, "precio", { tipo: "number", paso: "0.01", clase: "num" })));
+  const camino = document.createElement("input");
+  camino.type = "checkbox"; camino.className = "chk-camino"; camino.checked = !!a.enCamino;
+  camino.title = "Marcar si este artículo viene en camino";
+  camino.addEventListener("change", () => { a.enCamino = camino.checked; marcar(); cambio(); actualizarBarraSeleccion(); });
 
-  const cGrp = document.createElement("div"); cGrp.className = "h2-pc-grp";
-  const cLbl = document.createElement("span"); cLbl.className = "cant-sub"; cLbl.textContent = "Cantidad";
-  cGrp.append(cLbl, controlCantidad(cantidadCampo(a, marcar)));
-
-  const pcDiv = document.createElement("div"); pcDiv.className = "h2-pc";
-  pcDiv.append(pGrp, cGrp);
-
-  const esPack = Array.isArray(a.piezas) && a.piezas.length;
-  const ed = document.createElement("button"); ed.className = "x editar-fila";
-  ed.textContent = esPack ? "✏️ 📦" + a.piezas.length : "✏️";
-  ed.title = esPack ? `Editar pack (${a.piezas.length} piezas)` : "Editar con el formulario completo (incluye Recién llegado y galería)";
-  ed.addEventListener("click", () => abrirFormulario(a));
+  const chk = document.createElement("input"); chk.type = "checkbox"; chk.checked = !!a.broche; chk.title = "Ofrece broche de seguridad";
+  chk.addEventListener("change", () => { a.broche = chk.checked; cambio(); });
+  const cc = document.createElement("div"); cc.className = "chk-celda"; cc.appendChild(chk);
 
   const x = document.createElement("button"); x.className = "x quitar-fila"; x.textContent = "✕"; x.title = "Quitar artículo";
   x.addEventListener("click", () => {
@@ -1537,71 +1113,21 @@ function crearFila(a) {
       cambio(); renderArticulos();
     }
   });
-  const actsDiv = document.createElement("div"); actsDiv.className = "h2-acts";
-  actsDiv.append(ed, x);
 
-  const topRow = document.createElement("div"); topRow.className = "h2-top";
-  topRow.append(infoDiv, catDiv, pcDiv, actsDiv);
+  const esPack = Array.isArray(a.piezas) && a.piezas.length;
+  const ed = document.createElement("button"); ed.className = "x editar-fila"; ed.textContent = esPack ? "✏️ 📦" + a.piezas.length : "✏️";
+  ed.title = esPack ? `Editar pack (${a.piezas.length} piezas)` : "Editar con el formulario completo";
+  ed.addEventListener("click", () => abrirFormulario(a));
+  const acciones = document.createElement("div"); acciones.className = "acciones-fila"; acciones.append(ed, x);
 
-  // Bottom cream strip (to the right of the full-height photo): Semáforo + 4 pastel chips
-  const sem = document.createElement("div"); sem.className = "h2-sem";
-  const nivs = [
-    ["0", "🔴 $0", "Protegido ($0.00 · sin descuento)"],
-    ["0.25", "🟡 -$0.25", "Estándar ($0.25 por pin si > $1.25)"],
-    ["0.5", "🟢 Máxima", "Máxima calidad ($0.50 en $2.25–$2.99 · $0.75 en $3.00+)"]
-  ];
-  const pintarSem = () => {
-    const val = (a.margen !== "" && a.margen != null) ? String(a.margen) : "";
-    [...sem.children].forEach(btn => btn.classList.toggle("activo", btn.dataset.val === val));
-  };
-  nivs.forEach(([v, txt, tit]) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.textContent = txt; b.dataset.val = v;
-    b.title = tit + " (clic de nuevo para Automático)";
-    b.addEventListener("click", () => {
-      const actual = (a.margen !== "" && a.margen != null) ? String(a.margen) : "";
-      a.margen = actual === v ? "" : Number(v);
-      pintarSem();
-      cambio();
-    });
-    sem.appendChild(b);
-  });
-  pintarSem();
+  const caminoCont = document.createElement("div"); caminoCont.className = "chk-celda"; caminoCont.append(camino);
 
-  const divV = document.createElement("span"); divV.className = "h2-div-v";
-
-  const mkChip = (checked, label, cls, title, onChange) => {
-    const l = document.createElement("label"); l.className = "h2-chip " + cls; l.title = title;
-    const i = document.createElement("input"); i.type = "checkbox"; i.checked = !!checked;
-    i.addEventListener("change", () => onChange(i.checked));
-    l.append(i, document.createTextNode(label));
-    return l;
-  };
-  const chipsDiv = document.createElement("div"); chipsDiv.className = "h2-chips";
-  chipsDiv.append(
-    mkChip(a.enCamino, "En camino", "c-camino", "Marcar si viene en camino", v => { a.enCamino = v; marcar(); cambio(); actualizarBarraSeleccion(); }),
-    mkChip(a.broche, "Broche", "c-broche", "Ofrece broche de seguridad", v => { a.broche = v; cambio(); }),
-    mkChip(a.verMedidas !== false, "Ver med.", "c-med medidas", "Mostrar las medidas de este artículo", v => { a.verMedidas = v; cambio(); }),
-    mkChip(a.nuevo, "✨ Nuevo", "c-nuevo", "Mostrar insignia Nuevo en el catálogo", v => { a.nuevo = v; if (v) a.nuevoHasta = fechaMasDiasISO(DIAS_NUEVO); else delete a.nuevoHasta; cambio(); })
+  tr.append(
+    celda(chkSel), celda(campo(a, "nombre")), celda(sel),
+    celda(controlPrecio(campo(a, "precio", { tipo: "number", paso: "0.01", clase: "num" }))),
+    celda(cantidadCampo(a, marcar)), celda(caminoCont),
+    celda(cc), tdMedidas(a), celda(campoFoto(a, "imagen")), celda(campo(a, "descripcion")), celda(acciones)
   );
-
-  const bottomRow = document.createElement("div"); bottomRow.className = "h2-bottom";
-  if (normTxt(a.categoria) === "packs") {
-    const pkBadge = document.createElement("span");
-    pkBadge.className = "h2-pack-nota";
-    pkBadge.textContent = "🎁 Pack en promo (sin semáforo)";
-    bottomRow.append(pkBadge, divV, chipsDiv);
-  } else {
-    bottomRow.append(sem, divV, chipsDiv);
-  }
-
-  const card = document.createElement("div"); card.className = "h2-card";
-  card.append(topRow, bottomRow);
-
-  const tdMain = celda(card);
-  tdMain.className = "h2-main-td";
-
-  tr.append(tdSel, tdFoto, tdMain);
   marcar();
   return tr;
 }
@@ -1629,7 +1155,7 @@ function renderArticulos() {
     const cerrado = cerrados.has(cat) && !q;          // al buscar, se abren todos los grupos
     const info = datos.categorias.find(c => c.nombre === cat);
     const cab = document.createElement("tr"); cab.className = "grupo-fila";
-    cab.innerHTML = `<td colspan="3"><button type="button" class="grupo-btn">${cerrado ? "▸" : "▾"} ${info && info.emoji ? escH(info.emoji) : ""} <b>${escH(cat)}</b> <span>${lista.length} artículo${lista.length === 1 ? "" : "s"}</span></button></td>`;
+    cab.innerHTML = `<td colspan="11"><button type="button" class="grupo-btn">${cerrado ? "▸" : "▾"} ${info && info.emoji ? escH(info.emoji) : ""} <b>${escH(cat)}</b> <span>${lista.length} artículo${lista.length === 1 ? "" : "s"}</span></button></td>`;
     cab.querySelector("button").addEventListener("click", () => { if (cerrados.has(cat)) cerrados.delete(cat); else cerrados.add(cat); renderArticulos(); });
     filas.appendChild(cab);
     if (!cerrado) lista.forEach(a => { visiblesActuales.push(a); filas.appendChild(crearFila(a)); });
@@ -1647,11 +1173,11 @@ $("tamFotos").addEventListener("change", () => {
 $("agregar").addEventListener("click", () => abrirFormulario(null));
 
 /* ---------- Formulario para agregar / editar un artículo ---------- */
-let editando = null, ultimaCat = "", fPz = [], fFotosExtra = [];
+let editando = null, fArchivo = null, ultimaCat = "", fPz = [];
 let posicionFormulario = 0;
 function abrirFormulario(item) {
   if (!$("formArt").open) posicionFormulario = window.scrollY;
-  editando = item;
+  editando = item; fArchivo = null;
   $("formTitulo").textContent = item ? "Editar artículo" : "Agregar artículo";
   $("fOtro").hidden = !!item;
   $("fGuardar").textContent = item ? "Guardar cambios" : "Guardar artículo";
@@ -1674,92 +1200,20 @@ function abrirFormulario(item) {
   $("fBroche").checked = item ? !!item.broche : true;
   $("fEncargo").checked = item ? item.encargo !== false : true;
   $("fEnCamino").checked = item ? !!item.enCamino : false;
-  $("fNuevo").checked = item ? !!item.nuevo : false;
-  $("fRecienLlegado").checked = item ? !!item.recienLlegado : false;
-  $("fMargen").value = (item && item.margen !== "" && item.margen != null) ? String(item.margen) : "";
-  fFotosExtra = [];
-  if (item && item.imagen) fFotosExtra.push(item.imagen);
-  if (item && Array.isArray(item.fotos)) item.fotos.filter(Boolean).forEach(r => { if (!fFotosExtra.includes(r)) fFotosExtra.push(r); });
-  $("fFotosExtraBox").open = fFotosExtra.length > 0;
-  renderFotosExtraForm();
   fPz = item && Array.isArray(item.piezas) ? item.piezas.map(p => ({ ...p })) : [];
   $("fPrecioPack").value = item && item.precioPack ? item.precioPack : "";
   $("fPegar").value = "";
   $("fPiezasBox").open = fPz.length > 0;
   renderPiezasForm();
+  const prev = $("fPrev"); prev.textContent = "📷";
+  if (item && item.imagen) {
+    const i = new Image(); i.onerror = () => { prev.textContent = "⚠️"; };
+    i.src = item.imagen; prev.textContent = ""; prev.appendChild(i);
+  }
+  $("fFotoNombre").textContent = "";
   if (!$("formArt").open) $("formArt").showModal();
   $("fNombre").focus();
 }
-function actualizarPreviewPrincipal() {
-  const prev = $("fPrev");
-  const principal = fFotosExtra[0] || "";
-  if (!principal) {
-    prev.textContent = "📷";
-    $("fFotoNombre").textContent = "";
-    return;
-  }
-  prev.textContent = "";
-  const i = new Image();
-  i.onerror = () => { prev.textContent = "⚠️"; };
-  i.src = principal;
-  prev.appendChild(i);
-  $("fFotoNombre").textContent = fFotosExtra.length > 1 ? (fFotosExtra.length + " fotos · #1 Principal") : principal.split("/").pop();
-}
-function renderFotosExtraForm() {
-  const cont = $("fFotosExtraLista");
-  cont.innerHTML = "";
-  $("fFotosCount").textContent = String(fFotosExtra.length);
-  fFotosExtra.forEach((ruta, idx) => {
-    const item = document.createElement("div");
-    item.className = "foto-extra-item" + (idx === 0 ? " es-principal" : "");
-    const img = document.createElement("img");
-    img.src = ruta;
-    img.alt = "Foto " + (idx + 1);
-    const btnX = document.createElement("button");
-    btnX.type = "button";
-    btnX.className = "foto-quitar";
-    btnX.textContent = "✕";
-    btnX.title = "Quitar foto";
-    btnX.addEventListener("click", () => { fFotosExtra.splice(idx, 1); renderFotosExtraForm(); });
-
-    const barra = document.createElement("div");
-    barra.className = "foto-extra-barra";
-    const btnIzq = document.createElement("button");
-    btnIzq.type = "button"; btnIzq.textContent = "◀"; btnIzq.title = "Mover antes";
-    btnIzq.disabled = idx === 0;
-    btnIzq.addEventListener("click", () => {
-      [fFotosExtra[idx - 1], fFotosExtra[idx]] = [fFotosExtra[idx], fFotosExtra[idx - 1]];
-      renderFotosExtraForm();
-    });
-    const eti = document.createElement("span");
-    eti.textContent = idx === 0 ? "#1 ★" : "#" + (idx + 1);
-    const btnDer = document.createElement("button");
-    btnDer.type = "button"; btnDer.textContent = "▶"; btnDer.title = "Mover después";
-    btnDer.disabled = idx === fFotosExtra.length - 1;
-    btnDer.addEventListener("click", () => {
-      [fFotosExtra[idx + 1], fFotosExtra[idx]] = [fFotosExtra[idx], fFotosExtra[idx + 1]];
-      renderFotosExtraForm();
-    });
-    barra.append(btnIzq, eti, btnDer);
-    item.append(img, btnX, barra);
-    cont.appendChild(item);
-  });
-  actualizarPreviewPrincipal();
-}
-async function agregarFotosAlFormulario(files) {
-  for (const f of files) {
-    await elegirFoto(f, ruta => {
-      if (ruta && !fFotosExtra.includes(ruta)) fFotosExtra.push(ruta);
-    });
-  }
-  if (fFotosExtra.length > 0) $("fFotosExtraBox").open = true;
-  renderFotosExtraForm();
-}
-$("fFotoExtraAdd").addEventListener("change", async () => {
-  const files = [...($("fFotoExtraAdd").files || [])];
-  $("fFotoExtraAdd").value = "";
-  if (files.length) await agregarFotosAlFormulario(files);
-});
 function parsePiezas(texto) {
   const re = /\s*([^:\n]+?)\s*[:\-–]\s*(\d+(?:[.,]\d+)?\s*[×xX]\s*\d+(?:[.,]\d+)?\s*cm)/g;
   const out = []; let m;
@@ -1772,11 +1226,8 @@ function parsePiezas(texto) {
 }
 function sincCantidadForm() {
   const hay = fPz.length > 0;
-  const inp = $("fCantidad");
-  inp.disabled = hay;
-  const grupo = inp.closest(".precio-control");
-  if (grupo) grupo.querySelectorAll("button").forEach(b => b.disabled = hay);
-  if (hay) inp.value = fPz.reduce((s, p) => s + Math.max(0, Number(p.cantidad ?? 1) || 0), 0);
+  $("fCantidad").disabled = hay;
+  if (hay) $("fCantidad").value = fPz.reduce((s, p) => s + Math.max(0, Number(p.cantidad ?? 1) || 0), 0);
 }
 function renderPiezasForm() {
   const cont = $("fPiezas"); cont.innerHTML = "";
@@ -1814,10 +1265,13 @@ $("fCrearPiezas").addEventListener("click", () => {
   parsePiezas($("fPegar").value).forEach(p => fPz.push({ ...p, imagen: "", precio: "", cantidad: 1 }));
   $("fPegar").value = ""; renderPiezasForm();
 });
-$("fFoto").addEventListener("change", async () => {
-  const files = [...($("fFoto").files || [])];
+$("fFoto").addEventListener("change", () => {
+  fArchivo = $("fFoto").files[0] || null;
+  if (!fArchivo) return;
+  const prev = $("fPrev"); prev.textContent = "";
+  const i = new Image(); i.src = URL.createObjectURL(fArchivo); prev.appendChild(i);
+  $("fFotoNombre").textContent = fArchivo.name;
   $("fFoto").value = "";
-  if (files.length) await agregarFotosAlFormulario(files);
 });
 async function guardarFormulario(otro) {
   const nombre = $("fNombre").value.trim();
@@ -1837,23 +1291,17 @@ async function guardarFormulario(otro) {
       cantidad: Math.max(0, Math.floor(Number($("fCantidad").value || 0))),
       descripcion: $("fDesc").value.trim(), medidas: $("fMedidas").value.trim(),
       verMedidas: $("fVerMedidas").checked, broche: $("fBroche").checked, encargo: $("fEncargo").checked,
-      enCamino: $("fEnCamino").checked,
-      nuevo: $("fNuevo").checked,
-      nuevoHasta: $("fNuevo").checked ? (a.nuevoHasta || fechaMasDiasISO(DIAS_NUEVO)) : "",
-      recienLlegado: $("fRecienLlegado").checked,
-      margen: $("fMargen").value === "" ? "" : Number($("fMargen").value)
+      enCamino: $("fEnCamino").checked
     });
     const pz = fPz.map((p, k) => {
       const q = { nombre: nombresPz[k], medidas: (p.medidas || "").trim(), imagen: (p.imagen || "").trim(), cantidad: Math.max(0, Math.floor(Number(p.cantidad ?? 1) || 0)) };
       if (p.precio !== "" && p.precio != null) q.precio = Number(p.precio);
       return q;
     });
-    const listaFotos = fFotosExtra.filter(Boolean);
-    a.imagen = listaFotos[0] || "";
-    a.fotos = listaFotos.slice(1);
     a.piezas = pz;
     a.precioPack = pz.length && Number($("fPrecioPack").value) > 0 ? Number($("fPrecioPack").value) : "";
     if (pz.length) a.cantidad = pz.reduce((s, p) => s + p.cantidad, 0);
+    if (fArchivo && !await elegirFoto(fArchivo, ruta => { a.imagen = ruta; })) { $("fError").textContent="No se guardó: revisa la ubicación de la foto."; return; }
     if (!editando) datos.articulos.unshift(a);
     ultimaCat = a.categoria;
     if (!editando) cerrados.delete(a.categoria);
@@ -2002,35 +1450,7 @@ function renderAjustes() {
     fila("Carrito de compras", carLbl, "El cliente puede ir sumando pines y ver el desglose y el total a un costado."),
     fila("Selección en packs", efecto, "Cómo se ve un pin del pack cuando el cliente lo marca."),
     fila("Publicar en GitHub", ghBox, "Con esto, el botón 🚀 Publicar sube tus cambios y fotos al sitio en un solo paso, sin reemplazar archivos."),
-    fila("Pago con Yappy", yBox, "Se muestra el QR y tu número; el cliente paga en su app de Yappy y te manda el comprobante por WhatsApp."),
-    fila("Descuentos por combo (carrito)", (() => {
-      const dBox = document.createElement("div");
-      const dAct = document.createElement("input"); dAct.type = "checkbox"; dAct.checked = !!a.descuentos.activo;
-      dAct.addEventListener("change", () => { a.descuentos.activo = dAct.checked; cambio(); });
-      const dLbl = document.createElement("label"); dLbl.style.cssText = "display:flex;gap:8px;align-items:center;margin-bottom:8px";
-      dLbl.append(dAct, "Aplicar descuentos automáticos por combo en el carrito");
-      const bAct = document.createElement("input"); bAct.type = "checkbox"; bAct.checked = a.descuentos.mostrarBarra !== false;
-      bAct.addEventListener("change", () => { a.descuentos.mostrarBarra = bAct.checked; cambio(); });
-      const bLbl = document.createElement("label"); bLbl.style.cssText = "display:flex;gap:8px;align-items:center;margin-bottom:8px";
-      bLbl.append(bAct, "Mostrar barra de progreso del descuento en el carrito");
-      dBox.append(dLbl, bLbl,
-        fila("Mínimo tramo 1 (3+ pines)", campo(a.descuentos, "minimo1", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 8.00: desde 3 pines y $8.00 se descuenta el tramo 1."),
-        fila("Descuento tramo 1", campo(a.descuentos, "desc1", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 0.50 (baja $0.50, por ejemplo $8.00 → $7.50)."),
-        fila("Mínimo tramo 2 (redondeo al dólar)", campo(a.descuentos, "minimo2", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 10.00: desde $10.00 redondea al dólar entero (ej. $11.50 → $11.00)."),
-        fila("Descuento mínimo con 6+ pines", campo(a.descuentos, "desc6", { tipo: "number", paso: "0.25", clase: "num" }), "Ej. 1.00: con 6 o más pines desde $10.00, siempre respetando el margen protegido de cada pin.")
-      );
-      return dBox;
-    })(), "Calcula en múltiplos de $0.25 y protege automáticamente los pines de $1.00, Ropa y pedidos especiales. Puedes ajustar el margen individual de cualquier pin en su formulario (✏️)."),
-    fila("Analítica simple (visitas y clics)", (() => {
-      const anBox = document.createElement("div");
-      const anAct = document.createElement("input"); anAct.type = "checkbox"; anAct.checked = !!a.analitica.activo;
-      anAct.addEventListener("change", () => { a.analitica.activo = anAct.checked; cambio(); });
-      const anLbl = document.createElement("label"); anLbl.style.cssText = "display:flex;gap:8px;align-items:center;margin-bottom:8px";
-      anLbl.append(anAct, "Activar registro de visitas, clics y compartidos (GoatCounter)");
-      const gcIn = campo(a.analitica, "goatcounter"); gcIn.placeholder = "ej. jogopines (o jogopines.goatcounter.com)";
-      anBox.append(anLbl, fila("Código de GoatCounter", gcIn, "Crea una cuenta gratis en goatcounter.com, pon tu código aquí (ej. jogopines) y verás todas tus métricas en una sola pantalla."));
-      return anBox;
-    })(), "Sin cookies ni banners molestos. Registra visitas, pines vistos, enlaces compartidos, agregados al carrito y clics a WhatsApp/Yappy.")
+    fila("Pago con Yappy", yBox, "Se muestra el QR y tu número; el cliente paga en su app de Yappy y te manda el comprobante por WhatsApp.")
   );
 }
 
@@ -2151,7 +1571,8 @@ function ghCfgLocal() { try { return JSON.parse(localStorage.getItem(GH_CFG) || 
 function ghGuardarCfg(c) { try { localStorage.setItem(GH_CFG, JSON.stringify(c)); } catch (er) {} }
 function ghConfig() {
   const g = datos.ajustes.github || {}, l = ghCfgLocal();
-  const t = k => String(g[k] || l[k] || "").trim();
+  const d = { usuario: "Jogopines", repo: "jogopines.github.io", rama: "main", carpeta: "" };
+  const t = k => String(g[k] || l[k] || d[k] || "").trim();
   return { usuario: t("usuario"), repo: t("repo"), rama: t("rama") || "main", carpeta: t("carpeta").replace(/^\/+|\/+$/g, "") };
 }
 function ghListo() { const c = ghConfig(); return !!(c.usuario && c.repo && ghToken()); }
@@ -2160,7 +1581,10 @@ const ghPrefijo = c => c.carpeta ? c.carpeta + "/" : "";
 function b64Texto(t) { let bin = ""; new TextEncoder().encode(t).forEach(b => { bin += String.fromCharCode(b); }); return btoa(bin); }
 const b64Archivo = f => new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = () => mal(r.error); r.readAsDataURL(f); });
 async function gh(ruta, op = {}) {
-  const r = await fetch("https://api.github.com" + ruta, { ...op, headers: {
+  const metodo = (op.method || "GET").toUpperCase();
+  const sep = ruta.includes("?") ? "&" : "?";
+  const rutaFinal = (metodo === "GET" && ruta.includes("/contents/")) ? `${ruta}${sep}_ck=${Date.now()}` : ruta;
+  const r = await fetch("https://api.github.com" + rutaFinal, { ...op, cache: "no-store", headers: {
     "Accept": "application/vnd.github+json", "Authorization": "Bearer " + ghToken(), "X-GitHub-Api-Version": "2022-11-28",
     ...(op.body ? { "Content-Type": "application/json" } : {}) } });
   if (!r.ok) {
@@ -2254,6 +1678,113 @@ function preguntarConflicto(texto) {
   });
 }
 
+
+const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+async function elegirValor(ruta, local, remoto) {
+  const dialogo = document.createElement("dialog");
+  const titulo = document.createElement("h3");
+  titulo.textContent = ruta;
+  dialogo.append(titulo);
+  const opciones = [["Usar PC", local], ["Usar GitHub", remoto]];
+  for (const [texto, valor] of opciones) {
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.textContent = texto + " · " + (valor === undefined ? "Eliminar" : JSON.stringify(valor));
+    boton.style.cssText = "display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;margin:8px 0";
+    boton.onclick = () => dialogo.close(texto);
+    dialogo.append(boton);
+  }
+  const cancelar = document.createElement("button");
+  cancelar.textContent = "Cancelar";
+  cancelar.onclick = () => dialogo.close();
+  dialogo.append(cancelar);
+  document.body.append(dialogo);
+  const cierre = new Promise(resolve => dialogo.onclose = resolve);
+  dialogo.showModal();
+  await cierre;
+  dialogo.remove();
+  const opcion = opciones.find(([texto]) => texto === dialogo.returnValue);
+  if (!opcion) throw new Error("Publicación cancelada.");
+  return opcion[1];
+}
+
+async function combinar(base, local, remoto, ruta = "Catálogo") {
+  if (igual(local, remoto) || igual(remoto, base)) return local;
+  if (igual(local, base)) return remoto;
+  if ([base, local, remoto].every(Array.isArray)) {
+    const nombres = lista => lista.map(x => x?.nombre);
+    const listas = [base, local, remoto].map(nombres);
+    if (listas.every(l => l.every(Boolean) && new Set(l).size === l.length)) {
+      const [b, l, r] = listas;
+      const comunes = b.filter(k => l.includes(k) && r.includes(k));
+      const orden = lista => lista.filter(k => comunes.includes(k));
+      if (!igual(orden(l), comunes) && !igual(orden(r), comunes) && !igual(orden(l), orden(r)))
+        throw new Error("Los dos dispositivos reordenaron la misma lista.");
+      const preferida = !igual(orden(l), comunes) || igual(r, b) ? l : r;
+      const claves = [...new Set([...preferida, ...r, ...l, ...b])];
+      const salida = [];
+      for (const k of claves) {
+        const [antes, aqui, alla] = [base, local, remoto].map(lista => lista.find(x => x.nombre === k));
+        const valor = await combinar(antes, aqui, alla, ruta + " / " + k);
+        if (valor !== undefined) salida.push(valor);
+      }
+      return salida;
+    }
+  }
+  const objeto = x => x !== null && typeof x === "object" && !Array.isArray(x);
+  if ([base, local, remoto].every(objeto)) {
+    const salida = {};
+    const claves = new Set([...Object.keys(remoto), ...Object.keys(local), ...Object.keys(base)]);
+    if (claves.has("piezas")) {
+      const existencias = x => ({ cantidad: x.cantidad, piezas: x.piezas });
+      const [b, l, r] = [base, local, remoto].map(existencias);
+      const stock = igual(l, r) || igual(r, b) ? l : igual(l, b) ? r : await elegirValor(ruta + " / existencias del pack", l, r);
+      Object.assign(salida, stock);
+      claves.delete("cantidad");
+      claves.delete("piezas");
+    }
+    for (const k of claves) {
+      const v = await combinar(base[k], local[k], remoto[k], ruta + " / " + k);
+      if (v !== undefined) salida[k] = v;
+    }
+    return salida;
+  }
+  return elegirValor(ruta, local, remoto);
+}
+
+let verificandoGH = false;
+async function sincronizarDesdeGitHub(forzar = false) {
+  if (verificandoGH || !ghListo()) return false;
+  if (!forzar && (sucio || fotosPendientes.size)) return false;
+  if ($("publicar")?.disabled || $("formArt")?.open || $("dlgConflicto")?.open || $("dlgGH")?.open) return false;
+  verificandoGH = true;
+  try {
+    const c = ghConfig();
+    const f = await gh(`/repos/${c.usuario}/${c.repo}/contents/${ghPrefijo(c)}articulos.js?ref=${ghRama(c)}`);
+    if (!f || f.encoding !== "base64" || !f.content) return false;
+    const remoto = datosDeTexto(decodificarB64(f.content));
+    const versionRemota = instantanea(remoto);
+    if (versionRemota !== instantanea() && (forzar || !sucio) && !$("formArt").open) {
+      const cfg = datos.ajustes.github;
+      datos = remoto;
+      if (!datos.ajustes.github.usuario) datos.ajustes.github = cfg;
+      snapshot = versionRemota;
+      sucio = false;
+      renderTodo(); pintarEstado(); pintarGH();
+      if (conectado && carpeta) {
+        try { await guardarEnCarpeta(); } catch (e) {}
+      }
+      toast("✔ Catálogo sincronizado con los últimos cambios de GitHub (teléfono/web).", "ok", 7000);
+      return true;
+    }
+  } catch (e) {
+  } finally {
+    verificandoGH = false;
+  }
+  return false;
+}
+
 async function publicarGitHub() {
   if (!ghListo()) { toast("Primero conecta GitHub (solo se hace una vez).", "", 5000); abrirGH(); return; }
   if ($("formArt").open) { toast("Cierra el formulario del artículo antes de publicar.", "mal"); return; }
@@ -2270,17 +1801,30 @@ async function publicarGitHub() {
       const f = await gh(`${base}/contents/${pref}articulos.js?ref=${ghRama(c)}`);
       remotoDatos = datosDeTexto(decodificarB64(f.content)); remotoJSON = instantanea(remotoDatos);
     } catch (er) { /* todavía no existe o no se pudo leer */ }
-    const mio = instantanea();
+    let mio = instantanea();
     if (remotoJSON && remotoJSON !== snapshot && remotoJSON !== mio) {
-      toast("Hay una versión distinta en GitHub…", "", 0);
-      const r = await preguntarConflicto("En GitHub hay una versión del catálogo distinta a la que tienes abierta aquí (por ejemplo, porque publicaste o cambiaste algo desde otro lado). Si publicas lo tuyo, se reemplaza lo que hay allá.");
-      if (r === "cancelar") { toast("Publicación cancelada.", ""); return; }
-      if (r === "traer") {
+      toast("Combinando cambios de PC y GitHub (teléfono)…", "", 0);
+      try {
+        const baseObj = JSON.parse(snapshot);
+        const localObj = JSON.parse(mio);
+        const remotoObj = JSON.parse(remotoJSON);
+        const combinado = await combinar(baseObj, localObj, remotoObj);
         const cfg = datos.ajustes.github;
-        datos = remotoDatos; if (!datos.ajustes.github.usuario) datos.ajustes.github = cfg;
-        fotosPendientes.clear(); snapshot = instantanea(); sucio = false; renderTodo(); pintarEstado(); pintarGH();
-        toast("Listo: ahora ves lo que está publicado. Haz de nuevo tus cambios y publica.", "ok");
-        return;
+        datos = normalizar(combinado);
+        if (!datos.ajustes.github.usuario) datos.ajustes.github = cfg;
+        mio = instantanea();
+        renderTodo();
+      } catch (eMerge) {
+        const r = await preguntarConflicto("En GitHub hay cambios que chocan con los de esta PC (" + (eMerge.message || "conflicto") + ").");
+        if (r === "cancelar") { toast("Publicación cancelada.", ""); return; }
+        if (r === "traer") {
+          const cfg = datos.ajustes.github;
+          datos = remotoDatos; if (!datos.ajustes.github.usuario) datos.ajustes.github = cfg;
+          fotosPendientes.clear(); snapshot = instantanea(); sucio = false; renderTodo(); pintarEstado(); pintarGH();
+          if (conectado && carpeta) { try { await guardarEnCarpeta(); } catch (e) {} }
+          toast("Listo: ahora ves lo que está publicado. Haz de nuevo tus cambios y publica.", "ok");
+          return;
+        }
       }
     }
     await prepararFotosPublicacion(base, commitPadre.tree.sha, pref);
@@ -2304,10 +1848,75 @@ async function publicarGitHub() {
     await gh(`${base}/git/refs/heads/${ghRama(c)}`, { method: "PATCH", body: JSON.stringify({ sha: nuevo.sha }) });
     const nFotos = archivos.filter(a => !a.ruta.endsWith("articulos.js")).length;
     fotosPendientes.clear(); snapshot = mio; sucio = false; pintarEstado();
-    toast(`✔ Publicado${nFotos ? " (con " + nFotos + " foto" + (nFotos > 1 ? "s" : "") + ")" : ""}. En 1 o 2 minutos se ve en <a href="${escH(urlSitio(c))}" target="_blank" rel="noopener">tu sitio</a> (recarga con Ctrl+F5).`, "ok", 15000, true);
+    if (conectado && carpeta) { try { await guardarEnCarpeta(); } catch (e) {} }
+    let msgHoja = "";
+    if (datos.ajustes.hojaUrl && /script\.google\.com\/macros\//i.test(datos.ajustes.hojaUrl)) {
+      toast("Publicando… (5/5) sincronizando con Google Sheet", "", 0);
+      try {
+        await enviarAHoja(datos.ajustes.hojaUrl, datos.articulos, datos.ajustes);
+        msgHoja = " y Google Sheet sincronizada ✔";
+      } catch (eh) {
+        msgHoja = " (Sheet pendiente: " + eh.message + ")";
+      }
+    }
+    toast(`✔ Publicado${nFotos ? " (con " + nFotos + " foto" + (nFotos > 1 ? "s" : "") + ")" : ""}${msgHoja}. En la web se refleja en segundos.`, "ok", 15000, true);
   } catch (er) { toast("No se pudo publicar: " + er.message, "mal", 14000); }
   finally { btn.disabled = false; btn.textContent = "🚀 Publicar"; }
 }
+
+// --- Sincronización bidireccional automática con Google Sheets (doGet + doPost) ---
+async function enviarAHoja(url, articulos, ajustes) {
+  if (!url || !/script\.google\.com\/macros\//i.test(url)) return null;
+  const payload = {
+    action: "syncCatalog",
+    items: (articulos || []).map(a => ({
+      nombre: a.nombre,
+      categoria: a.categoria,
+      precio: a.precio,
+      cantidad: a.cantidad,
+      enCamino: !!a.enCamino,
+      imagen: a.imagen || "",
+      piezas: Array.isArray(a.piezas) ? a.piezas.map(p => ({
+        nombre: p.nombre,
+        medidas: p.medidas || "",
+        cantidad: p.cantidad,
+        precio: p.precio
+      })) : []
+    })),
+    broche: ajustes && ajustes.broche ? { cantidad: ajustes.broche.cantidad } : null
+  };
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+  if (!r.ok) throw new Error("respuesta " + r.status + " de Google Sheet");
+  const txt = await r.text();
+  try {
+    const j = JSON.parse(txt);
+    if (!j.ok) throw new Error(j.error || "la Sheet rechazó el cambio");
+    return j;
+  } catch (e) {
+    if (e.message && e.message.indexOf("Sheet") >= 0) throw e;
+    return { ok: true };
+  }
+}
+setTimeout(async () => {
+  try {
+    if (typeof datos === "undefined" || !datos.ajustes || !datos.ajustes.hojaUrl) return;
+    if (typeof sucio !== "undefined" && sucio) return;
+    const res = await leerHoja(datos.ajustes.hojaUrl);
+    if (res && res.datos && res.datos.length) {
+      aplicarHoja(res, datos.articulos, datos.ajustes);
+      if (typeof pintar === "function") pintar();
+      if (typeof pintarEstado === "function") pintarEstado();
+    }
+  } catch (err) {
+    console.warn("Auto-lectura inicial de Sheet omitida:", err && err.message ? err.message : err);
+  }
+}, 450);
+// --- Fin sincronización bidireccional ---
+
 $("publicar").addEventListener("click", publicarGitHub);
 $("ghEstado").addEventListener("click", abrirGH);
 $("ghCerrar").addEventListener("click", () => $("dlgGH").close());
@@ -2326,92 +1935,11 @@ function renderTodo() { renderArticulos(); renderCategorias(); renderAjustes(); 
 snapshot = instantanea();
 renderTodo(); pintarEstado(); pintarGH();
 
-function crearCarpetaServidor(nombreCarpeta) {
-  function hacerDir(prefijo) {
-    return {
-      kind: 'directory',
-      name: prefijo ? prefijo.split('/').filter(Boolean).pop() : nombreCarpeta,
-      async getFileHandle(nombre, opts = {}) {
-        const ruta = prefijo + nombre;
-        if (!opts.create) {
-          const res = await fetch('/local-api/file?path=' + encodeURIComponent(ruta));
-          if (!res.ok) throw new Error('No encontrado: ' + ruta);
-          const blob = await res.blob();
-          return {
-            kind: 'file', name: nombre,
-            async getFile() { return new File([blob], nombre, { type: blob.type || 'application/octet-stream' }); },
-            async createWritable() {
-              return {
-                async write(data) {
-                  const r = await fetch('/local-api/file?path=' + encodeURIComponent(ruta), { method: 'POST', body: data });
-                  if (!r.ok) throw new Error('Error al guardar ' + ruta);
-                },
-                async close() {}
-              };
-            }
-          };
-        }
-        return {
-          kind: 'file', name: nombre,
-          async getFile() {
-            const res = await fetch('/local-api/file?path=' + encodeURIComponent(ruta));
-            if (!res.ok) throw new Error('No encontrado: ' + ruta);
-            const blob = await res.blob();
-            return new File([blob], nombre, { type: blob.type || 'application/octet-stream' });
-          },
-          async createWritable() {
-            return {
-              async write(data) {
-                const r = await fetch('/local-api/file?path=' + encodeURIComponent(ruta), { method: 'POST', body: data });
-                if (!r.ok) throw new Error('Error al guardar ' + ruta);
-              },
-              async close() {}
-            };
-          }
-        };
-      },
-      async getDirectoryHandle(nombre, opts = {}) {
-        const sub = prefijo + nombre + '/';
-        if (opts.create) await fetch('/local-api/mkdir?path=' + encodeURIComponent(sub), { method: 'POST' });
-        else {
-          const r = await fetch('/local-api/list?path=' + encodeURIComponent(sub));
-          if (!r.ok) throw new Error('Carpeta no encontrada: ' + sub);
-        }
-        return hacerDir(sub);
-      },
-      async *entries() {
-        const r = await fetch('/local-api/list?path=' + encodeURIComponent(prefijo));
-        if (!r.ok) return;
-        const items = await r.json();
-        for (const it of items) {
-          if (it.kind === 'directory') yield [it.name, hacerDir(prefijo + it.name + '/')];
-          else yield [it.name, await this.getFileHandle(it.name)];
-        }
-      }
-    };
-  }
-  return hacerDir('');
-}
-
 let revisandoCarpeta = false;
 async function recuperarCarpeta() {
-  if (revisandoCarpeta || conectado) return;
+  if (!soporta || revisandoCarpeta || conectado) return;
   revisandoCarpeta = true;
   try {
-    if (location.protocol.startsWith('http') && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
-      try {
-        const r = await fetch('/local-api/status');
-        if (r.ok) {
-          const info = await r.json();
-          if (info && info.ok) {
-            carpeta = crearCarpetaServidor(info.folder || 'jogopines.github.io');
-            await alConectar();
-            return;
-          }
-        }
-      } catch (e) {}
-    }
-    if (!soporta) return;
     const guardada = carpeta || await BD.leer();
     if (!guardada || conectado) return;
     carpeta = guardada;
@@ -2425,9 +1953,11 @@ async function recuperarCarpeta() {
     revisandoCarpeta = false;
   }
 }
-recuperarCarpeta();
+recuperarCarpeta().finally(() => sincronizarDesdeGitHub());
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) recuperarCarpeta();
+  if (!document.hidden) {
+    recuperarCarpeta().finally(() => sincronizarDesdeGitHub());
+  }
 });
 </script>
 <script>
