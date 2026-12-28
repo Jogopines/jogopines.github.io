@@ -1716,16 +1716,13 @@ const CAPY_LUGARES_BY_ES = {
 };
 // Pose-first catalog: new & prop-free poses appear most often; props (fruit/leaf/scarf/book) stay sparse
 const CAPY_GRUPO = {
-  0: "liso", 8: "dormido", 12: "liso", 13: "dormido", 14: "liso", 15: "liso", 16: "lentes",
+  0: "liso", 8: "dormido", 9: "extra", 12: "liso", 13: "dormido", 14: "liso", 15: "liso", 16: "lentes",
   2: "fruta", 3: "fruta",
   4: "abrigo", 6: "abrigo",
   1: "mano", 5: "mano", 7: "mano", 10: "mano", 11: "brillo"
 };
-const CAPY_POOL_BASE = [
-  12, 13, 14, 15, 16, 0, 8,     // core varied poses (no repeated fruits/scarves/books)
-  12, 13, 14, 15, 16, 0, 8,     // weighted so pure poses dominate naturally
-  1, 2, 3, 4, 5, 6, 7, 10, 11   // occasional classic prop capybaras
-];
+// Balanced 1-each rotation across all 17 distinct capybara styles (no double-weighting)
+const CAPY_POOL_BASE = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
 function columnasCuadricula() {
   try {
     const g = document.getElementById("cuadricula");
@@ -1769,49 +1766,48 @@ function asignarComposicionesGrid(lista, cols) {
     const col = i % c;
     const h = hashDecoracion(a.nombre);
     const left = col > 0 ? elegidos[i - 1] : null;
+    const left2 = col > 1 ? elegidos[i - 2] : null;
     const up = row > 0 ? elegidos[i - c] : null;
     const diag = (row > 0 && col > 0) ? elegidos[i - c - 1] : null;
+    const upRight = (row > 0 && col < c - 1) ? elegidos[i - c + 1] : null;
 
-    // 1. Balanced checkerboard + center variety: alternates top/bottom & left/center/right
-    // without cascading entire rows into the bottom edge.
-    const desiredEdge = ((row + col) % 2 === 0) ? "top" : "bottom";
-    const sidesCycle = ["left", "center", "right"];
-    const desiredSide = sidesCycle[(row * 2 + col) % 3];
-    const opciones = [];
-    ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"].forEach(k => {
+    // 1. Organic, hash-driven placement (NO rigid zig-zag) while avoiding collisions & long same-edge streaks
+    const keys = ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"];
+    const opciones = keys.map((k, idx) => {
       const [edge, side] = k.split("-");
-      let score = 0;
-      if (edge === desiredEdge) score += 6;
-      if (side === desiredSide) score += 4;
+      // Deterministic pseudo-random jitter per card & position so the layout feels natural
+      const jr = (((Math.imul(h ^ (idx * 2654435761), 1597334677) >>> 0) % 100) / 100) * 6;
+      let score = jr;
       if (up) {
         const u = CAPY_META_LUGAR[up.lugar];
-        // Avoid stacking directly on the exact same vertical spot, without collapsing whole rows downward
-        if (u.edge === "bottom" && edge === "top" && u.side === side) score -= 10;
-        else if (u.edge === "bottom" && edge === "top") score -= 1;
-        if (u.side === side) score -= 5;
-        if (u.edge === edge) score -= 4;
+        // Never collide vertically (bottom of upper card meeting top of lower card on same side)
+        if (u.edge === "bottom" && edge === "top" && u.side === side) score -= 50;
+        if (u.edge === edge && u.side === side) score -= 12;
+        if (u.side === side) score -= 4;
       }
       if (left) {
         const l = CAPY_META_LUGAR[left.lugar];
-        if (l.edge === edge && l.side === side) score -= 14;
-        if (l.edge === edge) score -= 7;
+        if (l.edge === edge && l.side === side) score -= 18;
         if (l.side === side) score -= 4;
+        // Softly avoid 3 consecutive cards on the exact same edge (allows organic pairs like top-top)
+        if (left2) {
+          const l2 = CAPY_META_LUGAR[left2.lugar];
+          if (l.edge === edge && l2.edge === edge) score -= 14;
+        }
       }
-      // Subtle variety bonus on centers so top-center/bottom-center appear organically
-      if (side === "center") score -= 0.5;
-      opciones.push({ k, score });
+      if (diag && CAPY_META_LUGAR[diag.lugar].edge === edge && CAPY_META_LUGAR[diag.lugar].side === side) score -= 5;
+      if (upRight && CAPY_META_LUGAR[upRight.lugar].edge === edge && CAPY_META_LUGAR[upRight.lugar].side === side) score -= 5;
+      return { k, score };
     });
     opciones.sort((x, y) => y.score - x.score);
-    const bestScore = opciones[0].score;
-    const topOpciones = opciones.filter(o => o.score === bestScore);
-    const pickKey = topOpciones[h % topOpciones.length].k;
+    const pickKey = opciones[0].k;
     const variantes = CAPY_LUGARES_BY_ES[pickKey];
     const lugar = variantes[(h >>> 5) % variantes.length];
 
-    // 2. Choose model avoiding same model & same prop group on adjacent neighbors
+    // 2. Choose model avoiding same model & same prop group across wider neighborhood
     const prohibMod = new Set();
     const prohibGrp = new Set();
-    [left, up, diag].forEach(n => {
+    [left, left2, up, diag, upRight].forEach(n => {
       if (n) {
         prohibMod.add(n.modelo);
         const g = CAPY_GRUPO[n.modelo];
