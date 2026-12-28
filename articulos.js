@@ -130,7 +130,7 @@ const ARTICULOS = [
     "nombre": "Escanor – León del Orgullo 🦁",
     "categoria": "Ropa",
     "precio": 15,
-    "cantidad": 1,
+    "cantidad": 0,
     "broche": false,
     "medidas": "XL",
     "verMedidas": true,
@@ -149,7 +149,7 @@ const ARTICULOS = [
     "nombre": "Mordecai and the Rigbys 🐦",
     "categoria": "Ropa",
     "precio": 15,
-    "cantidad": 1,
+    "cantidad": 0,
     "broche": false,
     "medidas": "XL",
     "verMedidas": true,
@@ -3881,8 +3881,8 @@ const ARTICULOS = [
       },
       {
         "nombre": "Hollow Knight",
-        "medidas": "",
-        "imagen": "Fotos/Pedido 9-26/552e04ec-0b24-45ba-9cde-e299470c95b0.avif",
+        "medidas": "2.8 × 3.2 cm",
+        "imagen": "Fotos/Pedido 9-26/25b7eaba-5b71-49ba-adb7-f56f9c33e258_converted.avif",
         "cantidad": 1,
         "precio": 2
       }
@@ -3957,22 +3957,22 @@ const ARTICULOS = [
     "piezas": [
       {
         "nombre": "Ron Weasley (Hogwarts)",
-        "medidas": "",
-        "imagen": "Fotos/Pedido 11-26/d070ab487404497f9c0a76f7cc451496-goods.avif",
+        "medidas": "1.8 × 4.8 cm",
+        "imagen": "Fotos/Pedido 11-26/02_Ron_Weasley.avif",
         "cantidad": 1,
         "precio": 2
       },
       {
         "nombre": "Harry Potter con Hedwig",
-        "medidas": "",
-        "imagen": "Fotos/Pedido 11-26/d070ab487404497f9c0a76f7cc451496-goods.avif",
+        "medidas": "2.9 × 4.8 cm",
+        "imagen": "Fotos/Pedido 11-26/01_Harry_Potter_y_Hedwig.avif",
         "cantidad": 1,
         "precio": 2
       },
       {
         "nombre": "Hermione Granger (Hogwarts)",
-        "medidas": "",
-        "imagen": "Fotos/Pedido 11-26/d070ab487404497f9c0a76f7cc451496-goods.avif",
+        "medidas": "2.3 × 3.5 cm",
+        "imagen": "Fotos/Pedido 11-26/03_Hermione_Granger.avif",
         "cantidad": 1,
         "precio": 2
       },
@@ -4003,7 +4003,7 @@ const ARTICULOS = [
       {
         "nombre": "Rick y Morty (portal)",
         "medidas": "",
-        "imagen": "Fotos/Pedido 9-26/ff59699f-bb08-4ba6-b1dc-adcca5bc5200.avif",
+        "imagen": "Fotos/Pedido 9-26/Rick_Morty_Portal.avif",
         "cantidad": 1,
         "precio": 2
       },
@@ -4018,29 +4018,29 @@ const ARTICULOS = [
         "nombre": "Kyle (South Park)",
         "precio": 0.5,
         "cantidad": 1,
-        "medidas": "",
-        "imagen": "Fotos/Pedido 11-26/South_Park_Pack_Pin.avif"
+        "medidas": "3.0 × 2.4 cm",
+        "imagen": "Fotos/Pedido 11-26/Kyle_Broflovski_Pin.avif"
       },
       {
         "nombre": "Kenny (South Park)",
         "precio": 0.5,
         "cantidad": 1,
-        "medidas": "",
-        "imagen": "Fotos/Pedido 11-26/South_Park_Pack_Pin.avif"
+        "medidas": "3.0 × 2.3 cm",
+        "imagen": "Fotos/Pedido 11-26/Kenny_McCormick_Pin.avif"
       },
       {
         "nombre": "Stan (South Park)",
         "precio": 0.5,
         "cantidad": 1,
-        "medidas": "",
-        "imagen": "Fotos/Pedido 11-26/South_Park_Pack_Pin.avif"
+        "medidas": "2.9 × 1.9 cm",
+        "imagen": "Fotos/Pedido 11-26/Stan_Marsh_Pin.avif"
       },
       {
         "nombre": "Butters (South Park)",
         "precio": 0.5,
         "cantidad": 1,
         "medidas": "",
-        "imagen": "Fotos/Pedido 11-26/South_Park_Pack_Pin.avif"
+        "imagen": "Fotos/Pedido 11-26/Butters_Stotch_Pin.avif"
       }
     ]
   },
@@ -4061,22 +4061,22 @@ const ARTICULOS = [
     "piezas": [
       {
         "nombre": "Zoro – One Piece",
-        "medidas": "",
-        "imagen": "Fotos/Pedido 11-26/6324e39e3c0849e9b6f5a8a2c60ba434-goods.avif",
+        "medidas": "3.7 × 3.3 cm",
+        "imagen": "Fotos/Pedido 11-26/04_Zoro.avif",
         "cantidad": 1,
         "precio": 2.25
       },
       {
         "nombre": "Sanji – One Piece",
-        "medidas": "",
-        "imagen": "Fotos/Pedido 11-26/6324e39e3c0849e9b6f5a8a2c60ba434-goods.avif",
+        "medidas": "3.1 × 3.5 cm",
+        "imagen": "Fotos/Pedido 11-26/02_Sanji.avif",
         "cantidad": 1,
         "precio": 2.25
       },
       {
         "nombre": "Armin Arlert – Attack on Titan",
-        "medidas": "",
-        "imagen": "Fotos/Pedido 11-26/atc.avif",
+        "medidas": "2.5 × 3.3 cm",
+        "imagen": "Fotos/Pedido 11-26/01_Armin_Arlert.avif",
         "cantidad": 1,
         "precio": 2.5
       }
@@ -4099,14 +4099,14 @@ const ARTICULOS = [
     "piezas": [
       {
         "nombre": "Jolteon",
-        "medidas": "",
-        "imagen": "Fotos/Pedido 11-26/Scd0b328249bc4729b432883e36c02263g.avif",
+        "medidas": "3.6 × 2.7 cm",
+        "imagen": "Fotos/Pedido 11-26/Jolteon_Pin.avif",
         "cantidad": 1,
         "precio": 2
       },
       {
         "nombre": "Espeon",
-        "medidas": "",
+        "medidas": "3.6 × 2.7 cm",
         "imagen": "Fotos/Pedido 11-26/Scd0b328249bc4729b432883e36c02263g.avif",
         "cantidad": 1,
         "precio": 2
@@ -4114,7 +4114,7 @@ const ARTICULOS = [
       {
         "nombre": "Squirtle con gafas",
         "medidas": "4.5 × 3.5 cm",
-        "imagen": "Fotos/Pedido 11-26/Pokemon_Equipo_Clasico_Pin.avif",
+        "imagen": "Fotos/Pedido 11-26/Squirtle_Gafas_Pin.avif",
         "cantidad": 1,
         "precio": 2
       }
@@ -4145,7 +4145,7 @@ const ARTICULOS = [
       {
         "nombre": "Cinnamoroll (cono azul)",
         "medidas": "",
-        "imagen": "Fotos/Pedido 11-26/0370a522b06b4cbbbfb4992cf1f290ce-goods.avif",
+        "imagen": "Fotos/Pedido 11-26/Cinnamoroll_Helado.avif",
         "cantidad": 1,
         "precio": 2
       },
@@ -4182,8 +4182,8 @@ const ARTICULOS = [
       },
       {
         "nombre": "Más allá de las murallas",
-        "medidas": "",
-        "imagen": "Fotos/Pedido 11-26/atc.avif",
+        "medidas": "2.5 × 3.3 cm",
+        "imagen": "Fotos/Pedido 11-26/01_Armin_Arlert.avif",
         "cantidad": 1,
         "precio": 2.5
       },
