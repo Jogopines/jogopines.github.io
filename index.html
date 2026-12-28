@@ -1174,7 +1174,8 @@ button:active, .enlaces a:active { transform: scale(.95); }
   font-weight: 700;
 }
 @media (max-width: 520px) {
-  .barra-filtros { margin-top: 14px; gap: 6px; padding: 0 10px; flex-wrap: nowrap; }
+  header { padding-bottom: 4px !important; }
+  .barra-filtros { margin-top: 2px; gap: 6px; padding: 0 10px; flex-wrap: nowrap; }
   .filtro-btn { padding: 7px 12px; font-size: .82rem; gap: 5px; white-space: nowrap; }
   .filtro-btn .f-etiq { display: none; }
   .filtro-menu { min-width: 175px; }
@@ -2799,7 +2800,7 @@ function cerrarVentanaAnimado() {
     if (ventana.open) ventana.close();
   }, 220);
 }
-function abrir(a, elOrigen) {
+function abrir(a, elOrigen, volverA = null) {
   clearTimeout(_cerrandoVentanaT);
   ventana.classList.remove("cerrando");
   _origenVentanaEl = elOrigen || null;
@@ -2911,7 +2912,7 @@ function abrir(a, elOrigen) {
 
   detalle.innerHTML = `
     <div class="modal-top-bar">
-      <button type="button" class="btn-x-circ" id="cerrar" aria-label="Cerrar">✕</button>
+      <button type="button" class="btn-x-circ" id="cerrar" aria-label="${volverA ? "Volver al pack" : "Cerrar"}" title="${volverA ? "Volver al pack" : "Cerrar"}">${volverA ? "←" : "✕"}</button>
       <button type="button" class="btn-compartir-art" id="btnCompartirArt" title="Copiar o compartir enlace de este artículo">🔗 Compartir</button>
     </div>
     ${fotoHTML(a, "alta")}
@@ -2929,7 +2930,7 @@ function abrir(a, elOrigen) {
     ${piezasHTML}
     <div id="pedido"></div>`;
   limpiarFotosListas(detalle);
-  document.getElementById("cerrar").addEventListener("click", () => cerrarVentanaAnimado());
+  document.getElementById("cerrar").addEventListener("click", () => { if (volverA) abrir(volverA, null, null); else cerrarVentanaAnimado(); });
   const galCont = document.getElementById("galeriaThumbs");
   if (galCont) {
     galCont.addEventListener("click", ev => {
@@ -3098,7 +3099,7 @@ function abrir(a, elOrigen) {
           const btn = ev.target.closest(".pz-suelto-btn");
           if (!btn) return;
           const target = ARTICULOS.find(x => x.nombre === btn.dataset.suelto);
-          if (target) abrir(target, btn);
+          if (target) abrir(target, btn, a);
         });
       }
     }
