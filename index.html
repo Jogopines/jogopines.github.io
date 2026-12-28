@@ -50,7 +50,7 @@ body {
 }
 
 /* Cabecera */
-header { background: transparent; text-align: center; padding: 36px 16px 28px; }
+header { background: transparent; text-align: center; padding: 30px 16px 10px; }
 header img { height: 150px; width: auto; max-width: 80%; }
 header h1 { font-size: 2.4rem; }
 header .lineas { margin-top: 8px; }
@@ -196,7 +196,7 @@ dialog::backdrop {
 .total { margin-top: 14px; font-weight: 700; }
 
 dialog { max-height: 92vh; overflow-y: auto; }
-.articulo .sub { font-size: .78rem; color: var(--texto-suave); margin-top: 2px; }
+.articulo .sub { font-size: .77rem; line-height: 1.28; color: var(--texto-suave); margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .acciones span { font-weight: 600; }
 
 /* Packs: elegir pin por pin */
@@ -1087,7 +1087,7 @@ button:active, .enlaces a:active { transform: scale(.95); }
   flex-wrap: wrap;
   gap: 10px;
   max-width: 1180px;
-  margin: 18px auto 4px;
+  margin: 4px auto 4px;
   padding: 0 16px;
   position: relative;
   z-index: 15;
@@ -1277,7 +1277,14 @@ button:active, .enlaces a:active { transform: scale(.95); }
 /* Lightbox limpio para ampliar miniaturas */
 .pz-lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(20, 14, 16, .84); backdrop-filter: blur(6px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
 .pz-lightbox.abierto { opacity: 1; pointer-events: auto; }
-.pz-lightbox-card { position: relative; max-width: min(92vw, 420px); background: #fff; border-radius: 20px; padding: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.45); text-align: center; }
+.pz-lightbox-card { position: relative; max-width: min(92vw, 420px); background: #fff; border-radius: 22px; padding: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.45); text-align: center; transform: scale(.88); opacity: 0; transition: transform .26s cubic-bezier(.22,1,.36,1), opacity .22s ease; }
+.pz-lightbox.abierto .pz-lightbox-card { transform: scale(1); opacity: 1; }
+.pz-lightbox-card.es-qr { max-width: min(92vw, 360px); padding: 18px; }
+.pz-lightbox-card.es-qr img { background: #fff; padding: 6px; border: 1px solid #efe4d7; }
+.yappy-qr-btn { position: relative; border: 0; background: transparent; padding: 0; cursor: zoom-in; display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
+.yappy-qr-btn:active { transform: scale(.96); }
+.yappy-qr-hint { font-size: .66rem; font-weight: 700; color: #6b2737; background: #f5e6e9; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.btn-x-circ { display: inline-flex !important; align-items: center !important; justify-content: center !important; line-height: 1 !important; padding: 0 !important; }
 .pz-lightbox-card img { display: block; width: 100%; max-height: 68vh; object-fit: contain; border-radius: 14px; background: #f8f2ec; }
 .pz-lightbox-card b { display: block; margin-top: 10px; font-size: .98rem; color: #2b1d20; }
 .pz-lightbox-card small { display: block; margin-top: 2px; font-size: .8rem; color: #6b5e62; }
@@ -1430,16 +1437,17 @@ button:active, .enlaces a:active { transform: scale(.95); }
 }
 .t-c2-wsp {
   background: linear-gradient(180deg, #358057 0%, #265f40 100%) !important;
-  color: #fff !important; border-radius: 13px;
-  padding: 11px 14px; font-weight: 700; text-align: center; text-decoration: none; display: block;
-  box-shadow: 0 4px 12px rgba(38, 95, 64, .22);
+  color: #fff !important; border-radius: 999px;
+  padding: 12px 16px; font-weight: 700; text-align: center; text-decoration: none; display: block;
+  box-shadow: 0 4px 12px rgba(38, 95, 64, .20);
 }
 .t-c2-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .t-c2-sec {
-  border: 1px solid #ebd6ba; background: #fbf3e8; color: #64432a;
-  border-radius: 10px; padding: 8px 10px; font-weight: 600; font-size: .84rem; cursor: pointer;
+  border: 1.5px solid #e6d2bd; background: #f8eee2; color: #5c3e2b;
+  border-radius: 999px; padding: 9px 12px; font-weight: 700; font-size: .84rem; cursor: pointer;
+  transition: background .15s, border-color .15s;
 }
-.t-c2-sec.plain { background: #fffdfb; border-color: var(--borde); color: var(--texto); }
+.t-c2-sec.plain { background: #fffaf4; border-color: #e6d2bd; color: var(--texto); }
 .t-c2-hint { text-align: center; font-size: .74rem; color: #7a6054; }
 
 /* === Aviso de actualización automática === */
@@ -1927,7 +1935,7 @@ function pintarCuadricula(sinAnim = false) {
     const prio = idxFoto < cols ? "alta" : (idxFoto < cols * 2 ? "media" : "baja");
     boton.innerHTML = `${decorarTarjeta(a)}${esNuevo(a) ? '<span class="badge-nuevo">✨ Nuevo</span>' : ""}${fotoHTML(a, prio)}
       <div class="nombre">${esc(a.nombre)}</div>
-      ${esPack(a) ? `<div class="sub">${esc(a.descripcion || "📦 Pack · elige tus pines")}</div>` : esPackCerrado(a) ? `<div class="sub">📦 Pack completo · ${a.piezas.length} piezas</div>` : ""}
+      ${esPackCerrado(a) ? `<div class="sub">📦 Pack completo · ${a.piezas.length} piezas</div>` : (a.descripcion ? `<div class="sub">${esc(a.descripcion)}</div>` : (esPack(a) ? `<div class="sub">📦 Pack · elige tus pines</div>` : ""))}
       <div class="fila"><span class="precio">${precio(a.precio)}${esPack(a) ? " c/u" : ""}</span><span class="estados-art"><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stockDe(a) > 0 ? '<span class="estado camino">En camino</span>' : ""}</span></div>`;
     boton.addEventListener("click", () => abrir(a, boton));
     if (sinAnim) boton.classList.add("sin-anim"); else boton.style.animationDelay = Math.min(idxAnim++, 12) * 28 + "ms";
@@ -2399,6 +2407,27 @@ if (topY) topY.addEventListener("click", ev => { ev.preventDefault(); abrirYappy
 
 /* ---------- Pago con Yappy ---------- */
 const ventanaYappy = document.getElementById("ventanaYappy");
+function abrirLightbox(src, titulo, subtitulo, esQr = false) {
+  let lb = document.getElementById("pzLightbox");
+  if (!lb) {
+    lb = document.createElement("div");
+    lb.id = "pzLightbox";
+    lb.className = "pz-lightbox";
+    lb.innerHTML = `<div class="pz-lightbox-card"><button type="button" class="pz-lightbox-x" aria-label="Cerrar">✕</button><img alt=""><b></b><small></small></div>`;
+    lb.addEventListener("click", e => {
+      if (e.target === lb || e.target.closest(".pz-lightbox-x")) lb.classList.remove("abierto");
+    });
+    document.body.appendChild(lb);
+  }
+  const card = lb.querySelector(".pz-lightbox-card");
+  card.classList.toggle("es-qr", !!esQr);
+  const lbImg = lb.querySelector("img");
+  lbImg.src = src;
+  lbImg.alt = titulo || "";
+  lb.querySelector("b").textContent = titulo || "";
+  lb.querySelector("small").textContent = subtitulo || "";
+  requestAnimationFrame(() => lb.classList.add("abierto"));
+}
 function abrirYappy(pedido) {
   rastrear("yappy-abrir", "Pago con Yappy");
   const items = (pedido || []).filter(it => calcular(it));
@@ -2406,7 +2435,7 @@ function abrirYappy(pedido) {
   const descY = calcularDescuentoCarrito(calcY);
   const total = descY.totalFinal;
   const qr = yappy.qr
-    ? `<img class="yappy-qr" src="${esc(yappy.qr)}" alt="QR de Yappy" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=yappy-qr-vacio>QR pendiente</div>'">`
+    ? `<button type="button" class="yappy-qr-btn" id="yQrZoom" aria-label="Ampliar código QR de Yappy" title="Toca para ampliar"><img class="yappy-qr" src="${esc(yappy.qr)}" alt="QR de Yappy" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=yappy-qr-vacio>QR pendiente</div>'"><span class="yappy-qr-hint">Ampliar QR</span></button>`
     : '<div class="yappy-qr-vacio">QR pendiente</div>';
   document.getElementById("detalleYappy").innerHTML = `
     <div class="modal-top-bar">
@@ -2441,6 +2470,12 @@ function abrirYappy(pedido) {
   if (cp) cp.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(yappy.numero); cp.textContent = "¡Copiado!"; } catch (e) { cp.textContent = "Cópialo a mano"; }
   });
+  const qrBtn = document.getElementById("yQrZoom");
+  if (qrBtn) {
+    qrBtn.addEventListener("click", () => {
+      abrirLightbox(yappy.qr, "Código QR · Yappy", yappy.numero ? "Número: " + yappy.numero : "Escanea desde tu app de Yappy", true);
+    });
+  }
   ventanaYappy.showModal();
 }
 ventanaYappy.addEventListener("click", e => { if (e.target === ventanaYappy) ventanaYappy.close(); });
@@ -2912,7 +2947,9 @@ function abrir(a, elOrigen, volverA = null) {
 
   detalle.innerHTML = `
     <div class="modal-top-bar">
-      <button type="button" class="btn-x-circ" id="cerrar" aria-label="${volverA ? "Volver al pack" : "Cerrar"}" title="${volverA ? "Volver al pack" : "Cerrar"}">${volverA ? "←" : "✕"}</button>
+      <button type="button" class="btn-x-circ" id="cerrar" aria-label="${volverA ? "Volver al pack" : "Cerrar"}" title="${volverA ? "Volver al pack" : "Cerrar"}">${volverA
+        ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>'
+        : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>'}</button>
       <button type="button" class="btn-compartir-art" id="btnCompartirArt" title="Copiar o compartir enlace de este artículo">🔗 Compartir</button>
     </div>
     ${fotoHTML(a, "alta")}
@@ -3077,23 +3114,7 @@ function abrir(a, elOrigen, volverA = null) {
           if (zoomBtn) {
             ev.preventDefault();
             ev.stopPropagation();
-            let lb = document.getElementById("pzLightbox");
-            if (!lb) {
-              lb = document.createElement("div");
-              lb.id = "pzLightbox";
-              lb.className = "pz-lightbox";
-              lb.innerHTML = `<div class="pz-lightbox-card"><button type="button" class="pz-lightbox-x" aria-label="Cerrar">✕</button><img alt=""><b></b><small></small></div>`;
-              lb.addEventListener("click", e => {
-                if (e.target === lb || e.target.closest(".pz-lightbox-x")) lb.classList.remove("abierto");
-              });
-              document.body.appendChild(lb);
-            }
-            const lbImg = lb.querySelector("img");
-            lbImg.src = zoomBtn.dataset.zoom;
-            lbImg.alt = zoomBtn.dataset.titulo || "";
-            lb.querySelector("b").textContent = zoomBtn.dataset.titulo || "";
-            lb.querySelector("small").textContent = zoomBtn.dataset.med || "";
-            lb.classList.add("abierto");
+            abrirLightbox(zoomBtn.dataset.zoom, zoomBtn.dataset.titulo || "", zoomBtn.dataset.med || "", false);
             return;
           }
           const btn = ev.target.closest(".pz-suelto-btn");
