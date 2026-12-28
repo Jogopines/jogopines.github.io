@@ -713,6 +713,9 @@ function articuloLimpio(a) {
     imagen: (a.imagen || "").trim(), descripcion: a.descripcion
   };
   if (a.alias) o.alias = a.alias;
+  if (a.nuevo === true) o.nuevo = true;
+  if (a.recienLlegado === true) o.recienLlegado = true;
+  if (Array.isArray(a.fotos) && a.fotos.length) o.fotos = a.fotos.slice();
   if (Array.isArray(a.piezas) && a.piezas.length) {
     o.piezas = a.piezas.map(p => {
       const q = { nombre: p.nombre, medidas: p.medidas || "", imagen: (p.imagen || "").trim(), cantidad: p.cantidad ?? 1 };

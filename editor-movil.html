@@ -269,7 +269,10 @@ input, select, textarea { font-size:16px; }
   }
   #filas .ficha-articulo .ficha-nombre { grid-area:nombre; }
   #filas .ficha-articulo .ficha-desc { grid-area:desc; }
-  #filas .ficha-articulo .ficha-desc textarea { display:block; resize:vertical; }
+  #filas .ficha-articulo .ficha-desc textarea { display:block; resize:none; overflow:hidden; touch-action:pan-y; }
+  #filas textarea { overflow:hidden; resize:none; touch-action:pan-y; }
+  .jp-card textarea { overflow:hidden; resize:none; touch-action:pan-y; }
+
   #filas .ficha-articulo .ficha-foto { grid-area:foto; align-self:stretch; }
   #filas .ficha-articulo .ficha-alias { display:block; grid-area:alias; }
   #filas .ficha-articulo .ficha-cat { grid-area:cat; }
@@ -674,6 +677,7 @@ input, select, textarea { font-size:16px; }
       <label class="form-flag"><span>Broche</span><input type="checkbox" id="fBroche"></label>
       <label class="form-flag"><span>Mostrar medidas</span><input type="checkbox" id="fVerMedidas"></label>
       <label class="form-flag"><span>En camino</span><input type="checkbox" id="fEnCamino"></label>
+      <label class="form-flag"><span>✨ Nuevo</span><input type="checkbox" id="fNuevo"></label>
     </div>
     <label class="form-encargo"><input type="checkbox" id="fEncargo"> Permitir pedido especial si se agota</label>
     <small class="nota-camino-form">Si todavía quedan unidades, seguirán apareciendo como disponibles. Cuando recibas la reposición, desmarca «En camino».</small>
@@ -902,6 +906,9 @@ function articuloLimpio(a) {
     imagen: (a.imagen || "").trim(), descripcion: a.descripcion
   };
   if (a.alias) o.alias = a.alias;
+  if (a.nuevo === true) o.nuevo = true;
+  if (a.recienLlegado === true) o.recienLlegado = true;
+  if (Array.isArray(a.fotos) && a.fotos.length) o.fotos = a.fotos.slice();
   if (Array.isArray(a.piezas) && a.piezas.length) {
     o.piezas = a.piezas.map(p => {
       const q = { nombre: p.nombre, medidas: p.medidas || "", imagen: (p.imagen || "").trim(), cantidad: p.cantidad ?? 1 };
@@ -1403,6 +1410,7 @@ function abrirFormulario(item) {
   $("fBroche").checked = item ? !!item.broche : true;
   $("fEncargo").checked = item ? item.encargo !== false : true;
   $("fEnCamino").checked = item ? !!item.enCamino : false;
+  if ($("fNuevo")) $("fNuevo").checked = item ? !!(item.nuevo || item.recienLlegado) : false;
   fPz = item && Array.isArray(item.piezas) ? item.piezas.map(p => ({ ...p })) : [];
   $("fPrecioPack").value = item && item.precioPack ? item.precioPack : "";
   $("fPegar").value = "";
@@ -1517,7 +1525,7 @@ async function guardarFormulario(otro) {
       cantidad: Math.max(0, Math.floor(Number($("fCantidad").value || 0))),
       descripcion: $("fDesc").value.trim(), medidas: $("fMedidas").value.trim(),
       verMedidas: $("fVerMedidas").checked, broche: $("fBroche").checked, encargo: $("fEncargo").checked,
-      enCamino: $("fEnCamino").checked
+      enCamino: $("fEnCamino").checked, nuevo: $("fNuevo") ? $("fNuevo").checked : false
     });
     const pz = fPz.map((p, k) => {
       const q = { nombre: nombresPz[k], medidas: (p.medidas || "").trim(), imagen: (p.imagen || "").trim(), cantidad: Math.max(0, Math.floor(Number(p.cantidad ?? 1) || 0)) };
@@ -2881,5 +2889,27 @@ iniciarMovil();
   $("invImprimir").addEventListener("click", imprimir);
 })();
 </script>
+
+<script>
+(() => {
+  function fitTextarea(el) {
+    if (!el || el.tagName !== "TEXTAREA") return;
+    if (el.closest("#formArt") || el.closest("dialog")) return;
+    el.style.overflow = "hidden";
+    el.style.resize = "none";
+    el.style.height = "auto";
+    if (el.scrollHeight > 0) el.style.height = (el.scrollHeight + 2) + "px";
+  }
+  function fitAll() {
+    document.querySelectorAll("textarea").forEach(fitTextarea);
+  }
+  document.addEventListener("input", e => fitTextarea(e.target), true);
+  window.addEventListener("resize", fitAll, { passive: true });
+  new MutationObserver(() => requestAnimationFrame(fitAll)).observe(document.body, { childList: true, subtree: true });
+  setTimeout(fitAll, 150);
+  setTimeout(fitAll, 800);
+})();
+</script>
+
 </body>
 </html>
