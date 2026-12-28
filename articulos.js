@@ -84,7 +84,7 @@ const ARTICULOS = [
       "Fotos/Pedido 12-26/10_Baki_Hanma_Espalda_HD.jpg",
       "Fotos/Pedido 12-26/09_Baki_Hanma_Frente_HD.jpg"
     ],
-    "descripcion": "Cuando despierta la espalda del demonio, no hay rival que quede en pie 🔥",
+    "descripcion": "Cuando despierta el demonio, mejor ni opinar. 🔥",
     "alias": "Baki, Baki Hanma, Hanma, Yujiro, Espalda del Demonio, Demon Back, anime, suéter",
     "nuevo": true
   },
@@ -103,7 +103,7 @@ const ARTICULOS = [
       "Fotos/Pedido 12-26/08_Narsil_Espalda_HD.jpg",
       "Fotos/Pedido 12-26/08b_Narsil_Frente_HD.jpg"
     ],
-    "descripcion": "Un anillo para gobernarlos a todos... y una espada rota para arruinarle el plan ⚔️",
+    "descripcion": "Un anillo para gobernarlos… y una espada rota de paso. ⚔️",
     "alias": "Narsil, Señor de los Anillos, LOTR, Isildur, Sauron, suéter",
     "nuevo": true
   },
@@ -122,7 +122,7 @@ const ARTICULOS = [
       "Fotos/Pedido 12-26/06_Forgive_Them_Father_Espalda_HD.jpg",
       "Fotos/Pedido 12-26/07_Forgive_Them_Father_Frente_HD.jpg"
     ],
-    "descripcion": "Nos perdonó, porque a veces ni nosotros sabemos lo que hacemos 🕊️",
+    "descripcion": "Porque a veces ni uno mismo sabe qué está haciendo. 🕊️",
     "alias": "Forgive Them Father, corona de espinas, versículos, fe, cruz, suéter",
     "nuevo": true
   },
@@ -171,7 +171,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/Scd0b328249bc4729b432883e36c02263g.avif",
-    "descripcion": "Dos versiones de este pequeño Pokémon de fuego para darle un toque especial a tu colección. ❤️",
+    "descripcion": "Las evoluciones de Eevee que sí te resuelven la colección. ❤️",
     "alias": "eeveelutions, evoluciones de eevee, jolteon, eevee, flareon fuego, sylveon, umbreon, leafeon, vaporeon, espeon, glaceon",
     "piezas": [
       {
@@ -771,7 +771,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/4d06da7eda5c474a97b817e68684dc46-goods.avif",
-    "descripcion": "Un poquito de rock alternativo, riffs intensos y esa vibra espacial que solo Muse sabe darle a sus canciones.",
+    "descripcion": "Riffs espaciales para creerse en estadio yendo en bus. 🎸",
     "alias": "muse banda, matt bellamy, muse rock alternativo, riffs espaciales"
   },
   {
@@ -785,7 +785,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/a89f697b-289e-4e41-b407-4dda912df8cd.avif",
-    "descripcion": "Un clásico del rock británico. Suena Pour Some Sugar on Me y ya estamos en los 80.",
+    "descripcion": "Rock ochentero para subir el volumen sin pedir permiso. 🤘",
     "alias": "def leppard, pour some sugar on me, rock britanico ochentero, leppard"
   },
   {
@@ -799,7 +799,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/1c52e167-31b8-4a21-8846-49a2e15adf04.avif",
-    "descripcion": "Houston, tenemos un pin. Directo al espacio, donde las aventuras no tienen límites.",
+    "descripcion": "Houston, tenemos otro pin para la mochila. 🚀",
     "alias": "nasa insignia, nasa logo, emblema nasa, agencia espacial estadounidense"
   },
   {
@@ -813,7 +813,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/d58822f7997d27601f371568c9cbdc8a.avif",
-    "descripcion": "La Espada Maestra y el símbolo de Zelda, porque siempre habrá una aventura esperando en Hyrule.",
+    "descripcion": "La Espada Maestra, por si vuelven a aparecer jarrones. 🗡️",
     "alias": "master sword, espada maestra, link sword, hyrule blade"
   },
   {
@@ -827,7 +827,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/6929e927-719c-450c-910d-9c974894917c.avif",
-    "descripcion": "Un poquito de vida extra para seguir jugando, porque todavía quedan muchas aventuras.",
+    "descripcion": "Una vida extra antes del lunes. ❤️",
     "alias": "pixel heart, corazon pixelado, corazon 8 bits, vida extra videojuego, 8 bit heart"
   },
   {
@@ -841,7 +841,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/1725467245070-ff9c556e75a344a28be429f5bb33de68-goods.avif",
-    "descripcion": "Espada del Augurio, dame la visión más allá de lo evidente. ¡Thunder, Thunder, ThunderCats, HO!",
+    "descripcion": "Visión más allá de lo evidente… menos para buscar las llaves. ⚔️",
     "alias": "sword of omens, espada del augurio, lion o thundercats, thunder thunder thundercats"
   },
   {
@@ -855,7 +855,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/13b37f5e-714c-47e0-a2b9-e7f4b098530c.avif",
-    "descripcion": "El DeLorean está listo, solo faltan las 88 millas por hora para viajar en el tiempo.",
+    "descripcion": "Solo te faltan el DeLorean y no romper la línea temporal. ⚡",
     "alias": "delorean, regreso al futuro, back to the future, 88 mph, maquina del tiempo"
   },
   {
@@ -869,7 +869,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/atc.avif",
-    "descripcion": "El escuadrón listo para enfrentarse a los titanes. ¡Shinzou wo Sasageyo!",
+    "descripcion": "Shinzou wo Sasageyo (y reza para no cruzarte un titán). ⚔️",
     "alias": "attack on titan, shingeki no kyojin, armin arlert, mikasa ackerman, levi ackerman, eren yeager, escuadron de exploracion, titanes",
     "piezas": [
       {
@@ -928,7 +928,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/43bcf3f167f54205a82a67036eb2a69a-goods.avif",
-    "descripcion": "Entre droides, naves y el lado oscuro, la Fuerza nunca pasa de moda.",
+    "descripcion": "La Fuerza, droides y cero excusas para fallar el tiro. 🚀",
     "alias": "star wars, bb8, r2d2, at at walker, x wing, estrella de la muerte, death star, droides galacticos",
     "piezas": [
       {
@@ -980,7 +980,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/b752559c9d634e64afedaef1181bbcda-goods.avif",
-    "descripcion": "El único santo que probablemente te salva… después de causar el problema.",
+    "descripcion": "Te salva… justo después de armar el problema. 🔴",
     "alias": "deadpool santo, san deadpool, wade wilson, mercenario bocazas"
   },
   {
@@ -994,7 +994,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/9f265fb0-9068-420c-8db9-1b1274b88a13.avif",
-    "descripcion": "Para quienes no dan un paso sin antes sacar sus cálculos.",
+    "descripcion": "Para quien saca regla antes de opinar. 📐",
     "alias": "medir antes de actuar, precision milimetrica, calculos con regla, no dar paso sin medir"
   },
   {
@@ -1008,7 +1008,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/03d9d76e526f4c3bb58e603deea54522-goods.avif",
-    "descripcion": "Cuando tu cerebro tiene más fórmulas que espacio disponible.",
+    "descripcion": "Más pestañas abiertas en la cabeza que en el navegador. 🧠",
     "alias": "mente saturada, exceso de pensamientos, cabeza llena de formulas, sobrecarga mental"
   },
   {
@@ -1022,7 +1022,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/6324e39e3c0849e9b6f5a8a2c60ba434-goods.avif",
-    "descripcion": "Entre peleas, comida y aventuras, esta tripulación nunca tiene un día tranquilo.",
+    "descripcion": "Peleas, comida y cero días tranquilos en alta mar. 🏴‍☠️",
     "alias": "one piece, mugiwara, straw hat pirates, chopper, sanji, luffy, zoro, tripulacion sombrero de paja",
     "piezas": [
       {
@@ -1119,7 +1119,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/1f37ca95-6f2b-4527-b8ef-8a671f7a6e73.avif",
-    "descripcion": "De esas sagas que puedes ver mil veces y todavía esperar tu carta de Hogwarts.",
+    "descripcion": "La sigues viendo mil veces y esperando la carta. ⚡",
     "alias": "harry potter gafas, cicatriz relampago, niño mago, wizard boy, rayo en la frente"
   },
   {
@@ -1133,7 +1133,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/a9b6bd17-e924-4c15-ae7c-8bd661482612.avif",
-    "descripcion": "Uno es team noche, el otro team día, pero juntos hacen el match perfecto.",
+    "descripcion": "Uno es team siesta, el otro team 3 a.m. ☯️",
     "alias": "gatos yin yang, felinos dia y noche, gatos opuestos, dualidad felina, gatos blanco y negro"
   },
   {
@@ -1147,7 +1147,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/bb4290de-b8dc-4167-998a-6f2225cfac4a.avif",
-    "descripcion": "La Orden del Fénix, porque Voldemort no iba a detenerse solo.",
+    "descripcion": "Porque Voldemort tampoco se iba a ir solo. 🔥",
     "alias": "order of the phoenix, orden del fenix, fenix de harry potter, resistencia contra voldemort"
   },
   {
@@ -1161,7 +1161,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/848c99d563df46059c2335dd36bfde39-goods.avif",
-    "descripcion": "Dos robots, una plantita y una de las historias más bonitas de Pixar.",
+    "descripcion": "Dos robots, una plantita y más química que muchos. 🤖",
     "alias": "walle y eva pixar, pareja de robots, robots de pixar, robot y plantita, wall e eva juntos"
   },
   {
@@ -1175,7 +1175,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/d85600e9-ecf5-4250-95f3-0fd25dd69e3f.avif",
-    "descripcion": "Un pequeño recuerdo de cuando la humanidad pisó la Luna por primera vez.",
+    "descripcion": "El día en que la humanidad sí llegó puntual. 🌕",
     "alias": "apollo 11, mision lunar 1969, alunizaje, primer viaje a la luna, moon landing"
   },
   {
@@ -1189,7 +1189,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/75d3390c-c40a-4d98-9bc3-24c3093ff669.avif",
-    "descripcion": "De esas bandas que suenan a rock ochentero, guitarras a todo volumen y cero reglas.",
+    "descripcion": "Guitarras altas, glam ochentero y cero reglas. 🔥",
     "alias": "motley crue, glam metal, nikki sixx, vince neil, dr feelgood, rock de los angeles"
   },
   {
@@ -1203,7 +1203,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/a3cdd852-d9ea-4d1d-9476-a1e1a4524d1e.avif",
-    "descripcion": "Para esos días en los que quieres un poquito de luz y otro poquito de calma.",
+    "descripcion": "Mitad luz, mitad calma… según cuánto dormiste. 🌙",
     "alias": "sol y luna minimalista, dualidad sol luna, equilibrio de luz y oscuridad, astro dia noche"
   },
   {
@@ -1217,7 +1217,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/d070ab487404497f9c0a76f7cc451496-goods.avif",
-    "descripcion": "Entre hechizos, clases y aventuras, en Hogwarts nunca hay un día normal.",
+    "descripcion": "Clases, hechizos y otro problema para Harry. 🪄",
     "alias": "hogwarts trio, harry potter y hedwig, ron weasley, hermione granger, hechizos hogwarts",
     "piezas": [
       {
@@ -1286,7 +1286,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/1ff3fad3-037f-4c29-a28b-9f807daf3a0c.avif",
-    "descripcion": "Para esos días en los que la paciencia anda de vacaciones.",
+    "descripcion": "Recomendado cuando la paciencia anda de vacaciones. 🙄",
     "alias": "allergic to stupid people, alergico a gente estupida, intolerancia a tontos, sarcasmo antipaticos"
   },
   {
@@ -1300,7 +1300,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/87afaa41-6867-4dad-8876-df0ffd518db2.avif",
-    "descripcion": "De esas canciones que empiezas tarareando y terminas cantando a todo pulmón.",
+    "descripcion": "Empiezas tarareando y terminas dando concierto en la ducha. 🎶",
     "alias": "cantar a todo pulmon, tararear canciones, microfono cantante, voz cantante, notas vocales"
   },
   {
@@ -1314,7 +1314,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/e3465000e716450383a85ba8aaa5b37d-goods.avif",
-    "descripcion": "De esas bandas que pones una canción y terminas escuchando el álbum entero.",
+    "descripcion": "Pones una canción y terminas oyendo todo el disco. 💛",
     "alias": "soda stereo, gustavo cerati, rock argentino, de musica ligera, persiana americana"
   },
   {
@@ -1328,7 +1328,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/15344c0e-5020-4bb4-8f6a-a5583125d5b9.avif",
-    "descripcion": "El clásico que convirtió cualquier computadora en una máquina para cazar demonios.",
+    "descripcion": "Si tiene pantalla, seguro corre DOOM. 👹",
     "alias": "doomguy, demonios retro, doom clasico, id software, shooter retro"
   },
   {
@@ -1342,7 +1342,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/c0bbe43da8cd943c787c31af4d41672b.avif",
-    "descripcion": "Ese pequeño corazoncito rojo que siempre alegra las notificaciones.",
+    "descripcion": "El corazoncito que sí alegra el día. ❤️",
     "alias": "un like pa ti, corazon notificacion, me gusta redes, corazon rojo instagram, like button"
   },
   {
@@ -1356,7 +1356,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/Chapa de cumpleaños Happee Harry.avif",
-    "descripcion": "El pastel de Hagrid que hizo inolvidable el primer cumpleaños mágico de Harry.",
+    "descripcion": "Chueco, aplastado y hecho con cariño por Hagrid. 🎂",
     "alias": "happee birthdae harry, pastel de hagrid, tarta cumpleaños hogwarts, pastel rosa de harry"
   },
   {
@@ -1384,7 +1384,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/e2d33764-a119-4945-9777-81f00075f3da.avif",
-    "descripcion": "Desde las sombras de Gotham, Batman siempre está listo para entrar en acción.",
+    "descripcion": "Multimillonario, pero igual prefiere salir de noche. 🦇",
     "alias": "batman, dark knight, caballero oscuro, gotham, bruce wayne"
   },
   {
@@ -1450,7 +1450,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/1cca56c8-4123-487b-a8db-602e506d6df2.avif",
-    "descripcion": "Un pedacito del universo de Van Gogh, donde hasta las estrellas parecen enamoradas.",
+    "descripcion": "Van Gogh con cielo de postal y cero drama. 🌌",
     "alias": "starry night, noche estrellada van gogh, van gogh, cielo remolino, pintura postimpresionista"
   },
   {
@@ -1464,7 +1464,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/a695da6bc5c26fc7b6b2cffc819a6dc6.avif",
-    "descripcion": "Lo esencial es invisible a los ojos… y las estrellas siempre tienen algo que contar. ✨",
+    "descripcion": "Lo esencial es invisible… como las ganas de madrugar. ✨",
     "alias": "el principito, little prince, asteroide b612, lo esencial invisible a los ojos, zorro del principito"
   },
   {
@@ -1478,7 +1478,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/39449d402cec44e598c0636c66cf1733-goods.avif",
-    "descripcion": "Cuando tu lugar favorito tiene Wi-Fi, una cama y la dirección 127.0.0.1.",
+    "descripcion": "Wi-Fi, cama y 127.0.0.1: hogar dulce hogar. 💻",
     "alias": "no hay lugar como localhost, hogar localhost, localhost wifi cama, home sweet localhost"
   },
   {
@@ -1492,7 +1492,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/ab60fa9c00b04171b5420bc3f14e57ea-goods.avif",
-    "descripcion": "Ojitos amarillos, pelaje oscuro y ese aire misterioso de Jiji, el compañero de Kiki.",
+    "descripcion": "Ojitos amarillos y juicio silencioso de michi. 🐈‍⬛",
     "alias": "jiji, kiki delivery service, servicio de entregas kiki, jiji de ghibli, gato de kiki"
   },
   {
@@ -1520,7 +1520,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/bbb2b917-b192-4327-b845-9d7d30c630de.avif",
-    "descripcion": "Pardo, Panda y Polar en sus típicas aventuras. ¡Tres hermanos que siempre terminan metidos en algo!",
+    "descripcion": "Tres hermanos y cero planes sin meterse en algo. 🐻",
     "alias": "we bare bears, escandalosos, pardo panda polar, bear stack, torre de osos, abrazo de ositos",
     "piezas": [
       {
@@ -1564,7 +1564,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/29bf2750-156b-4315-8451-80805dadce42.avif",
-    "descripcion": "Un pequeño habitante del hielo con mucho estilo y su clásico esmoquin natural.",
+    "descripcion": "Ya vino en esmoquin, mejor vestido que uno. 🐧",
     "alias": "pinguino esmoquin, tuxedo penguin, pinguino minimalista, ave antartica, traje blanco negro"
   },
   {
@@ -1578,7 +1578,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/bb7a9ffa-f0b5-4462-8fcf-2d3789641501.avif",
-    "descripcion": "Toda la magia de combinar colores, girando alrededor de un pequeño Saturno.",
+    "descripcion": "Todo el círculo cromático dando vueltas con estilo. 🎨",
     "alias": "saturno cromatico, rueda de colores, teoria del color, planeta colores, universo cromatico"
   },
   {
@@ -1686,7 +1686,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/S0c1ba8118b754b0890a55ac041d74addS.jpg_220x220q75.jpg_.avif",
-    "descripcion": "La Z que marcó una generación, entre transformaciones, batallas épicas y las siete esferas del dragón. 🐉",
+    "descripcion": "Siete esferas, mil gritos y un capítulo entero cargando ki. 🐉",
     "alias": "dragon ball z, dbz, guerreros z, saiyajin, esfera del dragon, logo dbz"
   },
   {
@@ -1700,7 +1700,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/South_Park_Pack_Pin.avif",
-    "descripcion": "Entre los planes de Cartman y las desgracias de Kenn, en South Park nunca hay un día tranquilo.",
+    "descripcion": "Planes de Cartman y cero días normales para Kenny. ❄️",
     "alias": "south park, cartman, kyle, kenny, butters, stan marsh, professor chaos, parque sur",
     "piezas": [
       {
@@ -1766,7 +1766,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/S8e3b730dc09e4ed9a2888d7c0ffedc7ct.jpg_220x220q75.jpg_.avif",
-    "descripcion": "Un poco de \"Sweet Child O' Mine\", algo de \"November Rain\" y los clásicos que nunca pasan de moda.",
+    "descripcion": "Puro solo eterno y nostalgia noventera. 🌹",
     "alias": "guns n roses, axl rose, slash, november rain, sweet child o mine, appetite for destruction"
   },
   {
@@ -1780,7 +1780,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/H85f784ac9086489e8191eb440e7b88f7y.jpg_220x220q75.jpg_.avif",
-    "descripcion": "Capucha verde, mirada fría y energía de villano que siempre llega con plan maestro.",
+    "descripcion": "Energía de villano que siempre llega con plan B. 🟢",
     "alias": "doctor doom, victor von doom, latveria, villano enmascarado verde, doom marvel"
   },
   {
@@ -1794,7 +1794,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/d6c4bcad-5182-4c6b-b5de-3cb67e527192.avif",
-    "descripcion": "Una última cabalgata antes de que el sol se esconda en el viejo oeste. 🌅",
+    "descripcion": "Última cabalgata antes de que baje el sol. 🌅",
     "alias": "vaquero western, cowboy sunset, viejo oeste, cowboy al atardecer, cabalgata"
   },
   {
@@ -1808,7 +1808,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/5d0a279868e146a5b794b4b359257151-goods.avif",
-    "descripcion": "Sombrero puesto, identidad secreta activada y otro plan de Doofenshmirtz por arruinar. 🦫",
+    "descripcion": "Solo un ornitorrinco… hasta que se pone el sombrero. 🕵️",
     "alias": "agente p, agente secreto con sombrero, ornitorrinco espia, phineas y ferb, doofenshmirtz"
   },
   {
@@ -1822,7 +1822,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/b5a505ba-e412-4459-b126-93d546866023.avif",
-    "descripcion": "Hasta los boggarts dejan de dar miedo cuando el hechizo los vuelve ridículos. ✨",
+    "descripcion": "El mejor hechizo para reírse del miedo. ✨",
     "alias": "riddikulus, boggart, hechizo contra boggarts, ridikulus, hechizo de transformacion"
   },
   {
@@ -1836,7 +1836,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/5e3d19bd-4521-4a83-81b0-9b1547afbbc5.avif",
-    "descripcion": "Para qué sumar uno por uno cuando una fórmula puede hacerlo todo. 🔢",
+    "descripcion": "Para qué sumar uno por uno si ya existe la fórmula. 🧮",
     "alias": "formula de gauss, suma de numeros naturales, gauss 1 a n, progresion aritmetica, suma consecutiva"
   },
   {
@@ -1864,7 +1864,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/4d3e8adc-59c1-43ee-ae3c-c7ffb06d7145.avif",
-    "descripcion": "La misma bolita rosa de siempre, pero con intenciones un poquito sospechosas. 💗",
+    "descripcion": "Ternura máxima con intenciones sospechosas. 💗",
     "alias": "kirby cuchillo, kirby rosa, pink puffball, kirby knife, nintendo kirby"
   },
   {
@@ -1878,7 +1878,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/0691193273f04ed58f48a7cbbe361e93-goods.avif",
-    "descripcion": "Una superhoja, orejas de mapache y una cola que convierte cualquier salto en un vuelo. 🍃",
+    "descripcion": "Una hojita y ya te crees piloto comercial. 🍃",
     "alias": "tanooki mario, mario mapache, super leaf, mario bros 3, cola de mapache mario"
   },
   {
@@ -1892,7 +1892,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/dcd64056-7398-4a51-979b-4d66356d36cf.avif",
-    "descripcion": "En el Reino Champiñón, hasta las plantas tienen ganas de morder. 🍄",
+    "descripcion": "En el Reino Champiñón hasta el jardín muerde. 🍄",
     "alias": "planta piraña, piranha plant, mario planta carnivora, planta tuberia, reino champiñon"
   },
   {
@@ -1906,7 +1906,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/f2d5b776a0c04c9eaea70b34d1826889-goods.avif",
-    "descripcion": "Puede olvidar a dónde iba, pero jamás que tiene que seguir nadando. 🌊",
+    "descripcion": "Olvida todo menos seguir nadando. 🌊",
     "alias": "dory, buscando a nemo, finding nemo, just keep swimming, pez cirujano azul"
   },
   {
@@ -1920,7 +1920,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/2cdd477b-f802-49b9-9b81-755d92c6cf77.avif",
-    "descripcion": "Un cuchillo en la cabeza, pero todo bajo control. Supuestamente. 🔪",
+    "descripcion": "Todo bajo control… supuestamente. 🔪",
     "alias": "im fine, cuchillo en la cabeza, everything is fine, head knife, tranquilidad sospechosa"
   },
   {
@@ -1934,7 +1934,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/4.avif",
-    "descripcion": "Ya estamo' en la calle, sal de tu balcón",
+    "descripcion": "Horario oficial del fin de semana. ☕",
     "alias": "por la mañana cafe por la tarde ron, cafe y ron, ron por la tarde, cafe ron"
   },
   {
@@ -1948,7 +1948,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/398b4cd5186442209e67b66f8e4d1765-goods.avif",
-    "descripcion": "Entre juegos, ocurrencias y uno que otro concierto improvisado. 🎹",
+    "descripcion": "Juegos, ocurrencias y conciertos improvisados. 🎹",
     "alias": "bluey, bingo heeler, blue heeler sisters, bluey teclado, bluey pensativa, bluey traviesa",
     "piezas": [
       {
@@ -1993,7 +1993,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/32d5f5b4-0255-4e64-b1ad-1df82a879fa4.avif",
-    "descripcion": "Las últimas palabras antes de que todo saliera mal. 💀",
+    "descripcion": "Las últimas palabras antes del desastre. 💀",
     "alias": "nah id win, gojo, satoru gojo, jujutsu kaisen, confident gojo"
   },
   {
@@ -2007,7 +2007,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/a5c93d5c-a25a-473f-84fc-58049c3952d4.avif",
-    "descripcion": "Nada como escuchar el balón entrando limpio en la red. 🔥",
+    "descripcion": "Limpiecito, sin tocar el aro. 🔥",
     "alias": "swish, canasta basket, tiro limpio baloncesto, basketball hoop, triple perfecto"
   },
   {
@@ -2035,7 +2035,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/59bb7561a5324872a04330b9185716f1-goods.avif",
-    "descripcion": "Sin internet, pero con ganas de romper el récord. 🎮",
+    "descripcion": "Sin Wi-Fi, pero con ganas de romper el récord. 🎮",
     "alias": "chrome dino, dinosaurio chrome, juego sin internet, t rex sin conexion, chrome dinosaur game"
   },
   {
@@ -2665,7 +2665,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/563c24d3bc7743a5835af6bff3e0667a-goods.avif",
-    "descripcion": "Entre copos de nieve y gorritos navideños, Snoopy ya está listo para diciembre. ❄️",
+    "descripcion": "Gorrito puesto y modo diciembre activado. ❄️",
     "alias": "snoopy nieve, snoopy navidad nieve, snoopy arbol navideño, snoopy gorro santa, peanuts christmas, snoopy calcetin navideño",
     "piezas": [
       {
@@ -2709,7 +2709,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/afbf78405ff24f49986644329ac0aeea-goods.avif",
-    "descripcion": "Entre disfraces, calabazas y uno que otro hechizo, Snoopy se puso en modo spooky. 👻",
+    "descripcion": "Calabazas, disfraces y Snoopy en modo spooky. 👻",
     "alias": "snoopy halloween, snoopy spooky, snoopy momia, snoopy vampiro, snoopy fantasma, snoopy calabaza, gran calabaza snoopy, snoopy brujo",
     "piezas": [
       {
@@ -2796,7 +2796,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/8d6d4e97-bc31-4d64-84b6-9e710174893f.avif",
-    "descripcion": "Solo sabe decir su propio nombre, pero tiene un excelente gusto para relajarse. 🌲",
+    "descripcion": "Solo dice su nombre, pero cae bien igual. 🌲",
     "alias": "shmebulock, shmebulock soda, shmebulock gravity falls, personaje shmebulock"
   },
   {
@@ -2810,7 +2810,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/e9ee7a51-d5ee-486f-9610-e4a3548956fd.avif",
-    "descripcion": "El único gnomo capaz de vomitar arcoíris con tanto estilo. 🌲",
+    "descripcion": "El único gnomo con arcoíris de fábrica. 🌲",
     "alias": "vomito arcoiris, rainbow vomit, gnomo arcoiris, unicorn rainbow puke, criatura arcoiris gravity falls"
   },
   {
@@ -2880,7 +2880,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/2d0392d667b3425682473ca0e5a25f8d-goods.avif",
-    "descripcion": "\"¡Soy un pepinillo, Morty!\" La excusa perfecta para esquivar la terapia familiar. 🧪",
+    "descripcion": "Todo sea por no ir a terapia familiar. 🧪",
     "alias": "pickle rick, rick pepinillo, rick encurtido, rick raton, rick and morty pickle"
   },
   {
@@ -2936,7 +2936,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/646cbb9f-451c-4a73-b10d-835ee0239d48.avif",
-    "descripcion": "Que la suerte esté siempre de tu parte. El símbolo definitivo de la rebelión en sus tres tonos.",
+    "descripcion": "Que la suerte esté de tu lado (en sus tres tonos). 🏹",
     "alias": "mockingjay, sinsajo, hunger games, juegos del hambre, katniss simbolo rebelion, sinsajo dorado plateado cobrizo",
     "piezas": [
       {
@@ -2974,7 +2974,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/40193794-9360-41b4-bbb3-4fbcd87f9dff.avif",
-    "descripcion": "Expertos en farmacéutica y en desatar el apocalipsis zombie. 🧟‍♂️",
+    "descripcion": "Farmacéutica confiable… casi nunca. 🧟‍♂️",
     "alias": "umbrella corporation, resident evil, raccoon city, virus t, corporacion umbrella, biohazard"
   },
   {
@@ -2988,7 +2988,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/1468029d-9ae0-45f3-a72c-fb88a6dc9b3e.avif",
-    "descripcion": "El futuro médico que te cobrará hasta el saludo. 💴",
+    "descripcion": "Futuro doctor que te factura hasta el saludo. 💴",
     "alias": "leorio paradinight, leorio hunter x hunter, leorio doctor, hxh leorio"
   },
   {
@@ -3002,7 +3002,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/e1640853-94d6-4d78-aaf2-350eb4cc1ad9.avif",
-    "descripcion": "Para los que pasaron el examen a la primera. El detalle ideal para tu mochila de aventuras. 🎒",
+    "descripcion": "Para los que dicen que sí pasan el examen. 🎒",
     "alias": "hxh insignia, hunter exam emblem, logo cazadores, hunter x hunter symbol"
   },
   {
@@ -3030,7 +3030,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/d8a1a52d-004f-4855-b3a9-9c5c1c103555.avif",
-    "descripcion": "Desliza el rayito y avisa si estás para conversar o para que no te hablen. 🔋",
+    "descripcion": "Desliza el rayito y avisa si hoy no se habla. 🔋",
     "alias": "bateria social, social battery, energia social, modo no molestar, bateria blanca negra, social energy",
     "piezas": [
       {
@@ -3158,7 +3158,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/1790d274113040888233d6ff0124a008-goods.avif",
-    "descripcion": "Tres cabezas para vigilar y una melodía para quedarse dormido. 🎶",
+    "descripcion": "Tres cabezas de guardia… y se duerme con flauta. 🎶",
     "alias": "fluffy cerbero, perro tres cabezas, three headed dog, guardian de piedra, flauta de hagrid"
   },
   {
@@ -3172,7 +3172,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/f4bc3192-1568-4ed5-9ae9-a0a83011d55c.avif",
-    "descripcion": "Cuando te explican otra vez y sigues sin entender. ❓",
+    "descripcion": "Tu cara exacta cuando te vuelven a explicar. ❓",
     "alias": "huh cat, gatito huh, expresion huh, cara de confusion, que acabo de escuchar"
   },
   {
@@ -3186,7 +3186,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/1a06d7b9-815b-40ca-bb18-badca908dbd8.avif",
-    "descripcion": "Sin sombrero, solo un ornitorrinco que no levanta sospechas. 👀",
+    "descripcion": "Sin sombrero no levanta ni una sospecha. 👀",
     "alias": "ornitorrinco sin sombrero, platypus casual, perry sin disfraz, phineas ferb ornitorrinco"
   },
   {
@@ -3214,7 +3214,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/0c5a9dd2-1902-4f13-af39-b47b09b11720.avif",
-    "descripcion": "Un lugar en el equipo más fantástico de Marvel. 💙",
+    "descripcion": "Familia disfuncional, pero con superpoderes. 💙",
     "alias": "fantastic four, los cuatro fantasticos, mr fantastic, mujer invisible, antorcha humana, la cosa, familia richards"
   },
   {
@@ -3228,7 +3228,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/f4207880-85ae-462b-b3a2-b510449181a9.avif",
-    "descripcion": "Listo para tu primer día de clases entre mutantes. 🧬",
+    "descripcion": "Primer día de clases… sin romper la mansión. 🧬",
     "alias": "escuela xavier, xavier institute, x men, charles xavier, academia mutantes, mansion xavier"
   },
   {
@@ -3242,7 +3242,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/8aa160e8478847978b56cdf7b15ebf79-goods.avif",
-    "descripcion": "Con esta pandilla, cualquier día se vuelve una aventura. 🗡️💛",
+    "descripcion": "Cualquier día normal se vuelve una aventura en Ooo. 🗡️",
     "alias": "hora de aventura, adventure time, finn jake bmo, marceline, dulce princesa, arcoiris, tierra de ooo, torre de amigos",
     "piezas": [
       {
@@ -3752,7 +3752,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/81131f68adfe4a0d95966f52f60c06d9-goods.avif",
-    "descripcion": "Dos barcos, una misma tripulación y un sueño que sigue navegando hacia el One Piece. 🌊",
+    "descripcion": "Dos barcos, una tripulación y un sueño gigante. 🌊",
     "alias": "going merry, thousand sunny, barcos de one piece, barco de luffy, sunny ship, merry ship, thousand sunny ship",
     "piezas": [
       {
