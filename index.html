@@ -1772,28 +1772,33 @@ function asignarComposicionesGrid(lista, cols) {
     const up = row > 0 ? elegidos[i - c] : null;
     const diag = (row > 0 && col > 0) ? elegidos[i - c - 1] : null;
 
-    // 1. Choose edge & side opposite to neighbors so two capybaras NEVER stack vertically or crowd horizontally
+    // 1. Balanced checkerboard + center variety: alternates top/bottom & left/center/right
+    // without cascading entire rows into the bottom edge.
     const desiredEdge = ((row + col) % 2 === 0) ? "top" : "bottom";
-    const desiredSide = ((row + col) % 2 === 0) ? "left" : "right";
+    const sidesCycle = ["left", "center", "right"];
+    const desiredSide = sidesCycle[(row * 2 + col) % 3];
     const opciones = [];
-    ["top-left", "top-right", "bottom-left", "bottom-right"].forEach(k => {
+    ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"].forEach(k => {
       const [edge, side] = k.split("-");
       let score = 0;
-      if (edge === desiredEdge) score += 2;
-      if (side === desiredSide) score += 2;
+      if (edge === desiredEdge) score += 6;
+      if (side === desiredSide) score += 4;
       if (up) {
         const u = CAPY_META_LUGAR[up.lugar];
-        // Strongly forbid bottom directly above top!
-        if (u.edge === "bottom" && edge === "top") score -= (u.side === side ? 100 : 12);
-        if (u.side === side) score -= 8;
-        if (u.edge === edge) score -= 2;
+        // Avoid stacking directly on the exact same vertical spot, without collapsing whole rows downward
+        if (u.edge === "bottom" && edge === "top" && u.side === side) score -= 10;
+        else if (u.edge === "bottom" && edge === "top") score -= 1;
+        if (u.side === side) score -= 5;
+        if (u.edge === edge) score -= 4;
       }
       if (left) {
         const l = CAPY_META_LUGAR[left.lugar];
-        if (l.edge === edge && l.side === side) score -= 20;
-        if (l.edge === edge) score -= 4;
+        if (l.edge === edge && l.side === side) score -= 14;
+        if (l.edge === edge) score -= 7;
         if (l.side === side) score -= 4;
       }
+      // Subtle variety bonus on centers so top-center/bottom-center appear organically
+      if (side === "center") score -= 0.5;
       opciones.push({ k, score });
     });
     opciones.sort((x, y) => y.score - x.score);
