@@ -4138,7 +4138,7 @@ const ARTICULOS = [
       {
         "nombre": "Hello Kitty",
         "medidas": "",
-        "imagen": "Fotos/Pedido 9-26/Hello_Kitty_Flor_Rosa.avif",
+        "imagen": "Fotos/Packs/pack_03_hello_kitty.jpg",
         "cantidad": 1,
         "precio": 2
       },
@@ -4174,9 +4174,9 @@ const ARTICULOS = [
     "alias": "pack leyendas, accion, lotr, señor de los anillos, attack on titan, batman",
     "piezas": [
       {
-        "nombre": "El Señor de los Anillos mini",
+        "nombre": "Gandalf el Gris (LOTR) 🧙‍♂️",
         "medidas": "2.4 × 3.6 cm",
-        "imagen": "Fotos/Pedido 11-26/03_Gandalf.avif",
+        "imagen": "Fotos/Packs/pack_09_gandalf.jpg",
         "cantidad": 1,
         "precio": 2
       },
@@ -4212,36 +4212,36 @@ const ARTICULOS = [
     "alias": "pack botones, botones redondos, memes, gato guitarra, pez, perro",
     "piezas": [
       {
-        "nombre": "Pez rojo con audífonos",
-        "medidas": "Botón redondo",
+        "nombre": "Pez rojo con audífonos 🐟",
+        "medidas": "",
         "imagen": "Fotos/Packs/meme_01_pez_audifonos.jpg",
         "cantidad": 1,
         "precio": 1
       },
       {
-        "nombre": "Gato con guitarra eléctrica",
-        "medidas": "Botón redondo",
+        "nombre": "Gato con guitarra eléctrica 🎸",
+        "medidas": "",
         "imagen": "Fotos/Packs/meme_02_gato_guitarra.jpg",
         "cantidad": 1,
         "precio": 1
       },
       {
-        "nombre": "Gato verde con estrellas",
-        "medidas": "Botón redondo",
+        "nombre": "Gato verde con estrellas 🐱",
+        "medidas": "",
         "imagen": "Fotos/Packs/meme_03_gato_verde.jpg",
         "cantidad": 1,
         "precio": 1
       },
       {
-        "nombre": "Chibi con pincel",
-        "medidas": "Botón redondo",
+        "nombre": "Chibi con pincel 🎨",
+        "medidas": "",
         "imagen": "Fotos/Packs/meme_04_chibi_pincel.jpg",
         "cantidad": 1,
         "precio": 1
       },
       {
-        "nombre": "Perro en la reja",
-        "medidas": "Botón redondo",
+        "nombre": "Perro en la reja 🐶",
+        "medidas": "",
         "imagen": "Fotos/Packs/meme_05_perro_reja.jpg",
         "cantidad": 1,
         "precio": 1
