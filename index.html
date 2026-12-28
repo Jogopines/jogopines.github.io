@@ -1291,12 +1291,12 @@ dialog.pz-lightbox.abierto .pz-lightbox-card { transform: scale(1); opacity: 1; 
 .pz-lightbox-card.es-qr { max-width: min(92vw, 350px); padding: 18px 18px 16px; }
 .pz-lightbox-card.es-qr .pz-lb-media {
   width: min(76vw, 290px); height: min(76vw, 290px); margin: 0 auto;
-  overflow: hidden; border-radius: 14px; background: #fff; border: 1px solid #efe4d7; position: relative;
+  overflow: hidden; border-radius: 14px; background: #fff; border: 1px solid #efe4d7;
+  display: flex; align-items: center; justify-content: center; padding: 8px;
 }
 .pz-lightbox-card.es-qr .pz-lb-media img {
-  position: absolute; width: 225%; height: auto; max-width: none; max-height: none;
-  left: 50%; top: 53%; transform: translate(-50%, -50%);
-  background: #fff; border-radius: 0; padding: 0;
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  background: #fff; border-radius: 6px; padding: 0; image-rendering: pixelated;
 }
 .pz-lightbox-card:not(.es-qr) .pz-lb-media img {
   display: block; width: 100%; max-height: 68vh; object-fit: contain; border-radius: 14px; background: #f8f2ec;
@@ -1308,12 +1308,13 @@ dialog.pz-lightbox.abierto .pz-lightbox-card { transform: scale(1); opacity: 1; 
 .yappy-qr-btn:active { transform: scale(.96); }
 .yappy-qr-crop {
   width: 90px; height: 90px; border-radius: 12px; overflow: hidden; background: #fff;
-  border: 1.5px solid #eadfd2; box-shadow: 0 4px 12px rgba(74,48,40,.08); position: relative;
+  border: 1.5px solid #eadfd2; box-shadow: 0 4px 12px rgba(74,48,40,.08);
+  display: flex; align-items: center; justify-content: center; padding: 4px;
 }
 .yappy-qr-crop img.yappy-qr {
-  position: absolute; width: 225% !important; height: auto !important; max-width: none !important;
-  left: 50%; top: 53%; transform: translate(-50%, -50%); border: 0 !important; border-radius: 0 !important;
-  padding: 0 !important; background: #fff;
+  display: block !important; width: 100% !important; height: 100% !important;
+  object-fit: contain !important; border: 0 !important; border-radius: 6px !important;
+  padding: 0 !important; background: #fff; image-rendering: pixelated;
 }
 .yappy-qr-hint { font-size: .66rem; font-weight: 700; color: #6b2737; background: #f5e6e9; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
 .btn-x-circ { display: inline-flex !important; align-items: center !important; justify-content: center !important; line-height: 1 !important; padding: 0 !important; }
@@ -2478,14 +2479,16 @@ function abrirLightbox(src, titulo, subtitulo, esQr = false) {
   if (!lb.open) lb.showModal();
   requestAnimationFrame(() => lb.classList.add("abierto"));
 }
+const YAPPY_QR_EXACTO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlgAAAJYAQAAAACWHaVxAAAEVElEQVR42u2dTZLqOBCEM4E9fQNzEztiDmb7ZvZN7BvQeyBnIZUleL143cPExDynFkS3wd+iIlRVqj9ReNs6wCyzzDLLLLPMMssss8wyyyyz/hPWzLKG/OD08lN+bH+KF4zljZNlb5ZZu2AprwUAVnbQLX2xkuQFI3XFTH4AGI9aAMYrk2VvlllmfZslkkz/8oJWPGEmgEZ6AOhFsoOu1csrycpjsezNMitWo5G4s1cy2QcAIyVNINkl/97yMssss76/Tl8+XQngeANSJp2PlQDPV0DAzP5xsOzNMmuPLErJkwfQaIJumMPhR6MBAFrhk73KU6ly+C17s8x6Eyvi+uUQcGcvACt15wWAVnZgo5Fp2ype6Sx7s8z6o1lbDqBe8V0rMCUHmu3pOZn35ovXLHuzzDLrN1kzi6sxoCge3XlBn7OSZ03QGimDqFP4sOzNst0uuXhKGiBpQiTnm2SmB+iKVmG3UVnz1nbbLLPM+tFZYcjPFmCrGwL6lMPXNbTLwPSxJCU0Ha1zzDJrF3oCQKshRf1DT7TCVusTQYbNN+nzi1fAesIss3aiJxj1xH3Vml9UBLYzzIQUkUxhScn+hFlmvd2/r2xxstDb6lUiDZXD/0tCwLI3y6w/Wk9MOexILZWyKHGAXNUTdjuvRnIcwCyzzPqRznnKYTRJsbSVxxKZxLOmLZywoK0iktY5Zpn1trN7ziMu6JU25TGd6BX5x6fVJH8BgPOPZpm1H7stTelUUGp9st0uUwVyG0AvLXGCSMkB6wmzzNqPP1H1D1WOQvYnzppSHXLyLRj+vXOGZpn1ZruNKoef9mP274uFzj+fst0u9t770Syz9uTf67VdiFECmF371OZbdxU5F2CWWWb94KzwUozc1klIRv9QXdNgnWOWWf/u2T3XA5Sze+UIbPtxehol6rO7WWbtSE/wq6kDEd77YtZA7h9yTMEss/bCmqlHXGYwZCfiBIBHzZQ0c8i5gM9tpLDYaiSA9mbZm2XWe1lil+L7eQ4H7uzSphvEVqRW9orc3JoGirXCJzvL3iyzdsLK/XwrpWgMGglgZTbe6WdZLeQiwZn8wOz7h8wyy6zvxRQm6BF1CqFzbgBiUuGSwgkTIluwRRocUzDLrF3piSgwzr3Nx/S0iS6Gl07GWM4ZmmXWm/fjL3OH2/yRm4oX5JKh1L5XW3P3D5ll1m7sdln9s8ZoNrVwjWKDvsoZAq4tMMusvbDqO42rO0yAlQO1YCTOGomzlO4f6h8AZkbEwLI3y6x/vMq9gToAYMzym6m0Sw/Nkr4Cc4qwnZBvFgTaiefr/NfNsjfLLLO+qXNeF4+3uROwsh8E5LtKcdbM/IOHZW+WWXucJcZqdlF9gti6ikrUYdhGEjimYJZZ796P29k9DxHAMSZ+l1kDT3cZuS/ALLOw41xA3DGehxCimjUQ9wU83WtqPWGWWW9ZlOVllllmmWWWWWaZZZZZZpll1v+X9TelHM5wjNPVMgAAAABJRU5ErkJggg==";
 function abrirYappy(pedido) {
   rastrear("yappy-abrir", "Pago con Yappy");
   const items = (pedido || []).filter(it => calcular(it));
   const calcY = items.map(it => ({ it, c: calcular(it) }));
   const descY = calcularDescuentoCarrito(calcY);
   const total = descY.totalFinal;
-  const qr = yappy.qr
-    ? `<button type="button" class="yappy-qr-btn" id="yQrZoom" aria-label="Ampliar código QR de Yappy" title="Toca para ampliar"><span class="yappy-qr-crop"><img class="yappy-qr" src="${esc(yappy.qr)}" alt="QR de Yappy" loading="lazy" decoding="async" onerror="this.closest('.yappy-qr-crop').outerHTML='<div class=yappy-qr-vacio>QR pendiente</div>'"></span><span class="yappy-qr-hint">Ampliar QR</span></button>`
+  const qrSrc = YAPPY_QR_EXACTO || yappy.qr;
+  const qr = qrSrc
+    ? `<button type="button" class="yappy-qr-btn" id="yQrZoom" aria-label="Ampliar código QR de Yappy" title="Toca para ampliar"><span class="yappy-qr-crop"><img class="yappy-qr" src="${qrSrc}" alt="QR de Yappy" loading="lazy" decoding="async" onerror="this.closest('.yappy-qr-crop').outerHTML='<div class=yappy-qr-vacio>QR pendiente</div>'"></span><span class="yappy-qr-hint">Ampliar QR</span></button>`
     : '<div class="yappy-qr-vacio">QR pendiente</div>';
   document.getElementById("detalleYappy").innerHTML = `
     <div class="modal-top-bar">
@@ -2521,9 +2524,9 @@ function abrirYappy(pedido) {
     try { await navigator.clipboard.writeText(yappy.numero); cp.textContent = "¡Copiado!"; } catch (e) { cp.textContent = "Cópialo a mano"; }
   });
   const qrBtn = document.getElementById("yQrZoom");
-  if (qrBtn) {
+  if (qrBtn && qrSrc) {
     qrBtn.addEventListener("click", () => {
-      abrirLightbox(yappy.qr, "Código QR · Yappy", yappy.numero ? "Número: " + yappy.numero : "Escanea desde tu app de Yappy", true);
+      abrirLightbox(qrSrc, "Código QR · Yappy", yappy.numero ? "Número: " + yappy.numero : "Escanea desde tu app de Yappy", true);
     });
   }
   ventanaYappy.showModal();
