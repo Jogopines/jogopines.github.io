@@ -1291,23 +1291,30 @@ button:active, .enlaces a:active { transform: scale(.95); }
 .pz-lightbox-x { position: absolute; top: -12px; right: -12px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #6b2737; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
 .resumen-pack, .resumen-lista, .lin { user-select: none; }
 
-/* === Capibaras con inclinación perezosa pero siempre apoyados en el borde === */
-.articulo { padding-top: 22px !important; padding-bottom: 22px !important; }
-.capy-tarjeta { transform-origin: 50% 90% !important; z-index: 4; }
-.capy-lugar-0 { top: -22px !important; left: 10px !important; }
-.capy-lugar-1 { top: -22px !important; right: 10px !important; }
-.capy-lugar-2 { top: -24px !important; left: 26% !important; }
-.capy-lugar-3 { bottom: -10px !important; left: 10px !important; }
-.capy-lugar-4 { bottom: -10px !important; right: 10px !important; }
-.capy-lugar-5 { top: -22px !important; left: calc(50% - 28px) !important; }
-.capy-lugar-6 { top: -24px !important; right: 20% !important; }
-.capy-lugar-7 { bottom: -10px !important; left: calc(50% - 28px) !important; }
-.capy-lugar-8 { top: -20px !important; right: 8px !important; }
-.capy-lugar-9 { top: -20px !important; left: 8px !important; }
+/* === Capibaras con inclinación perezosa, apoyados por fuera del borde (sin tapar precios ni etiquetas) === */
+.cuadricula { gap: 42px 28px; }
+@media (max-width: 780px) { .cuadricula { gap: 38px 18px; } }
+@media (max-width: 520px) { .cuadricula { gap: 34px 14px; } }
+.articulo { padding-top: 20px !important; padding-bottom: 20px !important; }
+.articulo .foto { position: relative; z-index: 1; }
+.articulo .nombre, .articulo .sub, .articulo .fila, .articulo .estados-art, .articulo .precio { position: relative; z-index: 3; }
+.badge-nuevo { z-index: 5 !important; }
+.capy-tarjeta { width: 54px !important; height: 43px !important; transform-origin: 50% 85% !important; z-index: 2 !important; }
+.capy-lugar-0 { top: -26px !important; left: 10px !important; }
+.capy-lugar-1 { top: -26px !important; right: 10px !important; }
+.capy-lugar-2 { top: -27px !important; left: 26% !important; }
+.capy-lugar-3 { bottom: -29px !important; left: 10px !important; }
+.capy-lugar-4 { bottom: -29px !important; right: 10px !important; }
+.capy-lugar-5 { top: -26px !important; left: calc(50% - 27px) !important; }
+.capy-lugar-6 { top: -27px !important; right: 20% !important; }
+.capy-lugar-7 { bottom: -29px !important; left: calc(50% - 27px) !important; }
+.capy-lugar-8 { top: -24px !important; right: 8px !important; }
+.capy-lugar-9 { top: -24px !important; left: 8px !important; }
 @media (max-width: 520px) {
-  .articulo { padding-top: 18px !important; padding-bottom: 18px !important; }
-  .capy-lugar-0, .capy-lugar-1, .capy-lugar-2, .capy-lugar-5, .capy-lugar-6, .capy-lugar-8, .capy-lugar-9 { top: -18px !important; }
-  .capy-lugar-3, .capy-lugar-4, .capy-lugar-7 { bottom: -9px !important; }
+  .articulo { padding-top: 16px !important; padding-bottom: 18px !important; }
+  .capy-tarjeta { width: 46px !important; height: 37px !important; }
+  .capy-lugar-0, .capy-lugar-1, .capy-lugar-2, .capy-lugar-5, .capy-lugar-6, .capy-lugar-8, .capy-lugar-9 { top: -22px !important; }
+  .capy-lugar-3, .capy-lugar-4, .capy-lugar-7 { bottom: -24px !important; }
 }
 
 /* === Pedido por Temu: Variante C2 (Durazno y Salvia — mejorado) === */

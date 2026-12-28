@@ -984,7 +984,7 @@ const ARTICULOS = [
     "alias": "deadpool santo, san deadpool, wade wilson, mercenario bocazas"
   },
   {
-    "nombre": "Todo bajo medida 📐✏️",
+    "nombre": "Todo bajo medida 📐",
     "categoria": "Otros",
     "precio": 2,
     "cantidad": 0,
@@ -1496,7 +1496,7 @@ const ARTICULOS = [
     "alias": "jiji, kiki delivery service, servicio de entregas kiki, jiji de ghibli, gato de kiki"
   },
   {
-    "nombre": "Caos en modo mapache 🦝💜",
+    "nombre": "Mapache con permiso de desorden 🦝💜",
     "categoria": "Otros",
     "precio": 2,
     "cantidad": 1,
@@ -1507,10 +1507,10 @@ const ARTICULOS = [
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/131cf83e7e0c4a948ce7c8f9e6d54ef8-goods.avif",
     "descripcion": "Pequeño, adorable y con ganas de armar un poquito de caos. ✨",
-    "alias": "raccoon chaos, caos morado, bandido morado, criatura traviesa, mapache caotico"
+    "alias": "raccoon chaos, caos morado, bandido morado, criatura traviesa, mapache caotico, caos en modo mapache, chaos, mapache"
   },
   {
-    "nombre": "Los Escandalosos siempre juntos 🐻🐼🐻‍❄️",
+    "nombre": "Escandalosos 🐻🐼🐻‍❄️",
     "categoria": "Series",
     "precio": 2,
     "cantidad": 2,
@@ -1521,7 +1521,7 @@ const ARTICULOS = [
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/bbb2b917-b192-4327-b845-9d7d30c630de.avif",
     "descripcion": "Tres hermanos y cero planes sin meterse en algo. 🐻",
-    "alias": "we bare bears, escandalosos, pardo panda polar, bear stack, torre de osos, abrazo de ositos",
+    "alias": "we bare bears, escandalosos, pardo panda polar, bear stack, torre de osos, abrazo de ositos, los escandalosos siempre juntos",
     "piezas": [
       {
         "nombre": "Los Escandalosos en apuros 🐻",
@@ -1554,7 +1554,7 @@ const ARTICULOS = [
     ]
   },
   {
-    "nombre": "Pingüino en blanco y negro 🐧",
+    "nombre": "Más elegante que uno 🐧",
     "categoria": "Otros",
     "precio": 2,
     "cantidad": 1,
@@ -1565,7 +1565,7 @@ const ARTICULOS = [
     "enCamino": false,
     "imagen": "Fotos/Pedido 11-26/29bf2750-156b-4315-8451-80805dadce42.avif",
     "descripcion": "Ya vino en esmoquin, mejor vestido que uno. 🐧",
-    "alias": "pinguino esmoquin, tuxedo penguin, pinguino minimalista, ave antartica, traje blanco negro"
+    "alias": "pinguino esmoquin, tuxedo penguin, pinguino minimalista, ave antartica, traje blanco negro, pingüino en blanco y negro, pingüino"
   },
   {
     "nombre": "Universo cromático 🎨🪐",
@@ -1882,7 +1882,7 @@ const ARTICULOS = [
     "alias": "tanooki mario, mario mapache, super leaf, mario bros 3, cola de mapache mario"
   },
   {
-    "nombre": "Planta Piraña de Mario 🌱",
+    "nombre": "Lechuga con mala actitud 🌱",
     "categoria": "Juegos",
     "precio": 1.5,
     "cantidad": 1,
@@ -1893,7 +1893,7 @@ const ARTICULOS = [
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/dcd64056-7398-4a51-979b-4d66356d36cf.avif",
     "descripcion": "En el Reino Champiñón hasta el jardín muerde. 🍄",
-    "alias": "planta piraña, piranha plant, mario planta carnivora, planta tuberia, reino champiñon"
+    "alias": "planta piraña, piranha plant, mario planta carnivora, planta tuberia, reino champiñon, planta piraña de mario, mario"
   },
   {
     "nombre": "Dory 🐟",
@@ -1910,7 +1910,7 @@ const ARTICULOS = [
     "alias": "dory, buscando a nemo, finding nemo, just keep swimming, pez cirujano azul"
   },
   {
-    "nombre": "I'm Fine 🫠",
+    "nombre": "Todo bien (mentira) 🙃",
     "categoria": "Otros",
     "precio": 2,
     "cantidad": 1,
@@ -1921,7 +1921,7 @@ const ARTICULOS = [
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/2cdd477b-f802-49b9-9b81-755d92c6cf77.avif",
     "descripcion": "Todo bajo control… supuestamente. 🔪",
-    "alias": "im fine, cuchillo en la cabeza, everything is fine, head knife, tranquilidad sospechosa"
+    "alias": "im fine, cuchillo en la cabeza, everything is fine, head knife, tranquilidad sospechosa, i'm fine"
   },
   {
     "nombre": "Por La MaÑaNa CaFé, PoR La TaRDe RoN ☕",
@@ -1997,7 +1997,7 @@ const ARTICULOS = [
     "alias": "nah id win, gojo, satoru gojo, jujutsu kaisen, confident gojo"
   },
   {
-    "nombre": "Canasta perfecta 🏀",
+    "nombre": "Cero aro, puro ego 🏀",
     "categoria": "Otros",
     "precio": 2,
     "cantidad": 1,
@@ -2008,10 +2008,10 @@ const ARTICULOS = [
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/a5c93d5c-a25a-473f-84fc-58049c3952d4.avif",
     "descripcion": "Limpiecito, sin tocar el aro. 🔥",
-    "alias": "swish, canasta basket, tiro limpio baloncesto, basketball hoop, triple perfecto"
+    "alias": "swish, canasta basket, tiro limpio baloncesto, basketball hoop, triple perfecto, canasta perfecta, canasta"
   },
   {
-    "nombre": "Jet de combate  ✈️",
+    "nombre": "Jet de combate ✈️",
     "categoria": "Otros",
     "precio": 2,
     "cantidad": 0,
@@ -2021,7 +2021,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/76d9ae73-db4b-4913-a4ab-91282d6e3730.avif",
-    "descripcion": "Listo para despegar. 💨",
+    "descripcion": "Más rápido que responder mensajes. 💨",
     "alias": "fighter jet, avion caza, jet militar, caza supersonico, avion de guerra"
   },
   {
@@ -2108,7 +2108,7 @@ const ARTICULOS = [
     "precioPack": 6.5
   },
   {
-    "nombre": "Universo Marvel en acción 💥",
+    "nombre": "Universo Marvel 💥",
     "categoria": "Películas",
     "precio": 2,
     "cantidad": 5,
@@ -2118,8 +2118,8 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/37581c627e964adfaa07b62bd381cd6e-goods.avif",
-    "descripcion": "Entre héroes, villanos y batallas épicas, en el universo Marvel nunca hay un día tranquilo. ⚡",
-    "alias": "marvel heroes, pantera negra, doctor strange, capitan america, spider man, loki, bruja escarlata, capitana marvel, viuda negra, wolverine, venom, iron man, hulk, thanos, thor, doctor doom",
+    "descripcion": "Héroes, villanos y cero días tranquilos en Nueva York. ⚡",
+    "alias": "marvel heroes, pantera negra, doctor strange, capitan america, spider man, loki, bruja escarlata, capitana marvel, viuda negra, wolverine, venom, iron man, hulk, thanos, thor, doctor doom, universo marvel en accion",
     "piezas": [
       {
         "nombre": "Pantera Negra 🐾",
@@ -2267,7 +2267,7 @@ const ARTICULOS = [
     "precioPack": 4
   },
   {
-    "nombre": "Hollow Knight y los secretos de Hallownest 🗡️",
+    "nombre": "Hollow Knight 🗡️",
     "categoria": "Juegos",
     "precio": 2,
     "cantidad": 1,
@@ -2277,8 +2277,8 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/552e04ec-0b24-45ba-9cde-e299470c95b0.avif",
-    "descripcion": "Entre almas atrapadas, pequeños guerreros y flores misteriosas, en Hallownest nunca falta una aventura. 🐛",
-    "alias": "hollow knight, hallownest, hornet, esencia carmesi, esencia azul, caballero azul, guerrero de las rosas, larvas, viajero hallownest",
+    "descripcion": "Pequeños guerreros, almas perdidas y cero mapa gratis. 🐛",
+    "alias": "hollow knight, hallownest, hornet, esencia carmesi, esencia azul, caballero azul, guerrero de las rosas, larvas, viajero hallownest, hollow knight y los secretos de hallownest",
     "piezas": [
       {
         "nombre": "Esencia carmesí de Hollow Knight ❤️",
@@ -2371,7 +2371,7 @@ const ARTICULOS = [
     "precioPack": 4.5
   },
   {
-    "nombre": "Pinky y Cerebro conquistando el mundo 🧠",
+    "nombre": "Pinky y Cerebro 🧠",
     "categoria": "Series",
     "precio": 2.5,
     "cantidad": 0,
@@ -2381,8 +2381,8 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/1726219721508-620a839d24714a3583c0afe0ab3b6c50-goods.avif",
-    "descripcion": "El plan de hoy es conquistar el mundo. 🐭",
-    "alias": "pinky y cerebro, animaniacs, conquistar el mundo, pinky mouse, brain mouse, plan maestro ratones",
+    "descripcion": "El mismo plan de siempre: tratar de conquistar el mundo. 🐭",
+    "alias": "pinky y cerebro, animaniacs, conquistar el mundo, pinky mouse, brain mouse, plan maestro ratones, pinky y cerebro conquistando el mundo",
     "piezas": [
       {
         "nombre": "Cerebro 🧠",
@@ -2402,7 +2402,7 @@ const ARTICULOS = [
     "precioPack": 4
   },
   {
-    "nombre": "Rick y Morty por el multiverso 🌀",
+    "nombre": "Rick y Morty 🌀",
     "categoria": "Series",
     "precio": 2,
     "cantidad": 3,
@@ -2412,8 +2412,8 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/ff59699f-bb08-4ba6-b1dc-adcca5bc5200.avif",
-    "descripcion": "Entre portales, pepinillos y experimentos que se salen de control, otro día normal en el multiverso. 🧪",
-    "alias": "rick and morty, rick sanchez, pickle rick, portal gun, multiverso rick, walter white morty, familia smith, nave espacial rick",
+    "descripcion": "Portales, pepinillos y otro experimento fuera de control. 🧪",
+    "alias": "rick and morty, rick sanchez, pickle rick, portal gun, multiverso rick, walter white morty, familia smith, nave espacial rick, rick y morty por el multiverso",
     "piezas": [
       {
         "nombre": "Rick y Morty en el portal 🌀",
@@ -2499,7 +2499,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/d89b278b4b5248d39b2e6ae4a007b6a3-goods.avif",
-    "descripcion": "Hasta Snoopy sabe que no hay mejor plan que pasar el día echado en su casita. 🐶",
+    "descripcion": "El mejor plan del día: echado arriba de la casa. 🐶",
     "alias": "snoopy casita, snoopy doghouse, woodstock, snoopy flores, snoopy playa, snoopy otoño, snoopy navideño casita",
     "piezas": [
       {
@@ -2572,7 +2572,7 @@ const ARTICULOS = [
     "precioPack": 3.5
   },
   {
-    "nombre": "Hunter x Hunter en versión chibi ⚡",
+    "nombre": "Hunter x Hunter · chibi ⚡",
     "categoria": "Anime",
     "precio": 2.5,
     "cantidad": 1,
@@ -2582,8 +2582,8 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/c62c4ae2-77a5-466c-8a51-c797b1433ede.avif",
-    "descripcion": "Entre cazadores, poderes y un payaso que nadie termina de entender. 🃏",
-    "alias": "hunter x hunter, hxh, killua zoldyck, gon freecss, hisoka morow, chrollo lucilfer, kurapika, hunter exam",
+    "descripcion": "Cazadores, poderes y un payaso que nadie entiende. 🃏",
+    "alias": "hunter x hunter, hxh, killua zoldyck, gon freecss, hisoka morow, chrollo lucilfer, kurapika, hunter exam, hunter x hunter en version chibi",
     "piezas": [
       {
         "nombre": "Killua Zoldyck ⚡",
@@ -2624,7 +2624,7 @@ const ARTICULOS = [
     "precioPack": 10
   },
   {
-    "nombre": "Programmer & Developer en modo código 💻",
+    "nombre": "Programmer & Developer 💻",
     "categoria": "Otros",
     "precio": 2,
     "cantidad": 0,
@@ -2634,8 +2634,8 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/63c7f01649454d938fb796622959bf03-goods.avif",
-    "descripcion": "Dos formas de decir que los bugs son parte de la rutina. 🐛",
-    "alias": "programmer, developer, programador, desarrollador, programmer developer pin, dev code",
+    "descripcion": "Dos formas de decir que los bugs son parte del sueldo. 🐛",
+    "alias": "programmer, developer, programador, desarrollador, programmer developer pin, dev code, programmer developer en modo codigo",
     "piezas": [
       {
         "nombre": "Developer 🧑‍💻",
@@ -2866,7 +2866,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/abd6e09a-8dac-43b0-86c6-24ff1dd8d1eb.avif",
-    "descripcion": "Hogar, dulce localhost. El rincón seguro de todo buen programador. 💻",
+    "descripcion": "No hay lugar como 127.0.0.1: hogar dulce hogar. 💻",
     "alias": "127.0.0.1, loopback ip, direccion loopback, ip localhost, localhost 127 0 0 1"
   },
   {
@@ -3190,7 +3190,7 @@ const ARTICULOS = [
     "alias": "ornitorrinco sin sombrero, platypus casual, perry sin disfraz, phineas ferb ornitorrinco"
   },
   {
-    "nombre": "M.J 🕺",
+    "nombre": "Michael Jackson 🕺",
     "categoria": "Música",
     "precio": 2,
     "cantidad": 0,
@@ -3200,8 +3200,8 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/e74df6b8-9116-41b0-8dac-cb613e93df95.avif",
-    "descripcion": "Sombrero puesto y pasos que se roban la pista. 🕺",
-    "alias": "michael jackson, mj, king of pop, moonwalk, thriller, guante blanco, sombrero fedora"
+    "descripcion": "Sombrero puesto, moonwalk listo y nadie le llega. 🕺",
+    "alias": "michael jackson, mj, king of pop, moonwalk, thriller, guante blanco, sombrero fedora, m.j"
   },
   {
     "nombre": "Los 4 Fantásticos 4️⃣",
@@ -3319,7 +3319,7 @@ const ARTICULOS = [
     "precioPack": 15
   },
   {
-    "nombre": "Hello Kitty y sus cinco encantos 🎀",
+    "nombre": "Hello Kitty · colección x5 🎀",
     "categoria": "Series",
     "precio": 2,
     "cantidad": 2,
@@ -3329,8 +3329,8 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/0053833e-1a2c-46de-87bc-795baa9b1c09.avif",
-    "descripcion": "Entre lacitos y flores, derrochando ternura a donde vaya. 🎀",
-    "alias": "hello kitty, kitty hawaiana, kitty flor roja, kitty clasica, kitty descansando, sanrio bow, hello kitty five charms",
+    "descripcion": "Lacitos, flores y ternura en modo múltiple. 🎀",
+    "alias": "hello kitty, kitty hawaiana, kitty flor roja, kitty clasica, kitty descansando, sanrio bow, hello kitty five charms, hello kitty y sus cinco encantos",
     "piezas": [
       {
         "nombre": "Hello Kitty hawaiana 🌺",
@@ -3430,7 +3430,7 @@ const ARTICULOS = [
     "precioPack": 10
   },
   {
-    "nombre": "Cuarteto de Rápidos y Furiosos 🏎️",
+    "nombre": "Rápidos y Furiosos · cuarteto 🏎️",
     "categoria": "Películas",
     "precio": 2.25,
     "cantidad": 5,
@@ -3440,8 +3440,8 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/fc720990-0c81-4968-90d0-6cb6f46b1e06.avif",
-    "descripcion": "Del 1/4 de milla al drift, puro estilo sobre ruedas. 🏎️🔥",
-    "alias": "fast furious, rapidos y furiosos, mazda rx7, toyota supra, mitsubishi eclipse, nissan skyline r34, brian oconnor, dom toretto",
+    "descripcion": "Cuarto de milla, drift y pura excusa para la familia. 🏎️",
+    "alias": "fast furious, rapidos y furiosos, mazda rx7, toyota supra, mitsubishi eclipse, nissan skyline r34, brian oconnor, dom toretto, cuarteto de rapidos y furiosos",
     "piezas": [
       {
         "nombre": "Mazda RX-7",
@@ -3513,7 +3513,7 @@ const ARTICULOS = [
     "precioPack": 5
   },
   {
-    "nombre": "JoJo’s Bizarre Adventure ⭐JoJo’s Bizarre Adventure",
+    "nombre": "JoJo's Bizarre Adventure ⭐",
     "categoria": "Anime",
     "precio": 2,
     "cantidad": 0,
@@ -3572,7 +3572,7 @@ const ARTICULOS = [
     "precioPack": 10
   },
   {
-    "nombre": "Diario 3 de Gravity Falls 📓",
+    "nombre": "Diario 3 · Gravity Falls 📓",
     "categoria": "Series",
     "precio": 2,
     "cantidad": 0,
@@ -3582,8 +3582,8 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/7470710d7deb468db6e5f75384828d81-goods.avif",
-    "descripcion": "Los secretos de Gravity Falls al alcance de tu mano. 📖",
-    "alias": "diario 3, journal 3, gravity falls journal, stanford pines, ford pines, secretos gravity falls"
+    "descripcion": "Todos los secretos del pueblo que nadie debería leer. 📖",
+    "alias": "diario 3, journal 3, gravity falls journal, stanford pines, ford pines, secretos gravity falls, diario 3 de gravity falls"
   },
   {
     "nombre": "Pato 🐷",
@@ -3596,11 +3596,11 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/a9eff318fb304dcf8425dd911da3f74a-goods.avif",
-    "descripcion": "El cerdito de Mabel, listo para acompañarte a todas partes. 🐷",
+    "descripcion": "El cerdito de Mabel, más estable que medio pueblo. 🐷",
     "alias": "waddles, pato cerdito mabel, cerdito de gravity falls, mabel pig, gravity falls pig"
   },
   {
-    "nombre": "Dúo de ajolotes devorando hamburguesas 🍔",
+    "nombre": "Ajolotes con hamburguesa 🍔",
     "categoria": "Otros",
     "precio": 2,
     "cantidad": 0,
@@ -3610,8 +3610,8 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/79ddbf43-dcda-4110-a007-0165a7450c38.avif",
-    "descripcion": "Compañeros de antojos, devorando hamburguesas. 🍔",
-    "alias": "ajolote hamburguesa, axolotl burger, ajolote atorado, ajolote degustador, ajolotes comida",
+    "descripcion": "Compañeros de antojo sin culpa. 🍔",
+    "alias": "ajolote hamburguesa, axolotl burger, ajolote atorado, ajolote degustador, ajolotes comida, duo de ajolotes devorando hamburguesas",
     "piezas": [
       {
         "nombre": "Ajolote atorado",
@@ -3690,7 +3690,7 @@ const ARTICULOS = [
     "alias": "teorema de pitagoras, hipotenusa, catetos, a2 mas b2, triangulo rectangulo, formula pitagorica"
   },
   {
-    "nombre": "Vic Vaporub 🧴",
+    "nombre": "Vicks VapoRub 🧴",
     "categoria": "Otros",
     "precio": 2.25,
     "cantidad": 0,
@@ -3700,7 +3700,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/ed3de3f7b64c4c68a15e0093bd07efe8-goods.avif",
-    "descripcion": "Si no sana hoy, sana mañana. ❤️‍🩹",
+    "descripcion": "La receta médica oficial de toda abuela. ❤️‍🩹",
     "alias": "vicks vaporub, vic vaporub, vapo rub, unguento mentolado, pomada mentol, remedio pecho"
   },
   {
@@ -3812,7 +3812,7 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/4a32d404b27a491da8a3bed923237ad3-goods.avif",
-    "descripcion": "Con su lazo negro y Baku entre brazos. 💜",
+    "descripcion": "Cara de mala, corazón suave y Baku de escolta. 💜",
     "alias": "kuromi, baku, kuromi sanrio, kuromi lazo negro, kuromi purple, kuromi con baku"
   },
   {
@@ -3826,11 +3826,11 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/21a349ea-6a60-4ca1-b7b5-0de8bb5a754e.avif",
-    "descripcion": "Dos dragones, un vuelo juntos. 🐉🖤",
+    "descripcion": "Dos dragones con mejor relación que muchos humanos. 🐉",
     "alias": "chimuelo, toothless, furia luminosa, light fury, how to train your dragon, desdentao, dragon blanco negro"
   },
   {
-    "nombre": "Oasis UK 🎸",
+    "nombre": "Oasis 🎸",
     "categoria": "Música",
     "precio": 2,
     "cantidad": 1,
@@ -3840,8 +3840,8 @@ const ARTICULOS = [
     "encargo": true,
     "enCamino": false,
     "imagen": "Fotos/Pedido 9-26/6562a222-3451-4fcd-a21f-4387c43e2cfa.avif",
-    "descripcion": "Oasis con todo el estilo británico. 🇬🇧🎸",
-    "alias": "oasis, liam gallagher, noel gallagher, wonderwall, britpop, oasis band, rock manchester"
+    "descripcion": "Wonderwall en cualquier fogata, quieras o no. 🎸",
+    "alias": "oasis, liam gallagher, noel gallagher, wonderwall, britpop, oasis band, rock manchester, oasis uk"
   },
   {
     "nombre": "Pack Gamer · Edición Completa 🎮",
@@ -3866,7 +3866,7 @@ const ARTICULOS = [
         "precio": 2
       },
       {
-        "nombre": "Planta Piraña de Mario",
+        "nombre": "Lechuga con mala actitud",
         "medidas": "2 × 3 cm",
         "imagen": "Fotos/Pedido 9-26/dcd64056-7398-4a51-979b-4d66356d36cf.avif",
         "cantidad": 1,
