@@ -216,6 +216,14 @@ dialog { max-height: 92vh; overflow-y: auto; }
 .efecto-otros.hay-sel .pieza:not(.sel):not(.off) .pz-img img, .efecto-otros.hay-sel .pieza:not(.sel):not(.off) .pz-img .emo { filter: blur(1.5px); }
 .pz-datos b { display: block; font-size: .92rem; line-height: 1.25; }
 .pz-datos small { display: block; color: var(--texto-suave); }
+.pz-acciones { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; align-self: center; }
+.pz-incl { font-size: .72rem; font-weight: 700; color: #2d6a4f; background: #e6f4ea; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.pz-incl.solo { color: #6b2737; background: rgba(107,39,55,.10); }
+.pz-suelto-btn { appearance: none; border: 1px solid rgba(107,39,55,.28); background: #fff; color: #6b2737; font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background .15s, color .15s; }
+.pz-suelto-btn:hover { background: #6b2737; color: #fff; }
+.pz-nota-suelto { font-size: .8rem; color: var(--suave, #6b5e62); margin: 6px 2px 0; text-align: center; }
+.pieza.solo-ver { cursor: default; background: #fff !important; border-color: rgba(107,39,55,.16) !important; }
+.pieza.solo-ver .pz-img img { opacity: 1 !important; filter: none !important; }
 .pz-precio { font-weight: 700; color: var(--acento); font-size: .9rem; }
 .todos { display: flex; gap: 10px; align-items: center; margin-top: 10px; font-weight: 700; cursor: pointer; }
 .todos input { width: 20px; height: 20px; accent-color: var(--acento); }
@@ -1565,12 +1573,31 @@ const emojiDe    = a => infoCat(a).emoji || "📌";
 const colorDe    = a => "var(--p" + ((Math.max(0, nombresCat.indexOf(a.categoria)) % 5) + 1) + ")";
 const encargoPosible = a => !a.enCamino && !!(AJUSTES.encargo && AJUSTES.encargo.activo && a.encargo !== false && whatsapp);
 const verMed     = a => !!(AJUSTES.mostrarMedidas && a.verMedidas !== false);
-const esPack     = a => Array.isArray(a.piezas) && a.piezas.length > 0;
+const esPackCerrado = a => Array.isArray(a.piezas) && a.piezas.length > 0 && (a.packCerrado === true || normTxt(a.categoria) === "packs");
+const esPack     = a => Array.isArray(a.piezas) && a.piezas.length > 0 && !esPackCerrado(a);
 const cantPieza  = p => Math.max(0, Number(p.cantidad ?? 1) || 0);
 const stockDe    = a => esPack(a) ? a.piezas.reduce((s, p) => s + cantPieza(p), 0) : (a.cantidad ?? 99);
 const precioPieza = (a, p) => (p.precio !== undefined && p.precio !== null && p.precio !== "") ? Number(p.precio) : Number(a.precio || 0);
+function buscarArticuloSuelto(pack, p) {
+  const otros = ARTICULOS.filter(x => x.nombre !== pack.nombre && !esPackCerrado(x));
+  const pImg = String(p.imagen || "").trim();
+  if (pImg) {
+    const porImg = otros.find(x => String(x.imagen || "").trim() === pImg);
+    if (porImg) return porImg;
+    const porPiezaImg = otros.find(x => Array.isArray(x.piezas) && x.piezas.some(op => String(op.imagen || "").trim() === pImg));
+    if (porPiezaImg) return porPiezaImg;
+  }
+  const base = normTxt(String(p.nombre || "").split("(")[0].split("–")[0]);
+  if (base && base.length >= 4) {
+    const porNombre = otros.find(x => normTxt(x.nombre).includes(base));
+    if (porNombre) return porNombre;
+    const porPiezaNombre = otros.find(x => Array.isArray(x.piezas) && x.piezas.some(op => normTxt(op.nombre).includes(base)));
+    if (porPiezaNombre) return porPiezaNombre;
+  }
+  return null;
+}
 let filtro = "Todo";
-const estadoInicial = "Todos";
+const estadoInicial = "Disponibles";
 let filtroEstado = estadoInicial;
 
 const dropEstado = document.getElementById("dropEstado");
@@ -1872,7 +1899,7 @@ function pintarCuadricula(sinAnim = false) {
     const prio = idxFoto < cols ? "alta" : (idxFoto < cols * 2 ? "media" : "baja");
     boton.innerHTML = `${decorarTarjeta(a)}${esNuevo(a) ? '<span class="badge-nuevo">✨ Nuevo</span>' : ""}${fotoHTML(a, prio)}
       <div class="nombre">${esc(a.nombre)}</div>
-      ${esPack(a) ? `<div class="sub">${esc(a.descripcion || "📦 Pack · elige tus pines")}</div>` : ""}
+      ${esPack(a) ? `<div class="sub">${esc(a.descripcion || "📦 Pack · elige tus pines")}</div>` : esPackCerrado(a) ? `<div class="sub">📦 Pack completo · ${a.piezas.length} piezas</div>` : ""}
       <div class="fila"><span class="precio">${precio(a.precio)}${esPack(a) ? " c/u" : ""}</span><span class="estados-art"><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stockDe(a) > 0 ? '<span class="estado camino">En camino</span>' : ""}</span></div>`;
     boton.addEventListener("click", () => abrir(a, boton));
     if (sinAnim) boton.classList.add("sin-anim"); else boton.style.animationDelay = Math.min(idxAnim++, 12) * 28 + "ms";
@@ -2050,8 +2077,14 @@ function calcular(it) {
   } else {
     if (esPack(a)) return null;
     unidades = it.cant || 1;
-    subtotal = Number(a.precio || 0) * unidades;
+    const unitPack = (esPackCerrado(a) && Number(a.precioPack) > 0) ? Number(a.precioPack) : Number(a.precio || 0);
+    subtotal = unitPack * unidades;
     lineas.push({ t: `${unidades} × ${a.nombre}`, v: precio(subtotal) });
+    if (esPackCerrado(a)) {
+      const normalPack = dinero(a.piezas.reduce((s, p) => s + precioPieza(a, p), 0) * unidades);
+      if (normalPack > subtotal) ahorroPack = dinero(normalPack - subtotal);
+      a.piezas.forEach(p => lineas.push({ t: "  • " + p.nombre, v: "Incluido" }));
+    }
   }
   const cargoU = Number(pe.cargo) || 0;
   const cargo = it.modo === "encargo" ? (pe.modo === "pedido" ? cargoU : cargoU * unidades) : 0;
@@ -2750,6 +2783,7 @@ function abrir(a, elOrigen) {
   rastrear("articulo/" + hashTxt(a.nombre, 5), a.nombre);
   const e = estado(a);
   const esP = esPack(a);
+  const esPC = esPackCerrado(a);
   const stock = stockDe(a);
   const pe = AJUSTES.encargo || {};
   const puedeEncargo = encargoPosible(a);
@@ -2783,7 +2817,30 @@ function abrir(a, elOrigen) {
   let cant = 1, nb = 0, nbManual = false;
   const sel = new Set();
 
-  const piezasHTML = !esP ? "" : `
+  const sueltosPC = esPC ? a.piezas.map(p => buscarArticuloSuelto(a, p)) : [];
+  const haySueltosPC = sueltosPC.some(Boolean);
+  const piezasHTML = esPC ? `
+    <div class="piezas-tit">Incluye estos ${a.piezas.length} pines (se vende completo)</div>
+    <div class="piezas" id="piezasCerrado">
+    ${a.piezas.map((p, idx) => {
+      const em = esc(emojiDe(a));
+      const img = p.imagen
+        ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" data-e="${em}" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=emo>'+this.dataset.e+'</span>'">`
+        : `<span class="emo">${em}</span>`;
+      const medBar = (verMed(a) && p.medidas) ? `<span class="pz-med-bar" aria-label="Medidas reales">${esc(p.medidas)}</span>` : "";
+      const ref = sueltosPC[idx];
+      const accion = ref
+        ? `<span class="pz-acciones"><span class="pz-incl">Incluido</span><button type="button" class="pz-suelto-btn" data-suelto="${esc(ref.nombre)}">Ver suelto ↗</button></span>`
+        : `<span class="pz-acciones"><span class="pz-incl solo">Solo en pack</span></span>`;
+      return `<div class="pieza solo-ver${medBar ? " con-med" : ""}">
+        <span class="pz-top">
+          <span class="pz-img" style="background:${colorDe(a)}">${img}</span>
+          <span class="pz-datos"><b>${esc(p.nombre)}</b>${medBar}</span>
+          ${accion}
+        </span>
+      </div>`;
+    }).join("")}
+    </div>${haySueltosPC ? '<p class="pz-nota-suelto">¿Solo quieres uno? Toca <b>Ver suelto ↗</b> para abrir su ficha individual.</p>' : ""}` : !esP ? "" : `
     <div class="piezas-tit">Elige tus pines</div>
     ${hayAgotadas ? '<p class="aviso-pedido" style="margin-top:2px">Los pines <b>agotados</b> también los puedes elegir: se piden por encargo.</p>' : ""}
     <div class="piezas efecto-${esc(AJUSTES.efectoPack || "elegidos")}" id="piezas">
@@ -2933,7 +2990,14 @@ function abrir(a, elOrigen) {
       const total = oferta.totalFinal;
       const hayEnc = its.some(it => it.modo === "encargo");
       document.getElementById("boxEnc").innerHTML = (esEncargo || (esP && hayEnc)) ? cajaEncargo : "";
-      document.getElementById("total").innerHTML = `${precio(total)}<small>${oferta.ahorroTotal ? "Ahorras " + precio(oferta.ahorroTotal) : esP ? "Total seleccionado" : precio(a.precio) + " c/u"}</small>`;
+      const normalPC = esPC ? dinero(a.piezas.reduce((s, p) => s + precioPieza(a, p), 0) * cant) : 0;
+      const ahorroPC = (esPC && normalPC > total) ? dinero(normalPC - total) : 0;
+      const subTotTxt = oferta.ahorroTotal
+        ? "Ahorras " + precio(oferta.ahorroTotal)
+        : esPC
+          ? (ahorroPC > 0 ? `Pack completo · Antes ${precio(normalPC)}` : "Pack completo")
+          : esP ? "Total seleccionado" : precio(a.precio) + " c/u";
+      document.getElementById("total").innerHTML = `${precio(total)}<small>${subTotTxt}</small>`;
       const muchas = cs.length > 1;
       document.getElementById("desglose").innerHTML = (hay && (esP || (cs[0] && cs[0].c.lineas.length > 1)))
         ? cs.map(({ it, c }) => (muchas && it.modo === "encargo" ? '<div class="sub-tit">Por encargo (agotado)</div>' : "")
@@ -2961,6 +3025,17 @@ function abrir(a, elOrigen) {
     } else {
       document.getElementById("menos").addEventListener("click", () => { if (cant > 1) { cant--; actualizar(); } });
       document.getElementById("mas").addEventListener("click", () => { if (cant < maxCant) { cant++; actualizar(); } });
+    }
+    if (esPC) {
+      const contPC = document.getElementById("piezasCerrado");
+      if (contPC) {
+        contPC.addEventListener("click", ev => {
+          const btn = ev.target.closest(".pz-suelto-btn");
+          if (!btn) return;
+          const target = ARTICULOS.find(x => x.nombre === btn.dataset.suelto);
+          if (target) abrir(target, btn);
+        });
+      }
     }
     if (chk) {
       chk.addEventListener("change", () => { nbManual = false; actualizar(); });
