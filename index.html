@@ -1275,17 +1275,48 @@ button:active, .enlaces a:active { transform: scale(.95); }
 .pieza.solo-ver .pz-suelto-btn:hover { background: #6b2737; color: #fff; }
 .pieza.solo-ver .pz-incl.solo { font-size: .68rem; padding: 4px 8px; }
 /* Lightbox limpio para ampliar miniaturas */
-.pz-lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(20, 14, 16, .84); backdrop-filter: blur(6px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
-.pz-lightbox.abierto { opacity: 1; pointer-events: auto; }
-.pz-lightbox-card { position: relative; max-width: min(92vw, 420px); background: #fff; border-radius: 22px; padding: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.45); text-align: center; transform: scale(.88); opacity: 0; transition: transform .26s cubic-bezier(.22,1,.36,1), opacity .22s ease; }
-.pz-lightbox.abierto .pz-lightbox-card { transform: scale(1); opacity: 1; }
-.pz-lightbox-card.es-qr { max-width: min(92vw, 360px); padding: 18px; }
-.pz-lightbox-card.es-qr img { background: #fff; padding: 6px; border: 1px solid #efe4d7; }
-.yappy-qr-btn { position: relative; border: 0; background: transparent; padding: 0; cursor: zoom-in; display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
+dialog.pz-lightbox {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh;
+  margin: 0; padding: 24px; border: 0; background: transparent; overflow: visible;
+  display: flex; align-items: center; justify-content: center;
+}
+dialog.pz-lightbox:not([open]) { display: none; }
+dialog.pz-lightbox::backdrop { background: rgba(20, 14, 16, .82); backdrop-filter: blur(6px); }
+.pz-lightbox-card {
+  position: relative; max-width: min(92vw, 420px); background: #fff; border-radius: 22px; padding: 14px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.45); text-align: center;
+  transform: scale(.9); opacity: 0; transition: transform .24s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+}
+dialog.pz-lightbox.abierto .pz-lightbox-card { transform: scale(1); opacity: 1; }
+.pz-lightbox-card.es-qr { max-width: min(92vw, 350px); padding: 18px 18px 16px; }
+.pz-lightbox-card.es-qr .pz-lb-media {
+  width: min(76vw, 290px); height: min(76vw, 290px); margin: 0 auto;
+  overflow: hidden; border-radius: 14px; background: #fff; border: 1px solid #efe4d7; position: relative;
+}
+.pz-lightbox-card.es-qr .pz-lb-media img {
+  position: absolute; width: 225%; height: auto; max-width: none; max-height: none;
+  left: 50%; top: 53%; transform: translate(-50%, -50%);
+  background: #fff; border-radius: 0; padding: 0;
+}
+.pz-lightbox-card:not(.es-qr) .pz-lb-media img {
+  display: block; width: 100%; max-height: 68vh; object-fit: contain; border-radius: 14px; background: #f8f2ec;
+}
+.yappy-qr-btn {
+  position: relative; border: 0; background: transparent; padding: 0; cursor: zoom-in;
+  display: flex; flex-direction: column; align-items: center; gap: 5px; flex-shrink: 0;
+}
 .yappy-qr-btn:active { transform: scale(.96); }
-.yappy-qr-hint { font-size: .66rem; font-weight: 700; color: #6b2737; background: #f5e6e9; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.yappy-qr-crop {
+  width: 90px; height: 90px; border-radius: 12px; overflow: hidden; background: #fff;
+  border: 1.5px solid #eadfd2; box-shadow: 0 4px 12px rgba(74,48,40,.08); position: relative;
+}
+.yappy-qr-crop img.yappy-qr {
+  position: absolute; width: 225% !important; height: auto !important; max-width: none !important;
+  left: 50%; top: 53%; transform: translate(-50%, -50%); border: 0 !important; border-radius: 0 !important;
+  padding: 0 !important; background: #fff;
+}
+.yappy-qr-hint { font-size: .66rem; font-weight: 700; color: #6b2737; background: #f5e6e9; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
 .btn-x-circ { display: inline-flex !important; align-items: center !important; justify-content: center !important; line-height: 1 !important; padding: 0 !important; }
-.pz-lightbox-card img { display: block; width: 100%; max-height: 68vh; object-fit: contain; border-radius: 14px; background: #f8f2ec; }
 .pz-lightbox-card b { display: block; margin-top: 10px; font-size: .98rem; color: #2b1d20; }
 .pz-lightbox-card small { display: block; margin-top: 2px; font-size: .8rem; color: #6b5e62; }
 .pz-lightbox-x { position: absolute; top: -12px; right: -12px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #6b2737; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
@@ -2415,15 +2446,25 @@ if (topY) topY.addEventListener("click", ev => { ev.preventDefault(); abrirYappy
 
 /* ---------- Pago con Yappy ---------- */
 const ventanaYappy = document.getElementById("ventanaYappy");
+function cerrarLightbox() {
+  const lb = document.getElementById("pzLightbox");
+  if (!lb || !lb.open) return;
+  lb.classList.remove("abierto");
+  setTimeout(() => { try { if (lb.open) lb.close(); } catch (e) {} }, 180);
+}
 function abrirLightbox(src, titulo, subtitulo, esQr = false) {
   let lb = document.getElementById("pzLightbox");
   if (!lb) {
-    lb = document.createElement("div");
+    lb = document.createElement("dialog");
     lb.id = "pzLightbox";
     lb.className = "pz-lightbox";
-    lb.innerHTML = `<div class="pz-lightbox-card"><button type="button" class="pz-lightbox-x" aria-label="Cerrar">✕</button><img alt=""><b></b><small></small></div>`;
+    lb.innerHTML = `<div class="pz-lightbox-card"><button type="button" class="pz-lightbox-x" aria-label="Cerrar">✕</button><div class="pz-lb-media"><img alt=""></div><b></b><small></small></div>`;
     lb.addEventListener("click", e => {
-      if (e.target === lb || e.target.closest(".pz-lightbox-x")) lb.classList.remove("abierto");
+      if (e.target === lb || e.target.closest(".pz-lightbox-x")) cerrarLightbox();
+    });
+    lb.addEventListener("cancel", e => {
+      e.preventDefault();
+      cerrarLightbox();
     });
     document.body.appendChild(lb);
   }
@@ -2434,6 +2475,7 @@ function abrirLightbox(src, titulo, subtitulo, esQr = false) {
   lbImg.alt = titulo || "";
   lb.querySelector("b").textContent = titulo || "";
   lb.querySelector("small").textContent = subtitulo || "";
+  if (!lb.open) lb.showModal();
   requestAnimationFrame(() => lb.classList.add("abierto"));
 }
 function abrirYappy(pedido) {
@@ -2443,7 +2485,7 @@ function abrirYappy(pedido) {
   const descY = calcularDescuentoCarrito(calcY);
   const total = descY.totalFinal;
   const qr = yappy.qr
-    ? `<button type="button" class="yappy-qr-btn" id="yQrZoom" aria-label="Ampliar código QR de Yappy" title="Toca para ampliar"><img class="yappy-qr" src="${esc(yappy.qr)}" alt="QR de Yappy" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=yappy-qr-vacio>QR pendiente</div>'"><span class="yappy-qr-hint">Ampliar QR</span></button>`
+    ? `<button type="button" class="yappy-qr-btn" id="yQrZoom" aria-label="Ampliar código QR de Yappy" title="Toca para ampliar"><span class="yappy-qr-crop"><img class="yappy-qr" src="${esc(yappy.qr)}" alt="QR de Yappy" loading="lazy" decoding="async" onerror="this.closest('.yappy-qr-crop').outerHTML='<div class=yappy-qr-vacio>QR pendiente</div>'"></span><span class="yappy-qr-hint">Ampliar QR</span></button>`
     : '<div class="yappy-qr-vacio">QR pendiente</div>';
   document.getElementById("detalleYappy").innerHTML = `
     <div class="modal-top-bar">
@@ -2453,7 +2495,7 @@ function abrirYappy(pedido) {
     <div class="yappy-top-grid">
       <div class="yappy-mini gold">
         <small>1 · Envía el total${descY.ahorroTotal > 0 ? " · ahorras " + precio(descY.ahorroTotal) : ""}</small>
-        <b>${items.length ? precio(total) : "Según pedido"}</b>
+        <b>${items.length ? precio(total) : "Total de tu pedido"}</b>
       </div>
       <div class="yappy-mini">
         <small>2 · ${yappy.nombre ? esc(yappy.nombre) : "Número Yappy"}</small>
