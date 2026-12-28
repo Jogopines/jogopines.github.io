@@ -4014,12 +4014,33 @@ const ARTICULOS = [
         "cantidad": 1,
         "precio": 2.25
       },
-      {
-        "nombre": "South Park (Kyle, Kenny, Stan y Butters)",
-        "medidas": "",
-        "imagen": "Fotos/Pedido 11-26/South_Park_Pack_Pin.avif",
+            {
+        "nombre": "Kyle (South Park)",
+        "precio": 0.5,
         "cantidad": 1,
-        "precio": 2
+        "medidas": "",
+        "imagen": "Fotos/Pedido 11-26/South_Park_Pack_Pin.avif"
+      },
+      {
+        "nombre": "Kenny (South Park)",
+        "precio": 0.5,
+        "cantidad": 1,
+        "medidas": "",
+        "imagen": "Fotos/Pedido 11-26/South_Park_Pack_Pin.avif"
+      },
+      {
+        "nombre": "Stan (South Park)",
+        "precio": 0.5,
+        "cantidad": 1,
+        "medidas": "",
+        "imagen": "Fotos/Pedido 11-26/South_Park_Pack_Pin.avif"
+      },
+      {
+        "nombre": "Butters (South Park)",
+        "precio": 0.5,
+        "cantidad": 1,
+        "medidas": "",
+        "imagen": "Fotos/Pedido 11-26/South_Park_Pack_Pin.avif"
       }
     ]
   },
