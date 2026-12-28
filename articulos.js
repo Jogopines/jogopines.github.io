@@ -4138,7 +4138,7 @@ const ARTICULOS = [
       {
         "nombre": "Hello Kitty",
         "medidas": "",
-        "imagen": "Fotos/Pedido 9-26/0053833e-1a2c-46de-87bc-795baa9b1c09.avif",
+        "imagen": "Fotos/Pedido 9-26/Hello_Kitty_Flor_Rosa.avif",
         "cantidad": 1,
         "precio": 2
       },
@@ -4152,7 +4152,7 @@ const ARTICULOS = [
       {
         "nombre": "Los Escandalosos",
         "medidas": "",
-        "imagen": "Fotos/Pedido 11-26/bbb2b917-b192-4327-b845-9d7d30c630de.avif",
+        "imagen": "Fotos/Packs/pack_03_escandalosos.jpg",
         "cantidad": 1,
         "precio": 2
       }
@@ -4175,8 +4175,8 @@ const ARTICULOS = [
     "piezas": [
       {
         "nombre": "El Señor de los Anillos mini",
-        "medidas": "",
-        "imagen": "Fotos/Pedido 11-26/db89f8b0-5cfb-4883-b895-25b5a39af285.avif",
+        "medidas": "2.4 × 3.6 cm",
+        "imagen": "Fotos/Pedido 11-26/03_Gandalf.avif",
         "cantidad": 1,
         "precio": 2
       },
@@ -4214,35 +4214,35 @@ const ARTICULOS = [
       {
         "nombre": "Pez rojo con audífonos",
         "medidas": "Botón redondo",
-        "imagen": "Fotos/Packs/pack_07_botones_meme.jpg",
+        "imagen": "Fotos/Packs/meme_01_pez_audifonos.jpg",
         "cantidad": 1,
         "precio": 1
       },
       {
         "nombre": "Gato con guitarra eléctrica",
         "medidas": "Botón redondo",
-        "imagen": "Fotos/Packs/pack_07_botones_meme.jpg",
+        "imagen": "Fotos/Packs/meme_02_gato_guitarra.jpg",
         "cantidad": 1,
         "precio": 1
       },
       {
         "nombre": "Gato verde con estrellas",
         "medidas": "Botón redondo",
-        "imagen": "Fotos/Packs/pack_07_botones_meme.jpg",
+        "imagen": "Fotos/Packs/meme_03_gato_verde.jpg",
         "cantidad": 1,
         "precio": 1
       },
       {
         "nombre": "Chibi con pincel",
         "medidas": "Botón redondo",
-        "imagen": "Fotos/Packs/pack_07_botones_meme.jpg",
+        "imagen": "Fotos/Packs/meme_04_chibi_pincel.jpg",
         "cantidad": 1,
         "precio": 1
       },
       {
         "nombre": "Perro en la reja",
         "medidas": "Botón redondo",
-        "imagen": "Fotos/Packs/pack_07_botones_meme.jpg",
+        "imagen": "Fotos/Packs/meme_05_perro_reja.jpg",
         "cantidad": 1,
         "precio": 1
       }
