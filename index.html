@@ -1202,6 +1202,30 @@ button:active, .enlaces a:active { transform: scale(.95); }
 .btn-compartir-art.ok { background: #E9F7EE; border-color: #B9E2C7; color: #24663E; }
 
 .modal-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+
+.yappy-total-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.yappy-count-pill { font-size: .68rem; font-weight: 700; color: #704d0e; background: #ffeaad; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.yappy-ahorro-txt { display: block; margin-top: 2px; font-size: .68rem; font-weight: 700; color: #1b723e; }
+.yappy-empty-note { display: block; margin-top: 2px; font-size: .68rem; font-weight: 500; color: #8c6319; }
+.yappy-resumen {
+  margin: 0 0 10px; background: #fff; border: 1px solid #ece3d8; border-radius: 14px; overflow: hidden;
+}
+.yappy-resumen > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 12px; font-size: .78rem; font-weight: 700; color: #6b2737; user-select: none;
+}
+.yappy-resumen > summary::-webkit-details-marker { display: none; }
+.yappy-resumen > summary .y-chev { font-size: .75rem; transition: transform .18s ease; }
+.yappy-resumen[open] > summary .y-chev { transform: rotate(180deg); }
+.yappy-resumen-lista { border-top: 1px solid #f2eae1; padding: 7px 12px 9px; max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+.yappy-resumen-lin { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: .76rem; color: #413438; }
+.yappy-resumen-lin b { color: #2b1d20; white-space: nowrap; }
+.yappy-copy-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.yappy-copy-monto {
+  border: 1px solid #e4c8ce; background: #f5e6e9; color: #6b2737;
+  font: inherit; font-size: .76rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+}
+.yappy-copy-monto:active { transform: scale(.97); }
 .btn-x-circ { width: 32px; height: 32px; border-radius: 50%; background: #F4E8D8; border: 1px solid #EAD9C3; color: var(--texto); font-weight: 800; font-size: .9rem; cursor: pointer; display: grid; place-items: center; padding: 0; }
 .compra-card { background: #F6EDE0; border: 1px solid #E8D7C0; border-radius: 16px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
 .compra-card .total { margin: 0; font-size: 1.24rem; font-weight: 800; color: var(--acento); line-height: 1.15; }
@@ -2482,10 +2506,23 @@ function abrirLightbox(src, titulo, subtitulo, esQr = false) {
 const YAPPY_QR_EXACTO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlgAAAJYAQAAAACWHaVxAAAEVElEQVR42u2dTZLqOBCEM4E9fQNzEztiDmb7ZvZN7BvQeyBnIZUleL143cPExDynFkS3wd+iIlRVqj9ReNs6wCyzzDLLLLPMMssss8wyyyyz/hPWzLKG/OD08lN+bH+KF4zljZNlb5ZZu2AprwUAVnbQLX2xkuQFI3XFTH4AGI9aAMYrk2VvlllmfZslkkz/8oJWPGEmgEZ6AOhFsoOu1csrycpjsezNMitWo5G4s1cy2QcAIyVNINkl/97yMssss76/Tl8+XQngeANSJp2PlQDPV0DAzP5xsOzNMmuPLErJkwfQaIJumMPhR6MBAFrhk73KU6ly+C17s8x6Eyvi+uUQcGcvACt15wWAVnZgo5Fp2ype6Sx7s8z6o1lbDqBe8V0rMCUHmu3pOZn35ovXLHuzzDLrN1kzi6sxoCge3XlBn7OSZ03QGimDqFP4sOzNst0uuXhKGiBpQiTnm2SmB+iKVmG3UVnz1nbbLLPM+tFZYcjPFmCrGwL6lMPXNbTLwPSxJCU0Ha1zzDJrF3oCQKshRf1DT7TCVusTQYbNN+nzi1fAesIss3aiJxj1xH3Vml9UBLYzzIQUkUxhScn+hFlmvd2/r2xxstDb6lUiDZXD/0tCwLI3y6w/Wk9MOexILZWyKHGAXNUTdjuvRnIcwCyzzPqRznnKYTRJsbSVxxKZxLOmLZywoK0iktY5Zpn1trN7ziMu6JU25TGd6BX5x6fVJH8BgPOPZpm1H7stTelUUGp9st0uUwVyG0AvLXGCSMkB6wmzzNqPP1H1D1WOQvYnzppSHXLyLRj+vXOGZpn1ZruNKoef9mP274uFzj+fst0u9t770Syz9uTf67VdiFECmF371OZbdxU5F2CWWWb94KzwUozc1klIRv9QXdNgnWOWWf/u2T3XA5Sze+UIbPtxehol6rO7WWbtSE/wq6kDEd77YtZA7h9yTMEss/bCmqlHXGYwZCfiBIBHzZQ0c8i5gM9tpLDYaiSA9mbZm2XWe1lil+L7eQ4H7uzSphvEVqRW9orc3JoGirXCJzvL3iyzdsLK/XwrpWgMGglgZTbe6WdZLeQiwZn8wOz7h8wyy6zvxRQm6BF1CqFzbgBiUuGSwgkTIluwRRocUzDLrF3piSgwzr3Nx/S0iS6Gl07GWM4ZmmXWm/fjL3OH2/yRm4oX5JKh1L5XW3P3D5ll1m7sdln9s8ZoNrVwjWKDvsoZAq4tMMusvbDqO42rO0yAlQO1YCTOGomzlO4f6h8AZkbEwLI3y6x/vMq9gToAYMzym6m0Sw/Nkr4Cc4qwnZBvFgTaiefr/NfNsjfLLLO+qXNeF4+3uROwsh8E5LtKcdbM/IOHZW+WWXucJcZqdlF9gti6ikrUYdhGEjimYJZZ796P29k9DxHAMSZ+l1kDT3cZuS/ALLOw41xA3DGehxCimjUQ9wU83WtqPWGWWW9ZlOVllllmmWWWWWaZZZZZZpll1v+X9TelHM5wjNPVMgAAAABJRU5ErkJggg==";
 function abrirYappy(pedido) {
   rastrear("yappy-abrir", "Pago con Yappy");
-  const items = (pedido || []).filter(it => calcular(it));
+  // Siempre usar los artículos pasados o el carrito actual en vivo para que funcione igual desde cualquier botón
+  const fuente = (Array.isArray(pedido) && pedido.length) ? pedido : (Array.isArray(carrito) ? carrito : []);
+  const items = fuente.filter(it => calcular(it));
   const calcY = items.map(it => ({ it, c: calcular(it) }));
   const descY = calcularDescuentoCarrito(calcY);
   const total = descY.totalFinal;
+  const totalUnids = items.reduce((s, it) => s + (Number(it.unidades) || 1), 0);
+  const unidsTxt = totalUnids === 1 ? "1 artículo" : `${totalUnids} artículos`;
+  const ahorroVal = Math.max(Number(descY.ahorroTotal) || 0, Number(descY.desc) || 0);
+  const resumenHTML = calcY.length ? `
+    <details class="yappy-resumen" open>
+      <summary><span>Resumen del pedido (${unidsTxt})</span><span class="y-chev">▾</span></summary>
+      <div class="yappy-resumen-lista">
+        ${calcY.map(({ it, c }) => `<div class="yappy-resumen-lin"><span>${esc((Number(it.unidades) || 1) + "× " + (it.nombre || "Artículo"))}</span><b>${precio(c.subtotal)}</b></div>`).join("")}
+        ${Number(descY.desc) > 0 ? `<div class="yappy-resumen-lin" style="color:#1b723e"><span>🎉 Descuento combo</span><b>−${precio(descY.desc)}</b></div>` : ""}
+      </div>
+    </details>` : "";
   const qrSrc = YAPPY_QR_EXACTO || yappy.qr;
   const qr = qrSrc
     ? `<button type="button" class="yappy-qr-btn" id="yQrZoom" aria-label="Ampliar código QR de Yappy" title="Toca para ampliar"><span class="yappy-qr-crop"><img class="yappy-qr" src="${qrSrc}" alt="QR de Yappy" loading="lazy" decoding="async" onerror="this.closest('.yappy-qr-crop').outerHTML='<div class=yappy-qr-vacio>QR pendiente</div>'"></span><span class="yappy-qr-hint">Ampliar QR</span></button>`
@@ -2497,20 +2534,27 @@ function abrirYappy(pedido) {
     </div>
     <div class="yappy-top-grid">
       <div class="yappy-mini gold">
-        <small>1 · Envía el total${descY.ahorroTotal > 0 ? " · ahorras " + precio(descY.ahorroTotal) : ""}</small>
-        <b>${items.length ? precio(total) : "Total de tu pedido"}</b>
+        <small>1 · Envía el total</small>
+        ${items.length
+          ? `<div class="yappy-total-row"><b>${precio(total)}</b><span class="yappy-count-pill">${unidsTxt}</span></div>${ahorroVal > 0 ? `<span class="yappy-ahorro-txt">Ahorras ${precio(ahorroVal)}</span>` : ""}`
+          : `<b>Total de tu pedido</b><span class="yappy-empty-note">Agrega al carrito para ver</span>`}
       </div>
       <div class="yappy-mini">
-        <small>2 · ${yappy.nombre ? esc(yappy.nombre) : "Número Yappy"}</small>
+        <small>2 · Número Yappy</small>
         <b>${yappy.numero ? esc(yappy.numero) : "Pendiente"}</b>
+        ${yappy.nombre ? `<span style="display:block;margin-top:2px;font-size:.68rem;color:#7d7074">${esc(yappy.nombre)}</span>` : ""}
       </div>
     </div>
+    ${resumenHTML}
     <div class="yappy-qr-row">
       ${qr}
       <div>
-        <div style="font-size:.84rem;font-weight:700;color:var(--texto)">Escanea o copia el número</div>
-        <div style="font-size:.76rem;color:var(--texto-suave);margin-top:2px">${esc(yappy.texto || "Paga desde tu app de Yappy y guarda tu captura.")}</div>
-        ${yappy.numero ? '<button type="button" class="yappy-copy-pill" id="yCopiar">📋 Copiar número</button>' : ""}
+        <div style="font-size:.84rem;font-weight:700;color:var(--texto)">${items.length ? "Escanea o copia los datos" : "Escanea o copia el número"}</div>
+        <div style="font-size:.76rem;color:var(--texto-suave);margin-top:2px">${items.length ? "Escanea el QR y pega el monto exacto en tu app de Yappy." : esc(yappy.texto || "Paga desde tu app de Yappy y guarda tu captura.")}</div>
+        <div class="yappy-copy-row">
+          ${yappy.numero ? '<button type="button" class="yappy-copy-pill" id="yCopiar" style="margin-top:0">📋 Copiar número</button>' : ""}
+          ${items.length ? '<button type="button" class="yappy-copy-monto" id="yCopiarMonto">💵 Copiar monto</button>' : ""}
+        </div>
       </div>
     </div>
     <div class="yappy-paso3">
@@ -2522,6 +2566,11 @@ function abrirYappy(pedido) {
   const cp = document.getElementById("yCopiar");
   if (cp) cp.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(yappy.numero); cp.textContent = "¡Copiado!"; } catch (e) { cp.textContent = "Cópialo a mano"; }
+  });
+  const cpm = document.getElementById("yCopiarMonto");
+  if (cpm) cpm.addEventListener("click", async () => {
+    const montoStr = Number(total).toFixed(2);
+    try { await navigator.clipboard.writeText(montoStr); cpm.textContent = "¡Monto copiado!"; } catch (e) { cpm.textContent = montoStr; }
   });
   const qrBtn = document.getElementById("yQrZoom");
   if (qrBtn && qrSrc) {
