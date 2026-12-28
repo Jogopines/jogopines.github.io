@@ -1254,6 +1254,32 @@ button:active, .enlaces a:active { transform: scale(.95); }
   .pieza .pz-img { width: 44px; height: 44px; }
   .pieza input[type=checkbox] { margin: 0; }
 }
+/* Packs cerrados: filas compactas 3 columnas con acento por categoría y zoom */
+.pz-sub-pc { font-size: .79rem; color: var(--texto-suave, #6b5e62); margin: 2px 0 8px; }
+.piezas.compacto-pc { display: flex; flex-direction: column; gap: 7px; margin-top: 4px; }
+.pieza.solo-ver { position: relative; padding: 8px 10px 8px 13px; border-radius: 13px; background: #fff !important; border: 1.5px solid var(--pc-bg, rgba(107,39,55,.15)) !important; cursor: default; overflow: hidden; }
+.pieza.solo-ver::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px; border-radius: 0 4px 4px 0; background: var(--pc-ink, #6b2737); }
+.pieza.solo-ver .pz-top { display: grid; grid-template-columns: 46px minmax(0,1fr) auto; gap: 10px; align-items: center; }
+.pieza.solo-ver .pz-img { width: 46px; height: 46px; border-radius: 10px; flex-shrink: 0; padding: 2px; border: 0; }
+.pieza.solo-ver .pz-zoom-btn { cursor: zoom-in; transition: transform .15s ease; }
+.pieza.solo-ver .pz-zoom-btn:active { transform: scale(.94); }
+.pieza.solo-ver .pz-img img { opacity: 1 !important; filter: none !important; border-radius: 8px; }
+.pieza.solo-ver .pz-datos { min-width: 0; overflow-wrap: break-word; word-break: normal; }
+.pieza.solo-ver .pz-datos b { display: block; font-size: .87rem; line-height: 1.2; color: var(--texto, #2b1d20); }
+.pieza.solo-ver .pc-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.pieza.solo-ver .pc-cat { font-size: .65rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; line-height: 1.2; white-space: nowrap; }
+.pieza.solo-ver .pc-med { font-size: .72rem; line-height: 1.2; color: var(--texto-suave, #6b5e62); white-space: nowrap; }
+.pieza.solo-ver .pz-suelto-btn { font-size: .7rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(107,39,55,.28); background: #fff; color: #6b2737; white-space: nowrap; cursor: pointer; }
+.pieza.solo-ver .pz-suelto-btn:hover { background: #6b2737; color: #fff; }
+.pieza.solo-ver .pz-incl.solo { font-size: .68rem; padding: 4px 8px; }
+/* Lightbox limpio para ampliar miniaturas */
+.pz-lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(20, 14, 16, .84); backdrop-filter: blur(6px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
+.pz-lightbox.abierto { opacity: 1; pointer-events: auto; }
+.pz-lightbox-card { position: relative; max-width: min(92vw, 420px); background: #fff; border-radius: 20px; padding: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.45); text-align: center; }
+.pz-lightbox-card img { display: block; width: 100%; max-height: 68vh; object-fit: contain; border-radius: 14px; background: #f8f2ec; }
+.pz-lightbox-card b { display: block; margin-top: 10px; font-size: .98rem; color: #2b1d20; }
+.pz-lightbox-card small { display: block; margin-top: 2px; font-size: .8rem; color: #6b5e62; }
+.pz-lightbox-x { position: absolute; top: -12px; right: -12px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #6b2737; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
 .resumen-pack, .resumen-lista, .lin { user-select: none; }
 
 /* === Capibaras con inclinación perezosa pero siempre apoyados en el borde === */
@@ -2810,7 +2836,7 @@ function abrir(a, elOrigen) {
   const hayBroche = conBroche && stockB > 0;
   const textoB = stockB0 === Infinity ? "" : stockB <= 0 ? "Agotados por ahora" : "Disponibles: " + stockB;
   const clsB = stockB <= 0 ? "agotado" : stockB <= 3 ? "pocas" : "disp";
-  const medidas = (!esP && verMed(a) && a.medidas) ? `<div class="medidas"><span>📏 Medidas reales</span><b>${esc(a.medidas)}</b></div>` : "";
+  const medidas = (!esP && !esPC && verMed(a) && a.medidas) ? `<div class="medidas"><span>📏 Medidas reales</span><b>${esc(a.medidas)}</b></div>` : "";
   const hayAgotadas = esP && puedeEncargo && !a.enCamino && a.piezas.some(agotada);
   const consultaCamino = whatsapp ? `<a href="${esc(urlWsp("Hola, quisiera consultar cuándo estará disponible " + a.nombre + ". ¿Tienen una fecha estimada de llegada?"))}" target="_blank" rel="noopener">Consultar llegada por WhatsApp</a>` : ""; 
   const avisoCamino = a.enCamino ? `<div class="aviso-camino"><b>📦 ${stock > 0 ? "Más unidades vienen en camino" : "Este artículo viene en camino"}</b><p>${stock > 0 ? "Hay unidades disponibles para pedir y también viene una reposición." : "Todavía no está disponible para compra. Puedes consultarnos cuándo llegará."}</p>${consultaCamino}</div>` : "";
@@ -2819,28 +2845,45 @@ function abrir(a, elOrigen) {
 
   const sueltosPC = esPC ? a.piezas.map(p => buscarArticuloSuelto(a, p)) : [];
   const haySueltosPC = sueltosPC.some(Boolean);
+  const pcPaleta = [
+    ["#DCE8F5", "#4D79A8"],
+    ["#F6E0D6", "#C06C52"],
+    ["#E4DCF4", "#6B549E"],
+    ["#DCEEE5", "#3A7D5C"],
+    ["#F5E6CC", "#A9762F"]
+  ];
   const piezasHTML = esPC ? `
-    <div class="piezas-tit">Incluye estos ${a.piezas.length} pines (se vende completo)</div>
-    <div class="piezas" id="piezasCerrado">
+    <div class="piezas-tit">Incluye estos ${a.piezas.length} ${a.piezas.length === 1 ? "pin" : "pines"}</div>
+    ${haySueltosPC ? '<p class="pz-sub-pc">¿Solo quieres uno? Toca <b>Ver suelto ↗</b></p>' : ""}
+    <div class="piezas compacto-pc" id="piezasCerrado">
     ${a.piezas.map((p, idx) => {
       const em = esc(emojiDe(a));
+      const ref = sueltosPC[idx];
+      const catRef = ref ? String(ref.categoria || "").trim() : "";
+      const palIdx = ref ? Math.max(0, nombresCat.indexOf(ref.categoria)) % pcPaleta.length : (idx % pcPaleta.length);
+      const [catBg, catInk] = pcPaleta[palIdx];
       const img = p.imagen
         ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" data-e="${em}" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=emo>'+this.dataset.e+'</span>'">`
         : `<span class="emo">${em}</span>`;
-      const medBar = (verMed(a) && p.medidas) ? `<span class="pz-med-bar" aria-label="Medidas reales">${esc(p.medidas)}</span>` : "";
-      const ref = sueltosPC[idx];
+      const thumbAttr = p.imagen
+        ? `type="button" class="pz-img pz-zoom-btn" style="background:${catBg}" data-zoom="${esc(p.imagen)}" data-titulo="${esc(p.nombre)}" data-med="${esc(p.medidas || "")}" aria-label="Ampliar ${esc(p.nombre)}"`
+        : `class="pz-img" style="background:${catBg}"`;
+      const thumbTag = p.imagen ? `<button ${thumbAttr}>${img}</button>` : `<span ${thumbAttr}>${img}</span>`;
+      const catPill = catRef ? `<span class="pc-cat" style="background:${catBg};color:${catInk}">${esc(catRef)}</span>` : "";
+      const medTxt = (verMed(a) && p.medidas) ? `<span class="pc-med">${esc(p.medidas)}</span>` : "";
+      const metaRow = (catPill || medTxt) ? `<span class="pc-meta">${catPill}${medTxt}</span>` : "";
       const accion = ref
-        ? `<span class="pz-acciones"><span class="pz-incl">Incluido</span><button type="button" class="pz-suelto-btn" data-suelto="${esc(ref.nombre)}">Ver suelto ↗</button></span>`
-        : `<span class="pz-acciones"><span class="pz-incl solo">Solo en pack</span></span>`;
-      return `<div class="pieza solo-ver${medBar ? " con-med" : ""}">
+        ? `<button type="button" class="pz-suelto-btn" data-suelto="${esc(ref.nombre)}">Ver suelto ↗</button>`
+        : `<span class="pz-incl solo">Solo pack</span>`;
+      return `<div class="pieza solo-ver" style="--pc-bg:${catBg};--pc-ink:${catInk}">
         <span class="pz-top">
-          <span class="pz-img" style="background:${colorDe(a)}">${img}</span>
-          <span class="pz-datos"><b>${esc(p.nombre)}</b>${medBar}</span>
+          ${thumbTag}
+          <span class="pz-datos"><b>${esc(p.nombre)}</b>${metaRow}</span>
           ${accion}
         </span>
       </div>`;
     }).join("")}
-    </div>${haySueltosPC ? '<p class="pz-nota-suelto">¿Solo quieres uno? Toca <b>Ver suelto ↗</b> para abrir su ficha individual.</p>' : ""}` : !esP ? "" : `
+    </div>` : !esP ? "" : `
     <div class="piezas-tit">Elige tus pines</div>
     ${hayAgotadas ? '<p class="aviso-pedido" style="margin-top:2px">Los pines <b>agotados</b> también los puedes elegir: se piden por encargo.</p>' : ""}
     <div class="piezas efecto-${esc(AJUSTES.efectoPack || "elegidos")}" id="piezas">
@@ -2990,12 +3033,10 @@ function abrir(a, elOrigen) {
       const total = oferta.totalFinal;
       const hayEnc = its.some(it => it.modo === "encargo");
       document.getElementById("boxEnc").innerHTML = (esEncargo || (esP && hayEnc)) ? cajaEncargo : "";
-      const normalPC = esPC ? dinero(a.piezas.reduce((s, p) => s + precioPieza(a, p), 0) * cant) : 0;
-      const ahorroPC = (esPC && normalPC > total) ? dinero(normalPC - total) : 0;
       const subTotTxt = oferta.ahorroTotal
         ? "Ahorras " + precio(oferta.ahorroTotal)
         : esPC
-          ? (ahorroPC > 0 ? `Pack completo · Antes ${precio(normalPC)}` : "Pack completo")
+          ? `Pack completo · ${a.piezas.length} ${a.piezas.length === 1 ? "pieza" : "piezas"}`
           : esP ? "Total seleccionado" : precio(a.precio) + " c/u";
       document.getElementById("total").innerHTML = `${precio(total)}<small>${subTotTxt}</small>`;
       const muchas = cs.length > 1;
@@ -3030,6 +3071,29 @@ function abrir(a, elOrigen) {
       const contPC = document.getElementById("piezasCerrado");
       if (contPC) {
         contPC.addEventListener("click", ev => {
+          const zoomBtn = ev.target.closest(".pz-zoom-btn");
+          if (zoomBtn) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            let lb = document.getElementById("pzLightbox");
+            if (!lb) {
+              lb = document.createElement("div");
+              lb.id = "pzLightbox";
+              lb.className = "pz-lightbox";
+              lb.innerHTML = `<div class="pz-lightbox-card"><button type="button" class="pz-lightbox-x" aria-label="Cerrar">✕</button><img alt=""><b></b><small></small></div>`;
+              lb.addEventListener("click", e => {
+                if (e.target === lb || e.target.closest(".pz-lightbox-x")) lb.classList.remove("abierto");
+              });
+              document.body.appendChild(lb);
+            }
+            const lbImg = lb.querySelector("img");
+            lbImg.src = zoomBtn.dataset.zoom;
+            lbImg.alt = zoomBtn.dataset.titulo || "";
+            lb.querySelector("b").textContent = zoomBtn.dataset.titulo || "";
+            lb.querySelector("small").textContent = zoomBtn.dataset.med || "";
+            lb.classList.add("abierto");
+            return;
+          }
           const btn = ev.target.closest(".pz-suelto-btn");
           if (!btn) return;
           const target = ARTICULOS.find(x => x.nombre === btn.dataset.suelto);
