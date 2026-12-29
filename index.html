@@ -2617,18 +2617,20 @@ function abrirYappy(pedido) {
   const calcY = items.map(it => ({ it, c: calcular(it) }));
   const descY = calcularDescuentoCarrito(calcY);
   const total = descY.totalFinal;
-  const totalUnids = items.reduce((s, it) => s + (Number(it.unidades) || 1), 0);
+  const totalUnids = calcY.reduce((s, { c }) => s + (Number(c.unidades) || 1), 0);
   const unidsTxt = totalUnids === 1 ? "1 artículo" : `${totalUnids} artículos`;
   const ahorroVal = Math.max(Number(descY.ahorroTotal) || 0, Number(descY.desc) || 0);
   const resumenHTML = calcY.length ? `
     <details class="yappy-resumen" open>
       <summary><span>Resumen del pedido (${unidsTxt})</span><span class="y-chev">▾</span></summary>
       <div class="yappy-resumen-lista">
-        ${calcY.map(({ it, c }) => `<div class="yappy-resumen-lin"><span>${esc((Number(it.unidades) || 1) + "× " + (it.nombre || "Artículo"))}</span><b>${precio(c.subtotal)}</b></div>`).join("")}
+        ${calcY.map(({ it, c }) => `<div class="yappy-resumen-lin"><span>${esc((Number(c.unidades) || 1) + "× " + (it.nombre || "Artículo"))}</span><b>${precio(c.subtotal)}</b></div>`).join("")}
         ${Number(descY.desc) > 0 ? `<div class="yappy-resumen-lin" style="color:#1b723e"><span>🎉 Descuento combo</span><b>−${precio(descY.desc)}</b></div>` : ""}
       </div>
     </details>` : "";
-  const qrSrc = YAPPY_QR_EXACTO || yappy.qr;
+  const qrConfig = (yappy.qr || "").trim();
+  const usaQrRespaldo = !qrConfig || /02_Pago_con_Yappy\.png/i.test(qrConfig);
+  const qrSrc = usaQrRespaldo ? YAPPY_QR_EXACTO : qrConfig;
   const qr = qrSrc
     ? `<button type="button" class="yappy-qr-btn" id="yQrZoom" aria-label="Ampliar código QR de Yappy" title="Toca para ampliar"><span class="yappy-qr-crop"><img class="yappy-qr" src="${qrSrc}" alt="QR de Yappy" loading="lazy" decoding="async" onerror="this.closest('.yappy-qr-crop').outerHTML='<div class=yappy-qr-vacio>QR pendiente</div>'"></span><span class="yappy-qr-hint">Ampliar QR</span></button>`
     : '<div class="yappy-qr-vacio">QR pendiente</div>';
@@ -2932,7 +2934,13 @@ function ajustarItem(it) {      // adapta un pedido a lo que hay ahora, para car
 function irAlArticulo(nombre) {
   ventanaPedido.close();
   filtro = "Todo"; pintarFiltros(); pintarCuadricula();
-  const t = [...cuadricula.children].find(x => x.dataset && x.dataset.nombre === nombre);
+  let t = [...cuadricula.children].find(x => x.dataset && x.dataset.nombre === nombre);
+  if (!t && filtroEstado !== "Todos") {
+    filtroEstado = "Todos";
+    pintarFiltrosEstado();
+    pintarCuadricula();
+    t = [...cuadricula.children].find(x => x.dataset && x.dataset.nombre === nombre);
+  }
   if (!t) return;
   t.scrollIntoView({ behavior: "smooth", block: "center" });
   t.classList.add("resaltada");
