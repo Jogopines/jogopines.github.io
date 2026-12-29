@@ -25,6 +25,17 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
+    def _permitido(self):
+        """Rechaza peticiones que vengan de otra página o de otro dominio."""
+        hosts = (f"127.0.0.1:{PORT}", f"localhost:{PORT}")
+        origen = self.headers.get("Origin")
+        sitio = self.headers.get("Sec-Fetch-Site")
+        return (
+            self.headers.get("Host") in hosts
+            and (origen is None or origen in [f"http://{h}" for h in hosts])
+            and sitio in (None, "same-origin", "none")
+        )
+
     def _send_json(self, data, status=200):
         body = json.dumps(data, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
@@ -36,6 +47,8 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
+        if parsed.path.startswith("/local-api/") and not self._permitido():
+            return self._send_json({"error": "Origen no permitido"}, 403)
         if parsed.path == "/local-api/status":
             return self._send_json({"ok": True, "folder": ROOT.name})
         if parsed.path == "/local-api/list":
@@ -71,6 +84,8 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def do_POST(self):
+        if not self._permitido():
+            return self._send_json({"error": "Origen no permitido"}, 403)
         parsed = urllib.parse.urlparse(self.path)
         qs = urllib.parse.parse_qs(parsed.query)
         rel = qs.get("path", [""])[0]

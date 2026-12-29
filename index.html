@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="Pines, llaveros, ropa y encargos en David, Chiriquí. Envíos a todo Panamá.">
 <meta name="twitter:image" content="https://jogopines.github.io/og_image_jogopines.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com https://api.github.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me;">
 <link rel="preload" href="articulos.js" as="script">
 
 <style>
@@ -3225,7 +3225,8 @@ function abrir(a, elOrigen, volverA = null) {
     ped.innerHTML = '<p class="aviso-pedido">Ya tienes en tu carrito todo lo que se puede pedir de este artículo.</p>';
   } else if (puedeComprar && quedaAlgo) {
     const tiempo = pe.tiempo ? ` Tiempo estimado: ${esc(pe.tiempo)}.` : "";
-    const cajaEncargo = `<div class="encargo"><b>📦 ${esP ? "Pedido especial (pines agotados)" : "Agotado, pero puedes encargarlo"}</b><p>${esc(pe.texto || "")}${tiempo}</p></div>`;
+    const esRopa = a.categoria === "Ropa";
+    const cajaEncargo = `<div class="encargo"><b>📦 ${esP ? "Pedido especial (pines agotados)" : (esRopa ? "Agotada, pero puedes encargarla" : "Agotado, pero puedes encargarlo")}</b><p>${esc(esRopa ? "Esta prenda está agotada por ahora, pero la podemos conseguir para ti con un pedido especial." : pe.texto || "")}${tiempo}</p></div>`;
     ped.innerHTML = `
       <div id="boxEnc">${esEncargo ? cajaEncargo : ""}</div>
       ${conBroche ? `<div class="broche${hayBroche ? "" : " off"}">
