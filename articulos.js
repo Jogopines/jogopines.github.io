@@ -11,7 +11,7 @@ const AJUSTES = {
   "whatsapp": "50760272744",
   "moneda": "$",
   "mostrarMedidas": true,
-  "hojaUrl": "https://script.google.com/macros/s/AKfycbx-i-3nthBcRx0wQfJvWC5pmPZ7z76htroXg_zmi9bCbXWtWdbNjs1vLn_nhREPFYZo/exec",
+  "hojaUrl": "https://script.google.com/macros/s/AKfycbwQMJy4mirump4jOMY_vNPatQHKLPepsDNpSBemynQZvNNpVRDfnKFqA0-MqA1WasWaRA/exec",
   "carrito": true,
   "efectoPack": "elegidos",
   "github": {
