@@ -1079,18 +1079,88 @@ button, .enlaces a {
 
 button:active, .enlaces a:active { transform: scale(.95); }
 
-/* ===== Filtros condensados en desplegables ===== */
+/* ===== Filtros: Escritorio A3 Agrupado + Buscador | Móvil M4 Cajón en línea ===== */
+#marca img { border-radius: 50%; object-fit: cover; }
+body.modal-abierto { overflow: hidden; touch-action: none; }
+dialog { overscroll-behavior: contain; }
+dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
 .barra-filtros {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
   max-width: 1180px;
-  margin: 4px auto 4px;
+  margin: 6px auto 6px;
   padding: 0 16px;
   position: relative;
   z-index: 15;
+}
+.barra-filtros-fila {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+.buscar-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 260px;
+  max-width: 390px;
+  min-width: 180px;
+}
+.buscar-ico {
+  position: absolute;
+  left: 13px;
+  font-size: .92rem;
+  opacity: .6;
+  pointer-events: none;
+  line-height: 1;
+}
+.buscar-input {
+  width: 100%;
+  font: inherit;
+  font-size: .92rem;
+  color: var(--texto);
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  padding: 9px 34px 9px 36px;
+  box-shadow: 0 2px 8px rgba(58, 51, 80, .05);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.buscar-input:focus {
+  outline: none;
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px rgba(138, 59, 78, .12);
+}
+.buscar-input::placeholder { color: var(--texto-suave); opacity: .78; }
+.buscar-limpiar {
+  position: absolute;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: var(--fondo);
+  color: var(--texto-suave);
+  font-size: .95rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.buscar-limpiar:hover { background: var(--borde); color: var(--texto); }
+.buscar-limpiar[hidden] { display: none; }
+
+.filtros-botones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
 }
 .filtro-drop { position: relative; }
 .filtro-btn {
@@ -1098,20 +1168,26 @@ button:active, .enlaces a:active { transform: scale(.95); }
   align-items: center;
   gap: 8px;
   font: inherit;
-  font-size: .92rem;
+  font-size: .91rem;
   font-weight: 600;
   color: var(--texto);
   background: var(--tarjeta);
   border: 1px solid var(--borde);
   border-radius: 999px;
-  padding: 8px 16px;
+  padding: 8px 15px;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(58, 51, 80, .05);
+  white-space: nowrap;
 }
 .filtro-btn.activo {
   background: var(--acento);
   border-color: var(--acento);
   color: #fff;
+}
+.filtro-btn .f-txt-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 .filtro-btn .f-etiq { opacity: .78; font-weight: 500; }
 .filtro-btn .f-flecha {
@@ -1121,64 +1197,195 @@ button:active, .enlaces a:active { transform: scale(.95); }
 }
 .filtro-drop.abierto .f-flecha { transform: rotate(180deg); }
 .filtro-btn:focus-visible { outline: 3px solid var(--borde); outline-offset: 2px; }
+
 .filtro-menu {
   position: absolute;
   top: calc(100% + 8px);
-  left: 50%;
-  min-width: 195px;
-  max-height: 62vh;
+  right: 0;
+  min-width: 215px;
+  max-width: min(360px, calc(100vw - 24px));
+  max-height: 68vh;
   overflow-y: auto;
   background: var(--tarjeta);
   border: 1px solid var(--borde);
   border-radius: 16px;
-  padding: 6px;
-  box-shadow: 0 12px 30px rgba(58, 51, 80, .14);
+  padding: 8px;
+  box-shadow: 0 14px 34px rgba(58, 51, 80, .15);
   display: grid;
   gap: 3px;
   opacity: 0;
   visibility: hidden;
-  transform: translate(-50%, -6px) scale(.97);
+  transform: translateY(-6px) scale(.97);
   transition: opacity .2s ease, transform .22s cubic-bezier(.22, 1, .36, 1), visibility 0s .2s;
   z-index: 25;
+}
+.filtro-menu.agrupado {
+  min-width: 290px;
+  width: max-content;
+  max-width: min(350px, calc(100vw - 24px));
+  padding: 10px;
+  gap: 8px;
 }
 .filtro-drop.abierto .filtro-menu {
   opacity: 1;
   visibility: visible;
-  transform: translate(-50%, 0) scale(1);
+  transform: translateY(0) scale(1);
   transition: opacity .2s ease, transform .22s cubic-bezier(.22, 1, .36, 1), visibility 0s;
 }
-.filtro-menu button {
+.filtro-grupo-tit {
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  padding: 4px 8px 2px;
+  opacity: .85;
+}
+.filtro-grupo-lista {
+  display: grid;
+  gap: 2px;
+}
+.filtro-grupo-lista.grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+}
+.filtro-sep {
+  height: 1px;
+  background: var(--borde);
+  margin: 2px 6px;
+  opacity: .8;
+}
+.filtro-menu button, .cajon-movil button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   text-align: left;
   font: inherit;
-  font-size: .9rem;
+  font-size: .88rem;
   font-weight: 500;
   color: var(--texto);
   background: transparent;
   border: none;
   border-radius: 10px;
-  padding: 8px 12px;
+  padding: 7px 10px;
   cursor: pointer;
 }
-.filtro-menu button:hover, .filtro-menu button:focus-visible {
+.filtro-menu button:hover, .filtro-menu button:focus-visible,
+.cajon-movil button:hover, .cajon-movil button:focus-visible {
   background: var(--fondo);
   outline: none;
 }
-.filtro-menu button.activo {
+.filtro-menu button.activo, .cajon-movil button.activo {
   background: var(--acento);
   color: #fff;
   font-weight: 700;
 }
-@media (max-width: 520px) {
-  header { padding-bottom: 4px !important; }
-  .barra-filtros { margin-top: 2px; gap: 6px; padding: 0 10px; flex-wrap: nowrap; }
-  .filtro-btn { padding: 7px 12px; font-size: .82rem; gap: 5px; white-space: nowrap; }
-  .filtro-btn .f-etiq { display: none; }
-  .filtro-menu { min-width: 175px; }
+.f-cnt {
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+  background: var(--fondo);
+  padding: 1px 7px;
+  border-radius: 999px;
+  min-width: 24px;
+  text-align: center;
+  flex: none;
+}
+.filtro-menu button.activo .f-cnt, .cajon-movil button.activo .f-cnt {
+  background: rgba(255, 255, 255, .24);
+  color: #fff;
+}
+
+/* Cajón en línea animado (M4 exclusivo de móvil) */
+.cajon-movil {
+  display: none;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  background: var(--tarjeta);
+  border: 0 solid var(--borde);
+  border-radius: 16px;
+  padding: 0 10px;
+  box-shadow: 0 6px 20px rgba(58, 51, 80, .08);
+  transition: max-height .28s cubic-bezier(.22, 1, .36, 1), opacity .22s ease, padding .22s ease, border-width .2s ease;
+}
+.cajon-movil.abierto {
+  max-height: 440px;
+  opacity: 1;
+  padding: 10px;
+  border-width: 1px;
+}
+
+/* Bloque editorial de ficha 3D (etiquetas en negrita, sin broche, sin paleta) */
+.ficha-3d {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid #F0CEBA;
+  border-radius: 14px;
+  background: #FFF6F0;
+  display: grid;
+  gap: 6px;
+  font-size: .9rem;
+  color: var(--texto);
+}
+.ficha-3d-fila { line-height: 1.4; }
+.ficha-3d-fila b { color: #6E3224; }
+.estado.bajo-pedido { background: #FCE4D4; color: #8A3B1E; border: 1px solid #F0CEBA; }
+.foto-zoomable { cursor: zoom-in; }
+
+/* Fade suave al cambiar foto en galería */
+.detalle .foto img { transition: opacity .22s ease, transform .22s ease; }
+.detalle .foto img.cambiando { opacity: .25; transform: scale(.985); }
+
+@media (max-width: 680px) {
+  .barra-filtros { margin-top: 4px; padding: 0 12px; gap: 8px; }
+  .barra-filtros-fila {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .buscar-wrap { max-width: none; width: 100%; flex: none; }
+  .filtros-botones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+  .filtro-drop { width: 100%; }
+  .filtro-btn {
+    width: 100%;
+    justify-content: space-between;
+    padding: 7px 12px;
+    border-radius: 14px;
+    white-space: nowrap;
+  }
+  .filtro-btn .f-txt-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    min-width: 0;
+  }
+  .filtro-btn .f-etiq {
+    display: block;
+    font-size: .62rem;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    opacity: .72;
+    line-height: 1.1;
+  }
+  .filtro-btn .f-val {
+    font-size: .84rem;
+    font-weight: 700;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .filtro-btn .f-flecha { font-size: .78rem; margin-left: 4px; }
+  .filtro-drop .filtro-menu { display: none !important; }
+  .cajon-movil { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1640,14 +1847,24 @@ dialog.pz-lightbox.abierto .pz-lightbox-card { transform: scale(1); opacity: 1; 
 </header>
 
 <nav class="barra-filtros" aria-label="Filtros del catálogo">
-  <div class="filtro-drop" id="dropEstado">
-    <button type="button" class="filtro-btn" id="btnEstado" aria-haspopup="listbox" aria-expanded="false"></button>
-    <div class="filtro-menu" id="filtrosEstado" role="listbox" aria-label="Disponibilidad"></div>
+  <div class="barra-filtros-fila">
+    <div class="buscar-wrap">
+      <span class="buscar-ico" aria-hidden="true">🔍</span>
+      <input type="search" id="buscarCatalogo" class="buscar-input" placeholder="Buscar pin, tema, 3D..." aria-label="Buscar en el catálogo" autocomplete="off">
+      <button type="button" id="btnLimpiarBuscar" class="buscar-limpiar" aria-label="Limpiar búsqueda" hidden>×</button>
+    </div>
+    <div class="filtros-botones">
+      <div class="filtro-drop" id="dropEstado">
+        <button type="button" class="filtro-btn" id="btnEstado" aria-haspopup="listbox" aria-expanded="false"></button>
+        <div class="filtro-menu" id="filtrosEstado" role="listbox" aria-label="Disponibilidad"></div>
+      </div>
+      <div class="filtro-drop" id="dropCat">
+        <button type="button" class="filtro-btn" id="btnCat" aria-haspopup="listbox" aria-expanded="false"></button>
+        <div class="filtro-menu agrupado" id="filtros" role="listbox" aria-label="Categorías"></div>
+      </div>
+    </div>
   </div>
-  <div class="filtro-drop" id="dropCat">
-    <button type="button" class="filtro-btn" id="btnCat" aria-haspopup="listbox" aria-expanded="false"></button>
-    <div class="filtro-menu" id="filtros" role="listbox" aria-label="Categorías"></div>
-  </div>
+  <div class="cajon-movil" id="cajonFiltrosMovil" aria-live="polite"></div>
 </nav>
 <main class="cuadricula" id="cuadricula"></main>
 <div class="deco-pie" aria-hidden="true"><svg class="mini m1" viewBox="0 0 24 24"><use href="#estrella"/></svg><svg class="dp" viewBox="0 0 200 110"><use href="#capi-duerme"/></svg><svg class="mini m2" viewBox="0 0 24 24"><use href="#corazon"/></svg></div>
@@ -1729,9 +1946,27 @@ const ventana    = document.getElementById("ventana");
 const detalle    = document.getElementById("detalle");
 const nombresCat = CATEGORIAS.map(c => c.nombre);
 const infoCat    = a => CATEGORIAS.find(c => c.nombre === a.categoria) || {};
-const emojiDe    = a => infoCat(a).emoji || "📌";
-const colorDe    = a => "var(--p" + ((Math.max(0, nombresCat.indexOf(a.categoria)) % 5) + 1) + ")";
-const encargoPosible = a => !a.enCamino && !!(AJUSTES.encargo && AJUSTES.encargo.activo && a.encargo !== false && whatsapp);
+const es3D       = a => !!(a && normTxt(a.categoria) === "3d");
+const emojiDe    = a => infoCat(a).emoji || (es3D(a) ? "🧊" : "📌");
+const colorDe    = a => es3D(a) ? "#FCE4D4" : "var(--p" + ((Math.max(0, nombresCat.indexOf(a.categoria)) % 5) + 1) + ")";
+function obtenerCfgEncargo(a) {
+  const base = Object.assign({ activo: false, cargo: 0, modo: "pieza", maximo: 10, tiempo: "", texto: "" }, AJUSTES.encargo || {});
+  if (!a) return base;
+  const porCat = AJUSTES.encargoPorCategoria || {};
+  const claveCat = Object.keys(porCat).find(k => normTxt(k) === normTxt(a.categoria));
+  const cfgCat = claveCat ? (porCat[claveCat] || {}) : {};
+  const out = Object.assign({}, base, cfgCat);
+  if (a.encargoTexto != null && String(a.encargoTexto).trim() !== "") out.texto = String(a.encargoTexto).trim();
+  if (a.encargoTiempo != null && String(a.encargoTiempo).trim() !== "") out.tiempo = String(a.encargoTiempo).trim();
+  if (a.encargoCargo !== undefined && a.encargoCargo !== null && a.encargoCargo !== "" && Number.isFinite(Number(a.encargoCargo))) {
+    out.cargo = Number(a.encargoCargo);
+  }
+  return out;
+}
+const encargoPosible = a => {
+  const pe = obtenerCfgEncargo(a);
+  return !a.enCamino && !!(pe.activo && a.encargo !== false && whatsapp);
+};
 const verMed     = a => !!(AJUSTES.mostrarMedidas && a.verMedidas !== false);
 const esPackCerrado = a => Array.isArray(a.piezas) && a.piezas.length > 0 && (a.packCerrado === true || normTxt(a.categoria) === "packs");
 const esPack     = a => Array.isArray(a.piezas) && a.piezas.length > 0 && !esPackCerrado(a);
@@ -1759,13 +1994,30 @@ function buscarArticuloSuelto(pack, p) {
 let filtro = "Todo";
 const estadoInicial = "Disponibles";
 let filtroEstado = estadoInicial;
+let textoBusqueda = "";
+let cajonMovilTipo = null;
+const esVistaMovilFiltros = () => window.matchMedia("(max-width: 680px)").matches;
 
 const dropEstado = document.getElementById("dropEstado");
 const dropCat = document.getElementById("dropCat");
 const btnEstado = document.getElementById("btnEstado");
 const btnCat = document.getElementById("btnCat");
+const cajonMovil = document.getElementById("cajonFiltrosMovil");
+const inputBuscar = document.getElementById("buscarCatalogo");
+const btnLimpiarBuscar = document.getElementById("btnLimpiarBuscar");
 
 const dropEnlaces = document.getElementById("dropEnlaces");
+function cerrarCajonMovil() {
+  cajonMovilTipo = null;
+  if (cajonMovil) {
+    cajonMovil.classList.remove("abierto");
+  }
+  [dropEstado, dropCat].filter(Boolean).forEach(d => {
+    d.classList.remove("abierto");
+    const b = d.querySelector("button");
+    if (b) b.setAttribute("aria-expanded", "false");
+  });
+}
 function cerrarMenus(excepcion) {
   [dropEstado, dropCat, dropEnlaces].filter(Boolean).forEach(d => {
     if (d !== excepcion) {
@@ -1774,26 +2026,105 @@ function cerrarMenus(excepcion) {
       if (b) b.setAttribute("aria-expanded", "false");
     }
   });
+  if (cajonMovil && (!excepcion || (excepcion !== dropEstado && excepcion !== dropCat))) {
+    cajonMovilTipo = null;
+    cajonMovil.classList.remove("abierto");
+  }
 }
-[dropEstado, dropCat, dropEnlaces].filter(Boolean).forEach(d => {
+function abrirCajonMovil(tipo) {
+  if (!cajonMovil) return;
+  if (cajonMovilTipo === tipo && cajonMovil.classList.contains("abierto")) {
+    cerrarCajonMovil();
+    return;
+  }
+  cerrarMenus(tipo === "estado" ? dropEstado : dropCat);
+  cajonMovilTipo = tipo;
+  const d = tipo === "estado" ? dropEstado : dropCat;
   const b = d.querySelector("button");
+  d.classList.add("abierto");
+  if (b) b.setAttribute("aria-expanded", "true");
+  cajonMovil.innerHTML = "";
+  const origen = tipo === "estado" ? document.getElementById("filtrosEstado") : filtrosEl;
+  const clon = origen.cloneNode(true);
+  clon.removeAttribute("id");
+  clon.className = "cajon-inner";
+  clon.querySelectorAll("button[data-val]").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const val = btn.dataset.val;
+      if (tipo === "estado") {
+        filtroEstado = val;
+        pintarFiltrosEstado();
+        pintarFiltros();
+      } else {
+        filtro = val;
+        pintarFiltros();
+      }
+      cerrarCajonMovil();
+      pintarCuadricula();
+    });
+  });
+  cajonMovil.appendChild(clon);
+  cajonMovil.classList.add("abierto");
+}
+[dropEstado, dropCat].filter(Boolean).forEach(d => {
+  const b = d.querySelector("button");
+  const tipo = d === dropEstado ? "estado" : "cat";
   b.addEventListener("click", e => {
     e.stopPropagation();
-    const abrir = !d.classList.contains("abierto");
-    cerrarMenus(abrir ? d : null);
-    d.classList.toggle("abierto", abrir);
-    b.setAttribute("aria-expanded", String(abrir));
+    if (esVistaMovilFiltros()) {
+      abrirCajonMovil(tipo);
+      return;
+    }
+    const abrirMenu = !d.classList.contains("abierto");
+    cerrarMenus(abrirMenu ? d : null);
+    d.classList.toggle("abierto", abrirMenu);
+    b.setAttribute("aria-expanded", String(abrirMenu));
   });
 });
 if (dropEnlaces) {
+  const bEnl = dropEnlaces.querySelector("button");
+  bEnl.addEventListener("click", e => {
+    e.stopPropagation();
+    const abrirMenu = !dropEnlaces.classList.contains("abierto");
+    cerrarMenus(abrirMenu ? dropEnlaces : null);
+    dropEnlaces.classList.toggle("abierto", abrirMenu);
+    bEnl.setAttribute("aria-expanded", String(abrirMenu));
+  });
   dropEnlaces.querySelectorAll(".enlaces-menu a").forEach(a => a.addEventListener("click", () => cerrarMenus(null)));
 }
-document.addEventListener("click", () => cerrarMenus(null));
+if (inputBuscar) {
+  inputBuscar.addEventListener("input", () => {
+    textoBusqueda = inputBuscar.value;
+    if (btnLimpiarBuscar) btnLimpiarBuscar.hidden = !textoBusqueda;
+    pintarFiltros();
+    pintarCuadricula();
+  });
+}
+if (btnLimpiarBuscar) {
+  btnLimpiarBuscar.addEventListener("click", () => {
+    textoBusqueda = "";
+    if (inputBuscar) { inputBuscar.value = ""; inputBuscar.focus(); }
+    btnLimpiarBuscar.hidden = true;
+    pintarFiltros();
+    pintarCuadricula();
+  });
+}
+document.addEventListener("click", e => {
+  if (cajonMovil && cajonMovil.contains(e.target)) return;
+  cerrarMenus(null);
+});
 document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarMenus(null); });
+window.addEventListener("resize", () => {
+  if (!esVistaMovilFiltros() && cajonMovil && cajonMovil.classList.contains("abierto")) cerrarCajonMovil();
+});
 
 marca.addEventListener("click", () => {
   filtro = "Todo";
   filtroEstado = estadoInicial;
+  textoBusqueda = "";
+  if (inputBuscar) inputBuscar.value = "";
+  if (btnLimpiarBuscar) btnLimpiarBuscar.hidden = true;
   cerrarMenus(null);
   pintarFiltros();
   pintarFiltrosEstado();
@@ -1953,12 +2284,31 @@ const cartMascot = '<span class="capy-carrito" aria-hidden="true"><svg viewBox="
 function estado(a) {
   const c = stockDe(a);
   if (c <= 0 && a.enCamino) return { txt: "En camino", cls: "camino" };
-  if (c <= 0) return { txt: encargoPosible(a) ? "Agotado · por encargo" : "Agotado", cls: "agotado" };
+  if (c <= 0) {
+    if (es3D(a) && encargoPosible(a)) return { txt: "Bajo pedido", cls: "bajo-pedido" };
+    return { txt: encargoPosible(a) ? "Agotado · por encargo" : "Agotado", cls: "agotado" };
+  }
   if (c <= 3) return { txt: "Últimas " + c, cls: "pocas" };
   return { txt: "Disponible", cls: "disp" };
 }
 
 const esNuevo = a => !!(a && (a.nuevo === true || a.recienLlegado === true));
+
+function coincideBusqueda(a) {
+  const q = normTxt(textoBusqueda);
+  if (!q) return true;
+  const palabras = q.split(" ").filter(Boolean);
+  if (!palabras.length) return true;
+  const estTxt = estado(a).txt;
+  const piezasTxt = Array.isArray(a.piezas) ? a.piezas.map(p => p.nombre || "").join(" ") : "";
+  const extra3d = es3D(a) ? "3d impresion bajo pedido por encargo" : "";
+  const nuevoTxt = esNuevo(a) ? "nuevo recien llegado" : "";
+  const bolsa = normTxt([
+    a.nombre, a.descripcion, a.categoria, a.subtipo, a.material,
+    a.alias, a.medidas, piezasTxt, estTxt, extra3d, nuevoTxt
+  ].filter(Boolean).join(" "));
+  return palabras.every(p => bolsa.includes(p));
+}
 
 function coincideEstado(a) {
   const c = stockDe(a);
@@ -1974,13 +2324,14 @@ function pintarFiltrosEstado() {
   const hayNuevos = ARTICULOS.some(esNuevo);
   const iconos = { Nuevos: "🆕", Disponibles: "✅", "En camino": "🚚", Agotados: "📭", Todos: "✨" };
   if (filtroEstado === "Nuevos" && !hayNuevos) filtroEstado = estadoInicial;
-  btnEstado.innerHTML = `<span class="f-etiq">Estado:</span> <span>${iconos[filtroEstado] || "✨"} ${esc(filtroEstado)}</span><span class="f-flecha" aria-hidden="true">▾</span>`;
+  btnEstado.innerHTML = `<span class="f-txt-wrap"><span class="f-etiq">Estado</span><span class="f-val">${iconos[filtroEstado] || "✨"} ${esc(filtroEstado)}</span></span><span class="f-flecha" aria-hidden="true">▾</span>`;
   btnEstado.classList.toggle("activo", filtroEstado !== estadoInicial);
   cont.innerHTML = "";
   const opciones = ["Todos", ...(hayNuevos ? ["Nuevos"] : []), "Disponibles", "En camino", "Agotados"];
   opciones.forEach(nombre => {
     const b = document.createElement("button");
     b.type = "button";
+    b.dataset.val = nombre;
     b.setAttribute("role", "option");
     b.setAttribute("aria-selected", String(nombre === filtroEstado));
     b.innerHTML = `<span>${iconos[nombre]} ${esc(nombre)}</span>` + (nombre === filtroEstado ? '<span aria-hidden="true">✓</span>' : "");
@@ -1990,6 +2341,7 @@ function pintarFiltrosEstado() {
       filtroEstado = nombre;
       cerrarMenus(null);
       pintarFiltrosEstado();
+      pintarFiltros();
       pintarCuadricula();
     });
     cont.appendChild(b);
@@ -2019,18 +2371,30 @@ function fotoHTML(a, prioridad) {
 
 function pintarFiltros() {
   const catActual = CATEGORIAS.find(x => x.nombre === filtro);
-  const iconoActual = filtro === "Todo" ? "✨" : (catActual && catActual.emoji ? catActual.emoji : "📌");
-  btnCat.innerHTML = `<span class="f-etiq">Categoría:</span> <span>${iconoActual} ${esc(filtro)}</span><span class="f-flecha" aria-hidden="true">▾</span>`;
+  const iconoActual = filtro === "Todo" ? "✨" : (catActual && catActual.emoji ? catActual.emoji : (normTxt(filtro) === "3d" ? "🧊" : "📌"));
+  btnCat.innerHTML = `<span class="f-txt-wrap"><span class="f-etiq">Categoría</span><span class="f-val">${iconoActual} ${esc(filtro)}</span></span><span class="f-flecha" aria-hidden="true">▾</span>`;
   btnCat.classList.toggle("activo", filtro !== "Todo");
   filtrosEl.innerHTML = "";
-  ["Todo", ...nombresCat].forEach(cat => {
+
+  const base = ARTICULOS.filter(a => coincideEstado(a) && coincideBusqueda(a));
+  const conteoCat = cat => cat === "Todo" ? base.length : base.filter(a => a.categoria === cat).length;
+
+  const esLinea = n => ["3d", "packs", "ropa"].includes(normTxt(n));
+  const hay3DCat = nombresCat.some(n => normTxt(n) === "3d");
+  const lineasNombres = ["Todo", ...nombresCat.filter(esLinea)];
+  if (!hay3DCat && ARTICULOS.some(es3D)) lineasNombres.splice(1, 0, "3D");
+  const temasNombres = nombresCat.filter(n => !esLinea(n));
+
+  const crearBtnCat = cat => {
     const c = CATEGORIAS.find(x => x.nombre === cat);
-    const emo = cat === "Todo" ? "✨" : (c && c.emoji ? c.emoji : "📌");
+    const emo = cat === "Todo" ? "✨" : (c && c.emoji ? c.emoji : (normTxt(cat) === "3d" ? "🧊" : "📌"));
+    const cnt = conteoCat(cat);
     const b = document.createElement("button");
     b.type = "button";
+    b.dataset.val = cat;
     b.setAttribute("role", "option");
     b.setAttribute("aria-selected", String(cat === filtro));
-    b.innerHTML = `<span>${emo} ${esc(cat)}</span>` + (cat === filtro ? '<span aria-hidden="true">✓</span>' : "");
+    b.innerHTML = `<span>${emo} ${esc(cat)}</span><span class="f-cnt">${cnt}</span>`;
     if (cat === filtro) b.className = "activo";
     b.addEventListener("click", e => {
       e.stopPropagation();
@@ -2039,14 +2403,37 @@ function pintarFiltros() {
       pintarFiltros();
       pintarCuadricula();
     });
-    filtrosEl.appendChild(b);
-  });
+    return b;
+  };
+
+  const titL = document.createElement("div");
+  titL.className = "filtro-grupo-tit";
+  titL.textContent = "Líneas";
+  filtrosEl.appendChild(titL);
+  const gL = document.createElement("div");
+  gL.className = "filtro-grupo-lista grid2";
+  lineasNombres.forEach(cat => gL.appendChild(crearBtnCat(cat)));
+  filtrosEl.appendChild(gL);
+
+  if (temasNombres.length) {
+    const sep = document.createElement("div");
+    sep.className = "filtro-sep";
+    filtrosEl.appendChild(sep);
+    const titT = document.createElement("div");
+    titT.className = "filtro-grupo-tit";
+    titT.textContent = "Pines por tema";
+    filtrosEl.appendChild(titT);
+    const gT = document.createElement("div");
+    gT.className = "filtro-grupo-lista grid2";
+    temasNombres.forEach(cat => gT.appendChild(crearBtnCat(cat)));
+    filtrosEl.appendChild(gT);
+  }
 }
 
 let _ultimoColsCapy = 0;
 function pintarCuadricula(sinAnim = false) {
   cuadricula.innerHTML = "";
-  const visibles = ARTICULOS.filter(a => (filtro === "Todo" || a.categoria === filtro) && coincideEstado(a));
+  const visibles = ARTICULOS.filter(a => (filtro === "Todo" || a.categoria === filtro) && coincideEstado(a) && coincideBusqueda(a));
   _ultimoColsCapy = columnasCuadricula();
   asignarComposicionesGrid(visibles, _ultimoColsCapy);
   const cols = _ultimoColsCapy || 2;
@@ -2066,7 +2453,7 @@ function pintarCuadricula(sinAnim = false) {
     if (sinAnim) boton.classList.add("sin-anim"); else boton.style.animationDelay = Math.min(idxAnim++, 12) * 28 + "ms";
     cuadricula.appendChild(boton);
   });
-  if (!cuadricula.children.length) cuadricula.innerHTML = '<div class="vacio"><svg class="capi-vacio" viewBox="0 0 200 110" aria-hidden="true"><use href="#capi-duerme"/></svg><p>No hay artículos que coincidan con este filtro.</p></div>';
+  if (!cuadricula.children.length) cuadricula.innerHTML = '<div class="vacio"><svg class="capi-vacio" viewBox="0 0 200 110" aria-hidden="true"><use href="#capi-duerme"/></svg><p>${textoBusqueda.trim() ? `No hay resultados para «${esc(textoBusqueda.trim())}».` : "No hay artículos que coincidan con este filtro."}</p></div>';
   limpiarFotosListas(cuadricula);
 }
 
@@ -2218,7 +2605,7 @@ function calcularDescuentoCarrito(calc) {
 function calcular(it) {
   const a = ARTICULOS.find(x => x.nombre === it.nombre);
   if (!a) return null;
-  const pe = AJUSTES.encargo || {};
+  const pe = obtenerCfgEncargo(a);
   const lineas = [];
   let unidades, subtotal, ahorroPack = 0;
   if (esPack(a) && Array.isArray(it.piezas)) {
@@ -2313,7 +2700,9 @@ function mensajePedido(items, tipo = "pedido", extra = {}) {
   const descInfo = calcularDescuentoCarrito(cs);
   const total = descInfo.totalFinal;
   const hayEnc = cs.some(x => x.it.modo === "encargo");
-  const tiempo = AJUSTES.encargo && AJUSTES.encargo.tiempo ? (B ? " · " : " - ") + AJUSTES.encargo.tiempo : "";
+  const _peMsg = cs.find(x => x.it.modo === "encargo")?.c.a;
+  const _cfgMsg = obtenerCfgEncargo(_peMsg);
+  const tiempo = _cfgMsg.tiempo ? (B ? " · " : " - ") + _cfgMsg.tiempo : "";
   const nombresTipo = { pedido: ["PEDIDO", "🧾"], cotizacion: ["COTIZACION", "💬"], yappy: ["PAGO CON YAPPY", "💛"] }[tipo] || ["PEDIDO", "🧾"];
   const titulo = B ? `${nombresTipo[1]} *${nombresTipo[0].replace("COTIZACION", "COTIZACIÓN")}* · ${negocio}` : `*${nombresTipo[0]} - ${plano(negocio)}*`;
   const fecha = new Date().toLocaleString("es", { dateStyle: "short", timeStyle: "short" });
@@ -2330,7 +2719,8 @@ function mensajePedido(items, tipo = "pedido", extra = {}) {
       L.push(dato({ t: `${c.unidades} x ${precio(a.precio)}`, v: precio(c.subtotal) }));
       c.lineas.slice(1).forEach(l => L.push(dato(l)));
     }
-    L.push(it.modo === "encargo" ? `${B ? "   📦 " : ""}Pedido especial (agotado)${tiempo}` : `${B ? "   ✅ " : ""}Disponible`);
+    const _estMsg = es3D(a) ? (it.modo === "encargo" ? `${B ? "   🧊 " : ""}Bajo pedido (3D)${tiempo}` : `${B ? "   ✅ " : ""}Disponible (en stock)`) : (it.modo === "encargo" ? `${B ? "   📦 " : ""}Pedido especial (agotado)${tiempo}` : `${B ? "   ✅ " : ""}Disponible`);
+    L.push(_estMsg);
     L.push(`${B ? "   " : ""}Subtotal: *${precio(c.total)}*`, "");
   });
   L.push(SEP);
@@ -3033,10 +3423,36 @@ function _calcularOrigenVentana(el) {
   }
   return { ox: ox.toFixed(1) + "px", oy: oy.toFixed(1) + "px", s0: esMovil ? "0.60" : "0.55" };
 }
+let _scrollLockY = 0;
+let _scrollBloqueado = false;
+function bloquearScrollFondo() {
+  if (_scrollBloqueado) return;
+  _scrollLockY = window.scrollY || window.pageYOffset || 0;
+  _scrollBloqueado = true;
+  document.body.classList.add("modal-abierto");
+  document.body.style.position = "fixed";
+  document.body.style.top = (-_scrollLockY) + "px";
+  document.body.style.left = "0";
+  document.body.style.right = "0";
+  document.body.style.width = "100%";
+}
+function liberarScrollFondo() {
+  if (!_scrollBloqueado) return;
+  if (document.querySelector("dialog[open]")) return;
+  _scrollBloqueado = false;
+  document.body.classList.remove("modal-abierto");
+  document.body.style.position = "";
+  document.body.style.top = "";
+  document.body.style.left = "";
+  document.body.style.right = "";
+  document.body.style.width = "";
+  window.scrollTo(0, _scrollLockY);
+}
 function cerrarVentanaAnimado() {
   if (!ventana.open || ventana.classList.contains("cerrando")) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     ventana.close();
+    liberarScrollFondo();
     return;
   }
   const o = _calcularOrigenVentana(_origenVentanaEl);
@@ -3048,6 +3464,7 @@ function cerrarVentanaAnimado() {
   _cerrandoVentanaT = setTimeout(() => {
     ventana.classList.remove("cerrando");
     if (ventana.open) ventana.close();
+    liberarScrollFondo();
   }, 220);
 }
 function abrir(a, elOrigen, volverA = null) {
@@ -3063,7 +3480,8 @@ function abrir(a, elOrigen, volverA = null) {
   const esP = esPack(a);
   const esPC = esPackCerrado(a);
   const stock = stockDe(a);
-  const pe = AJUSTES.encargo || {};
+  const pe = obtenerCfgEncargo(a);
+  const esPieza3D = es3D(a);
   const puedeEncargo = encargoPosible(a);
   const enCaminoSinStock = !!a.enCamino && stock <= 0;
   const esEncargo = !esP && stock <= 0 && puedeEncargo;          // artículo suelto agotado
@@ -3081,14 +3499,25 @@ function abrir(a, elOrigen, volverA = null) {
   const puedeComprar = !!whatsapp || !!yappy.activo;
   const libreP = (p, i) => puedeComprar && !enCart(i) && (!agotada(p) || (puedeEncargo && !a.enCamino));
   const quedaAlgo = esP ? a.piezas.some(libreP) : maxCant > 0;
-  const conBroche = !!(broche && broche.activo && a.broche);
+  const conBroche = !esPieza3D && !!(broche && broche.activo && a.broche);
   const extra = Number(broche && broche.precio) || 0;
   const stockB0 = (broche && broche.cantidad != null && broche.cantidad !== "") ? Math.max(0, Number(broche.cantidad) || 0) : Infinity;
   const stockB = stockB0 === Infinity ? Infinity : Math.max(0, stockB0 - brochesEnCarrito());
   const hayBroche = conBroche && stockB > 0;
   const textoB = stockB0 === Infinity ? "" : stockB <= 0 ? "Agotados por ahora" : "Disponibles: " + stockB;
   const clsB = stockB <= 0 ? "agotado" : stockB <= 3 ? "pocas" : "disp";
-  const medidas = (!esP && !esPC && verMed(a) && a.medidas) ? `<div class="medidas"><span>📏 Medidas reales</span><b>${esc(a.medidas)}</b></div>` : "";
+  const medidas = (!esPieza3D && !esP && !esPC && verMed(a) && a.medidas) ? `<div class="medidas"><span>📏 Medidas reales</span><b>${esc(a.medidas)}</b></div>` : "";
+  const ficha3DHTML = esPieza3D ? (() => {
+    const filas = [];
+    if (a.subtipo) filas.push(`<div class="ficha-3d-fila"><b>Subtipo:</b> ${esc(a.subtipo)}</div>`);
+    if (a.medidas) filas.push(`<div class="ficha-3d-fila"><b>Medidas:</b> ${esc(a.medidas)}</div>`);
+    if (a.material) filas.push(`<div class="ficha-3d-fila"><b>Material y acabado:</b> ${esc(a.material)}</div>`);
+    const dispTxt = stock > 0
+      ? (stock <= 3 ? `Disponible · Últimas ${stock} ${stock === 1 ? "unidad" : "unidades"}` : "Disponible · En stock")
+      : (puedeEncargo ? (`Bajo pedido` + (pe.tiempo ? ` · Tiempo estimado: ${esc(pe.tiempo)}` : "")) : "Agotado por ahora");
+    filas.push(`<div class="ficha-3d-fila"><b>Disponibilidad:</b> ${dispTxt}</div>`);
+    return `<div class="ficha-3d">${filas.join("")}</div>`;
+  })() : "";
   const hayAgotadas = esP && puedeEncargo && !a.enCamino && a.piezas.some(agotada);
   const consultaCamino = whatsapp ? `<a href="${esc(urlWsp("Hola, quisiera consultar cuándo estará disponible " + a.nombre + ". ¿Tienen una fecha estimada de llegada?"))}" target="_blank" rel="noopener">Consultar llegada por WhatsApp</a>` : ""; 
   const avisoCamino = a.enCamino ? `<div class="aviso-camino"><b>📦 ${stock > 0 ? "Más unidades vienen en camino" : "Este artículo viene en camino"}</b><p>${stock > 0 ? "Hay unidades disponibles para pedir y también viene una reposición." : "Todavía no está disponible para compra. Puedes consultarnos cuándo llegará."}</p>${consultaCamino}</div>` : "";
@@ -3178,6 +3607,7 @@ function abrir(a, elOrigen, volverA = null) {
     <h2>${esc(a.nombre)}</h2>
     <p style="margin-top:4px">${esc(a.descripcion)}</p>
     ${avisoCamino}
+    ${ficha3DHTML}
     ${medidas}
     ${piezasHTML}
     <div id="pedido"></div>`;
@@ -3191,11 +3621,23 @@ function abrir(a, elOrigen, volverA = null) {
       const imgMain = detalle.querySelector(".foto img");
       if (imgMain && imgMain.getAttribute("src") !== btn.dataset.src) {
         const contFoto = imgMain.parentNode;
-        contFoto.classList.add("cargando");
-        imgMain.src = btn.dataset.src;
-        if (imgMain.complete && imgMain.naturalWidth > 0) requestAnimationFrame(() => contFoto.classList.remove("cargando"));
+        imgMain.classList.add("cambiando");
+        setTimeout(() => {
+          contFoto.classList.add("cargando");
+          imgMain.src = btn.dataset.src;
+          const listo = () => { contFoto.classList.remove("cargando"); imgMain.classList.remove("cambiando"); };
+          if (imgMain.complete && imgMain.naturalWidth > 0) requestAnimationFrame(listo);
+          else imgMain.addEventListener("load", listo, { once: true });
+        }, 120);
       }
       galCont.querySelectorAll(".galeria-thumb").forEach(b => b.classList.toggle("activa", b === btn));
+    });
+  }
+  const fotoMainImg = detalle.querySelector(".foto img");
+  if (fotoMainImg) {
+    fotoMainImg.classList.add("foto-zoomable");
+    fotoMainImg.addEventListener("click", () => {
+      abrirLightbox(fotoMainImg.getAttribute("src"), a.nombre, a.medidas || "", false);
     });
   }
   const btnComp = document.getElementById("btnCompartirArt");
@@ -3226,7 +3668,9 @@ function abrir(a, elOrigen, volverA = null) {
   } else if (puedeComprar && quedaAlgo) {
     const tiempo = pe.tiempo ? ` Tiempo estimado: ${esc(pe.tiempo)}.` : "";
     const esRopa = a.categoria === "Ropa";
-    const cajaEncargo = `<div class="encargo"><b>📦 ${esP ? "Pedido especial (pines agotados)" : (esRopa ? "Agotada, pero puedes encargarla" : "Agotado, pero puedes encargarlo")}</b><p>${esc(esRopa ? "Esta prenda está agotada por ahora, pero la podemos conseguir para ti con un pedido especial." : pe.texto || "")}${tiempo}</p></div>`;
+    const titEnc = esP ? "📦 Pedido especial (pines agotados)" : esPieza3D ? "🧊 Disponible bajo pedido" : (esRopa ? "📦 Agotada, pero puedes encargarla" : "📦 Agotado, pero puedes encargarlo");
+    const txtEnc = esPieza3D ? (pe.texto || "Esta pieza se fabrica bajo pedido especialmente para ti.") : (esRopa ? "Esta prenda está agotada por ahora, pero la podemos conseguir para ti con un pedido especial." : pe.texto || "");
+    const cajaEncargo = `<div class="encargo"><b>${titEnc}</b><p>${esc(txtEnc)}${tiempo}</p></div>`;
     ped.innerHTML = `
       <div id="boxEnc">${esEncargo ? cajaEncargo : ""}</div>
       ${conBroche ? `<div class="broche${hayBroche ? "" : " off"}">
@@ -3245,7 +3689,7 @@ function abrir(a, elOrigen, volverA = null) {
       <div class="acciones-col">
         ${usaCarrito ? '<button class="btn-add btn-add-grad" id="btnAdd">🛒 Agregar al carrito</button>' : ""}
         ${(whatsapp || yappy.activo) ? `<div class="acciones-2col">
-          ${whatsapp ? `<a class="pedir mint" id="pedir" target="_blank" rel="noopener">${esEncargo ? "💬 Encargar" : "💬 Escríbenos"}</a>` : ""}
+          ${whatsapp ? `<a class="pedir mint" id="pedir" target="_blank" rel="noopener">${esPieza3D ? (esEncargo ? "💬 Pedir bajo pedido" : "💬 Pedir por WhatsApp") : (esEncargo ? "💬 Encargar" : "💬 Escríbenos")}</a>` : ""}
           ${yappy.activo ? '<button class="btn-yappy gold" id="btnYappyItem">💛 Pagar con Yappy</button>' : ""}
         </div>` : ""}
       </div>
@@ -3352,11 +3796,14 @@ function abrir(a, elOrigen, volverA = null) {
       rastrear("agregar-carrito/" + hashTxt(a.nombre, 5), a.nombre);
       its.forEach(it => agregarAlCarrito(it));
       ventana.close();
+      liberarScrollFondo();
     });
     actualizar();
   }
+  bloquearScrollFondo();
   ventana.showModal();
 }
+ventana.addEventListener("close", liberarScrollFondo);
 
 ventana.addEventListener("click", e => { if (e.target === ventana) cerrarVentanaAnimado(); });
 ventana.addEventListener("cancel", e => { e.preventDefault(); cerrarVentanaAnimado(); });
