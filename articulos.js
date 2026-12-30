@@ -23,7 +23,7 @@ const AJUSTES = {
   "yappy": {
     "activo": true,
     "numero": "6605-7804",
-    "nombre": "",
+    "nombre": "Isaid Serrano",
     "qr": "Fotos/02_Pago_con_Yappy.png",
     "texto": "Escanea el QR o escribe el número. Luego, mándanos un \"Ya pagué\" y envíanos tu comprobante por WhatsApp."
   },
