@@ -1215,8 +1215,10 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   gap: 3px;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-6px) scale(.97);
-  transition: opacity .2s ease, transform .22s cubic-bezier(.22, 1, .36, 1), visibility 0s .2s;
+  transform-origin: top right;
+  transform: translateY(-8px) scale(.965);
+  will-change: opacity, transform;
+  transition: opacity .22s cubic-bezier(.22, 1, .36, 1), transform .26s cubic-bezier(.22, 1, .36, 1), visibility 0s .26s;
   z-index: 25;
 }
 .filtro-menu.agrupado {
@@ -1230,7 +1232,7 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   opacity: 1;
   visibility: visible;
   transform: translateY(0) scale(1);
-  transition: opacity .2s ease, transform .22s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+  transition: opacity .22s cubic-bezier(.22, 1, .36, 1), transform .26s cubic-bezier(.22, 1, .36, 1), visibility 0s;
 }
 .filtro-grupo-tit {
   font-size: .7rem;
@@ -1298,24 +1300,50 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   color: #fff;
 }
 
-/* Cajón en línea animado (M4 exclusivo de móvil) */
+/* Cajón en línea animado (M4 exclusivo de móvil — grid 0fr->1fr sin saltos) */
 .cajon-movil {
   display: none;
-  overflow: hidden;
-  max-height: 0;
+  grid-template-rows: 0fr;
   opacity: 0;
-  background: var(--tarjeta);
-  border: 0 solid var(--borde);
-  border-radius: 16px;
-  padding: 0 10px;
-  box-shadow: 0 6px 20px rgba(58, 51, 80, .08);
-  transition: max-height .28s cubic-bezier(.22, 1, .36, 1), opacity .22s ease, padding .22s ease, border-width .2s ease;
+  margin-top: -8px;
+  transition: grid-template-rows .34s cubic-bezier(.22, 1, .36, 1), opacity .24s cubic-bezier(.22, 1, .36, 1), margin-top .34s cubic-bezier(.22, 1, .36, 1);
 }
 .cajon-movil.abierto {
-  max-height: 440px;
+  grid-template-rows: 1fr;
   opacity: 1;
+  margin-top: 0;
+}
+.cajon-movil-clip {
+  overflow: hidden;
+  min-height: 0;
+}
+.cajon-inner {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
   padding: 10px;
-  border-width: 1px;
+  box-shadow: 0 8px 22px rgba(58, 51, 80, .08);
+  transform: translateY(-6px);
+  opacity: 0;
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), opacity .22s ease;
+}
+.cajon-movil.abierto .cajon-inner {
+  transform: translateY(0);
+  opacity: 1;
+}
+.cajon-inner.cambiando {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+/* Transición suave de la cuadrícula al buscar o filtrar */
+.cuadricula {
+  transition: opacity .22s cubic-bezier(.22, 1, .36, 1), transform .26s cubic-bezier(.22, 1, .36, 1);
+  will-change: opacity;
+}
+.cuadricula.actualizando {
+  opacity: .35;
+  transform: translateY(6px);
 }
 
 /* Bloque editorial de ficha 3D (etiquetas en negrita, sin broche, sin paleta) */
@@ -1385,14 +1413,14 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   }
   .filtro-btn .f-flecha { font-size: .78rem; margin-left: 4px; }
   .filtro-drop .filtro-menu { display: none !important; }
-  .cajon-movil { display: block; }
+  .cajon-movil { display: grid; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   dialog[open], dialog[open]::backdrop, #ambiente .amb-brillo,
   .articulo, .articulo.sin-stock, .btn-carrito.saltar,
   .deco-capi-izq svg, .deco-capi-der svg, .deco-pie .dp, .capy-carrito svg, .capy-tarjeta svg, .capi-parpado, .capi-panza, .capi-panza-duerme, .capi-zzz span { animation: none !important; }
-  button, .enlaces a, .capy-tarjeta, .capy-carrito, .filtro-menu, .filtro-btn .f-flecha, .enlaces-menu, .enlaces-btn .f-flecha, .marca-giro { transition: none !important; }
+  button, .enlaces a, .capy-tarjeta, .capy-carrito, .filtro-menu, .filtro-btn .f-flecha, .enlaces-menu, .enlaces-btn .f-flecha, .marca-giro, .cajon-movil, .cajon-inner, .cuadricula { transition: none !important; }
 }
 
 .promo-barra { background: #FFFDF8; border: 1px solid #F0DFC6; border-radius: 12px; padding: 10px 12px; margin-bottom: 0; flex-shrink: 0; font-size: .84rem; color: #5C4438; }
@@ -1864,7 +1892,7 @@ dialog.pz-lightbox.abierto .pz-lightbox-card { transform: scale(1); opacity: 1; 
       </div>
     </div>
   </div>
-  <div class="cajon-movil" id="cajonFiltrosMovil" aria-live="polite"></div>
+  <div class="cajon-movil" id="cajonFiltrosMovil" aria-live="polite"><div class="cajon-movil-clip" id="cajonFiltrosClip"></div></div>
 </nav>
 <main class="cuadricula" id="cuadricula"></main>
 <div class="deco-pie" aria-hidden="true"><svg class="mini m1" viewBox="0 0 24 24"><use href="#estrella"/></svg><svg class="dp" viewBox="0 0 200 110"><use href="#capi-duerme"/></svg><svg class="mini m2" viewBox="0 0 24 24"><use href="#corazon"/></svg></div>
@@ -2031,19 +2059,11 @@ function cerrarMenus(excepcion) {
     cajonMovil.classList.remove("abierto");
   }
 }
-function abrirCajonMovil(tipo) {
-  if (!cajonMovil) return;
-  if (cajonMovilTipo === tipo && cajonMovil.classList.contains("abierto")) {
-    cerrarCajonMovil();
-    return;
-  }
-  cerrarMenus(tipo === "estado" ? dropEstado : dropCat);
-  cajonMovilTipo = tipo;
-  const d = tipo === "estado" ? dropEstado : dropCat;
-  const b = d.querySelector("button");
-  d.classList.add("abierto");
-  if (b) b.setAttribute("aria-expanded", "true");
-  cajonMovil.innerHTML = "";
+let _cajonSwapT = 0;
+function _pintarContenidoCajon(tipo) {
+  const clip = document.getElementById("cajonFiltrosClip") || cajonMovil;
+  if (!clip) return;
+  clip.innerHTML = "";
   const origen = tipo === "estado" ? document.getElementById("filtrosEstado") : filtrosEl;
   const clon = origen.cloneNode(true);
   clon.removeAttribute("id");
@@ -2061,11 +2081,44 @@ function abrirCajonMovil(tipo) {
         pintarFiltros();
       }
       cerrarCajonMovil();
-      pintarCuadricula();
+      actualizarCuadriculaSuave();
     });
   });
-  cajonMovil.appendChild(clon);
-  cajonMovil.classList.add("abierto");
+  clip.appendChild(clon);
+}
+function abrirCajonMovil(tipo) {
+  if (!cajonMovil) return;
+  clearTimeout(_cajonSwapT);
+  if (cajonMovilTipo === tipo && cajonMovil.classList.contains("abierto")) {
+    cerrarCajonMovil();
+    return;
+  }
+  const yaAbierto = cajonMovil.classList.contains("abierto");
+  [dropEstado, dropCat, dropEnlaces].filter(Boolean).forEach(d => {
+    const keep = (tipo === "estado" && d === dropEstado) || (tipo === "cat" && d === dropCat);
+    if (!keep) {
+      d.classList.remove("abierto");
+      const bb = d.querySelector("button");
+      if (bb) bb.setAttribute("aria-expanded", "false");
+    }
+  });
+  cajonMovilTipo = tipo;
+  const d = tipo === "estado" ? dropEstado : dropCat;
+  const b = d.querySelector("button");
+  d.classList.add("abierto");
+  if (b) b.setAttribute("aria-expanded", "true");
+  if (yaAbierto) {
+    const actual = cajonMovil.querySelector(".cajon-inner");
+    if (actual) actual.classList.add("cambiando");
+    _cajonSwapT = setTimeout(() => {
+      _pintarContenidoCajon(tipo);
+    }, 110);
+  } else {
+    _pintarContenidoCajon(tipo);
+    requestAnimationFrame(() => {
+      cajonMovil.classList.add("abierto");
+    });
+  }
 }
 [dropEstado, dropCat].filter(Boolean).forEach(d => {
   const b = d.querySelector("button");
@@ -2093,21 +2146,41 @@ if (dropEnlaces) {
   });
   dropEnlaces.querySelectorAll(".enlaces-menu a").forEach(a => a.addEventListener("click", () => cerrarMenus(null)));
 }
+let _buscarTimer = 0;
+let _gridAnimTimer = 0;
+function actualizarCuadriculaSuave() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    pintarCuadricula();
+    return;
+  }
+  clearTimeout(_gridAnimTimer);
+  cuadricula.classList.add("actualizando");
+  _gridAnimTimer = setTimeout(() => {
+    pintarCuadricula();
+    requestAnimationFrame(() => {
+      cuadricula.classList.remove("actualizando");
+    });
+  }, 95);
+}
 if (inputBuscar) {
   inputBuscar.addEventListener("input", () => {
     textoBusqueda = inputBuscar.value;
     if (btnLimpiarBuscar) btnLimpiarBuscar.hidden = !textoBusqueda;
-    pintarFiltros();
-    pintarCuadricula();
+    clearTimeout(_buscarTimer);
+    _buscarTimer = setTimeout(() => {
+      pintarFiltros();
+      actualizarCuadriculaSuave();
+    }, 120);
   });
 }
 if (btnLimpiarBuscar) {
   btnLimpiarBuscar.addEventListener("click", () => {
+    clearTimeout(_buscarTimer);
     textoBusqueda = "";
     if (inputBuscar) { inputBuscar.value = ""; inputBuscar.focus(); }
     btnLimpiarBuscar.hidden = true;
     pintarFiltros();
-    pintarCuadricula();
+    actualizarCuadriculaSuave();
   });
 }
 document.addEventListener("click", e => {
@@ -2342,7 +2415,7 @@ function pintarFiltrosEstado() {
       cerrarMenus(null);
       pintarFiltrosEstado();
       pintarFiltros();
-      pintarCuadricula();
+      actualizarCuadriculaSuave();
     });
     cont.appendChild(b);
   });
@@ -2401,7 +2474,7 @@ function pintarFiltros() {
       filtro = cat;
       cerrarMenus(null);
       pintarFiltros();
-      pintarCuadricula();
+      actualizarCuadriculaSuave();
     });
     return b;
   };
@@ -2450,7 +2523,7 @@ function pintarCuadricula(sinAnim = false) {
       ${esPackCerrado(a) ? `<div class="sub">📦 Pack completo · ${a.piezas.length} piezas</div>` : (a.descripcion ? `<div class="sub">${esc(a.descripcion)}</div>` : (esPack(a) ? `<div class="sub">📦 Pack · elige tus pines</div>` : ""))}
       <div class="fila"><span class="precio">${precio(a.precio)}${esPack(a) ? " c/u" : ""}</span><span class="estados-art"><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stockDe(a) > 0 ? '<span class="estado camino">En camino</span>' : ""}</span></div>`;
     boton.addEventListener("click", () => abrir(a, boton));
-    if (sinAnim) boton.classList.add("sin-anim"); else boton.style.animationDelay = Math.min(idxAnim++, 12) * 28 + "ms";
+    if (sinAnim) boton.classList.add("sin-anim"); else boton.style.animationDelay = Math.min(idxAnim++, 8) * 18 + "ms";
     cuadricula.appendChild(boton);
   });
   if (!cuadricula.children.length) cuadricula.innerHTML = '<div class="vacio"><svg class="capi-vacio" viewBox="0 0 200 110" aria-hidden="true"><use href="#capi-duerme"/></svg><p>${textoBusqueda.trim() ? `No hay resultados para «${esc(textoBusqueda.trim())}».` : "No hay artículos que coincidan con este filtro."}</p></div>';
