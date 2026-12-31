@@ -89,7 +89,9 @@ header .lineas p:nth-child(2) { font-family: 'DM Sans', system-ui, sans-serif; f
 @media (max-width: 780px)  { .cuadricula { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 18px; } }
 @media (max-width: 520px)  { .cuadricula { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; } }
 
-.vacio { grid-column: 1 / -1; text-align: center; color: var(--texto-suave); }
+.vacio { grid-column: 1 / -1; text-align: center; color: var(--texto-suave); padding: 48px 16px 32px; }
+.cuadricula:has(.vacio) { min-height: max(300px, calc(100vh - 460px)); align-content: start; }
+body:has(.cuadricula .vacio) .deco-pie { margin-top: 24px; }
 
 .articulo {
   background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px;
@@ -1031,7 +1033,7 @@ button, .enlaces a {
 }
 .enlaces-btn .f-flecha {
   font-size: .72rem;
-  transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+  transition: transform .32s cubic-bezier(.34, 1.32, .64, 1);
 }
 .enlaces-drop.abierto .f-flecha { transform: rotate(180deg); }
 .enlaces-menu {
@@ -1048,15 +1050,15 @@ button, .enlaces a {
   gap: 3px;
   opacity: 0;
   visibility: hidden;
-  transform: translate(-50%, -6px) scale(.97);
-  transition: opacity .2s ease, transform .22s cubic-bezier(.22, 1, .36, 1), visibility 0s .2s;
+  transform: translate(-50%, -8px) scale(.95);
+  transition: opacity .23s cubic-bezier(.37, 0, .63, 1), transform .26s cubic-bezier(.37, 0, .63, 1), visibility 0s .26s;
   z-index: 30;
 }
 .enlaces-drop.abierto .enlaces-menu {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, 0) scale(1);
-  transition: opacity .2s ease, transform .22s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+  transition: opacity .28s ease-out, transform .38s cubic-bezier(.34, 1.32, .64, 1), visibility 0s;
 }
 .enlaces-menu a {
   display: flex;
@@ -1203,7 +1205,7 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
 .filtro-btn .f-etiq { opacity: .78; font-weight: 500; }
 .filtro-btn .f-flecha {
   font-size: .72rem;
-  transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+  transition: transform .32s cubic-bezier(.34, 1.32, .64, 1);
   margin-left: 2px;
 }
 .filtro-drop.abierto .f-flecha { transform: rotate(180deg); }
@@ -1227,8 +1229,8 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   opacity: 0;
   visibility: hidden;
   transform-origin: top right;
-  transform: translateY(-8px) scale(.965);
-  transition: opacity .38s cubic-bezier(.37, 0, .63, 1), transform .42s cubic-bezier(.37, 0, .63, 1), visibility 0s .42s;
+  transform: translateY(-8px) scale(.95);
+  transition: opacity .23s cubic-bezier(.37, 0, .63, 1), transform .26s cubic-bezier(.37, 0, .63, 1), visibility 0s .26s;
   z-index: 25;
 }
 .filtro-menu.agrupado {
@@ -1242,7 +1244,7 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   opacity: 1;
   visibility: visible;
   transform: translateY(0) scale(1);
-  transition: opacity .44s cubic-bezier(.37, 0, .63, 1), transform .46s cubic-bezier(.37, 0, .63, 1), visibility 0s;
+  transition: opacity .28s ease-out, transform .38s cubic-bezier(.34, 1.32, .64, 1), visibility 0s;
 }
 .filtro-grupo-tit {
   font-size: .7rem;
@@ -1331,15 +1333,15 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   visibility: hidden;
   pointer-events: none;
   transform-origin: top center;
-  transform: translate3d(0, -10px, 0) scale(.975);
-  transition: opacity .38s cubic-bezier(.37, 0, .63, 1), transform .40s cubic-bezier(.37, 0, .63, 1), visibility 0s .40s;
+  transform: translate3d(0, -8px, 0) scale(.95);
+  transition: opacity .23s cubic-bezier(.37, 0, .63, 1), transform .26s cubic-bezier(.37, 0, .63, 1), visibility 0s .26s;
 }
 .cajon-movil.abierto {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translate3d(0, 0, 0) scale(1);
-  transition: opacity .44s cubic-bezier(.37, 0, .63, 1), transform .46s cubic-bezier(.37, 0, .63, 1), visibility 0s;
+  transition: opacity .28s ease-out, transform .38s cubic-bezier(.34, 1.32, .64, 1), visibility 0s;
 }
 .cajon-movil-clip {
   max-height: 62vh;
@@ -1354,18 +1356,18 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   border-radius: 16px;
   padding: 10px;
   box-shadow: 0 14px 34px rgba(58, 51, 80, .16);
-  transition: opacity .15s ease, transform .18s cubic-bezier(.22, 1, .36, 1);
+  transition: opacity .20s cubic-bezier(.37, 0, .63, 1), transform .24s cubic-bezier(.37, 0, .63, 1);
 }
 .cajon-inner.cambiando {
   opacity: 0;
-  transform: translate3d(0, -6px, 0);
+  transform: translate3d(0, -6px, 0) scale(.985);
 }
 @keyframes cajon-entra-suave {
-  from { opacity: 0; transform: translate3d(0, 5px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
+  from { opacity: 0; transform: translate3d(0, -6px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 .cajon-inner.entrando {
-  animation: cajon-entra-suave .34s cubic-bezier(.37, 0, .63, 1) both;
+  animation: cajon-entra-suave .38s cubic-bezier(.34, 1.32, .64, 1) both;
 }
 
 /* Capibara asomándose con lupa cuando no hay resultados */
@@ -2590,7 +2592,7 @@ function pintarCuadricula(sinAnim = false) {
     if (sinAnim) boton.classList.add("sin-anim"); else boton.style.animationDelay = Math.min(idxAnim++, 10) * 32 + "ms";
     cuadricula.appendChild(boton);
   });
-  if (!cuadricula.children.length) cuadricula.innerHTML = `<div class="vacio"><span class="vacio-capi-wrap" aria-hidden="true"><svg class="capi-vacio capi-vacio-busca" viewBox="0 0 200 150" aria-hidden="true"><use href="#capi-sentado"/></svg><span class="vacio-q">?</span></span><p>${textoBusqueda.trim() ? `No encontramos «${esc(textoBusqueda.trim())}» por aquí.` : "No hay artículos que coincidan con este filtro."}</p></div>`;
+  if (!cuadricula.children.length) cuadricula.innerHTML = `<div class="vacio"><span class="vacio-capi-wrap" aria-hidden="true"><svg class="capi-vacio capi-vacio-busca" viewBox="0 0 200 150" aria-hidden="true"><use href="#capi-camina"/></svg><span class="vacio-q">?</span></span><p>${textoBusqueda.trim() ? `No encontramos «${esc(textoBusqueda.trim())}» por aquí.` : "No hay artículos que coincidan con este filtro."}</p></div>`;
   limpiarFotosListas(cuadricula);
 }
 
