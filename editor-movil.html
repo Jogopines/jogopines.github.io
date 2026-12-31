@@ -696,14 +696,13 @@ input, select, textarea { font-size:16px; }
     </div>
 
     <details class="pz-box" id="f3DBox" style="margin-top:10px" hidden>
-      <summary>🧊 Detalles de la pieza 3D (opcional)</summary>
+      <summary onclick="return false">🧊 Datos de la pieza 3D</summary>
       <p class="pz-nota">Solo visible para artículos 3D. Si dejas un campo vacío, se usan los valores generales de la tienda.</p>
       <div class="dos" style="margin-top:8px">
         <label>Subtipo (ej. Figura, Llavero)<input id="fSubtipo" placeholder="ej. Figura"></label>
         <label>Material y acabado<input id="fMaterial" placeholder="ej. PLA mate"></label>
       </div>
       <div class="dos" style="margin-top:8px">
-        <label>Recargo extra ($) (vacío = $0)<input id="fEncargoCargo" type="number" min="0" step="0.01" placeholder="vacío = $0 extra"></label>
         <label>Tiempo estimado (opcional)<input id="fEncargoTiempo" placeholder="ej. 5–7 días"></label>
       </div>
       <label style="display:block;margin-top:8px">Texto de encargo personalizado (opcional)<textarea id="fEncargoTexto" rows="2" placeholder="vacío = texto general de 3D"></textarea></label>
@@ -1598,6 +1597,17 @@ async function guardarFormulario(otro) {
 }
 function sincronizarCamposCat(catVal) {
   const es3 = normTxt(catVal) === "3d";
+  // Textos propios de las piezas 3D
+  const rotular = (id, texto) => {
+    const lab = $(id) && $(id).closest("label");
+    const nodo = lab && (lab.querySelector("span") || [...lab.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()));
+    if (nodo) nodo.textContent = " " + texto + " ";
+  };
+  rotular("fVerMedidas", es3 ? "Mostrar el tamaño" : "Mostrar medidas");
+  rotular("fMedidas", es3 ? "Tamaño (opcional)" : "Medidas (opcional)");
+  rotular("fEncargo", es3 ? "Se puede encargar si se agota" : "Encargo si se agota");
+  $("fNombre").placeholder = es3 ? "ej. Figura de dragón" : "ej. Pin Snoopy durmiendo";
+  $("formTitulo").textContent = (editando ? "Editar " : "Agregar ") + (es3 ? "pieza 3D" : "artículo");
   const esPack = !es3 || (Array.isArray(fPz) && fPz.length > 0);   // cualquier categoría de pines puede tener piezas
   $("fBroche").disabled = es3;
   if (es3) $("fBroche").checked = false;

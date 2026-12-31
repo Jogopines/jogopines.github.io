@@ -212,6 +212,23 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
   .principal-busqueda #agregar { padding:6px 8px }
   .busqueda { max-width:none; min-width:0 }
 }
+/* Tabla ajustada al ancho de la ventana */
+#tablaArt { min-width:0; width:100% }
+#tablaArt th, #tablaArt td { padding-inline:4px; overflow:hidden }
+#tablaArt th:nth-child(n), #tablaArt td:nth-child(n) { width:auto }
+#tablaArt th:nth-child(1) { width:30px } #tablaArt th:nth-child(2) { width:17% }
+#tablaArt th:nth-child(3) { width:104px } #tablaArt th:nth-child(4) { width:104px }
+#tablaArt th:nth-child(5) { width:100px } #tablaArt th:nth-child(6) { width:100px }
+#tablaArt th:nth-child(6) { width:98px } #tablaArt th:nth-child(7) { width:10% } #tablaArt th:nth-child(8) { width:138px }
+#tablaArt th:nth-child(10) { width:74px }
+#tablaArt .acciones-fila { display:grid; gap:5px; justify-items:stretch }
+#tablaArt .acciones-fila button { margin:0; padding:5px 4px; white-space:nowrap }
+#tablaArt td input:not([type=checkbox]), #tablaArt td select, #tablaArt td textarea { min-width:0; max-width:100% }
+#tablaArt td:nth-child(8) img { max-width:100% }
+.opc-celda { display:grid; gap:4px; font-size:.78rem; text-align:left }
+.opc-celda label { display:flex; gap:4px; align-items:center; white-space:nowrap }
+#f3DBox summary { list-style:none; cursor:default }
+@media(min-width:901px) { .chips { flex-wrap:wrap; overflow:visible; row-gap:5px } input.deslizador:has(+ .chips), .chips + input.deslizador { display:none !important } }
 </style>
 <style>
 /* Inventario del catálogo */
@@ -397,7 +414,7 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
       </div>
       </div></details></div>
       <div class="tabla"><table id="tablaArt" data-fotos="l">
-        <thead><tr><th><input type="checkbox" id="selTodosArt" class="chk-seleccion" title="Seleccionar todos los artículos visibles"></th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Cantidad</th><th>Viene en camino</th><th>Broche</th><th class="medidas">Medidas</th><th>Foto</th><th>Descripción</th><th></th></tr></thead>
+        <thead><tr><th><input type="checkbox" id="selTodosArt" class="chk-seleccion" title="Seleccionar todos los artículos visibles"></th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Cantidad</th><th>Opciones</th><th class="medidas">Medidas</th><th>Foto</th><th>Descripción</th><th></th></tr></thead>
         <tbody id="filas"></tbody>
       </table></div>
     </section>
@@ -488,6 +505,18 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
         <label>Nombre *<input id="fNombre" placeholder="ej. Pin Snoopy durmiendo"></label>
         <label>Nombre corto (solo editor)<input id="fAlias" placeholder="Ej. Cocodrilo Loki"></label>
         <label>Categoría<select id="fCat"></select></label>
+        <details class="pz-box" id="f3DBox" style="margin-top:10px" hidden>
+      <summary onclick="return false">🧊 Datos de la pieza 3D</summary>
+      <p class="pz-nota">Solo visible para artículos 3D. Si dejas un campo vacío, se usan los valores generales de la tienda.</p>
+      <div class="dos" style="margin-top:8px">
+        <label>Subtipo (ej. Figura, Llavero)<input id="fSubtipo" placeholder="ej. Figura"></label>
+        <label>Material y acabado<input id="fMaterial" placeholder="ej. PLA mate"></label>
+      </div>
+      <div class="dos" style="margin-top:8px">
+        <label>Tiempo estimado (opcional)<input id="fEncargoTiempo" placeholder="ej. 5–7 días"></label>
+      </div>
+      <label style="display:block;margin-top:8px">Texto de encargo personalizado (opcional)<textarea id="fEncargoTexto" rows="2" placeholder="vacío = texto general de 3D"></textarea></label>
+    </details>
         <div class="dos">
           <label>Precio<input id="fPrecio" type="number" min="0" step="0.01" placeholder="ej. 1.50"></label>
           <label>Cantidad<input id="fCantidad" type="number" min="0" step="1"></label>
@@ -495,25 +524,14 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
         <label>Descripción<textarea id="fDesc" rows="3" placeholder="Una o dos líneas"></textarea></label>
         <label>Medidas (opcional)<input id="fMedidas" placeholder="ej. 3 × 2.5 cm"></label>
         <label class="check"><input type="checkbox" id="fVerMedidas"> Mostrar las medidas de este pin</label>
+        <label class="check"><input type="checkbox" id="fNuevo"> ✨ Marcar como nuevo</label>
         <label class="check"><input type="checkbox" id="fBroche"> Ofrece broche de seguridad</label>
         <label class="check"><input type="checkbox" id="fEncargo"> Permitir pedido especial si se agota</label>
         <label class="check"><input type="checkbox" id="fEnCamino"> <span id="fEnCaminoLbl">Viene en camino</span></label>
         <small class="nota-camino-form" id="fNotaCamino">Si todavía quedan unidades, seguirán apareciendo como disponibles. Cuando recibas la reposición, desmarca esta casilla.</small>
       </div>
     </div>
-    <details class="pz-box" id="f3DBox" style="margin-top:10px" hidden>
-      <summary>🧊 Detalles de la pieza 3D (opcional)</summary>
-      <p class="pz-nota">Solo visible para artículos 3D. Si dejas un campo vacío, se usan los valores generales de la tienda.</p>
-      <div class="dos" style="margin-top:8px">
-        <label>Subtipo (ej. Figura, Llavero)<input id="fSubtipo" placeholder="ej. Figura"></label>
-        <label>Material y acabado<input id="fMaterial" placeholder="ej. PLA mate"></label>
-      </div>
-      <div class="dos" style="margin-top:8px">
-        <label>Recargo extra ($) (vacío = $0)<input id="fEncargoCargo" type="number" min="0" step="0.01" placeholder="vacío = $0 extra"></label>
-        <label>Tiempo estimado (opcional)<input id="fEncargoTiempo" placeholder="ej. 5–7 días"></label>
-      </div>
-      <label style="display:block;margin-top:8px">Texto de encargo personalizado (opcional)<textarea id="fEncargoTexto" rows="2" placeholder="vacío = texto general de 3D"></textarea></label>
-    </details>
+    
     <details class="pz-box" id="fPiezasBox">
       <summary>📦 Piezas del pack (opcional)</summary>
       <p class="pz-nota">Si este artículo es un pack, escribe cuántos pines trae y presiona <b>Crear</b>: se crean campos vacíos con las guías tenues «Pin 1», «Pin 2», «Pin 3»... Escribe o pega directamente el nombre y completa las medidas. El cliente podrá elegir cuáles llevar y el precio cambia según su elección. Cada pieza cuesta el <b>Precio</b> de arriba (por pin), salvo que le pongas otro. La <b>cantidad</b> del artículo se calcula sola sumando las piezas disponibles.</p>
@@ -1149,11 +1167,19 @@ function crearFila(a) {
 
   const caminoCont = document.createElement("div"); caminoCont.className = "chk-celda"; caminoCont.append(camino);
 
+  const nuevo = document.createElement("input"); nuevo.type = "checkbox"; nuevo.checked = !!a.nuevo;
+  nuevo.addEventListener("change", () => { a.nuevo = nuevo.checked; cambio(); });
+  const opciones = document.createElement("div"); opciones.className = "opc-celda";
+  [["Nuevo", nuevo], ["En camino", camino], ["Broche", chk]].forEach(([texto, casilla]) => {
+    if (texto === "Broche" && normTxt(a.categoria) === "3d") return;
+    const l = document.createElement("label"); l.append(casilla, " " + texto); opciones.append(l);
+  });
+
   tr.append(
     celda(chkSel), celda(campo(a, "nombre")), celda(sel),
     celda(controlPrecio(campo(a, "precio", { tipo: "number", paso: "0.01", clase: "num" }))),
-    celda(cantidadCampo(a, marcar)), celda(caminoCont),
-    celda(cc), tdMedidas(a), celda(campoFoto(a, "imagen")), celda(campo(a, "descripcion")), celda(acciones)
+    celda(cantidadCampo(a, marcar)), celda(opciones),
+    tdMedidas(a), celda(campoFoto(a, "imagen")), celda(campo(a, "descripcion")), celda(acciones)
   );
   marcar();
   return tr;
@@ -1182,7 +1208,7 @@ function renderArticulos() {
     const cerrado = cerrados.has(cat) && !q;          // al buscar, se abren todos los grupos
     const info = datos.categorias.find(c => c.nombre === cat);
     const cab = document.createElement("tr"); cab.className = "grupo-fila";
-    cab.innerHTML = `<td colspan="11"><button type="button" class="grupo-btn">${cerrado ? "▸" : "▾"} ${info && info.emoji ? escH(info.emoji) : ""} <b>${escH(cat)}</b> <span>${lista.length} artículo${lista.length === 1 ? "" : "s"}</span></button></td>`;
+    cab.innerHTML = `<td colspan="10"><button type="button" class="grupo-btn">${cerrado ? "▸" : "▾"} ${info && info.emoji ? escH(info.emoji) : ""} <b>${escH(cat)}</b> <span>${lista.length} artículo${lista.length === 1 ? "" : "s"}</span></button></td>`;
     cab.querySelector("button").addEventListener("click", () => { if (cerrados.has(cat)) cerrados.delete(cat); else cerrados.add(cat); renderArticulos(); });
     filas.appendChild(cab);
     if (!cerrado) lista.forEach(a => { visiblesActuales.push(a); filas.appendChild(crearFila(a)); });
@@ -1234,6 +1260,7 @@ function abrirFormulario(item) {
   if ($("fBroche").parentElement) $("fBroche").parentElement.style.display = esCat3D ? "none" : "";
   $("fEncargo").checked = item ? item.encargo !== false : true;
   $("fEnCamino").checked = item ? !!item.enCamino : false;
+  $("fNuevo").checked = item ? !!item.nuevo : false;
   if ($("fSubtipo")) $("fSubtipo").value = item?.subtipo || "";
   if ($("fMaterial")) $("fMaterial").value = item?.material || "";
   if ($("fEncargoCargo")) $("fEncargoCargo").value = (item?.encargoCargo !== undefined && item?.encargoCargo !== null && item?.encargoCargo !== "") ? item.encargoCargo : "";
@@ -1330,7 +1357,7 @@ async function guardarFormulario(otro) {
       cantidad: Math.max(0, Math.floor(Number($("fCantidad").value || 0))),
       descripcion: $("fDesc").value.trim(), medidas: $("fMedidas").value.trim(),
       verMedidas: $("fVerMedidas").checked, broche: normTxt($("fCat").value) === "3d" ? false : $("fBroche").checked, encargo: $("fEncargo").checked,
-      enCamino: $("fEnCamino").checked,
+      enCamino: $("fEnCamino").checked, nuevo: $("fNuevo").checked,
       subtipo: $("fSubtipo") ? $("fSubtipo").value.trim() : "",
       material: $("fMaterial") ? $("fMaterial").value.trim() : "",
       encargoTexto: $("fEncargoTexto") ? $("fEncargoTexto").value.trim() : "",
@@ -1359,6 +1386,17 @@ async function guardarFormulario(otro) {
 }
 function sincronizarCamposCat(catVal) {
   const es3 = normTxt(catVal) === "3d";
+  // Textos propios de las piezas 3D
+  const rotular = (id, texto) => {
+    const lab = $(id) && $(id).closest("label");
+    const nodo = lab && (lab.querySelector("span") || [...lab.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()));
+    if (nodo) nodo.textContent = " " + texto + " ";
+  };
+  rotular("fVerMedidas", es3 ? "Mostrar el tamaño" : "Mostrar las medidas de este pin");
+  rotular("fMedidas", es3 ? "Tamaño (opcional)" : "Medidas (opcional)");
+  rotular("fEncargo", es3 ? "Se puede encargar si se agota" : "Permitir pedido especial si se agota");
+  $("fNombre").placeholder = es3 ? "ej. Figura de dragón" : "ej. Pin Snoopy durmiendo";
+  $("formTitulo").textContent = (editando ? "Editar " : "Agregar ") + (es3 ? "pieza 3D" : "artículo");
   const esPack = !es3 || (Array.isArray(fPz) && fPz.length > 0);   // cualquier categoría de pines puede tener piezas
   $("fBroche").disabled = es3;
   if (es3) $("fBroche").checked = false;
