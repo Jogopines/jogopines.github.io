@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="Pines, llaveros, ropa y encargos en David, Chiriquí. Envíos a todo Panamá.">
 <meta name="twitter:image" content="https://jogopines.github.io/og_image_jogopines.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com https://api.github.com https://script.google.com https://script.googleusercontent.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com https://api.github.com https://script.google.com https://script.googleusercontent.com; font-src 'self' data: https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me;">
 <link rel="preload" href="articulos.js" as="script">
 
 <style>
@@ -2060,6 +2060,12 @@ function obtenerCfgEncargo(a) {
   const claveCat = Object.keys(porCat).find(k => normTxt(k) === normTxt(a.categoria));
   const cfgCat = claveCat ? (porCat[claveCat] || {}) : {};
   const out = Object.assign({}, base, cfgCat);
+  if (es3D(a)) {
+    if (cfgCat.cargo === undefined || cfgCat.cargo === null || cfgCat.cargo === "") out.cargo = 0;
+    if (cfgCat.texto === undefined || cfgCat.texto === null || String(cfgCat.texto).trim() === "") {
+      out.texto = "Esta pieza se fabrica bajo pedido especialmente para ti.";
+    }
+  }
   if (a.encargoTexto != null && String(a.encargoTexto).trim() !== "") out.texto = String(a.encargoTexto).trim();
   if (a.encargoTiempo != null && String(a.encargoTiempo).trim() !== "") out.tiempo = String(a.encargoTiempo).trim();
   if (a.encargoCargo !== undefined && a.encargoCargo !== null && a.encargoCargo !== "" && Number.isFinite(Number(a.encargoCargo))) {
@@ -2422,7 +2428,7 @@ function decorarTarjeta(a) {
 const cartMascot = '<span class="capy-carrito" aria-hidden="true"><svg viewBox="0 0 200 150" focusable="false"><use href="#capy-v2-5"/><g class="capi-parpado"><ellipse cx="105.9" cy="43.8" rx="8" ry="6" fill="#fcae76"/><path d="M98.8 44.2 Q105.9 48.2 112.8 43.7" fill="none" stroke="#5b2c16" stroke-width="2.2" stroke-linecap="round"/></g></svg></span>';
 function estado(a) {
   const c = stockDe(a);
-  if (c <= 0 && a.enCamino) return { txt: "En camino", cls: "camino" };
+  if (c <= 0 && a.enCamino) return { txt: es3D(a) ? "En proceso" : "En camino", cls: "camino" };
   if (c <= 0) {
     if (es3D(a) && encargoPosible(a)) return { txt: "Bajo pedido", cls: "bajo-pedido" };
     return { txt: encargoPosible(a) ? "Agotado · por encargo" : "Agotado", cls: "agotado" };
@@ -2451,6 +2457,7 @@ function coincideBusqueda(a) {
 
 function coincideEstado(a) {
   const c = stockDe(a);
+  if (textoBusqueda.trim() && filtroEstado === "Disponibles") return true;
   if (filtroEstado === "Nuevos") return esNuevo(a);
   if (filtroEstado === "Disponibles") return c > 0;
   if (filtroEstado === "En camino") return !!a.enCamino;
@@ -2587,7 +2594,7 @@ function pintarCuadricula(sinAnim = false) {
     boton.innerHTML = `${decorarTarjeta(a)}${esNuevo(a) ? '<span class="badge-nuevo">✨ Nuevo</span>' : ""}${fotoHTML(a, prio)}
       <div class="nombre">${esc(a.nombre)}</div>
       ${esPackCerrado(a) ? `<div class="sub">📦 Pack completo · ${a.piezas.length} piezas</div>` : (a.descripcion ? `<div class="sub">${esc(a.descripcion)}</div>` : (esPack(a) ? `<div class="sub">📦 Pack · elige tus pines</div>` : ""))}
-      <div class="fila"><span class="precio">${precio(a.precio)}${esPack(a) ? " c/u" : ""}</span><span class="estados-art"><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stockDe(a) > 0 ? '<span class="estado camino">En camino</span>' : ""}</span></div>`;
+      <div class="fila"><span class="precio">${precio(a.precio)}${esPack(a) ? " c/u" : ""}</span><span class="estados-art"><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stockDe(a) > 0 ? `<span class="estado camino">${es3D(a) ? "En proceso" : "En camino"}</span>` : ""}</span></div>`;
     boton.addEventListener("click", () => abrir(a, boton));
     if (sinAnim) boton.classList.add("sin-anim"); else boton.style.animationDelay = Math.min(idxAnim++, 10) * 32 + "ms";
     cuadricula.appendChild(boton);
@@ -2866,7 +2873,7 @@ function mensajePedido(items, tipo = "pedido", extra = {}) {
   if (descInfo.desc > 0) L.push(`Subtotal: ${precio(descInfo.totalBruto)}`, `${B ? "🎉 " : ""}Descuento combo: -${precio(descInfo.desc)}`);
   if (descInfo.ahorroTotal > 0) L.push(`Ahorras: ${precio(descInfo.ahorroTotal)} frente al precio por separado.`);
   L.push(`*TOTAL: ${precio(total)}*`);
-  if (hayEnc) L.push("_Incluye cargo por pedido especial._");
+  if (cs.some(x => x.it.modo === "encargo" && Number(obtenerCfgEncargo(x.c.a).cargo) > 0)) L.push("_Incluye cargo por pedido especial._");
   L.push("");
   if (tipo === "yappy") L.push(`Ya pagué ${precio(total)} con Yappy. Te envío el comprobante.`);
   else if (tipo === "cotizacion") L.push("Solo quiero saber el precio final y si está disponible. ¡Gracias!");
@@ -2938,7 +2945,7 @@ function itemHTML(it, c) {
   const thumbHTML = imgSrc
     ? `<div class="item-thumb"><img src="${esc(imgSrc)}" alt="${esc(a.nombre)}" loading="lazy" decoding="async" onerror="this.outerHTML='<span>${em}</span>'"></div>`
     : `<div class="item-thumb"><span>${em}</span></div>`;
-  const etiqueta = it.modo === "encargo" ? '<span class="estado agotado">Pedido especial</span>'
+  const etiqueta = it.modo === "encargo" ? `<span class="estado ${es3D(a) ? "bajo-pedido" : "agotado"}">${es3D(a) ? "Bajo pedido (3D)" : "Pedido especial"}</span>`
     : (it.piezas ? `<span class="estado disp">Pack · ${it.piezas.length} de ${a.piezas.length} pines</span>` : "");
   return `<div class="item-c">
     <div class="item-top-grid">
@@ -3462,11 +3469,19 @@ function ajustarItem(it) {      // adapta un pedido a lo que hay ahora, para car
 }
 function irAlArticulo(nombre) {
   ventanaPedido.close();
-  filtro = "Todo"; pintarFiltros(); pintarCuadricula();
+  if (textoBusqueda) {
+    textoBusqueda = "";
+    if (inputBuscar) inputBuscar.value = "";
+    if (btnLimpiarBuscar) btnLimpiarBuscar.hidden = true;
+  }
+  filtro = "Todo";
+  pintarFiltros();
+  pintarCuadricula();
   let t = [...cuadricula.children].find(x => x.dataset && x.dataset.nombre === nombre);
   if (!t && filtroEstado !== "Todos") {
     filtroEstado = "Todos";
     pintarFiltrosEstado();
+    pintarFiltros();
     pintarCuadricula();
     t = [...cuadricula.children].find(x => x.dataset && x.dataset.nombre === nombre);
   }
@@ -3492,7 +3507,7 @@ function mostrarPedidoCompartido(items) {
       cls = libres === it.piezas.length && !faltan ? "disp" : libres === 0 ? "agotado" : "pocas";
     } else {
       const st = stockDe(a);
-      if (it.modo === "encargo") { estadoTxt = st > 0 ? `Pidió por encargo; ahora hay ${st}` : "Pedido especial (agotado)"; cls = st > 0 ? "disp" : "pocas"; }
+      if (it.modo === "encargo") { estadoTxt = es3D(a) ? (st > 0 ? `Pidió bajo pedido (3D); ahora hay ${st}` : "Bajo pedido (3D)") : (st > 0 ? `Pidió por encargo; ahora hay ${st}` : "Pedido especial (agotado)"); cls = st > 0 ? "disp" : "pocas"; }
       else if (st >= it.cant) { estadoTxt = `Hay ${st} disponibles (pide ${it.cant})`; }
       else if (st > 0) { estadoTxt = `Solo hay ${st} (pide ${it.cant})`; cls = "pocas"; }
       else { estadoTxt = "Agotado ahora"; cls = "agotado"; }
@@ -3710,7 +3725,7 @@ function abrir(a, elOrigen, volverA = null) {
     ${a.piezas.map((p, i) => {
       const libre = libreP(p, i);
       const ag = agotada(p);
-      const nota = enCart(i) ? "En tu carrito" : ag ? (a.enCamino ? "En camino" : puedeEncargo ? "Agotado · se puede encargar" : "Agotado") : "";
+      const nota = enCart(i) ? "En tu carrito" : ag ? (a.enCamino ? (es3D(a) ? "En proceso" : "En camino") : puedeEncargo ? "Agotado · se puede encargar" : "Agotado") : "";
       const em = esc(emojiDe(a));
       const img = p.imagen
         ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" data-e="${em}" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=emo>'+this.dataset.e+'</span>'">`
@@ -3742,7 +3757,7 @@ function abrir(a, elOrigen, volverA = null) {
       if (unicas.length <= 1) return "";
       return `<div class="galeria-thumbs" id="galeriaThumbs">${unicas.map((src, idx) => `<button type="button" class="galeria-thumb${idx === 0 ? " activa" : ""}" data-src="${esc(src)}" aria-label="Ver foto ${idx + 1}"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`;
     })()}
-    <div class="meta"><span class="cat">${esc((cat.emoji ? cat.emoji + " " : "") + (a.categoria || ""))}</span><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stock > 0 ? '<span class="estado camino">En camino</span>' : ""}</div>
+    <div class="meta"><span class="cat">${esc((cat.emoji ? cat.emoji + " " : "") + (a.categoria || ""))}</span><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stock > 0 ? `<span class="estado camino">${esPieza3D ? "En proceso" : "En camino"}</span>` : ""}</div>
     <h2>${esc(a.nombre)}</h2>
     <p style="margin-top:4px">${esc(a.descripcion)}</p>
     ${avisoCamino}
@@ -3879,7 +3894,7 @@ function abrir(a, elOrigen, volverA = null) {
       document.getElementById("total").innerHTML = `${precio(total)}<small>${subTotTxt}</small>`;
       const muchas = cs.length > 1;
       document.getElementById("desglose").innerHTML = (hay && (esP || (cs[0] && cs[0].c.lineas.length > 1)))
-        ? cs.map(({ it, c }) => (muchas && it.modo === "encargo" ? '<div class="sub-tit">Por encargo (agotado)</div>' : "")
+        ? cs.map(({ it, c }) => (muchas && it.modo === "encargo" ? `<div class="sub-tit">${esPieza3D ? "Bajo pedido (3D)" : "Por encargo (agotado)"}</div>` : "")
             + c.lineas.map(l => `<div><span>${esc(l.t)}</span><span>${l.v || ""}</span></div>`).join("")).join("") : "";
       if (btnAdd) btnAdd.disabled = !hay;
       if (btnYI) btnYI.disabled = !hay;

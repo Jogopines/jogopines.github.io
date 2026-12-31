@@ -150,16 +150,27 @@ dialog { max-height: 92vh; overflow-y: auto; }
 .form-stepper input::-webkit-inner-spin-button, .form-stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .form-stepper input[type=number] { appearance: textfield; }
 .form-stepper button:disabled { opacity: .4; cursor: not-allowed; }
-.form-flags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; align-items: stretch; margin-top: 12px; padding: 9px 4px; border: 1px solid var(--borde); border-radius: 12px; background: var(--fondo); }
-.form-flag { display: grid; grid-template-rows: minmax(2.4em, auto) 22px; justify-items: center; align-items: center; gap: 5px; min-width: 0; text-align: center; font-size: .8rem; font-weight: 700; }
-.form-flag span { display: flex; align-items: center; justify-content: center; min-height: 2.4em; line-height: 1.15; }
-.form-flag input { width: 20px; height: 20px; margin: 0; }
-.form-encargo { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 700; }
+.form-flags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: stretch; margin-top: 12px; padding: 10px; border: 1px solid var(--borde); border-radius: 14px; background: var(--fondo); }
+.form-flag { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; padding: 9px 11px; border: 1.5px solid var(--borde); border-radius: 11px; background: var(--tarjeta); font-size: .82rem; font-weight: 700; cursor: pointer; }
+.form-flag:has(input:checked) { border-color: var(--acento); background: #F6E9EC; color: var(--acento); }
+.form-flag span { line-height: 1.2; text-align: left; }
+.form-flag input { width: 18px; height: 18px; margin: 0; flex: none; }
+.form-flags.tres .form-flag:last-child { grid-column: 1 / -1; }
+.form-encargo-card { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 14px; background: var(--fondo); }
+.form-encargo { display: flex; align-items: center; gap: 9px; margin: 0; font-size: .85rem; font-weight: 700; cursor: pointer; }
 .form-encargo input { width: 18px; height: 18px; margin: 0; flex: none; }
-.nota-camino-form { display: block; margin: 7px 0 0 26px; color: var(--suave); font-size: .8rem; }
+.nota-camino-form { display: block; margin: 5px 0 0 27px; color: var(--suave); font-size: .76rem; line-height: 1.35; }
+#f3DBox { background: #FFF5EE; border: 1.5px solid #F0C9AE; border-radius: 14px; padding: 10px 12px; }
+#f3DBox > summary { color: #B85625; }
+#f3DBox .pz-nota { color: #815B47; }
+#fPiezasBox { background: #F6F2FB; border: 1.5px solid #D8CEE8; border-radius: 14px; padding: 10px 12px; }
+#fPiezasBox > summary { color: #5C4480; }
+.form-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--borde); }
+.form-botones #fGuardar { grid-column: 1 / -1; order: -1; padding: 12px 16px; border-radius: 12px; font-size: .95rem; font-weight: 800; }
+.form-botones #fCancelar, .form-botones #fOtro { padding: 10px 10px; border-radius: 11px; font-size: .84rem; text-align: center; }
 @media (max-width: 380px) {
   .form-hero { grid-template-columns: minmax(0, 1fr) 124px; }
-  .form-flag { font-size: .74rem; }
+  .form-flag { font-size: .78rem; padding: 8px 9px; }
 }
 
 /* --- tabla: casillas centradas y fotos grandes --- */
@@ -673,27 +684,29 @@ input, select, textarea { font-size:16px; }
       </label>
     </div>
 
-    <div class="form-flags" role="group" aria-label="Opciones rápidas del artículo">
-      <label class="form-flag"><span>Broche</span><input type="checkbox" id="fBroche"></label>
+    <div class="form-flags" id="fFlagsGrid" role="group" aria-label="Opciones rápidas del artículo">
+      <label class="form-flag" id="fBrocheWrap"><span>Broche</span><input type="checkbox" id="fBroche"></label>
       <label class="form-flag"><span>Mostrar medidas</span><input type="checkbox" id="fVerMedidas"></label>
-      <label class="form-flag"><span>En camino</span><input type="checkbox" id="fEnCamino"></label>
+      <label class="form-flag"><span id="fEnCaminoLbl">En camino</span><input type="checkbox" id="fEnCamino"></label>
       <label class="form-flag"><span>✨ Nuevo</span><input type="checkbox" id="fNuevo"></label>
     </div>
-    <label class="form-encargo"><input type="checkbox" id="fEncargo"> Permitir pedido especial si se agota</label>
-    <small class="nota-camino-form">Si todavía quedan unidades, seguirán apareciendo como disponibles. Cuando recibas la reposición, desmarca «En camino».</small>
+    <div class="form-encargo-card">
+      <label class="form-encargo"><input type="checkbox" id="fEncargo"> Permitir pedido especial si se agota</label>
+      <small class="nota-camino-form" id="fNotaCamino">Si todavía quedan unidades, seguirán apareciendo como disponibles. Cuando recibas la reposición, desmarca «En camino».</small>
+    </div>
 
-    <details class="pz-box" id="f3DBox" style="margin-top:10px">
-      <summary>🧊 Detalles 3D y encargo personalizado (opcional)</summary>
-      <p class="pz-nota">Usa estos campos para piezas 3D o cuando quieras personalizar el texto, recargo o tiempo de encargo de esta pieza. Si los dejas vacíos, se usan los valores generales (o los de la categoría).</p>
+    <details class="pz-box" id="f3DBox" style="margin-top:10px" hidden>
+      <summary>🧊 Detalles de la pieza 3D (opcional)</summary>
+      <p class="pz-nota">Solo visible para artículos 3D. Si dejas un campo vacío, se usan los valores generales de la tienda.</p>
       <div class="dos" style="margin-top:8px">
         <label>Subtipo (ej. Figura, Llavero)<input id="fSubtipo" placeholder="ej. Figura"></label>
         <label>Material y acabado<input id="fMaterial" placeholder="ej. PLA mate"></label>
       </div>
       <div class="dos" style="margin-top:8px">
-        <label>Recargo encargo ($) (opcional)<input id="fEncargoCargo" type="number" min="0" step="0.01" placeholder="vacío = general"></label>
+        <label>Recargo extra ($) (vacío = $0)<input id="fEncargoCargo" type="number" min="0" step="0.01" placeholder="vacío = $0 extra"></label>
         <label>Tiempo estimado (opcional)<input id="fEncargoTiempo" placeholder="ej. 5–7 días"></label>
       </div>
-      <label style="display:block;margin-top:8px">Texto de encargo personalizado (opcional)<textarea id="fEncargoTexto" rows="2" placeholder="vacío = texto general o de la categoría"></textarea></label>
+      <label style="display:block;margin-top:8px">Texto de encargo personalizado (opcional)<textarea id="fEncargoTexto" rows="2" placeholder="vacío = texto general de 3D"></textarea></label>
     </details>
     <details class="pz-box" id="fPiezasBox">
       <summary>📦 Piezas del pack (opcional)</summary>
@@ -1413,10 +1426,14 @@ function abrirFormulario(item) {
   $("fError").textContent = "";
   const nombres = datos.categorias.map(c => c.nombre);
   const cat = item ? item.categoria : catFiltro || (nombres.includes(ultimaCat) ? ultimaCat : (nombres[0] || ""));
+  const listaCats = [...nombres];
+  if (!listaCats.some(n => normTxt(n) === "3d")) listaCats.push("3D");
+  if (cat && !listaCats.includes(cat)) listaCats.push(cat);
   $("fCat").innerHTML = "";
-  (nombres.includes(cat) || !cat ? nombres : [...nombres, cat]).forEach(n => {
+  listaCats.forEach(n => {
     const o = document.createElement("option"); o.value = n;
-    o.textContent = (emojiCat(n) ? emojiCat(n) + " " : "") + n; $("fCat").appendChild(o);
+    const emo = emojiCat(n) || (normTxt(n) === "3d" ? "🧊" : "");
+    o.textContent = (emo ? emo + " " : "") + n; $("fCat").appendChild(o);
   });
   $("fCat").value = cat;
   $("fAlias").value = item?.alias || "";
@@ -1437,12 +1454,11 @@ function abrirFormulario(item) {
   if ($("fEncargoCargo")) $("fEncargoCargo").value = (item?.encargoCargo !== undefined && item?.encargoCargo !== null && item?.encargoCargo !== "") ? item.encargoCargo : "";
   if ($("fEncargoTiempo")) $("fEncargoTiempo").value = item?.encargoTiempo || "";
   if ($("fEncargoTexto")) $("fEncargoTexto").value = item?.encargoTexto || "";
-  if ($("f3DBox")) $("f3DBox").open = esCat3D || !!(item?.subtipo || item?.material || item?.encargoTexto || item?.encargoTiempo || (item?.encargoCargo !== undefined && item?.encargoCargo !== null && item?.encargoCargo !== ""));
   if ($("fNuevo")) $("fNuevo").checked = item ? !!(item.nuevo || item.recienLlegado) : false;
   fPz = item && Array.isArray(item.piezas) ? item.piezas.map(p => ({ ...p })) : [];
   $("fPrecioPack").value = item && item.precioPack ? item.precioPack : "";
   $("fPegar").value = "";
-  $("fPiezasBox").open = fPz.length > 0;
+  sincronizarCamposCat(cat);
   renderPiezasForm();
   const prev = $("fPrev"); prev.textContent = "📷";
   if (item && item.imagen) {
@@ -1569,6 +1585,9 @@ async function guardarFormulario(otro) {
     a.precioPack = pz.length && Number($("fPrecioPack").value) > 0 ? Number($("fPrecioPack").value) : "";
     if (pz.length) a.cantidad = pz.reduce((s, p) => s + p.cantidad, 0);
     if (fArchivo && !await elegirFoto(fArchivo, ruta => { a.imagen = ruta; })) { $("fError").textContent="No se guardó: revisa la ubicación de la foto."; return; }
+    if (normTxt(a.categoria) === "3d" && !datos.categorias.some(c => normTxt(c.nombre) === "3d")) {
+      datos.categorias.push({ nombre: "3D", emoji: "🧊" });
+    }
     if (!editando) datos.articulos.unshift(a);
     ultimaCat = a.categoria;
     if (!editando) cerrados.delete(a.categoria);
@@ -1577,13 +1596,29 @@ async function guardarFormulario(otro) {
     else { $("formArt").close(); window.scrollTo(0, posicionFormulario); }
   } finally { botones.forEach(b => { b.disabled = false; }); }
 }
-$("fCat").addEventListener("change", () => {
-  const es3 = normTxt($("fCat").value) === "3d";
+function sincronizarCamposCat(catVal) {
+  const es3 = normTxt(catVal) === "3d";
+  const esPack = !es3 || (Array.isArray(fPz) && fPz.length > 0);   // cualquier categoría de pines puede tener piezas
   $("fBroche").disabled = es3;
   if (es3) $("fBroche").checked = false;
-  if ($("fBroche").parentElement) $("fBroche").parentElement.style.display = es3 ? "none" : "";
-  if ($("f3DBox") && es3) $("f3DBox").open = true;
-});
+  if ($("fBrocheWrap")) $("fBrocheWrap").style.display = es3 ? "none" : "";
+  if ($("fFlagsGrid")) $("fFlagsGrid").classList.toggle("tres", es3);
+  if ($("fEnCaminoLbl")) $("fEnCaminoLbl").textContent = es3 ? "En proceso" : "En camino";
+  if ($("fNotaCamino")) $("fNotaCamino").textContent = es3
+    ? "Si todavía quedan unidades, seguirán visibles como disponibles. Cuando termines de fabricarlas, desmarca «En proceso»."
+    : "Si todavía quedan unidades, seguirán apareciendo como disponibles. Cuando recibas la reposición, desmarca «En camino».";
+  if ($("f3DBox")) {
+    $("f3DBox").hidden = !es3;
+    $("f3DBox").style.display = es3 ? "" : "none";
+    $("f3DBox").open = es3;
+  }
+  if ($("fPiezasBox")) {
+    $("fPiezasBox").hidden = !esPack;
+    $("fPiezasBox").style.display = esPack ? "" : "none";
+    $("fPiezasBox").open = Array.isArray(fPz) && fPz.length > 0;
+  }
+}
+$("fCat").addEventListener("change", () => sincronizarCamposCat($("fCat").value));
 $("fGuardar").addEventListener("click", () => guardarFormulario(false));
 $("fOtro").addEventListener("click", () => guardarFormulario(true));
 $("fCancelar").addEventListener("click", () => $("formArt").close());
