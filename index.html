@@ -1217,7 +1217,6 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   visibility: hidden;
   transform-origin: top right;
   transform: translateY(-8px) scale(.965);
-  will-change: opacity, transform;
   transition: opacity .22s cubic-bezier(.22, 1, .36, 1), transform .26s cubic-bezier(.22, 1, .36, 1), visibility 0s .26s;
   z-index: 25;
 }
@@ -1309,14 +1308,16 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   transform: scale(.96);
 }
 
-/* Cajón en línea animado (M4 — altura exacta con WAAPI 60fps, cero saltos) */
+/* Cajón en línea animado (M4 — transición CSS suave y tranquila, cero parpadeo iOS) */
 .cajon-movil {
   display: none;
   overflow: hidden;
   height: 0;
   opacity: 0;
-  will-change: height, opacity;
-  contain: layout style;
+  transition: height .40s cubic-bezier(.22, 1, .36, 1), opacity .30s ease;
+}
+.cajon-movil.cerrando {
+  transition: height .32s cubic-bezier(.25, .46, .45, .94), opacity .22s ease;
 }
 .cajon-movil.abierto {
   opacity: 1;
@@ -1330,22 +1331,48 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   border: 1px solid var(--borde);
   border-radius: 16px;
   padding: 10px;
-  box-shadow: 0 6px 18px rgba(58, 51, 80, .07);
-  transition: opacity .16s ease, transform .18s cubic-bezier(.22, 1, .36, 1);
+  box-shadow: 0 6px 18px rgba(58, 51, 80, .06);
+  transition: opacity .20s ease, transform .24s cubic-bezier(.22, 1, .36, 1);
 }
 .cajon-inner.cambiando {
   opacity: 0;
   transform: translate3d(0, -4px, 0);
 }
 
-/* Revelado fluido GPU de la cuadrícula al buscar o filtrar (sin pausa) */
+/* Capibara asomándose con lupa cuando no hay resultados */
+.vacio-capi-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.capi-vacio-busca {
+  width: 112px;
+  height: auto;
+  display: block;
+}
+.vacio-lupa {
+  position: absolute;
+  right: 2px;
+  bottom: 8px;
+  font-size: 1.35rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(58, 51, 80, .14));
+}
+
+/* Aparición suave y gradual de todas las imágenes (ligero para PC y teléfono) */
+.foto img {
+  transition: opacity .36s cubic-bezier(.22, 1, .36, 1), transform .42s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Revelado fluido de la cuadrícula al buscar o filtrar (sin will-change permanente) */
 @keyframes grid-suave-in {
-  from { opacity: .65; transform: translate3d(0, 6px, 0); }
+  from { opacity: .72; transform: translate3d(0, 5px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 .cuadricula.entrando-suave {
-  animation: grid-suave-in .22s cubic-bezier(.22, 1, .36, 1) both;
-  will-change: transform, opacity;
+  animation: grid-suave-in .28s cubic-bezier(.22, 1, .36, 1) both;
 }
 
 /* Bloque editorial de ficha 3D (etiquetas en negrita, sin broche, sin paleta) */
@@ -2037,29 +2064,31 @@ const inputBuscar = document.getElementById("buscarCatalogo");
 const btnLimpiarBuscar = document.getElementById("btnLimpiarBuscar");
 
 const dropEnlaces = document.getElementById("dropEnlaces");
-let _cajonAnim = null;
+let _cajonEndT = 0;
 const _sinMov = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function _animarAlturaCajon(desdeH, hastaH, desdeOp, hastaOp, onDone) {
   if (!cajonMovil) return;
-  if (_cajonAnim) { try { _cajonAnim.cancel(); } catch (e) {} _cajonAnim = null; }
-  if (_sinMov() || typeof cajonMovil.animate !== "function") {
-    cajonMovil.style.height = hastaH === "auto" ? "auto" : (hastaH + "px");
+  clearTimeout(_cajonEndT);
+  const clip = document.getElementById("cajonFiltrosClip");
+  const pxHasta = hastaH === "auto" ? (clip ? clip.scrollHeight : 0) : hastaH;
+  if (_sinMov()) {
+    cajonMovil.style.height = hastaH === "auto" ? "auto" : (pxHasta + "px");
     cajonMovil.style.opacity = String(hastaOp);
     if (onDone) onDone();
     return;
   }
-  const pxHasta = hastaH === "auto" ? (document.getElementById("cajonFiltrosClip")?.scrollHeight || 0) : hastaH;
   cajonMovil.style.height = desdeH + "px";
-  _cajonAnim = cajonMovil.animate([
-    { height: desdeH + "px", opacity: desdeOp },
-    { height: pxHasta + "px", opacity: hastaOp }
-  ], { duration: 280, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards" });
-  _cajonAnim.onfinish = () => {
-    if (_cajonAnim) { try { _cajonAnim.cancel(); } catch (e) {} _cajonAnim = null; }
-    cajonMovil.style.height = hastaH === "auto" ? "auto" : (pxHasta + "px");
+  cajonMovil.style.opacity = String(desdeOp);
+  void cajonMovil.offsetHeight;
+  requestAnimationFrame(() => {
+    cajonMovil.style.height = pxHasta + "px";
     cajonMovil.style.opacity = String(hastaOp);
+  });
+  const dur = hastaH === 0 ? 340 : 420;
+  _cajonEndT = setTimeout(() => {
+    if (hastaH === "auto") cajonMovil.style.height = "auto";
     if (onDone) onDone();
-  };
+  }, dur);
 }
 function cerrarCajonMovil() {
   const estabaAbierto = cajonMovil && cajonMovil.classList.contains("abierto");
@@ -2071,8 +2100,10 @@ function cerrarCajonMovil() {
   });
   if (!cajonMovil || !estabaAbierto) return;
   const hActual = cajonMovil.getBoundingClientRect().height || 0;
+  cajonMovil.classList.add("cerrando");
   cajonMovil.classList.remove("abierto");
   _animarAlturaCajon(hActual, 0, 1, 0, () => {
+    cajonMovil.classList.remove("cerrando");
     cajonMovil.style.height = "0px";
     cajonMovil.style.opacity = "0";
   });
@@ -2149,6 +2180,7 @@ function abrirCajonMovil(tipo) {
   } else {
     _pintarContenidoCajon(tipo);
     const hAntes = cajonMovil.getBoundingClientRect().height || 0;
+    cajonMovil.classList.remove("cerrando");
     cajonMovil.classList.add("abierto");
     _animarAlturaCajon(hAntes, "auto", hAntes > 0 ? 1 : 0, 1);
   }
@@ -2552,7 +2584,7 @@ function pintarCuadricula(sinAnim = false) {
     if (sinAnim) boton.classList.add("sin-anim"); else boton.style.animationDelay = Math.min(idxAnim++, 8) * 18 + "ms";
     cuadricula.appendChild(boton);
   });
-  if (!cuadricula.children.length) cuadricula.innerHTML = `<div class="vacio"><svg class="capi-vacio" viewBox="0 0 200 110" aria-hidden="true"><use href="#capi-duerme"/></svg><p>${textoBusqueda.trim() ? `No hay resultados para «${esc(textoBusqueda.trim())}».` : "No hay artículos que coincidan con este filtro."}</p></div>`;
+  if (!cuadricula.children.length) cuadricula.innerHTML = `<div class="vacio"><span class="vacio-capi-wrap" aria-hidden="true"><svg class="capi-vacio capi-vacio-busca" viewBox="0 0 200 130" aria-hidden="true"><use href="#capi-asoma"/></svg><span class="vacio-lupa">🔍</span></span><p>${textoBusqueda.trim() ? `No hay resultados para «${esc(textoBusqueda.trim())}».` : "No hay artículos que coincidan con este filtro."}</p></div>`;
   limpiarFotosListas(cuadricula);
 }
 
@@ -4027,7 +4059,17 @@ ambiente.id = 'ambiente'; ambiente.setAttribute('aria-hidden','true');
 document.body.prepend(ambiente);
 const cabEl = document.querySelector('header');
 function syncCabecera() {
-  if (cabEl) document.body.style.setProperty('--alto-cabecera', cabEl.offsetHeight + 'px');
+  const _ajustarFranjaCab = () => {
+    if (!cabEl) return;
+    const hFranja = Math.ceil(cabEl.getBoundingClientRect().bottom + (window.scrollY || 0));
+    if (hFranja > 0) document.body.style.setProperty('--alto-cabecera', hFranja + 'px');
+  };
+  _ajustarFranjaCab();
+  window.addEventListener('resize', _ajustarFranjaCab, { passive: true });
+  window.addEventListener('load', _ajustarFranjaCab, { once: true });
+  if (typeof ResizeObserver === 'function' && cabEl) {
+    try { new ResizeObserver(_ajustarFranjaCab).observe(cabEl); } catch (e) {}
+  }
 }
 if (cabEl) { new ResizeObserver(syncCabecera).observe(cabEl); syncCabecera(); }
 
