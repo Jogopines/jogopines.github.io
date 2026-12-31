@@ -1300,50 +1300,52 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   color: #fff;
 }
 
-/* Cajón en línea animado (M4 exclusivo de móvil — grid 0fr->1fr sin saltos) */
+/* Botones fluidos 60fps */
+.filtro-btn, .filtro-menu button, .cajon-inner button, .buscar-limpiar {
+  transition: transform .14s cubic-bezier(.22, 1, .36, 1), background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.filtro-btn:active, .filtro-menu button:active, .cajon-inner button:active, .buscar-limpiar:active {
+  transform: scale(.96);
+}
+
+/* Cajón en línea animado (M4 — altura exacta con WAAPI 60fps, cero saltos) */
 .cajon-movil {
   display: none;
-  grid-template-rows: 0fr;
+  overflow: hidden;
+  height: 0;
   opacity: 0;
-  margin-top: -8px;
-  transition: grid-template-rows .34s cubic-bezier(.22, 1, .36, 1), opacity .24s cubic-bezier(.22, 1, .36, 1), margin-top .34s cubic-bezier(.22, 1, .36, 1);
+  will-change: height, opacity;
+  contain: layout style;
 }
 .cajon-movil.abierto {
-  grid-template-rows: 1fr;
   opacity: 1;
-  margin-top: 0;
 }
 .cajon-movil-clip {
-  overflow: hidden;
-  min-height: 0;
+  padding-top: 2px;
+  padding-bottom: 2px;
 }
 .cajon-inner {
   background: var(--tarjeta);
   border: 1px solid var(--borde);
   border-radius: 16px;
   padding: 10px;
-  box-shadow: 0 8px 22px rgba(58, 51, 80, .08);
-  transform: translateY(-6px);
-  opacity: 0;
-  transition: transform .3s cubic-bezier(.22, 1, .36, 1), opacity .22s ease;
-}
-.cajon-movil.abierto .cajon-inner {
-  transform: translateY(0);
-  opacity: 1;
+  box-shadow: 0 6px 18px rgba(58, 51, 80, .07);
+  transition: opacity .16s ease, transform .18s cubic-bezier(.22, 1, .36, 1);
 }
 .cajon-inner.cambiando {
   opacity: 0;
-  transform: translateY(-4px);
+  transform: translate3d(0, -4px, 0);
 }
 
-/* Transición suave de la cuadrícula al buscar o filtrar */
-.cuadricula {
-  transition: opacity .22s cubic-bezier(.22, 1, .36, 1), transform .26s cubic-bezier(.22, 1, .36, 1);
-  will-change: opacity;
+/* Revelado fluido GPU de la cuadrícula al buscar o filtrar (sin pausa) */
+@keyframes grid-suave-in {
+  from { opacity: .65; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-.cuadricula.actualizando {
-  opacity: .35;
-  transform: translateY(6px);
+.cuadricula.entrando-suave {
+  animation: grid-suave-in .22s cubic-bezier(.22, 1, .36, 1) both;
+  will-change: transform, opacity;
 }
 
 /* Bloque editorial de ficha 3D (etiquetas en negrita, sin broche, sin paleta) */
@@ -1413,7 +1415,7 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   }
   .filtro-btn .f-flecha { font-size: .78rem; margin-left: 4px; }
   .filtro-drop .filtro-menu { display: none !important; }
-  .cajon-movil { display: grid; }
+  .cajon-movil { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2035,15 +2037,44 @@ const inputBuscar = document.getElementById("buscarCatalogo");
 const btnLimpiarBuscar = document.getElementById("btnLimpiarBuscar");
 
 const dropEnlaces = document.getElementById("dropEnlaces");
-function cerrarCajonMovil() {
-  cajonMovilTipo = null;
-  if (cajonMovil) {
-    cajonMovil.classList.remove("abierto");
+let _cajonAnim = null;
+const _sinMov = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function _animarAlturaCajon(desdeH, hastaH, desdeOp, hastaOp, onDone) {
+  if (!cajonMovil) return;
+  if (_cajonAnim) { try { _cajonAnim.cancel(); } catch (e) {} _cajonAnim = null; }
+  if (_sinMov() || typeof cajonMovil.animate !== "function") {
+    cajonMovil.style.height = hastaH === "auto" ? "auto" : (hastaH + "px");
+    cajonMovil.style.opacity = String(hastaOp);
+    if (onDone) onDone();
+    return;
   }
+  const pxHasta = hastaH === "auto" ? (document.getElementById("cajonFiltrosClip")?.scrollHeight || 0) : hastaH;
+  cajonMovil.style.height = desdeH + "px";
+  _cajonAnim = cajonMovil.animate([
+    { height: desdeH + "px", opacity: desdeOp },
+    { height: pxHasta + "px", opacity: hastaOp }
+  ], { duration: 280, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards" });
+  _cajonAnim.onfinish = () => {
+    if (_cajonAnim) { try { _cajonAnim.cancel(); } catch (e) {} _cajonAnim = null; }
+    cajonMovil.style.height = hastaH === "auto" ? "auto" : (pxHasta + "px");
+    cajonMovil.style.opacity = String(hastaOp);
+    if (onDone) onDone();
+  };
+}
+function cerrarCajonMovil() {
+  const estabaAbierto = cajonMovil && cajonMovil.classList.contains("abierto");
+  cajonMovilTipo = null;
   [dropEstado, dropCat].filter(Boolean).forEach(d => {
     d.classList.remove("abierto");
     const b = d.querySelector("button");
     if (b) b.setAttribute("aria-expanded", "false");
+  });
+  if (!cajonMovil || !estabaAbierto) return;
+  const hActual = cajonMovil.getBoundingClientRect().height || 0;
+  cajonMovil.classList.remove("abierto");
+  _animarAlturaCajon(hActual, 0, 1, 0, () => {
+    cajonMovil.style.height = "0px";
+    cajonMovil.style.opacity = "0";
   });
 }
 function cerrarMenus(excepcion) {
@@ -2054,9 +2085,8 @@ function cerrarMenus(excepcion) {
       if (b) b.setAttribute("aria-expanded", "false");
     }
   });
-  if (cajonMovil && (!excepcion || (excepcion !== dropEstado && excepcion !== dropCat))) {
-    cajonMovilTipo = null;
-    cajonMovil.classList.remove("abierto");
+  if (cajonMovil && cajonMovil.classList.contains("abierto") && (!excepcion || (excepcion !== dropEstado && excepcion !== dropCat))) {
+    cerrarCajonMovil();
   }
 }
 let _cajonSwapT = 0;
@@ -2108,16 +2138,19 @@ function abrirCajonMovil(tipo) {
   d.classList.add("abierto");
   if (b) b.setAttribute("aria-expanded", "true");
   if (yaAbierto) {
+    const hAntes = cajonMovil.getBoundingClientRect().height || 0;
     const actual = cajonMovil.querySelector(".cajon-inner");
     if (actual) actual.classList.add("cambiando");
     _cajonSwapT = setTimeout(() => {
       _pintarContenidoCajon(tipo);
-    }, 110);
+      const hDespues = document.getElementById("cajonFiltrosClip")?.scrollHeight || 0;
+      _animarAlturaCajon(hAntes, hDespues, 1, 1, () => { cajonMovil.style.height = "auto"; });
+    }, 95);
   } else {
     _pintarContenidoCajon(tipo);
-    requestAnimationFrame(() => {
-      cajonMovil.classList.add("abierto");
-    });
+    const hAntes = cajonMovil.getBoundingClientRect().height || 0;
+    cajonMovil.classList.add("abierto");
+    _animarAlturaCajon(hAntes, "auto", hAntes > 0 ? 1 : 0, 1);
   }
 }
 [dropEstado, dropCat].filter(Boolean).forEach(d => {
@@ -2149,18 +2182,11 @@ if (dropEnlaces) {
 let _buscarTimer = 0;
 let _gridAnimTimer = 0;
 function actualizarCuadriculaSuave() {
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    pintarCuadricula();
-    return;
-  }
-  clearTimeout(_gridAnimTimer);
-  cuadricula.classList.add("actualizando");
-  _gridAnimTimer = setTimeout(() => {
-    pintarCuadricula();
-    requestAnimationFrame(() => {
-      cuadricula.classList.remove("actualizando");
-    });
-  }, 95);
+  pintarCuadricula(true);
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  cuadricula.classList.remove("entrando-suave");
+  void cuadricula.offsetWidth;
+  cuadricula.classList.add("entrando-suave");
 }
 if (inputBuscar) {
   inputBuscar.addEventListener("input", () => {
@@ -2170,7 +2196,7 @@ if (inputBuscar) {
     _buscarTimer = setTimeout(() => {
       pintarFiltros();
       actualizarCuadriculaSuave();
-    }, 120);
+    }, 150);
   });
 }
 if (btnLimpiarBuscar) {
@@ -2526,7 +2552,7 @@ function pintarCuadricula(sinAnim = false) {
     if (sinAnim) boton.classList.add("sin-anim"); else boton.style.animationDelay = Math.min(idxAnim++, 8) * 18 + "ms";
     cuadricula.appendChild(boton);
   });
-  if (!cuadricula.children.length) cuadricula.innerHTML = '<div class="vacio"><svg class="capi-vacio" viewBox="0 0 200 110" aria-hidden="true"><use href="#capi-duerme"/></svg><p>${textoBusqueda.trim() ? `No hay resultados para «${esc(textoBusqueda.trim())}».` : "No hay artículos que coincidan con este filtro."}</p></div>';
+  if (!cuadricula.children.length) cuadricula.innerHTML = `<div class="vacio"><svg class="capi-vacio" viewBox="0 0 200 110" aria-hidden="true"><use href="#capi-duerme"/></svg><p>${textoBusqueda.trim() ? `No hay resultados para «${esc(textoBusqueda.trim())}».` : "No hay artículos que coincidan con este filtro."}</p></div>`;
   limpiarFotosListas(cuadricula);
 }
 
@@ -4349,18 +4375,25 @@ pintarAmbiente();
 
   function mostrarBanner(firmaNueva) {
     const yaAplicada = leerStorage(localStorage, SHA_APPLIED_KEY) || leerStorage(sessionStorage, SHA_APPLIED_KEY);
-    const yaDescartada = leerStorage(sessionStorage, SHA_DISMISSED_KEY);
+    const yaDescartada = leerStorage(localStorage, SHA_DISMISSED_KEY) || leerStorage(sessionStorage, SHA_DISMISSED_KEY);
     if (firmaNueva === yaAplicada || firmaNueva === yaDescartada || firmaNueva === shaMostrada || avisoEl) return;
     shaMostrada = firmaNueva;
     avisoEl = document.createElement("div");
     avisoEl.className = "aviso-update";
     avisoEl.setAttribute("role", "status");
     avisoEl.innerHTML = '<span>✨ Actualizamos el inventario</span><button type="button" class="upd-btn">Recargar</button><button type="button" class="upd-x" aria-label="Ahora no">Ahora no</button>';
-    avisoEl.querySelector(".upd-btn").addEventListener("click", () => recargarLimpio(firmaNueva));
+    avisoEl.querySelector(".upd-btn").addEventListener("click", () => {
+      escribirStorage(localStorage, SHA_APPLIED_KEY, firmaNueva);
+      escribirStorage(localStorage, SHA_DISMISSED_KEY, firmaNueva);
+      recargarLimpio(firmaNueva);
+    });
     avisoEl.querySelector(".upd-x").addEventListener("click", () => {
+      escribirStorage(localStorage, SHA_DISMISSED_KEY, firmaNueva);
       escribirStorage(sessionStorage, SHA_DISMISSED_KEY, firmaNueva);
-      avisoEl.classList.remove("visible");
-      setTimeout(() => { if (avisoEl) { avisoEl.remove(); avisoEl = null; } }, 280);
+      if (avisoEl) {
+        avisoEl.classList.remove("visible");
+        setTimeout(() => { if (avisoEl) { avisoEl.remove(); avisoEl = null; } }, 280);
+      }
     });
     document.body.appendChild(avisoEl);
     requestAnimationFrame(() => avisoEl && avisoEl.classList.add("visible"));
@@ -4387,7 +4420,8 @@ pintarAmbiente();
       }
       // Si el usuario ya recargó a esta versión exacta, no volver a mostrar nunca
       const yaAplicada = leerStorage(localStorage, SHA_APPLIED_KEY) || leerStorage(sessionStorage, SHA_APPLIED_KEY);
-      if (nueva === shaBase || nueva === yaAplicada) return;
+      const yaDescartada = leerStorage(localStorage, SHA_DISMISSED_KEY) || leerStorage(sessionStorage, SHA_DISMISSED_KEY);
+      if (nueva === shaBase || nueva === yaAplicada || nueva === yaDescartada) return;
       // Solo comparar firmas del mismo tipo para evitar rebotes entre GitHub API y HEAD CDN
       if (nueva.split(":")[0] !== shaBase.split(":")[0]) return;
       mostrarBanner(nueva);
