@@ -522,7 +522,10 @@ header { position: relative; overflow: visible; z-index: 20; }
 }
 
 @media (prefers-reduced-motion: reduce) { .deco-est svg { animation: none; } }
-@media (min-width: 900px) { .deco-capi-izq, .deco-capi-der { display: block; } }
+@media (min-width: 900px) {
+  .deco-capi-izq, .deco-capi-der { display: block; bottom: 48px; }
+  header .enlaces { margin-top: 28px; position: relative; z-index: 2; }
+}
 .deco-pie { display: flex; justify-content: center; align-items: flex-end; gap: 14px; margin-top: -34px; pointer-events: none; }
 .deco-pie .dp { width: 150px; height: auto; }
 .deco-pie .mini { width: 20px; margin-bottom: 14px; color: #F4A6C0; } .deco-pie .m1 { color: #2FB26B; }
@@ -1137,6 +1140,10 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   box-shadow: 0 0 0 3px rgba(138, 59, 78, .12);
 }
 .buscar-input::placeholder { color: var(--texto-suave); opacity: .78; }
+.buscar-input::-webkit-search-cancel-button,
+.buscar-input::-webkit-search-decoration,
+.buscar-input::-webkit-search-results-button,
+.buscar-input::-webkit-search-results-decoration { -webkit-appearance: none; appearance: none; display: none; }
 .buscar-limpiar {
   position: absolute;
   right: 8px;
@@ -1217,7 +1224,7 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   visibility: hidden;
   transform-origin: top right;
   transform: translateY(-8px) scale(.965);
-  transition: opacity .22s cubic-bezier(.22, 1, .36, 1), transform .26s cubic-bezier(.22, 1, .36, 1), visibility 0s .26s;
+  transition: opacity .32s cubic-bezier(.37, 0, .63, 1), transform .36s cubic-bezier(.37, 0, .63, 1), visibility 0s .36s;
   z-index: 25;
 }
 .filtro-menu.agrupado {
@@ -1231,7 +1238,7 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   opacity: 1;
   visibility: visible;
   transform: translateY(0) scale(1);
-  transition: opacity .22s cubic-bezier(.22, 1, .36, 1), transform .26s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+  transition: opacity .38s cubic-bezier(.37, 0, .63, 1), transform .42s cubic-bezier(.37, 0, .63, 1), visibility 0s;
 }
 .filtro-grupo-tit {
   font-size: .7rem;
@@ -1320,15 +1327,15 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   visibility: hidden;
   pointer-events: none;
   transform-origin: top center;
-  transform: translate3d(0, -8px, 0) scale(.97);
-  transition: opacity .22s cubic-bezier(.22, 1, .36, 1), transform .26s cubic-bezier(.22, 1, .36, 1), visibility 0s .26s;
+  transform: translate3d(0, -10px, 0) scale(.975);
+  transition: opacity .30s cubic-bezier(.37, 0, .63, 1), transform .34s cubic-bezier(.37, 0, .63, 1), visibility 0s .34s;
 }
 .cajon-movil.abierto {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translate3d(0, 0, 0) scale(1);
-  transition: opacity .22s cubic-bezier(.22, 1, .36, 1), transform .26s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+  transition: opacity .40s cubic-bezier(.37, 0, .63, 1), transform .44s cubic-bezier(.37, 0, .63, 1), visibility 0s;
 }
 .cajon-movil-clip {
   max-height: 62vh;
@@ -1374,7 +1381,7 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
 
 /* Aparición suave y gradual de todas las imágenes (ligero para PC y teléfono) */
 .foto img {
-  transition: opacity .36s cubic-bezier(.22, 1, .36, 1), transform .42s cubic-bezier(.22, 1, .36, 1);
+  transition: opacity .52s cubic-bezier(.37, 0, .63, 1), transform .56s cubic-bezier(.37, 0, .63, 1);
 }
 
 /* Revelado fluido de la cuadrícula al buscar o filtrar (sin will-change permanente) */
@@ -4035,7 +4042,12 @@ const cabEl = document.querySelector('header');
 function syncCabecera() {
   const _ajustarFranjaCab = () => {
     if (!cabEl) return;
-    const hFranja = Math.ceil(cabEl.getBoundingClientRect().bottom + (window.scrollY || 0));
+    const esPC = window.matchMedia && window.matchMedia('(min-width: 900px)').matches;
+    const enlEl = esPC ? cabEl.querySelector('.enlaces') : null;
+    const refBottom = enlEl
+      ? (enlEl.getBoundingClientRect().top + (window.scrollY || 0) - 10)
+      : (cabEl.getBoundingClientRect().bottom + (window.scrollY || 0));
+    const hFranja = Math.ceil(refBottom);
     if (hFranja > 0) document.body.style.setProperty('--alto-cabecera', hFranja + 'px');
   };
   _ajustarFranjaCab();
