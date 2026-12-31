@@ -928,23 +928,23 @@ dialog[open]::backdrop { animation: fondo-modal-entra .24s ease both; }
   to   { opacity: 1; transform: translateY(0); }
 }
 #ventana { transform-origin: center center; will-change: transform, opacity; }
-#ventana[open] { animation: ventana-opC-abre .34s cubic-bezier(.18, .92, .26, 1) both; }
-#ventana[open]::backdrop { animation: ventana-backdrop-abre .34s cubic-bezier(.18, .92, .26, 1) both; }
-#ventana[open]:not(.cerrando) .info { animation: ventana-info-entra .24s cubic-bezier(.22, 1, .36, 1) .055s both; }
-#ventana.cerrando { animation: ventana-opC-cierra .22s cubic-bezier(.4, 0, .8, .6) forwards !important; }
-#ventana.cerrando::backdrop { animation: ventana-backdrop-cierra .22s ease forwards !important; }
+#ventana[open] { animation: ventana-opC-abre .38s cubic-bezier(.37, 0, .63, 1) both; }
+#ventana[open]::backdrop { animation: ventana-backdrop-abre .38s cubic-bezier(.37, 0, .63, 1) both; }
+#ventana[open]:not(.cerrando) .info { animation: ventana-info-entra .32s cubic-bezier(.37, 0, .63, 1) .06s both; }
+#ventana.cerrando { animation: ventana-opC-cierra .38s cubic-bezier(.37, 0, .63, 1) forwards !important; }
+#ventana.cerrando::backdrop { animation: ventana-backdrop-cierra .38s cubic-bezier(.37, 0, .63, 1) forwards !important; }
 @media (prefers-reduced-motion: reduce) {
   #ventana[open], #ventana.cerrando, #ventana[open]::backdrop, #ventana.cerrando::backdrop, #ventana[open] .info {
     animation: none !important;
   }
 }
 #ambiente .amb-brillo { animation: particula-desvanece var(--dur, 2.8s) ease-in-out var(--delay, 0s) infinite; }
-.articulo { animation: tarjeta-entra .34s cubic-bezier(.22, 1, .36, 1) backwards; }
+.articulo { animation: tarjeta-entra .54s cubic-bezier(.37, 0, .63, 1) backwards; }
 .articulo.sin-anim { animation: none; }
 .articulo.sin-stock { animation-name: tarjeta-entra-agotada; }
 .btn-carrito.saltar { animation: carrito-salto .42s cubic-bezier(.22, 1, .36, 1); }
 button, .enlaces a {
-  transition: transform .15s cubic-bezier(.22, 1, .36, 1), box-shadow .15s ease, background .15s ease, border-color .15s ease;
+  transition: transform .24s cubic-bezier(.37, 0, .63, 1), box-shadow .24s ease, background .24s ease, border-color .24s ease;
 }
 
 /* ===== Animaciones fluidas, naturales y tranquilas para capibaras ===== */
@@ -1224,7 +1224,7 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   visibility: hidden;
   transform-origin: top right;
   transform: translateY(-8px) scale(.965);
-  transition: opacity .32s cubic-bezier(.37, 0, .63, 1), transform .36s cubic-bezier(.37, 0, .63, 1), visibility 0s .36s;
+  transition: opacity .38s cubic-bezier(.37, 0, .63, 1), transform .42s cubic-bezier(.37, 0, .63, 1), visibility 0s .42s;
   z-index: 25;
 }
 .filtro-menu.agrupado {
@@ -1238,7 +1238,7 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   opacity: 1;
   visibility: visible;
   transform: translateY(0) scale(1);
-  transition: opacity .38s cubic-bezier(.37, 0, .63, 1), transform .42s cubic-bezier(.37, 0, .63, 1), visibility 0s;
+  transition: opacity .44s cubic-bezier(.37, 0, .63, 1), transform .46s cubic-bezier(.37, 0, .63, 1), visibility 0s;
 }
 .filtro-grupo-tit {
   font-size: .7rem;
@@ -1328,14 +1328,14 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   pointer-events: none;
   transform-origin: top center;
   transform: translate3d(0, -10px, 0) scale(.975);
-  transition: opacity .30s cubic-bezier(.37, 0, .63, 1), transform .34s cubic-bezier(.37, 0, .63, 1), visibility 0s .34s;
+  transition: opacity .38s cubic-bezier(.37, 0, .63, 1), transform .40s cubic-bezier(.37, 0, .63, 1), visibility 0s .40s;
 }
 .cajon-movil.abierto {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translate3d(0, 0, 0) scale(1);
-  transition: opacity .40s cubic-bezier(.37, 0, .63, 1), transform .44s cubic-bezier(.37, 0, .63, 1), visibility 0s;
+  transition: opacity .44s cubic-bezier(.37, 0, .63, 1), transform .46s cubic-bezier(.37, 0, .63, 1), visibility 0s;
 }
 .cajon-movil-clip {
   max-height: 62vh;
@@ -1354,7 +1354,14 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
 }
 .cajon-inner.cambiando {
   opacity: 0;
-  transform: translate3d(0, -4px, 0);
+  transform: translate3d(0, -6px, 0);
+}
+@keyframes cajon-entra-suave {
+  from { opacity: 0; transform: translate3d(0, 5px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.cajon-inner.entrando {
+  animation: cajon-entra-suave .34s cubic-bezier(.37, 0, .63, 1) both;
 }
 
 /* Capibara asomándose con lupa cuando no hay resultados */
@@ -2106,14 +2113,14 @@ function cerrarMenus(excepcion) {
   }
 }
 let _cajonSwapT = 0;
-function _pintarContenidoCajon(tipo) {
+function _pintarContenidoCajon(tipo, conFade) {
   const clip = document.getElementById("cajonFiltrosClip") || cajonMovil;
   if (!clip) return;
   clip.innerHTML = "";
   const origen = tipo === "estado" ? document.getElementById("filtrosEstado") : filtrosEl;
   const clon = origen.cloneNode(true);
   clon.removeAttribute("id");
-  clon.className = "cajon-inner";
+  clon.className = conFade ? "cajon-inner entrando" : "cajon-inner";
   clon.querySelectorAll("button[data-val]").forEach(btn => {
     btn.addEventListener("click", e => {
       e.stopPropagation();
@@ -2157,10 +2164,10 @@ function abrirCajonMovil(tipo) {
     const actual = cajonMovil.querySelector(".cajon-inner");
     if (actual) actual.classList.add("cambiando");
     _cajonSwapT = setTimeout(() => {
-      _pintarContenidoCajon(tipo);
-    }, 90);
+      _pintarContenidoCajon(tipo, true);
+    }, 150);
   } else {
-    _pintarContenidoCajon(tipo);
+    _pintarContenidoCajon(tipo, false);
     requestAnimationFrame(() => {
       if (cajonMovil) cajonMovil.classList.add("abierto");
     });
@@ -2562,7 +2569,7 @@ function pintarCuadricula(sinAnim = false) {
       ${esPackCerrado(a) ? `<div class="sub">📦 Pack completo · ${a.piezas.length} piezas</div>` : (a.descripcion ? `<div class="sub">${esc(a.descripcion)}</div>` : (esPack(a) ? `<div class="sub">📦 Pack · elige tus pines</div>` : ""))}
       <div class="fila"><span class="precio">${precio(a.precio)}${esPack(a) ? " c/u" : ""}</span><span class="estados-art"><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stockDe(a) > 0 ? '<span class="estado camino">En camino</span>' : ""}</span></div>`;
     boton.addEventListener("click", () => abrir(a, boton));
-    if (sinAnim) boton.classList.add("sin-anim"); else boton.style.animationDelay = Math.min(idxAnim++, 8) * 18 + "ms";
+    if (sinAnim) boton.classList.add("sin-anim"); else boton.style.animationDelay = Math.min(idxAnim++, 10) * 32 + "ms";
     cuadricula.appendChild(boton);
   });
   if (!cuadricula.children.length) cuadricula.innerHTML = `<div class="vacio"><span class="vacio-capi-wrap" aria-hidden="true"><svg class="capi-vacio capi-vacio-busca" viewBox="0 0 200 130" aria-hidden="true"><use href="#capi-asoma"/></svg><span class="vacio-lupa">🔍</span></span><p>${textoBusqueda.trim() ? `No hay resultados para «${esc(textoBusqueda.trim())}».` : "No hay artículos que coincidan con este filtro."}</p></div>`;
@@ -3577,7 +3584,7 @@ function cerrarVentanaAnimado() {
     ventana.classList.remove("cerrando");
     if (ventana.open) ventana.close();
     liberarScrollFondo();
-  }, 220);
+  }, 380);
 }
 function abrir(a, elOrigen, volverA = null) {
   clearTimeout(_cerrandoVentanaT);
