@@ -704,7 +704,7 @@ function normalizar(d) {
   if ((d.ajustes || {}).encargoPorCategoria && typeof (d.ajustes || {}).encargoPorCategoria === "object") aj.encargoPorCategoria = { ...(d.ajustes || {}).encargoPorCategoria };
   aj.yappy = { ...AJUSTES_BASE.yappy, ...((d.ajustes || {}).yappy || {}) };
   aj.github = { ...AJUSTES_BASE.github, ...((d.ajustes || {}).github || {}) };
-  const categorias = (d.categorias || []).map(c => typeof c === "string" ? { nombre: c, emoji: "" } : { nombre: c.nombre, emoji: c.emoji || "" });
+  const categorias = (d.categorias || []).map(c => typeof c === "string" ? { nombre: c, emoji: "" } : (c.oculta ? { nombre: c.nombre, emoji: c.emoji || "", oculta: true } : { nombre: c.nombre, emoji: c.emoji || "" }));
   const articulos = (d.articulos || []).map(a => ({
     nombre: "", categoria: categorias[0] ? categorias[0].nombre : "", precio: 0, cantidad: 1, broche: false, encargo: true, enCamino: false, piezas: [], precioPack: "", medidas: "", verMedidas: true, imagen: "", descripcion: "", ...a
   }));
@@ -1376,7 +1376,21 @@ function renderCategorias() {
         datos.categorias = datos.categorias.filter(o => o !== c); cambio(); renderCategorias(); renderArticulos();
       }
     });
-    fila.append(em, nom, x); cont.appendChild(fila);
+    const visWrap = document.createElement("label");
+    visWrap.style.cssText = "display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;color:var(--suave);white-space:nowrap;cursor:pointer;";
+    const visChk = document.createElement("input");
+    visChk.type = "checkbox";
+    visChk.checked = !c.oculta;
+    visChk.title = "Mostrar u ocultar esta categoría en la web pública";
+    visChk.addEventListener("change", () => {
+      if (visChk.checked) delete c.oculta;
+      else c.oculta = true;
+      cambio();
+    });
+    const visTxt = document.createElement("span");
+    visTxt.textContent = "Visible";
+    visWrap.append(visChk, visTxt);
+    fila.append(em, nom, visWrap, x); cont.appendChild(fila);
   });
 }
 $("agregarCat").addEventListener("click", () => { datos.categorias.push({ nombre: "Nueva categoría", emoji: "✨" }); cambio(); renderCategorias(); renderArticulos(); });

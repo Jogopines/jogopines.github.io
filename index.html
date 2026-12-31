@@ -1308,31 +1308,42 @@ dialog .detalle { overscroll-behavior: contain; -webkit-overflow-scrolling: touc
   transform: scale(.96);
 }
 
-/* Cajón en línea animado (M4 — transición CSS suave y tranquila, cero parpadeo iOS) */
+/* Panel móvil M4 (GPU-only transform + opacity, idéntico al 60fps de PC — cero reflow) */
 .cajon-movil {
   display: none;
-  overflow: hidden;
-  height: 0;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 12px;
+  right: 12px;
+  z-index: 30;
   opacity: 0;
-  transition: height .40s cubic-bezier(.22, 1, .36, 1), opacity .30s ease;
-}
-.cajon-movil.cerrando {
-  transition: height .32s cubic-bezier(.25, .46, .45, .94), opacity .22s ease;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: top center;
+  transform: translate3d(0, -8px, 0) scale(.97);
+  transition: opacity .22s cubic-bezier(.22, 1, .36, 1), transform .26s cubic-bezier(.22, 1, .36, 1), visibility 0s .26s;
 }
 .cajon-movil.abierto {
   opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity .22s cubic-bezier(.22, 1, .36, 1), transform .26s cubic-bezier(.22, 1, .36, 1), visibility 0s;
 }
 .cajon-movil-clip {
-  padding-top: 2px;
-  padding-bottom: 2px;
+  max-height: 62vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  border-radius: 16px;
 }
 .cajon-inner {
   background: var(--tarjeta);
   border: 1px solid var(--borde);
   border-radius: 16px;
   padding: 10px;
-  box-shadow: 0 6px 18px rgba(58, 51, 80, .06);
-  transition: opacity .20s ease, transform .24s cubic-bezier(.22, 1, .36, 1);
+  box-shadow: 0 14px 34px rgba(58, 51, 80, .16);
+  transition: opacity .15s ease, transform .18s cubic-bezier(.22, 1, .36, 1);
 }
 .cajon-inner.cambiando {
   opacity: 0;
@@ -2001,7 +2012,9 @@ const cuadricula = document.getElementById("cuadricula");
 const filtrosEl  = document.getElementById("filtros");
 const ventana    = document.getElementById("ventana");
 const detalle    = document.getElementById("detalle");
-const nombresCat = CATEGORIAS.map(c => c.nombre);
+const catsVisibles = CATEGORIAS.filter(c => c.oculta !== true);
+const catEstaOculta = n => { const c = CATEGORIAS.find(x => x.nombre === n); return !!(c && c.oculta === true); };
+const nombresCat = catsVisibles.map(c => c.nombre);
 const infoCat    = a => CATEGORIAS.find(c => c.nombre === a.categoria) || {};
 const es3D       = a => !!(a && normTxt(a.categoria) === "3d");
 const emojiDe    = a => infoCat(a).emoji || (es3D(a) ? "🧊" : "📌");
@@ -2064,49 +2077,14 @@ const inputBuscar = document.getElementById("buscarCatalogo");
 const btnLimpiarBuscar = document.getElementById("btnLimpiarBuscar");
 
 const dropEnlaces = document.getElementById("dropEnlaces");
-let _cajonEndT = 0;
-const _sinMov = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function _animarAlturaCajon(desdeH, hastaH, desdeOp, hastaOp, onDone) {
-  if (!cajonMovil) return;
-  clearTimeout(_cajonEndT);
-  const clip = document.getElementById("cajonFiltrosClip");
-  const pxHasta = hastaH === "auto" ? (clip ? clip.scrollHeight : 0) : hastaH;
-  if (_sinMov()) {
-    cajonMovil.style.height = hastaH === "auto" ? "auto" : (pxHasta + "px");
-    cajonMovil.style.opacity = String(hastaOp);
-    if (onDone) onDone();
-    return;
-  }
-  cajonMovil.style.height = desdeH + "px";
-  cajonMovil.style.opacity = String(desdeOp);
-  void cajonMovil.offsetHeight;
-  requestAnimationFrame(() => {
-    cajonMovil.style.height = pxHasta + "px";
-    cajonMovil.style.opacity = String(hastaOp);
-  });
-  const dur = hastaH === 0 ? 340 : 420;
-  _cajonEndT = setTimeout(() => {
-    if (hastaH === "auto") cajonMovil.style.height = "auto";
-    if (onDone) onDone();
-  }, dur);
-}
 function cerrarCajonMovil() {
-  const estabaAbierto = cajonMovil && cajonMovil.classList.contains("abierto");
   cajonMovilTipo = null;
   [dropEstado, dropCat].filter(Boolean).forEach(d => {
     d.classList.remove("abierto");
     const b = d.querySelector("button");
     if (b) b.setAttribute("aria-expanded", "false");
   });
-  if (!cajonMovil || !estabaAbierto) return;
-  const hActual = cajonMovil.getBoundingClientRect().height || 0;
-  cajonMovil.classList.add("cerrando");
-  cajonMovil.classList.remove("abierto");
-  _animarAlturaCajon(hActual, 0, 1, 0, () => {
-    cajonMovil.classList.remove("cerrando");
-    cajonMovil.style.height = "0px";
-    cajonMovil.style.opacity = "0";
-  });
+  if (cajonMovil) cajonMovil.classList.remove("abierto");
 }
 function cerrarMenus(excepcion) {
   [dropEstado, dropCat, dropEnlaces].filter(Boolean).forEach(d => {
@@ -2169,20 +2147,16 @@ function abrirCajonMovil(tipo) {
   d.classList.add("abierto");
   if (b) b.setAttribute("aria-expanded", "true");
   if (yaAbierto) {
-    const hAntes = cajonMovil.getBoundingClientRect().height || 0;
     const actual = cajonMovil.querySelector(".cajon-inner");
     if (actual) actual.classList.add("cambiando");
     _cajonSwapT = setTimeout(() => {
       _pintarContenidoCajon(tipo);
-      const hDespues = document.getElementById("cajonFiltrosClip")?.scrollHeight || 0;
-      _animarAlturaCajon(hAntes, hDespues, 1, 1, () => { cajonMovil.style.height = "auto"; });
-    }, 95);
+    }, 90);
   } else {
     _pintarContenidoCajon(tipo);
-    const hAntes = cajonMovil.getBoundingClientRect().height || 0;
-    cajonMovil.classList.remove("cerrando");
-    cajonMovil.classList.add("abierto");
-    _animarAlturaCajon(hAntes, "auto", hAntes > 0 ? 1 : 0, 1);
+    requestAnimationFrame(() => {
+      if (cajonMovil) cajonMovil.classList.add("abierto");
+    });
   }
 }
 [dropEstado, dropCat].filter(Boolean).forEach(d => {
@@ -2507,7 +2481,7 @@ function pintarFiltros() {
   btnCat.classList.toggle("activo", filtro !== "Todo");
   filtrosEl.innerHTML = "";
 
-  const base = ARTICULOS.filter(a => coincideEstado(a) && coincideBusqueda(a));
+  const base = ARTICULOS.filter(a => !catEstaOculta(a.categoria) && coincideEstado(a) && coincideBusqueda(a));
   const conteoCat = cat => cat === "Todo" ? base.length : base.filter(a => a.categoria === cat).length;
 
   const esLinea = n => ["3d", "packs", "ropa"].includes(normTxt(n));
@@ -2564,7 +2538,7 @@ function pintarFiltros() {
 let _ultimoColsCapy = 0;
 function pintarCuadricula(sinAnim = false) {
   cuadricula.innerHTML = "";
-  const visibles = ARTICULOS.filter(a => (filtro === "Todo" || a.categoria === filtro) && coincideEstado(a) && coincideBusqueda(a));
+  const visibles = ARTICULOS.filter(a => !catEstaOculta(a.categoria) && (filtro === "Todo" || a.categoria === filtro) && coincideEstado(a) && coincideBusqueda(a));
   _ultimoColsCapy = columnasCuadricula();
   asignarComposicionesGrid(visibles, _ultimoColsCapy);
   const cols = _ultimoColsCapy || 2;
