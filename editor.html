@@ -1637,6 +1637,128 @@ header, .arriba, .barra-principal, .top {
   #ajustes, #t-ayuda.ayuda:not([hidden]), #colores { grid-template-columns: 1fr !important; }
 }
 </style>
+<style id="taller-fixes-v6">
+/* ===== V6: PULIDO FINAL SEGÚN IMG_4743 ===== */
+
+/* 1. STICKY REAL SIN CORTES: quitar overflow:hidden en ancestros de #tablaArt */
+main, #t-articulos, #t-articulos .tabla {
+  overflow: visible !important;
+}
+#tablaArt thead th {
+  position: sticky !important;
+  top: var(--sticky-top-h, 118px) !important;
+  z-index: 25 !important;
+  background: #F1E3CE !important;
+  color: #54414B !important;
+}
+@media (max-width: 1020px) {
+  #t-articulos .tabla { overflow-x: auto !important; }
+  #tablaArt thead th { top: 0 !important; }
+}
+
+/* 2. MODAL EDITAR / AGREGAR: más color, calidez y detalle decorativo */
+dialog#formArt form {
+  background: linear-gradient(160deg, #FFF7EE 0%, #FDF0F4 55%, #F4F7FC 100%) !important;
+  border: 2px solid #DEC0CE !important;
+}
+dialog#formArt .form-head-row {
+  background: linear-gradient(135deg, #FBDCC2 0%, #F4CBD9 100%) !important;
+  border-bottom: 2px solid #DEC0CE !important;
+}
+dialog#formArt .f-img,
+dialog#formArt .foto-prev {
+  background: linear-gradient(135deg, #FFF5E8 0%, #FCEBF1 100%) !important;
+  border: 2px dashed #C793A5 !important;
+}
+dialog#formArt #fFlagsGrid {
+  background: linear-gradient(135deg, #FFF9F0 0%, #F6EFF9 100%) !important;
+  border: 1.5px solid #DEC6D4 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8) !important;
+}
+dialog#formArt #fPiezasBox {
+  background: linear-gradient(135deg, #F3EEFF 0%, #FFF6EE 100%) !important;
+  border: 1.5px solid #CBB7E8 !important;
+  border-radius: 14px !important;
+}
+dialog#formArt #fPiezasBox > summary {
+  color: #563780 !important;
+  font-family: "Fredoka", "DM Sans", sans-serif !important;
+}
+
+/* 3. CATEGORÍAS: difuminado pastel suave de izquierda hacia el centro */
+#cats .fila-cat {
+  background: linear-gradient(90deg, var(--c-bg, #FBF0DF) 0%, var(--c-bg, #FBF0DF) 18%, #FFFDF9 62%, #FFFFFF 100%) !important;
+  border: 1.5px solid var(--c-bd, #E3D6C4) !important;
+  border-left: 6px solid var(--c-tx, #6E2C42) !important;
+}
+
+/* 4. NEGOCIO Y CONTACTO: 4 columnas compactas tipo ficha vertical */
+#ajustes {
+  display: grid !important;
+  columns: auto !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  align-items: start !important;
+  max-width: 1420px !important;
+}
+#ajustes > .campo {
+  padding: 10px 11px !important;
+  gap: 5px !important;
+  border-radius: 13px !important;
+}
+#ajustes > .campo > label {
+  font-size: 0.88rem !important;
+  padding-bottom: 3px !important;
+}
+#ajustes .campo .campo {
+  padding: 5px 7px !important;
+  gap: 2px !important;
+}
+#ajustes input[type="text"],
+#ajustes input[type="url"],
+#ajustes input[type="number"],
+#ajustes input[type="tel"],
+#ajustes input[type="password"],
+#ajustes textarea,
+#ajustes select {
+  padding: 5px 8px !important;
+  font-size: 0.79rem !important;
+}
+#ajustes textarea { min-height: 46px !important; }
+#ajustes small, #ajustes .nota, #ajustes .pista {
+  font-size: 0.69rem !important;
+  line-height: 1.26 !important;
+}
+#ajustes img { max-width: 58px !important; max-height: 58px !important; }
+
+/* 5. AYUDA: 4 columnas compactas */
+#t-ayuda.ayuda:not([hidden]) {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  max-width: 1420px !important;
+}
+#t-ayuda .ayuda-card {
+  padding: 10px 12px !important;
+}
+#t-ayuda .ayuda-card h3 {
+  font-size: 0.92rem !important;
+  margin-bottom: 5px !important;
+}
+#t-ayuda .ayuda-card p, #t-ayuda .ayuda-card li {
+  font-size: 0.79rem !important;
+  line-height: 1.38 !important;
+}
+
+@media (max-width: 1180px) {
+  #ajustes, #t-ayuda.ayuda:not([hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 900px) {
+  #ajustes, #t-ayuda.ayuda:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 640px) {
+  #ajustes, #t-ayuda.ayuda:not([hidden]) { grid-template-columns: 1fr !important; }
+}
+</style>
 </head>
 <body>
 
@@ -4262,6 +4384,23 @@ document.addEventListener("visibilitychange", () => {
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+})();
+</script>
+<script id="taller-v6-js">
+(function () {
+  function pinSticky() {
+    const hdr = document.querySelector("header, .arriba, .barra-principal, .top");
+    if (!hdr) return;
+    const h = Math.ceil(hdr.getBoundingClientRect().height);
+    if (h > 40 && h < 340) {
+      document.documentElement.style.setProperty("--sticky-top-h", h + "px");
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pinSticky);
+  else pinSticky();
+  window.addEventListener("load", pinSticky);
+  window.addEventListener("resize", pinSticky);
+  window.addEventListener("scroll", pinSticky, { passive: true });
 })();
 </script>
 </body>
