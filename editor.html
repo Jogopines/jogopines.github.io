@@ -1071,11 +1071,12 @@ label.chk-med { display: none !important; }
 }
 #bulkFloatV15.visible { display: flex; }
 
-/* Contenedor principal */
+/* Contenedor principal AMPLIO (hasta 97% pantalla / 1760 px) */
 .layout {
-  max-width: 1380px;
+  width: 100%;
+  max-width: min(97vw, 1760px);
   margin: 0 auto;
-  padding: 12px 18px 60px;
+  padding: 8px 18px 60px;
 }
 
 /* Toast Google Sheets */
@@ -1154,36 +1155,43 @@ label.chk-med { display: none !important; }
   color: var(--c-tx);
 }
 
-/* Tabla convertida a bandas + tarjetas flotantes */
+/* Tabla convertida a bandas + tarjetas flotantes + BARRA DE TÍTULOS FIJA (máscara sólida) */
 .tabla {
   background: transparent;
   border: none;
   border-radius: 0;
-  overflow-x: auto;
+  overflow: visible;
   box-shadow: none;
   padding: 0;
+}
+@media (max-width: 1120px) {
+  .tabla { overflow-x: auto; }
 }
 #tablaArt {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0 7px;
   background: transparent;
+  margin-top: 0;
 }
 #tablaArt thead th {
+  position: sticky;
+  top: calc(var(--top-h, 132px) - 1px);
+  z-index: 35;
   background: #EEDEC8;
   color: #4E3944;
   font-family: "DM Sans", sans-serif;
-  font-size: 0.73rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  padding: 8px 7px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1.2px solid var(--line);
+  padding: 13px 8px;
+  border-top: none;
+  border-bottom: 1.5px solid var(--line);
   white-space: nowrap;
   text-transform: none;
   letter-spacing: 0;
 }
-#tablaArt thead th:first-child { border-radius: 10px 0 0 10px; border-left: 1px solid var(--line); }
-#tablaArt thead th:last-child  { border-radius: 0 10px 10px 0; border-right: 1px solid var(--line); }
+#tablaArt thead th:first-child { padding-left: 12px; }
+#tablaArt thead th:last-child  { padding-right: 12px; }
 
 /* Franja de categoría sólida mate */
 #tablaArt tbody tr.grupo-fila td {
@@ -4478,8 +4486,9 @@ document.addEventListener("visibilitychange", () => {
       });
     }
     const media = document.getElementById("catPinMedia");
-    if (a.foto) {
-      media.innerHTML = `<img src="Fotos/${a.foto}" alt="">`;
+    const imgFile = a.imagen || a.foto;
+    if (imgFile) {
+      media.innerHTML = `<img src="Fotos/${imgFile}" alt="">`;
     } else {
       media.innerHTML = `<div class="big-em">📌</div>`;
     }
@@ -4662,7 +4671,117 @@ document.addEventListener("visibilitychange", () => {
     });
   }
 
+
+  function syncTopHeightV16() {
+    const top = document.querySelector(".top");
+    if (!top) return;
+    const h = Math.round(top.getBoundingClientRect().height);
+    if (h > 40) document.documentElement.style.setProperty("--top-h", h + "px");
+  }
+
+  function abrirModalPinV16(a) {
+    abrirModalPin(a);
+    const body = document.querySelector("#catModalBgV15 .cat-pin-body");
+    if (!body) return;
+    // Remove old dynamic blocks
+    body.querySelectorAll(".v16-extra").forEach(el => el.remove());
+
+    const medEl = document.createElement("div");
+    medEl.className = "cat-pin-meta v16-extra";
+    const es3d = catSlug(a.categoria) === "3d";
+    const esPack = Array.isArray(a.piezas) && a.piezas.length > 0;
+    medEl.innerHTML = `<span>${es3d ? "Material: <b>PLA</b>" : (esPack ? `Pack (${a.piezas.length} piezas)` : `Medidas: <b>${a.medidas || "—"}</b>`)}</span><span>${a.enCamino ? "🚚 En camino" : (a.nuevo ? "✨ Nuevo" : "Regular")}</span>`;
+    body.appendChild(medEl);
+
+    if (esPack) {
+      const box = document.createElement("div");
+      box.className = "v16-extra";
+      box.innerHTML = `<div style="font-size:.76rem;font-weight:700;color:#612A70;margin:4px 0">Piezas y medidas del pack:</div>`;
+      const list = document.createElement("div");
+      list.className = "pack-list-v16";
+      a.piezas.forEach((p, idx) => {
+        const r = document.createElement("div");
+        r.className = "pack-list-row-v16";
+        const nm = (p.nombre || `Pin ${idx + 1}`).replace(/</g, "&lt;");
+        const md = (p.medidas || "—").replace(/</g, "&lt;");
+        r.innerHTML = `<b>${nm}</b><span>${md}</span>`;
+        list.appendChild(r);
+      });
+      box.appendChild(list);
+      body.appendChild(box);
+    }
+
+    if (typeof abrirFormulario === "function") {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "v16-extra";
+      btn.textContent = "✏️ Ir a editar este artículo";
+      btn.style.cssText = "align-self:flex-start;margin-top:6px;background:var(--berry);color:#fff;border:none;border-radius:9px;padding:7px 14px;font:inherit;font-size:.79rem;font-weight:700;cursor:pointer";
+      btn.addEventListener("click", () => {
+        document.getElementById("catModalBgV15").classList.remove("open");
+        abrirFormulario(a);
+      });
+      body.appendChild(btn);
+    }
+  }
+
+  function decorarFilasV16() {
+    if (typeof visiblesActuales === "undefined" || !Array.isArray(visiblesActuales)) return;
+    const trs = Array.from(document.querySelectorAll("#filas tr:not(.grupo-fila)"));
+    trs.forEach((tr, i) => {
+      const a = visiblesActuales[i];
+      if (!a) return;
+      const es3d = tr.dataset.cat === "3d";
+
+      // 1. Add Med. pill inside .opc-celda (and tag Broche pill)
+      const opc = tr.querySelector(".opc-celda");
+      if (opc) {
+        opc.querySelectorAll("label").forEach(lbl => {
+          if (lbl.textContent.toLowerCase().includes("broche")) lbl.classList.add("broche-pill-v16");
+        });
+        if (!es3d && !opc.querySelector(".med-pill-v16")) {
+          const medLbl = document.createElement("label");
+          medLbl.className = "med-pill-v16";
+          const medChk = document.createElement("input");
+          medChk.type = "checkbox";
+          medChk.checked = a.mostrarMedidas !== false;
+          medChk.addEventListener("change", () => {
+            a.mostrarMedidas = medChk.checked;
+            if (typeof cambio === "function") cambio();
+          });
+          medLbl.append(medChk, " Med.");
+          opc.appendChild(medLbl);
+        }
+      }
+
+      // 2. Fixed PLA badge on 3D rows inside Medidas cell
+      if (es3d) {
+        const tdMed = tr.children[6];
+        if (tdMed && !tdMed.querySelector(".pla-badge-v16")) {
+          const b = document.createElement("span");
+          b.className = "pla-badge-v16";
+          b.textContent = "PLA";
+          tdMed.appendChild(b);
+        }
+      }
+
+      // 3. Eye (👁) preview button inside .acciones-fila
+      const acc = tr.querySelector(".acciones-fila");
+      if (acc && !acc.querySelector(".ver-web-v16")) {
+        const eye = document.createElement("button");
+        eye.type = "button";
+        eye.className = "x ver-web-v16";
+        eye.textContent = "👁";
+        eye.title = "Ver tarjeta estilo web";
+        eye.addEventListener("click", () => abrirModalPinV16(a));
+        acc.insertBefore(eye, acc.firstChild);
+      }
+    });
+  }
+
   function runAll() {
+    syncTopHeightV16();
+    decorarFilasV16();
     armarCabeceraV15();
     marcarFilasCat();
     decorarCantidadStepper();
@@ -4678,6 +4797,7 @@ document.addEventListener("visibilitychange", () => {
   function init() {
     runAll();
     toastSheets();
+    window.addEventListener('resize', syncTopHeightV16);
     document.addEventListener("change", e => {
       if (e.target && e.target.classList && e.target.classList.contains("chk-seleccion")) syncBulkBar();
     });
