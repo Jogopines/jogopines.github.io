@@ -2235,6 +2235,71 @@ label.chk-med { display: none !important; }
   min-width: 0 !important;
 }
 
+
+/* ===== PULIDO FINAL v17.1 (3 detalles exactos de IMG_4755.mov) ===== */
+/* 1. Barra de títulos fija: más alta, máscara sólida sin rendija, esquinas redondeadas, sin línea vertical entre col 1 y 2 */
+#tablaArt thead th {
+  top: calc(var(--top-h, 132px) - 2px) !important;
+  padding: 15px 8px !important;
+  background: #EEDEC8 !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-bottom: 1.5px solid var(--line) !important;
+  box-shadow: 0 -8px 0 0 #EEDEC8 !important;
+}
+#tablaArt thead th:first-child {
+  border-radius: 10px 0 0 10px !important;
+  border-right: none !important;
+}
+#tablaArt thead th:last-child {
+  border-radius: 0 10px 10px 0 !important;
+}
+
+/* 2. Ocultar el icono amarillo 📁 que se montaba encima de Descripción (se cambia tocando la foto) */
+#tablaArt tbody tr:not(.grupo-fila) td:nth-child(8) button {
+  display: none !important;
+}
+#tablaArt tbody tr:not(.grupo-fila) td:nth-child(8) img {
+  cursor: pointer !important;
+  display: block !important;
+  margin: 0 auto !important;
+}
+
+/* 3. Visor de foto compacto (NO gigante a pantalla completa) */
+.visor-foto-bg,
+#visorFoto,
+#modalFoto,
+.foto-modal-bg {
+  padding: 20px !important;
+}
+.visor-foto-bg img,
+#visorFoto img,
+#modalFoto img,
+.foto-modal-bg img,
+.visor-foto img {
+  max-width: min(460px, 86vw) !important;
+  max-height: 56vh !important;
+  border-radius: 14px !important;
+  object-fit: contain !important;
+}
+
+
+/* Visor nativo #lightbox compacto */
+#lightbox {
+  max-width: min(480px, 88vw) !important;
+  border-radius: 18px !important;
+  padding: 14px !important;
+  background: #FFFBF5 !important;
+  border: 1.5px solid var(--line) !important;
+}
+#lightbox img {
+  max-width: 100% !important;
+  max-height: 54vh !important;
+  border-radius: 12px !important;
+  object-fit: contain !important;
+}
+
 </style>
 
 </head>
@@ -5167,9 +5232,47 @@ document.addEventListener("visibilitychange", () => {
     });
   }
 
+
+  function conectarFotoCompacta() {
+    document.querySelectorAll("#filas tr:not(.grupo-fila)").forEach(tr => {
+      const tdFoto = tr.children[7];
+      if (!tdFoto || tdFoto.dataset.v171Foto) return;
+      const img = tdFoto.querySelector("img");
+      const btn = tdFoto.querySelector("button");
+      if (img && btn) {
+        img.title = "Toca para ver en grande o cambiar foto";
+        img.addEventListener("click", e => {
+          // Allow native lightbox if present; add compact 'Cambiar foto' action bar cleanly
+          setTimeout(() => {
+            const openImg = Array.from(document.querySelectorAll("div img, dialog img")).find(
+              el => el !== img && el.src === img.src && el.offsetWidth > 140
+            );
+            if (openImg && !openImg.parentElement.querySelector(".v171-chg-btn")) {
+              openImg.style.maxWidth = "min(460px, 86vw)";
+              openImg.style.maxHeight = "56vh";
+              openImg.style.borderRadius = "14px";
+              const chg = document.createElement("button");
+              chg.type = "button";
+              chg.className = "v171-chg-btn";
+              chg.textContent = "📁 Cambiar foto";
+              chg.style.cssText = "margin-top:10px;background:#6E2940;color:#fff;border:none;border-radius:9px;padding:7px 14px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px";
+              chg.addEventListener("click", ev => {
+                ev.stopPropagation();
+                btn.click();
+              });
+              openImg.parentElement.appendChild(chg);
+            }
+          }, 30);
+        });
+      }
+      tdFoto.dataset.v171Foto = "1";
+    });
+  }
+
   function runAll() {
     syncTopHeightV16();
     decorarFilasV16();
+    conectarFotoCompacta();
     armarCabeceraV15();
     marcarFilasCat();
     decorarCantidadStepper();
