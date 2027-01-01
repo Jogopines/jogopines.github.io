@@ -1438,6 +1438,205 @@ header, .arriba, .barra-principal, .top {
 }
 .btn-ver-det-pack:hover { background: #EED8E1 !important; }
 </style>
+<style id="taller-fixes-v5">
+/* ===== V5: EXACTAMENTE COMO IMG_4741 & IMG_4742 ===== */
+
+/* 1. UN SOLO SCROLL EN TODA LA PÁGINA (elimina la barra doble interna de .tabla) */
+.tabla {
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+#tablaArt thead th {
+  position: sticky !important;
+  top: var(--sticky-top-h, 118px) !important;
+  z-index: 22 !important;
+  background: #F1E3CE !important;
+  color: #54414B !important;
+  border-top: 1px solid #E3D6C4 !important;
+  border-bottom: 1.5px solid #DECAB1 !important;
+  box-shadow: 0 3px 8px rgba(41, 32, 43, 0.06) !important;
+}
+@media (max-width: 1020px) {
+  .tabla { overflow-x: auto !important; }
+  #tablaArt thead th { top: 0 !important; }
+}
+
+/* 2. NEGOCIO Y CONTACTO: 3 columnas compactas con acentos de color (sin scroll eterno) */
+#ajustes {
+  display: grid !important;
+  columns: auto !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-items: start !important;
+  max-width: 1320px !important;
+  width: 100% !important;
+}
+#ajustes > .campo {
+  padding: 12px 13px !important;
+  margin: 0 !important;
+  gap: 7px !important;
+  border-radius: 15px !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #E3D6C4 !important;
+  box-shadow: 0 2px 8px rgba(41,32,43,0.04) !important;
+}
+#ajustes > .campo:nth-child(5n+1) { border-top: 4px solid #6E2C42 !important; }
+#ajustes > .campo:nth-child(5n+2) { border-top: 4px solid #C86432 !important; }
+#ajustes > .campo:nth-child(5n+3) { border-top: 4px solid #1F5E3F !important; }
+#ajustes > .campo:nth-child(5n+4) { border-top: 4px solid #214E80 !important; }
+#ajustes > .campo:nth-child(5n+5) { border-top: 4px solid #9A6B16 !important; }
+#ajustes > .campo > label {
+  font-size: 0.94rem !important;
+  padding-bottom: 4px !important;
+}
+#ajustes .campo .campo {
+  padding: 6px 8px !important;
+  gap: 3px !important;
+  border-radius: 9px !important;
+  background: #FCF8F3 !important;
+}
+#ajustes input[type="text"],
+#ajustes input[type="url"],
+#ajustes input[type="number"],
+#ajustes input[type="tel"],
+#ajustes input[type="password"],
+#ajustes textarea,
+#ajustes select {
+  padding: 6px 9px !important;
+  font-size: 0.82rem !important;
+}
+#ajustes textarea { min-height: 56px !important; }
+#ajustes small, #ajustes .nota, #ajustes .pista {
+  font-size: 0.72rem !important;
+  line-height: 1.3 !important;
+}
+
+/* 3. CATEGORÍAS: marco blanco limpio con las 9 en 2 columnas compactas */
+#t-categorias:not([hidden]) {
+  background: #FFFFFF !important;
+  border: 1.5px solid #E3D6C4 !important;
+  border-radius: 18px !important;
+  padding: 16px 18px !important;
+  max-width: 1080px !important;
+  box-shadow: 0 3px 12px rgba(41,32,43,0.05) !important;
+}
+
+/* 4. COLORES: Estudio 2 columnas (Paleta principal + Vista previa instantánea) */
+#t-colores:not([hidden]) .colores-studio {
+  display: grid !important;
+  grid-template-columns: 1.15fr 0.85fr !important;
+  gap: 14px !important;
+  max-width: 1120px !important;
+  align-items: start !important;
+}
+.colores-card {
+  background: #FFFFFF !important;
+  border: 1.5px solid #E3D6C4 !important;
+  border-radius: 18px !important;
+  padding: 15px 17px !important;
+  box-shadow: 0 3px 12px rgba(41,32,43,0.05) !important;
+}
+.colores-card h3 {
+  font-family: "Fredoka", "DM Sans", sans-serif !important;
+  color: #6E2C42 !important;
+  margin: 0 0 6px 0 !important;
+  font-size: 1.04rem !important;
+}
+#colores {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 9px !important;
+  max-width: none !important;
+}
+#colores > label, #colores > div {
+  flex-direction: row !important;
+  align-items: center !important;
+  text-align: left !important;
+  padding: 8px 10px !important;
+  border-radius: 12px !important;
+  background: #FCF8F3 !important;
+  border: 1.5px solid #E3D6C4 !important;
+  gap: 10px !important;
+  font-size: 0.83rem !important;
+}
+#colores input[type="color"] {
+  width: 38px !important;
+  height: 32px !important;
+  border-radius: 8px !important;
+  border: 1px solid #D8C5B0 !important;
+  flex: 0 0 38px !important;
+}
+.preview-mini {
+  border-radius: 14px;
+  border: 1.5px solid #E3D6C4;
+  overflow: hidden;
+  background: var(--pv-bg, #F6F1E9);
+}
+.preview-mini-top {
+  background: var(--pv-top, #FBF0DF);
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #E3D6C4;
+}
+.preview-mini-btn {
+  background: var(--pv-acc, #6E2C42);
+  color: #FFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.preview-mini-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px;
+}
+.preview-mini-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #3B2D36;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+/* 5. AYUDA: 3 columnas compactas con bordes cálidos */
+#t-ayuda.ayuda:not([hidden]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  max-width: 1280px !important;
+}
+#t-ayuda .ayuda-card {
+  padding: 12px 14px !important;
+  border-left: 4px solid #6E2C42 !important;
+}
+#t-ayuda .ayuda-card:nth-child(3n+2) { border-left-color: #C86432 !important; }
+#t-ayuda .ayuda-card:nth-child(3n+3) { border-left-color: #214E80 !important; }
+
+/* Ocultar el icono de carpeta amarillo en fila de descripción para verse tan limpio como el boceto */
+#tablaArt td:nth-child(9) button.carpeta,
+#tablaArt td:nth-child(9) .btn-foto-fila {
+  opacity: 0.45 !important;
+  transition: opacity 0.15s ease !important;
+}
+#tablaArt tbody tr:hover td:nth-child(9) button.carpeta,
+#tablaArt tbody tr:hover td:nth-child(9) .btn-foto-fila {
+  opacity: 1 !important;
+}
+
+@media (max-width: 980px) {
+  #ajustes { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #t-colores:not([hidden]) .colores-studio { grid-template-columns: 1fr !important; }
+  #t-ayuda.ayuda:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 680px) {
+  #ajustes, #t-ayuda.ayuda:not([hidden]), #colores { grid-template-columns: 1fr !important; }
+}
+</style>
 </head>
 <body>
 
@@ -3978,6 +4177,88 @@ document.addEventListener("visibilitychange", () => {
     decorarAyuda();
     const obs = new MutationObserver(() => pintarColores());
     obs.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script id="taller-v5-js">
+(function () {
+  function syncStickyTop() {
+    const hdr = document.querySelector("header, .arriba, .barra-principal, .top");
+    if (!hdr) return;
+    const h = Math.round(hdr.getBoundingClientRect().height);
+    if (h > 40 && h < 340) {
+      document.documentElement.style.setProperty("--sticky-top-h", h + "px");
+    }
+  }
+
+  function buildColoresStudio() {
+    const sec = document.getElementById("t-colores");
+    const grid = document.getElementById("colores");
+    const rest = document.getElementById("restaurar");
+    if (!sec || !grid || sec.dataset.studioReady) return;
+
+    const studio = document.createElement("div");
+    studio.className = "colores-studio";
+
+    const left = document.createElement("div");
+    left.className = "colores-card";
+    left.innerHTML = "<h3>🎨 Paleta principal</h3><p style='font-size:.8rem;color:#655866;margin:0 0 10px'>Toca cualquier muestra para ajustar el color y ver cómo queda al instante.</p>";
+    left.appendChild(grid);
+    if (rest && rest.parentElement) left.appendChild(rest.parentElement);
+
+    const right = document.createElement("div");
+    right.className = "colores-card";
+    right.innerHTML = `
+      <h3>👀 Vista previa instantánea</h3>
+      <div class="preview-mini" id="pvMini">
+        <div class="preview-mini-top">
+          <strong style="font-family:'Fredoka',sans-serif;color:#6E2C42;font-size:.95rem">📌 Jogopines</strong>
+          <span class="preview-mini-btn">Ver catálogo</span>
+        </div>
+        <div class="preview-mini-chips">
+          <span class="preview-mini-chip" id="pvP1" style="background:#FFDCE8">Pastel 1</span>
+          <span class="preview-mini-chip" id="pvP2" style="background:#DFF5EC">Pastel 2</span>
+          <span class="preview-mini-chip" id="pvP3" style="background:#FFEBD6">Pastel 3</span>
+          <span class="preview-mini-chip" id="pvP4" style="background:#DCEEFF">Pastel 4</span>
+          <span class="preview-mini-chip" id="pvP5" style="background:#EAE2FF">Pastel 5</span>
+        </div>
+      </div>
+    `;
+
+    studio.appendChild(left);
+    studio.appendChild(right);
+    const firstP = sec.querySelector("p");
+    if (firstP) firstP.remove();
+    sec.appendChild(studio);
+    sec.dataset.studioReady = "1";
+
+    function syncPreview() {
+      const inputs = Array.from(grid.querySelectorAll('input[type="color"]'));
+      const pv = document.getElementById("pvMini");
+      if (!pv || !inputs.length) return;
+      if (inputs[0]) pv.style.setProperty("--pv-bg", inputs[0].value);
+      if (inputs[1]) pv.style.setProperty("--pv-top", inputs[1].value);
+      if (inputs[2]) pv.style.setProperty("--pv-acc", inputs[2].value);
+      for (let i = 1; i <= 5; i++) {
+        const chip = document.getElementById("pvP" + i);
+        if (chip && inputs[i + 2]) chip.style.background = inputs[i + 2].value;
+      }
+    }
+    grid.addEventListener("input", syncPreview);
+    grid.addEventListener("change", syncPreview);
+    setTimeout(syncPreview, 120);
+  }
+
+  function init() {
+    syncStickyTop();
+    buildColoresStudio();
+    window.addEventListener("resize", syncStickyTop);
+    const hdr = document.querySelector("header, .arriba, .barra-principal, .top");
+    if (hdr && window.ResizeObserver) {
+      new ResizeObserver(syncStickyTop).observe(hdr);
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
