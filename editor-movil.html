@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Jogopines · Editor móvil</title>
 <link rel="manifest" href="editor-movil.webmanifest">
 <link rel="apple-touch-icon" href="Fotos/Jogopines_Original.png">
@@ -811,6 +811,237 @@ h1::before { content: "📌 "; }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style id="taller-hidden-guard">[hidden], section[hidden] { display: none !important; } html, body { scroll-behavior: smooth; }</style>
+<style id="taller-movil-v15">
+:root {
+  --bg: #F5EFE6;
+  --surface: #FFFBF5;
+  --top: #FAECD8;
+  --berry: #6E2940;
+  --berry-soft: #F6E4EB;
+  --berry-dark: #531D30;
+  --ink: #291F2B;
+  --muted: #625464;
+  --line: #DCCBBD;
+  --cream-card: #FBF3E8;
+  --apricot: #FDECE0; --apricot-line: #E5BFA4; --apricot-ink: #9A441A;
+  --sage: #E4F2E9;    --sage-line: #B1D2BC;    --sage-ink: #1D5739;
+  --sky: #E5F0FA;     --sky-line: #AEC9E2;     --sky-ink: #1F4A78;
+  --honey: #FBF0D6;   --honey-line: #E0C89B;   --honey-ink: #764D0B;
+  --lav: #EEE8F8;     --lav-line: #CBBCE0;     --lav-ink: #4F3682;
+  --rose: #F8E8EC;    --rose-line: #E1BFC8;    --rose-ink: #7D2E46;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ===== BLOQUEO TOTAL DE AUTO-ZOOM EN MÓVIL (iOS Safari + Android Chrome) ===== */
+html, body {
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+  touch-action: manipulation !important;
+  scroll-behavior: smooth !important;
+  background-color: var(--bg) !important;
+  background-image: radial-gradient(rgba(110, 41, 64, .06) 1px, transparent 1px) !important;
+  background-size: 18px 18px !important;
+  color: var(--ink) !important;
+}
+button, a, label, summary, [role="button"], input, select, textarea {
+  touch-action: manipulation !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+/* 16px mínimo en todos los campos evita el zoom automático de iOS al enfocar */
+input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+select,
+textarea {
+  font-size: 16px !important;
+}
+
+/* Guarda anti-traslape */
+[hidden], section[hidden] { display: none !important; }
+#estado, .chk-med, label:has(#medTop) { display: none !important; }
+
+/* Ocultar barra horizontal deslizable de categorías (reemplazada por hoja inferior) */
+#chips, input.deslizador[data-desliza="chips"] { display: none !important; }
+
+/* Encabezado mate v15 */
+.top {
+  background: var(--top) !important;
+  border-bottom: 1.5px solid var(--line) !important;
+  box-shadow: none !important;
+}
+.top h1 {
+  font-family: "Fredoka", sans-serif !important;
+  color: var(--berry) !important;
+}
+.top button.principal, #publicar {
+  background: var(--berry) !important;
+  color: #FFFFFF !important;
+  border-color: var(--berry) !important;
+}
+nav.tabs button.activa {
+  background: var(--berry-soft) !important;
+  border-color: #D9B0C0 !important;
+  color: var(--berry) !important;
+  font-weight: 700 !important;
+}
+
+/* Botón grande para abrir la Hoja Inferior de Categorías */
+#tmBtnFiltro {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--berry-soft);
+  color: var(--berry);
+  border: 1.3px solid #D9B0C0;
+  border-radius: 11px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+  transition: transform .15s var(--ease);
+}
+#tmBtnFiltro:active { transform: scale(.96); }
+#tmBtnFiltro svg { width: 14px; height: 14px; transition: transform .3s var(--ease); }
+#tmBtnFiltro.open svg { transform: rotate(180deg); }
+
+/* Hoja inferior (Bottom Sheet) con animación suave vectorial */
+#tmSheetBg {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(36, 22, 34, .46);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .34s var(--ease);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+#tmSheetBg.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+#tmSheet {
+  width: 100%;
+  max-width: 520px;
+  background: #FFFBF5;
+  border-top: 1.5px solid var(--line);
+  border-radius: 22px 22px 0 0;
+  padding: 12px 15px 24px;
+  transform: translateY(100%);
+  transition: transform .38s var(--ease);
+  will-change: transform;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+#tmSheetBg.open #tmSheet { transform: translateY(0); }
+.tm-grip { width: 42px; height: 4px; border-radius: 99px; background: #D8C6B5; margin: 0 auto 12px; }
+.tm-sh-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.tm-sh-head h2 { font-family: "Fredoka", sans-serif; margin: 0; font-size: 1.06rem; color: var(--berry); }
+.tm-sh-x {
+  width: 34px; height: 34px; border-radius: 999px;
+  border: 1.2px solid var(--line); background: #F5EADE; color: var(--ink);
+  font-weight: 800; cursor: pointer; font-size: 1rem;
+}
+.tm-sh-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.tm-cat-btn {
+  border: 1.2px solid var(--line);
+  background: #FBF3E8;
+  color: var(--ink);
+  border-radius: 13px;
+  padding: 12px 11px;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .14s var(--ease);
+}
+.tm-cat-btn:active { transform: scale(.96); }
+.tm-cat-btn.on { outline: 2.2px solid var(--berry); outline-offset: -2px; }
+.tm-cat-btn[data-slug="packs"]     { background: #EFE4F6; border-color: #D4C1E3; color: #5E276F; }
+.tm-cat-btn[data-slug="musica"]    { background: #ECE4FF; border-color: #C9B7F0; color: #4B2D87; }
+.tm-cat-btn[data-slug="anime"]     { background: #FFE4EE; border-color: #EEB8CB; color: #892950; }
+.tm-cat-btn[data-slug="juegos"]    { background: #E5ECFF; border-color: #B5C4EC; color: #2C3E85; }
+.tm-cat-btn[data-slug="series"]    { background: #E1EFFC; border-color: #A5C6E4; color: #1B436E; }
+.tm-cat-btn[data-slug="peliculas"] { background: #FFEFCC; border-color: #E5C682; color: #6E460A; }
+.tm-cat-btn[data-slug="otros"]     { background: #E0F3E7; border-color: #A0D2B3; color: #174F33; }
+.tm-cat-btn[data-slug="ropa"]      { background: #FFEAE0; border-color: #EBC0AE; color: #843923; }
+.tm-cat-btn[data-slug="3d"]        { background: #FFE7D6; border-color: #E8B692; color: #8E3D19; }
+
+/* Barra masiva oculta salvo >= 1 marcado */
+.bulk-bar { display: none !important; }
+.bulk-bar.bulk-visible { display: flex !important; background: #FFF0D9 !important; border: 1.2px solid #E9C691 !important; border-radius: 10px !important; }
+
+/* Tarjetas mate v15 en Negocio y contacto */
+#ajustes .neg-card-m {
+  border-radius: 16px !important;
+  padding: 14px 15px !important;
+  margin-bottom: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  box-shadow: none !important;
+}
+#ajustes .neg-card-m.c-rose  { background: var(--rose) !important;    border: 1.2px solid var(--rose-line) !important; }
+#ajustes .neg-card-m.c-honey { background: var(--honey) !important;   border: 1.2px solid var(--honey-line) !important; }
+#ajustes .neg-card-m.c-sage  { background: var(--sage) !important;    border: 1.2px solid var(--sage-line) !important; }
+#ajustes .neg-card-m.c-sky   { background: var(--sky) !important;     border: 1.2px solid var(--sky-line) !important; }
+#ajustes .neg-card-m.c-peach { background: var(--apricot) !important; border: 1.2px solid var(--apricot-line) !important; }
+#ajustes .neg-card-m.c-lav   { background: var(--lav) !important;     border: 1.2px solid var(--lav-line) !important; }
+#ajustes .neg-card-m h2 { font-family: "Fredoka", sans-serif; font-size: .98rem; margin: 0 0 2px; }
+#ajustes .neg-card-m .campo { background: transparent !important; border: none !important; padding: 0 !important; margin: 0 !important; }
+.c-rose input:not([type="checkbox"]), .c-rose textarea { background: #FCF4F6 !important; border-color: #E5C8D0 !important; }
+.c-honey input:not([type="checkbox"]), .c-honey textarea { background: #FEF8EA !important; border-color: #E5D1A7 !important; }
+.c-sage input:not([type="checkbox"]), .c-sage select { background: #F2FAF5 !important; border-color: #BAD8C5 !important; }
+.c-sky input:not([type="checkbox"]) { background: #F2F7FD !important; border-color: #B9D1E8 !important; }
+.c-peach input:not([type="checkbox"]) { background: #FEF6F0 !important; border-color: #E9CBB3 !important; }
+.c-lav input:not([type="checkbox"]) { background: #F7F4FC !important; border-color: #D2C5E6 !important; }
+
+/* Colores: cremita + muestras blancas */
+#t-colores:not([hidden]) {
+  background: var(--cream-card) !important;
+  border: 1.2px solid var(--line) !important;
+  border-radius: 16px !important;
+  padding: 14px !important;
+  margin: 10px !important;
+}
+#colores > * {
+  background: #FFFFFF !important;
+  border: 1.2px solid #E2D4C5 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+/* Ayuda: cuadrícula compacta mate */
+#t-ayuda:not([hidden]) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  padding: 10px !important;
+}
+@media (max-width: 420px) { #t-ayuda:not([hidden]) { grid-template-columns: 1fr !important; } }
+#t-ayuda .ayuda-m-card {
+  border-radius: 14px !important;
+  padding: 13px !important;
+  box-shadow: none !important;
+}
+#t-ayuda .ayuda-m-card:nth-child(4n+1) { background: var(--sky) !important;     border: 1.2px solid var(--sky-line) !important; }
+#t-ayuda .ayuda-m-card:nth-child(4n+2) { background: var(--apricot) !important; border: 1.2px solid var(--apricot-line) !important; }
+#t-ayuda .ayuda-m-card:nth-child(4n+3) { background: var(--sage) !important;    border: 1.2px solid var(--sage-line) !important; }
+#t-ayuda .ayuda-m-card:nth-child(4n+4) { background: var(--rose) !important;    border: 1.2px solid var(--rose-line) !important; }
+#t-ayuda .ayuda-m-card h3 { font-family: "Fredoka", sans-serif !important; color: var(--berry) !important; margin: 0 0 4px !important; font-size: .92rem !important; }
+#t-ayuda .ayuda-m-card p, #t-ayuda .ayuda-m-card ol { font-size: .78rem !important; line-height: 1.45 !important; margin: 0 !important; color: #3D3040 !important; }
+</style>
 </head>
 <body>
 
@@ -3494,6 +3725,165 @@ iniciarMovil();
     }
     dlg.showModal();
   };
+})();
+</script>
+<script id="taller-movil-v15-js">
+(function () {
+  function catSlug(txt) {
+    const s = String(txt || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    if (s.includes("pack")) return "packs";
+    if (s.includes("music")) return "musica";
+    if (s.includes("anim")) return "anime";
+    if (s.includes("jueg") || s.includes("video")) return "juegos";
+    if (s.includes("seri")) return "series";
+    if (s.includes("peli")) return "peliculas";
+    if (s.includes("otro")) return "otros";
+    if (s.includes("ropa")) return "ropa";
+    if (s.includes("3d")) return "3d";
+    return "todas";
+  }
+
+  // 1. Prevenir doble toque accidental de zoom (respaldo extra en iOS Safari)
+  let lastTouchEnd = 0;
+  document.addEventListener("touchend", function (e) {
+    const now = Date.now();
+    if (now - lastTouchEnd <= 280) {
+      const t = e.target;
+      if (t && (t.tagName === "BUTTON" || t.closest("button"))) {
+        e.preventDefault();
+        const btn = t.tagName === "BUTTON" ? t : t.closest("button");
+        btn.click();
+      }
+    }
+    lastTouchEnd = now;
+  }, { passive: false });
+
+  // 2. Hoja inferior de categorías conectada a los chips reales (#chips)
+  function ensureSheet() {
+    let bg = document.getElementById("tmSheetBg");
+    if (!bg) {
+      bg = document.createElement("div");
+      bg.id = "tmSheetBg";
+      bg.innerHTML = `<div id="tmSheet"><div class="tm-grip"></div><div class="tm-sh-head"><h2>Filtrar por categoría</h2><button type="button" class="tm-sh-x" id="tmCloseSheet">✕</button></div><div class="tm-sh-grid" id="tmSheetGrid"></div></div>`;
+      document.body.appendChild(bg);
+      const close = () => {
+        bg.classList.remove("open");
+        const b = document.getElementById("tmBtnFiltro");
+        if (b) b.classList.remove("open");
+      };
+      bg.addEventListener("click", e => { if (e.target === bg) close(); });
+      bg.querySelector("#tmCloseSheet").addEventListener("click", close);
+    }
+    return bg;
+  }
+
+  function syncFiltroBtn() {
+    const chips = document.getElementById("chips");
+    const buscar = document.getElementById("buscar");
+    if (!chips || !buscar) return;
+    let btn = document.getElementById("tmBtnFiltro");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "tmBtnFiltro";
+      btn.innerHTML = `<span id="tmLblFiltro">✨ Todas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+      const wrap = buscar.parentElement || buscar;
+      wrap.insertAdjacentElement("afterend", btn);
+      btn.addEventListener("click", () => {
+        const bg = ensureSheet();
+        const grid = bg.querySelector("#tmSheetGrid");
+        grid.innerHTML = "";
+        chips.querySelectorAll("button, .chip").forEach(ch => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "tm-cat-btn" + (ch.classList.contains("activa") || ch.classList.contains("on") ? " on" : "");
+          b.dataset.slug = catSlug(ch.textContent);
+          b.textContent = ch.textContent.trim();
+          b.addEventListener("click", () => {
+            ch.click();
+            const lbl = document.getElementById("tmLblFiltro");
+            if (lbl) lbl.textContent = ch.textContent.trim().slice(0, 18);
+            bg.classList.remove("open");
+            btn.classList.remove("open");
+          });
+          grid.appendChild(b);
+        });
+        bg.classList.add("open");
+        btn.classList.add("open");
+      });
+    }
+    const act = chips.querySelector(".activa, .on");
+    const lbl = document.getElementById("tmLblFiltro");
+    if (act && lbl) lbl.textContent = act.textContent.trim().slice(0, 18);
+  }
+
+  // 3. Agrupar Negocio y contacto en las 6 tarjetas uniformes mate v15
+  function agruparAjustesMovil() {
+    const cont = document.getElementById("ajustes");
+    if (!cont || cont.dataset.v15m === "1") return;
+    const campos = Array.from(cont.children).filter(el => el.classList.contains("campo"));
+    if (campos.length < 5) return;
+    const defs = [
+      { cls: "c-rose",  t: "🏪 Identidad de la tienda", match: s => s.includes("nombre") || s.includes("logo") || s.includes("cabecera") || s.includes("moneda") },
+      { cls: "c-honey", t: "📣 Aviso superior de la web", match: s => s.includes("aviso") },
+      { cls: "c-sage",  t: "🖼️ Fotos y catálogo", match: s => s.includes("compresi") || s.includes("carrito") || s.includes("pack") || s.includes("hoja") },
+      { cls: "c-sky",   t: "💬 Contacto y redes", match: s => s.includes("instagram") || s.includes("whatsapp") },
+      { cls: "c-peach", t: "🔒 Broche y encargos", match: s => s.includes("broche") || s.includes("especial") || s.includes("agotad") },
+      { cls: "c-lav",   t: "💳 Yappy y GitHub", match: s => s.includes("yappy") || s.includes("github") }
+    ];
+    const buckets = defs.map(() => []);
+    campos.forEach(el => {
+      const l = (el.querySelector("label") ? el.querySelector("label").textContent : "").toLowerCase();
+      if (l.includes("medidas de los pines")) { el.style.display = "none"; return; }
+      const idx = defs.findIndex(d => d.match(l));
+      buckets[idx >= 0 ? idx : 2].push(el);
+    });
+    cont.innerHTML = "";
+    defs.forEach((d, i) => {
+      const card = document.createElement("div");
+      card.className = "neg-card-m " + d.cls;
+      card.innerHTML = `<h2>${d.t}</h2>`;
+      buckets[i].forEach(el => card.appendChild(el));
+      cont.appendChild(card);
+    });
+    cont.dataset.v15m = "1";
+  }
+
+  // 4. Decorar Ayuda en tarjetas compactas
+  function decorarAyudaMovil() {
+    const sec = document.getElementById("t-ayuda");
+    if (!sec || sec.dataset.decM) return;
+    const hijos = Array.from(sec.children);
+    const cards = []; let card = null;
+    hijos.forEach(el => {
+      if (el.tagName === "H3") {
+        card = document.createElement("div"); card.className = "ayuda-m-card"; card.appendChild(el); cards.push(card);
+      } else if (card) card.appendChild(el);
+    });
+    if (cards.length) { sec.innerHTML = ""; cards.forEach(c => sec.appendChild(c)); }
+    sec.dataset.decM = "1";
+  }
+
+  function init() {
+    syncFiltroBtn();
+    agruparAjustesMovil();
+    decorarAyudaMovil();
+    const chips = document.getElementById("chips");
+    if (chips) new MutationObserver(syncFiltroBtn).observe(chips, { childList: true, subtree: true, attributes: true });
+    const aj = document.getElementById("ajustes");
+    if (aj) new MutationObserver(() => {
+      if (!aj.querySelector(".neg-card-m")) { aj.dataset.v15m = ""; agruparAjustesMovil(); }
+    }).observe(aj, { childList: true });
+    document.addEventListener("change", () => {
+      const bar = document.querySelector(".bulk-bar");
+      if (!bar) return;
+      const n = document.querySelectorAll('#filas input[type="checkbox"]:checked').length;
+      bar.classList.toggle("bulk-visible", n > 0);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  setTimeout(init, 250);
 })();
 </script>
 </body>

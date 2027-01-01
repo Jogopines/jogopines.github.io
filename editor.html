@@ -2033,6 +2033,497 @@ html:not(.modal-abierto), body:not(.modal-abierto),
   .top > .barra { justify-content: flex-start !important; }
 }
 </style>
+<style id="taller-v15-final">
+:root {
+  --bg: #F5EFE6;
+  --surface: #FFFBF5;
+  --top: #FAECD8;
+  --berry: #6E2940;
+  --berry-soft: #F6E4EB;
+  --berry-dark: #531D30;
+  --ink: #291F2B;
+  --muted: #625464;
+  --line: #DCCBBD;
+  --apricot: #FDECE0;
+  --apricot-line: #E5BFA4;
+  --apricot-ink: #9A441A;
+  --sage: #E4F2E9;
+  --sage-line: #B1D2BC;
+  --sage-ink: #1D5739;
+  --sky: #E5F0FA;
+  --sky-line: #AEC9E2;
+  --sky-ink: #1F4A78;
+  --honey: #FBF0D6;
+  --honey-line: #E0C89B;
+  --honey-ink: #764D0B;
+  --lav: #EEE8F8;
+  --lav-line: #CBBCE0;
+  --lav-ink: #4F3682;
+  --rose: #F8E8EC;
+  --rose-line: #E1BFC8;
+  --rose-ink: #7D2E46;
+  --cream-card: #FBF3E8;
+}
+
+/* Global hidden safety + smooth scrolling */
+[hidden], section[hidden] { display: none !important; }
+html, body {
+  scroll-behavior: smooth !important;
+  background-color: var(--bg) !important;
+  background-image: radial-gradient(rgba(110, 41, 64, .06) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  color: var(--ink) !important;
+}
+
+/* Toast emergente temporal (reemplaza el banner fijo de la hoja) */
+#avisoHoja {
+  position: fixed !important;
+  bottom: 18px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 95 !important;
+  max-width: min(92vw, 680px) !important;
+  margin: 0 !important;
+  padding: 10px 16px !important;
+  border-radius: 999px !important;
+  background: #2D2230 !important;
+  color: #FFFDF9 !important;
+  border: none !important;
+  font-size: .8rem !important;
+  font-weight: 600 !important;
+  box-shadow: 0 10px 24px rgba(40,22,42,.24) !important;
+  transition: opacity .35s, transform .35s !important;
+}
+#avisoHoja b { color: #FFE5AE !important; }
+#avisoHoja.toast-oculto {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translate(-50%, 16px) !important;
+}
+
+/* ===== Encabezado comprimido (~2% más grande, Opción 2 mate) ===== */
+.top {
+  background: var(--top) !important;
+  border-bottom: 1.5px solid var(--line) !important;
+  box-shadow: none !important;
+  padding: 8px 16px 7px !important;
+  display: grid !important;
+  grid-template-columns: auto 1fr !important;
+  grid-template-areas:
+    "brand barra"
+    "tabs  tabs" !important;
+  gap: 6px 14px !important;
+  align-items: center !important;
+}
+.top > h1 {
+  grid-area: brand !important;
+  font-family: "Fredoka", sans-serif !important;
+  font-size: 1.13rem !important;
+  color: var(--berry) !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.top > h1::before {
+  content: "📌";
+  width: 34px; height: 34px; border-radius: 10px;
+  background: var(--berry); color: #fff;
+  display: inline-grid; place-items: center; font-size: 1rem;
+  flex: none;
+}
+.top > .barra {
+  grid-area: barra !important;
+  justify-content: flex-end !important;
+  gap: 7px !important;
+  flex-wrap: wrap !important;
+}
+/* Ocultar el texto largo de "Carpeta recordada..." de la barra superior */
+#estado { display: none !important; }
+
+.top button, .top .chip-gh {
+  font-size: .79rem !important;
+  padding: 6px 12px !important;
+  border-radius: 9px !important;
+  font-weight: 600 !important;
+}
+.top button.principal, #publicar {
+  background: var(--berry) !important;
+  color: #FFFFFF !important;
+  border-color: var(--berry) !important;
+}
+.top button.principal:hover, #publicar:hover {
+  background: var(--berry-dark) !important;
+}
+#ghEstado {
+  background: var(--sage) !important;
+  color: var(--sage-ink) !important;
+  border: 1.2px solid var(--sage-line) !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+.top > nav.tabs {
+  grid-area: tabs !important;
+  background: #FFFDF9 !important;
+  border-top: 1px solid rgba(110,41,64,.1) !important;
+  margin: 2px -16px -7px !important;
+  padding: 6px 16px !important;
+  display: flex !important;
+  gap: 5px !important;
+  flex-wrap: wrap !important;
+}
+.top > nav.tabs button {
+  border: 1.2px solid transparent !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  font-size: .81rem !important;
+  padding: 6px 12px !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+.top > nav.tabs button.activa {
+  background: var(--berry-soft) !important;
+  border-color: #D9B0C0 !important;
+  color: var(--berry) !important;
+  font-weight: 700 !important;
+}
+
+/* ===== Ocultar botón global de medidas y barra masiva por defecto ===== */
+.chk-med, label:has(#medTop) { display: none !important; }
+.bulk-bar { display: none !important; }
+.bulk-bar.bulk-visible {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+  background: #FFF0D9 !important;
+  border: 1.2px solid #E9C691 !important;
+  border-radius: 11px !important;
+  padding: 6px 12px !important;
+  margin-top: 6px !important;
+  color: #73400D !important;
+  font-weight: 700 !important;
+  font-size: .79rem !important;
+}
+
+/* Chips de categorías ~2% más grandes en pastel suave */
+#t-articulos .chips { gap: 6px !important; }
+#t-articulos .chip {
+  font-size: .74rem !important;
+  padding: 4px 11px !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  border-width: 1.2px !important;
+  box-shadow: none !important;
+}
+#t-articulos .chip.activa, #t-articulos .chip.on {
+  background: var(--berry) !important;
+  color: #FFFFFF !important;
+  border-color: var(--berry) !important;
+}
+
+/* Quitar brillos/sombras en la tabla de artículos */
+#tablaArt thead th {
+  background: #EEDEC8 !important;
+  border-left: none !important;
+  border-right: none !important;
+  box-shadow: none !important;
+}
+
+/* ===== 2. CATEGORÍAS: alineada a la izquierda + botón de conteo desplegable + modal ===== */
+#t-categorias:not([hidden]) {
+  max-width: 840px !important;
+  margin: 14px 0 36px 16px !important;
+  background: var(--cream-card) !important;
+  border: 1.2px solid var(--line) !important;
+  border-radius: 18px !important;
+  padding: 18px 20px !important;
+  box-shadow: none !important;
+}
+#cats {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 11px !important;
+  margin: 12px 0 !important;
+}
+@media (max-width: 680px) {
+  #cats { grid-template-columns: 1fr !important; }
+  #t-categorias:not([hidden]) { margin: 12px !important; }
+}
+#cats .fila-cat {
+  border-radius: 13px !important;
+  border: 1.2px solid var(--line) !important;
+  border-left: 5px solid var(--berry) !important;
+  padding: 8px 11px !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+.cat-n-btn {
+  font: inherit !important;
+  font-size: .78rem !important;
+  font-weight: 700 !important;
+  color: #4A394D !important;
+  background: rgba(255,255,255,.82) !important;
+  border: 1.2px solid rgba(83,67,86,.22) !important;
+  padding: 5px 11px !important;
+  border-radius: 999px !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  flex: none !important;
+}
+.cat-n-btn:hover, .cat-n-btn.open {
+  background: var(--berry) !important;
+  color: #FFFFFF !important;
+  border-color: var(--berry) !important;
+}
+#tallerCatDrawer {
+  margin-top: 14px;
+  background: #F4EADF;
+  border: 1.2px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+#tallerCatDrawer[hidden] { display: none !important; }
+.tcd-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-bottom: 9px; border-bottom: 1px solid var(--line); margin-bottom: 10px; flex-wrap: wrap;
+}
+.tcd-head h3 { font-family: "Fredoka", sans-serif; margin: 0; font-size: .98rem; color: var(--berry); }
+.tcd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 620px) { .tcd-grid { grid-template-columns: 1fr; } }
+.tcd-item {
+  display: flex; align-items: center; gap: 9px; padding: 9px 11px;
+  border: 1.2px solid var(--line); border-radius: 10px; background: #FFF8F0;
+  font-size: .8rem; cursor: pointer; text-align: left; font-family: inherit;
+}
+.tcd-item:hover { background: var(--berry-soft); border-color: #D49BB0; }
+.tcd-item img { width: 34px; height: 34px; object-fit: cover; border-radius: 7px; border: 1px solid var(--line); flex: none; }
+.tcd-item span.em { font-size: 1.2rem; width: 34px; text-align: center; flex: none; }
+.tcd-item strong { display: block; color: var(--ink); line-height: 1.18; }
+.tcd-item small { color: var(--muted); font-size: .72rem; }
+.tcd-item b.pr { margin-left: auto; color: var(--berry); font-size: .8rem; white-space: nowrap; }
+
+/* Modal tarjeta de artículo desde Categorías */
+#tallerPinModalBg {
+  position: fixed; inset: 0; z-index: 120;
+  background: rgba(36, 22, 34, .48);
+  display: none; align-items: center; justify-content: center; padding: 18px;
+}
+#tallerPinModalBg.open { display: flex; }
+.tpm-card {
+  width: 100%; max-width: 430px;
+  background: #FFFBF5; border: 1.5px solid var(--line); border-radius: 20px; overflow: hidden;
+}
+.tpm-hero {
+  background: var(--top); padding: 22px 20px; text-align: center;
+  border-bottom: 1px solid var(--line); position: relative;
+}
+.tpm-hero img { max-height: 180px; max-width: 100%; border-radius: 12px; object-fit: contain; }
+.tpm-hero .big-em { font-size: 3.4rem; line-height: 1; }
+.tpm-close {
+  position: absolute; top: 12px; right: 12px;
+  width: 32px; height: 32px; border-radius: 999px;
+  border: 1.2px solid var(--line); background: #F5EADE; color: var(--ink);
+  font-weight: 800; cursor: pointer;
+}
+.tpm-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.tpm-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.tpm-badge { font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.tpm-body h3 { font-family: "Fredoka", sans-serif; margin: 0; font-size: 1.16rem; color: var(--ink); }
+.tpm-price { font-size: 1.2rem; font-weight: 800; color: var(--berry); }
+.tpm-desc { margin: 0; font-size: .85rem; color: var(--muted); line-height: 1.5; }
+.tpm-meta {
+  background: #F4EADF; border: 1px solid var(--line); border-radius: 11px;
+  padding: 9px 12px; font-size: .79rem; display: flex; justify-content: space-between; gap: 10px;
+}
+.tpm-actions { display: flex; gap: 8px; margin-top: 4px; }
+.tpm-actions button { flex: 1; padding: 8px 12px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+
+/* ===== 3. NEGOCIO Y CONTACTO: EXACTAMENTE 6 TARJETAS UNIFORMES (3×2) MATE ===== */
+#t-ajustes:not([hidden]) {
+  padding: 16px 16px 40px !important;
+}
+#ajustes {
+  max-width: 1120px !important;
+  margin: 0 auto !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  align-items: stretch !important;
+}
+@media (max-width: 940px) { #ajustes { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 600px) { #ajustes { grid-template-columns: 1fr !important; } }
+
+#ajustes .neg-card-v15 {
+  border-radius: 16px !important;
+  padding: 16px 18px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  box-shadow: none !important;
+}
+#ajustes .neg-card-v15.c-rose  { background: var(--rose) !important;    border: 1.2px solid var(--rose-line) !important; }
+#ajustes .neg-card-v15.c-honey { background: var(--honey) !important;   border: 1.2px solid var(--honey-line) !important; }
+#ajustes .neg-card-v15.c-sage  { background: var(--sage) !important;    border: 1.2px solid var(--sage-line) !important; }
+#ajustes .neg-card-v15.c-sky   { background: var(--sky) !important;     border: 1.2px solid var(--sky-line) !important; }
+#ajustes .neg-card-v15.c-peach { background: var(--apricot) !important; border: 1.2px solid var(--apricot-line) !important; }
+#ajustes .neg-card-v15.c-lav   { background: var(--lav) !important;     border: 1.2px solid var(--lav-line) !important; }
+
+.neg-card-h { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+.neg-ico {
+  width: 33px; height: 33px; border-radius: 10px;
+  display: grid; place-items: center; font-size: 1rem; flex: none;
+  border: 1px solid rgba(0,0,0,.06);
+}
+.neg-card-h h2 { font-family: "Fredoka", sans-serif; font-size: 1.01rem; margin: 0; line-height: 1.15; }
+.neg-card-h p { margin: 2px 0 0; font-size: .73rem; color: var(--muted); }
+.c-rose .neg-card-h h2  { color: var(--rose-ink); }
+.c-honey .neg-card-h h2 { color: var(--honey-ink); }
+.c-sage .neg-card-h h2  { color: var(--sage-ink); }
+.c-sky .neg-card-h h2   { color: var(--sky-ink); }
+.c-peach .neg-card-h h2 { color: var(--apricot-ink); }
+.c-lav .neg-card-h h2   { color: var(--lav-ink); }
+
+#ajustes .neg-card-v15 .campo {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+#ajustes .neg-card-v15 .campo > label {
+  font-size: .73rem !important;
+  font-weight: 700 !important;
+  color: #4A394C !important;
+}
+#ajustes .neg-card-v15 .ayuda { font-size: .7rem !important; color: var(--muted) !important; margin: 2px 0 0 !important; }
+
+/* Interiores pastel MUY suaves (exactos de v15) */
+.c-rose input:not([type="checkbox"]), .c-rose textarea, .c-rose select, .c-rose .neg-ico { background: #FCF4F6 !important; border-color: #E5C8D0 !important; color: #4A1C2B !important; }
+.c-honey input:not([type="checkbox"]), .c-honey textarea, .c-honey select, .c-honey .neg-ico { background: #FEF8EA !important; border-color: #E5D1A7 !important; color: #4C3105 !important; }
+.c-sage input:not([type="checkbox"]), .c-sage textarea, .c-sage select, .c-sage .neg-ico { background: #F2FAF5 !important; border-color: #BAD8C5 !important; color: #16442C !important; }
+.c-sky input:not([type="checkbox"]), .c-sky textarea, .c-sky select, .c-sky .neg-ico { background: #F2F7FD !important; border-color: #B9D1E8 !important; color: #15375C !important; }
+.c-peach input:not([type="checkbox"]), .c-peach textarea, .c-peach select, .c-peach .neg-ico { background: #FEF6F0 !important; border-color: #E9CBB3 !important; color: #6B2D0F !important; }
+.c-lav input:not([type="checkbox"]), .c-lav textarea, .c-lav select, .c-lav .neg-ico { background: #F7F4FC !important; border-color: #D2C5E6 !important; color: #392363 !important; }
+
+#ajustes .neg-card-v15 input:not([type="checkbox"]),
+#ajustes .neg-card-v15 textarea,
+#ajustes .neg-card-v15 select {
+  border-radius: 9px !important;
+  border-width: 1.2px !important;
+  padding: 6px 9px !important;
+  font-size: .8rem !important;
+}
+
+/* ===== 4. COLORES: fondo cremita + muestras BLANCAS + vista previa BLANCA ===== */
+#t-colores:not([hidden]) { padding: 16px 16px 40px !important; }
+.colores-studio {
+  max-width: 1220px !important;
+  margin: 0 auto !important;
+  display: grid !important;
+  grid-template-columns: 1.22fr .78fr !important;
+  gap: 20px !important;
+  align-items: start !important;
+}
+@media (max-width: 820px) { .colores-studio { grid-template-columns: 1fr !important; } }
+.colores-card {
+  background: var(--cream-card) !important;
+  border: 1.2px solid var(--line) !important;
+  border-radius: 18px !important;
+  padding: 18px 20px !important;
+  box-shadow: none !important;
+}
+.colores-card h3 {
+  font-family: "Fredoka", sans-serif !important;
+  color: var(--berry) !important;
+  font-size: 1.05rem !important;
+  margin: 0 0 3px !important;
+}
+#colores {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+@media (max-width: 560px) { #colores { grid-template-columns: 1fr !important; } }
+#colores > *, #colores .color-item, #colores label {
+  background: #FFFFFF !important;
+  border: 1.2px solid #E2D4C5 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+.preview-mini {
+  background: #FFFFFF !important;
+  border: 1.2px solid var(--line) !important;
+  border-radius: 14px !important;
+  padding: 14px !important;
+  box-shadow: none !important;
+}
+.preview-mini-top {
+  background: var(--pv-top, #FAECD8) !important;
+  border: 1.2px solid var(--line) !important;
+  border-radius: 11px !important;
+  padding: 10px 12px !important;
+}
+.preview-mini-btn {
+  background: var(--pv-acc, #6E2940) !important;
+  color: #FFFFFF !important;
+}
+
+/* ===== 5. AYUDA: 4 tarjetas verticales compactas MATE ===== */
+#t-ayuda.ayuda:not([hidden]) {
+  max-width: 1328px !important;
+  margin: 16px auto 40px !important;
+  padding: 0 16px !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  align-items: stretch !important;
+}
+@media (max-width: 1040px) { #t-ayuda.ayuda:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 560px)  { #t-ayuda.ayuda:not([hidden]) { grid-template-columns: 1fr !important; } }
+
+#t-ayuda .ayuda-card {
+  border-radius: 16px !important;
+  padding: 18px !important;
+  min-height: 200px !important;
+  box-shadow: none !important;
+  background-image: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+#t-ayuda .ayuda-card:nth-child(4n+1) { background: var(--sky) !important;     border: 1.2px solid var(--sky-line) !important; }
+#t-ayuda .ayuda-card:nth-child(4n+2) { background: var(--apricot) !important; border: 1.2px solid var(--apricot-line) !important; }
+#t-ayuda .ayuda-card:nth-child(4n+3) { background: var(--sage) !important;    border: 1.2px solid var(--sage-line) !important; }
+#t-ayuda .ayuda-card:nth-child(4n+4) { background: var(--rose) !important;    border: 1.2px solid var(--rose-line) !important; }
+
+#t-ayuda .ayuda-card h3 {
+  font-family: "Fredoka", sans-serif !important;
+  font-size: 1rem !important;
+  margin: 0 !important;
+  color: var(--berry) !important;
+}
+#t-ayuda .ayuda-card p, #t-ayuda .ayuda-card ol {
+  font-size: .82rem !important;
+  line-height: 1.5 !important;
+  color: #3D3040 !important;
+  margin: 0 !important;
+}
+#t-ayuda .ayuda-card code {
+  background: rgba(255,255,255,.7) !important;
+  border: 1px solid rgba(110,41,64,.16) !important;
+  padding: 1px 5px !important;
+  border-radius: 6px !important;
+  font-size: .74rem !important;
+  color: var(--berry) !important;
+}
+</style>
 </head>
 <body>
 
@@ -4706,6 +5197,226 @@ document.addEventListener("visibilitychange", () => {
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+})();
+</script>
+<script id="taller-v15-js">
+(function () {
+  // 1. Toast auto-ocultable para #avisoHoja
+  function initToastHoja() {
+    const av = document.getElementById("avisoHoja");
+    if (!av || av.dataset.toastInit) return;
+    av.dataset.toastInit = "1";
+    const obs = new MutationObserver(() => {
+      if (!av.hidden && !av.classList.contains("toast-oculto")) {
+        clearTimeout(av._tHide);
+        av._tHide = setTimeout(() => av.classList.add("toast-oculto"), 4500);
+      }
+    });
+    obs.observe(av, { attributes: true, attributeFilter: ["hidden"] });
+    if (!av.hidden) av._tHide = setTimeout(() => av.classList.add("toast-oculto"), 4500);
+    av.addEventListener("click", () => av.classList.add("toast-oculto"));
+  }
+
+  // 2. Barra de seleccionados: oculta salvo que haya >= 1 artículo marcado
+  function syncBulkVisible() {
+    const bar = document.querySelector(".bulk-bar");
+    const txt = document.getElementById("seleccionConteo");
+    if (!bar) return;
+    const chks = document.querySelectorAll('#filas input[type="checkbox"].chk-seleccion:checked, #filas td:first-child input[type="checkbox"]:checked');
+    const n = chks.length || (txt && !/^0\b/.test(txt.textContent.trim()) ? 1 : 0);
+    bar.classList.toggle("bulk-visible", n > 0);
+  }
+
+  // 3. Agrupar las casillas de Negocio y contacto en las 6 tarjetas uniformes (3×2)
+  function agruparAjustes() {
+    const cont = document.getElementById("ajustes");
+    if (!cont || cont.dataset.v15Grouped === "1") return;
+    const campos = Array.from(cont.children).filter(el => el.classList.contains("campo"));
+    if (campos.length < 6) return;
+
+    const getTitle = el => {
+      const l = el.querySelector("label");
+      return (l ? l.textContent : "").toLowerCase();
+    };
+
+    const defs = [
+      { key: "identidad", cls: "c-rose",  ico: "🏪", t: "Identidad de la tienda", s: "Logo, nombre y cabecera", match: s => s.includes("nombre") || s.includes("logo") || s.includes("cabecera") || s.includes("moneda") },
+      { key: "aviso",     cls: "c-honey", ico: "📣", t: "Aviso superior de la web", s: "Franja editable arriba", match: s => s.includes("aviso") },
+      { key: "fotos",     cls: "c-sage",  ico: "🖼️", t: "Fotos y catálogo", s: "Ajustes automáticos", match: s => s.includes("compresi") || s.includes("carrito") || s.includes("pack") || s.includes("hoja") },
+      { key: "contacto",  cls: "c-sky",   ico: "💬", t: "Contacto y redes", s: "Vacío = se oculta el botón", match: s => s.includes("instagram") || s.includes("whatsapp") },
+      { key: "broche",    cls: "c-peach", ico: "🔒", t: "Broche y encargos", s: "Opciones extra para pines", match: s => s.includes("broche") || s.includes("especial") || s.includes("agotad") },
+      { key: "pago",      cls: "c-lav",   ico: "💳", t: "Pago con Yappy y GitHub", s: "Conexión y publicación", match: s => s.includes("yappy") || s.includes("github") }
+    ];
+
+    const buckets = {};
+    defs.forEach(d => buckets[d.key] = []);
+    const extras = [];
+
+    campos.forEach(el => {
+      const title = getTitle(el);
+      // Ocultar el ajuste global de medidas (ahora se controla pin por pin)
+      if (title.includes("medidas de los pines")) {
+        el.style.display = "none";
+        return;
+      }
+      const d = defs.find(x => x.match(title));
+      if (d) buckets[d.key].push(el);
+      else extras.push(el);
+    });
+    extras.forEach(el => buckets.fotos.push(el));
+
+    cont.innerHTML = "";
+    defs.forEach(d => {
+      const card = document.createElement("div");
+      card.className = "neg-card-v15 " + d.cls;
+      card.innerHTML = `<div class="neg-card-h"><div class="neg-ico">${d.ico}</div><div><h2>${d.t}</h2><p>${d.s}</p></div></div>`;
+      buckets[d.key].forEach(el => card.appendChild(el));
+      cont.appendChild(card);
+    });
+    cont.dataset.v15Grouped = "1";
+  }
+
+  // 4. Categorías: agregar botón clicable «X art. ▾» que despliega sus artículos + modal estilo web
+  let catAbierta = null;
+  function ensureCatDrawer() {
+    const sec = document.getElementById("t-categorias");
+    if (!sec) return null;
+    let d = document.getElementById("tallerCatDrawer");
+    if (!d) {
+      d = document.createElement("div");
+      d.id = "tallerCatDrawer";
+      d.hidden = true;
+      d.innerHTML = `<div class="tcd-head"><h3 id="tcdTitle">Artículos</h3><div style="display:flex;gap:6px"><button type="button" class="principal" id="tcdIrArt">Ver en Artículos →</button><button type="button" id="tcdCerrar">Cerrar ✕</button></div></div><div class="tcd-grid" id="tcdGrid"></div>`;
+      sec.appendChild(d);
+      d.querySelector("#tcdCerrar").addEventListener("click", () => {
+        catAbierta = null; d.hidden = true;
+        document.querySelectorAll(".cat-n-btn").forEach(b => b.classList.remove("open"));
+      });
+      d.querySelector("#tcdIrArt").addEventListener("click", () => {
+        const tabArt = document.querySelector('#tabs button[data-t="articulos"]');
+        if (tabArt) tabArt.click();
+      });
+    }
+    return d;
+  }
+
+  function ensurePinModal() {
+    let bg = document.getElementById("tallerPinModalBg");
+    if (!bg) {
+      bg = document.createElement("div");
+      bg.id = "tallerPinModalBg";
+      bg.innerHTML = `<div class="tpm-card"><div class="tpm-hero" id="tpmHero"><button type="button" class="tpm-close" id="tpmClose">✕</button><div id="tpmMedia"></div></div><div class="tpm-body"><div class="tpm-badges"><span class="tpm-badge" id="tpmCat" style="background:#EFE4F6;color:#6E2940"></span><span class="tpm-badge" id="tpmEst" style="background:#FBF0D6;color:#764D0B"></span></div><h3 id="tpmTitle"></h3><div class="tpm-price" id="tpmPrice"></div><p class="tpm-desc" id="tpmDesc"></p><div class="tpm-meta"><span><b>Stock:</b> <span id="tpmStock"></span></span><span><b>Medidas:</b> <span id="tpmMed"></span></span></div><div class="tpm-actions"><button type="button" id="tpmBtnCerrar">Cerrar</button><button type="button" class="principal" id="tpmBtnEditar">Editar en Artículos →</button></div></div></div>`;
+      document.body.appendChild(bg);
+      const close = () => bg.classList.remove("open");
+      bg.addEventListener("click", e => { if (e.target === bg) close(); });
+      bg.querySelector("#tpmClose").addEventListener("click", close);
+      bg.querySelector("#tpmBtnCerrar").addEventListener("click", close);
+      bg.querySelector("#tpmBtnEditar").addEventListener("click", () => {
+        close();
+        const tabArt = document.querySelector('#tabs button[data-t="articulos"]');
+        if (tabArt) tabArt.click();
+      });
+    }
+    return bg;
+  }
+
+  function abrirModalArticulo(art, catEmoji) {
+    const bg = ensurePinModal();
+    const mon = (window.datos && datos.ajustes && datos.ajustes.moneda) || "$";
+    const media = bg.querySelector("#tpmMedia");
+    if (art.foto) {
+      media.innerHTML = `<img src="${art.foto}" alt="">`;
+    } else {
+      media.innerHTML = `<div class="big-em">${catEmoji || "📌"}</div>`;
+    }
+    bg.querySelector("#tpmCat").textContent = `${catEmoji || "📌"} ${art.categoria || "Sin categoría"}`;
+    const est = art.enCamino ? "🚚 En camino" : (art.nuevo ? "✨ Nuevo" : (Number(art.cantidad) > 0 ? "Disponible" : "Agotado"));
+    bg.querySelector("#tpmEst").textContent = est;
+    bg.querySelector("#tpmTitle").textContent = art.nombre || "Sin nombre";
+    bg.querySelector("#tpmPrice").textContent = `${mon}${Number(art.precio || 0).toFixed(2)}`;
+    bg.querySelector("#tpmDesc").textContent = art.descripcion || "Sin descripción todavía.";
+    bg.querySelector("#tpmStock").textContent = `${art.cantidad ?? 0} disp.`;
+    bg.querySelector("#tpmMed").textContent = art.medidas || (art.categoria && art.categoria.toLowerCase().includes("pack") ? "Ver por pin" : "—");
+    bg.classList.add("open");
+  }
+
+  function enriquecerCategorias() {
+    if (typeof window.datos === "undefined" || !datos || !Array.isArray(datos.articulos)) return;
+    document.querySelectorAll("#cats .fila-cat").forEach(fila => {
+      const inp = fila.querySelector('input:not([type="checkbox"])');
+      const nombre = inp ? inp.value.trim() : "";
+      if (!nombre) return;
+      const items = datos.articulos.filter(a => (a.categoria || "").trim() === nombre);
+      let btn = fila.querySelector(".cat-n-btn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-n-btn";
+        const xBtn = fila.querySelector("button.x");
+        if (xBtn) fila.insertBefore(btn, xBtn);
+        else fila.appendChild(btn);
+        btn.addEventListener("click", () => {
+          const drawer = ensureCatDrawer();
+          if (!drawer) return;
+          if (catAbierta === nombre && !drawer.hidden) {
+            catAbierta = null; drawer.hidden = true; btn.classList.remove("open"); return;
+          }
+          catAbierta = nombre;
+          document.querySelectorAll(".cat-n-btn").forEach(b => b.classList.toggle("open", b === btn));
+          const catObj = (datos.categorias || []).find(c => c.nombre === nombre);
+          const em = (catObj && catObj.emoji) || "📌";
+          const mon = (datos.ajustes && datos.ajustes.moneda) || "$";
+          const lista = datos.articulos.filter(a => (a.categoria || "").trim() === nombre);
+          drawer.querySelector("#tcdTitle").textContent = `${em} ${nombre} (${lista.length} artículos)`;
+          const grid = drawer.querySelector("#tcdGrid");
+          grid.innerHTML = "";
+          if (!lista.length) {
+            grid.innerHTML = `<div style="color:var(--muted);font-size:.82rem;padding:8px">Todavía no hay artículos en esta categoría.</div>`;
+          } else {
+            lista.forEach(art => {
+              const el = document.createElement("button");
+              el.type = "button";
+              el.className = "tcd-item";
+              const thumb = art.foto ? `<img src="${art.foto}" alt="">` : `<span class="em">${em}</span>`;
+              el.innerHTML = `${thumb}<div><strong>${art.nombre || "Sin nombre"}</strong><small>Stock: ${art.cantidad ?? 0}</small></div><b class="pr">${mon}${Number(art.precio || 0).toFixed(2)}</b>`;
+              el.addEventListener("click", () => abrirModalArticulo(art, em));
+              grid.appendChild(el);
+            });
+          }
+          drawer.hidden = false;
+        });
+      }
+      btn.textContent = `${items.length} art. ▾`;
+    });
+  }
+
+  function init() {
+    initToastHoja();
+    syncBulkVisible();
+    agruparAjustes();
+    enriquecerCategorias();
+    document.addEventListener("change", e => {
+      if (e.target && e.target.type === "checkbox") setTimeout(syncBulkVisible, 20);
+    });
+    document.addEventListener("click", e => {
+      if (e.target && e.target.id === "limpiarSeleccion") setTimeout(syncBulkVisible, 30);
+    });
+    const aj = document.getElementById("ajustes");
+    if (aj) new MutationObserver(() => {
+      if (!aj.dataset.v15Grouped || !aj.querySelector(".neg-card-v15")) {
+        aj.dataset.v15Grouped = "";
+        agruparAjustes();
+      }
+    }).observe(aj, { childList: true });
+    const cats = document.getElementById("cats");
+    if (cats) new MutationObserver(() => setTimeout(enriquecerCategorias, 40)).observe(cats, { childList: true });
+    const tabs = document.getElementById("tabs");
+    if (tabs) tabs.addEventListener("click", () => setTimeout(() => { agruparAjustes(); enriquecerCategorias(); }, 40));
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  setTimeout(() => { agruparAjustes(); enriquecerCategorias(); syncBulkVisible(); }, 250);
 })();
 </script>
 </body>
