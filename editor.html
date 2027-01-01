@@ -1759,6 +1759,102 @@ dialog#formArt #fPiezasBox > summary {
   #ajustes, #t-ayuda.ayuda:not([hidden]) { grid-template-columns: 1fr !important; }
 }
 </style>
+<style id="taller-fixes-v7">
+/* ===== V7: STICKY REAL MULTI-BANDA + MASONRY 3 COLUMNAS EXACTO (IMG_4745) ===== */
+
+/* Ningún ancestro debe cortar sticky */
+html:not(.modal-abierto), body:not(.modal-abierto),
+.layout, #t-articulos, #t-articulos .tabla {
+  overflow: visible !important;
+}
+
+/* Banda 1: cabecera durazno pegada arriba del todo */
+.top {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 50 !important;
+  background: #FBF0DF !important;
+  border-bottom: 1.5px solid #E3D6C4 !important;
+  box-shadow: 0 4px 14px rgba(41, 32, 43, 0.07) !important;
+}
+
+/* Banda 2: chips + buscador pegados justo debajo de .top */
+#t-articulos .sticky-tools {
+  position: sticky !important;
+  top: var(--top-h, 96px) !important;
+  z-index: 40 !important;
+  background: #F6F1E9 !important;
+  padding-top: 8px !important;
+  padding-bottom: 6px !important;
+  border-bottom: 1px solid #E3D6C4 !important;
+}
+
+/* Banda 3: títulos de columna (#tablaArt thead th) pegados justo debajo de .sticky-tools */
+#tablaArt thead th {
+  position: sticky !important;
+  top: calc(var(--top-h, 96px) + var(--tools-h, 112px)) !important;
+  z-index: 30 !important;
+  background: #F1E3CE !important;
+  color: #54414B !important;
+  border-top: 1px solid #E3D6C4 !important;
+  border-bottom: 1.5px solid #DECAB1 !important;
+  box-shadow: 0 3px 8px rgba(41, 32, 43, 0.07) !important;
+}
+
+@media (max-width: 1020px) {
+  #t-articulos .tabla { overflow-x: auto !important; }
+  #t-articulos .sticky-tools, #tablaArt thead th { position: static !important; }
+}
+
+/* NEGOCIO Y CONTACTO: masonry 3 columnas compacto (cero huecos estirados, igual a IMG_4745) */
+#ajustes {
+  display: block !important;
+  columns: 3 !important;
+  column-gap: 13px !important;
+  max-width: 1360px !important;
+  width: 100% !important;
+}
+#ajustes > .campo {
+  display: flex !important;
+  flex-direction: column !important;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  width: 100% !important;
+  margin: 0 0 13px 0 !important;
+  padding: 11px 13px !important;
+  border-radius: 15px !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #E3D6C4 !important;
+  box-shadow: 0 2px 8px rgba(41,32,43,0.04) !important;
+}
+
+/* AYUDA: masonry 3 columnas compacto (igual a IMG_4745) */
+#t-ayuda.ayuda:not([hidden]) {
+  display: block !important;
+  columns: 3 !important;
+  column-gap: 13px !important;
+  max-width: 1360px !important;
+  width: 100% !important;
+}
+#t-ayuda .ayuda-card {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  margin: 0 0 13px 0 !important;
+  padding: 12px 14px !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #E3D6C4 !important;
+  border-left: 5px solid #6E2C42 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 8px rgba(41,32,43,0.04) !important;
+}
+
+@media (max-width: 1020px) {
+  #ajustes, #t-ayuda.ayuda:not([hidden]) { columns: 2 !important; }
+}
+@media (max-width: 640px) {
+  #ajustes, #t-ayuda.ayuda:not([hidden]) { columns: 1 !important; }
+}
+</style>
 </head>
 <body>
 
@@ -4401,6 +4497,37 @@ document.addEventListener("visibilitychange", () => {
   window.addEventListener("load", pinSticky);
   window.addEventListener("resize", pinSticky);
   window.addEventListener("scroll", pinSticky, { passive: true });
+})();
+</script>
+<script id="taller-v7-js">
+(function () {
+  function syncBands() {
+    const topEl = document.querySelector(".top");
+    const toolsEl = document.querySelector("#t-articulos .sticky-tools");
+    if (topEl) {
+      const th = Math.round(topEl.getBoundingClientRect().height);
+      if (th > 20) document.documentElement.style.setProperty("--top-h", th + "px");
+    }
+    if (toolsEl) {
+      const sh = Math.round(toolsEl.getBoundingClientRect().height);
+      if (sh > 20) document.documentElement.style.setProperty("--tools-h", sh + "px");
+    }
+  }
+  function init() {
+    syncBands();
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(syncBands);
+      const topEl = document.querySelector(".top");
+      const toolsEl = document.querySelector("#t-articulos .sticky-tools");
+      if (topEl) ro.observe(topEl);
+      if (toolsEl) ro.observe(toolsEl);
+    }
+    window.addEventListener("resize", syncBands);
+    window.addEventListener("load", syncBands);
+    setTimeout(syncBands, 200);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();
 </script>
 </body>
