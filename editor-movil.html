@@ -436,6 +436,45 @@ dialog[open] {
   border-color: #DE9E72 !important;
   color: #A84A1E !important;
 }
+
+/* ===== Botón X fijo en esquina superior izquierda para todos los <dialog> ===== */
+dialog { position: fixed; }
+dialog h2, dialog h3 { outline: none; }
+.dlg-x-izq {
+  position: sticky;
+  top: 8px;
+  left: 8px;
+  float: left;
+  z-index: 30;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0;
+  margin: 0 8px 0 0;
+  border-radius: 10px;
+  border: 1px solid #DECBB5;
+  background: rgba(255, 255, 255, .94);
+  color: #8A3B4E;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(45, 38, 56, .12);
+  backdrop-filter: blur(4px);
+}
+.dlg-x-izq:hover { background: #FDECEE; border-color: #D98A95; color: #9E2A3B; }
+dialog#lightbox .dlg-x-izq {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  float: none;
+  margin: 0;
+}
+dialog#inventario #invCerrar { display: none !important; }
+dialog .form-head-row { padding-left: 0; align-items: center; }
+dialog .form-art.modo-3d .dlg-x-izq { border-color: #E7C9B4; color: #A84A1E; }
 </style>
 <style>
 /* Inventario del catálogo */
@@ -3195,6 +3234,33 @@ iniciarMovil();
   obs.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["open"] });
   document.addEventListener("close", syncLock, true);
   window.addEventListener("pageshow", syncLock);
+})();
+</script>
+<script>
+/* ---------- Botón X en esquina superior izquierda para todas las ventanas emergentes ---------- */
+(function initDialogCloseX() {
+  document.querySelectorAll("dialog").forEach(dlg => {
+    if (dlg.querySelector(".dlg-x-izq")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "dlg-x-izq";
+    btn.setAttribute("aria-label", "Cerrar ventana");
+    btn.title = "Cerrar";
+    btn.textContent = "✕";
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      dlg.close();
+    });
+    const head = dlg.querySelector(".form-head-row");
+    if (head) {
+      btn.style.position = "static";
+      btn.style.float = "none";
+      btn.style.flex = "none";
+      head.insertBefore(btn, head.firstChild);
+    } else {
+      dlg.insertBefore(btn, dlg.firstChild);
+    }
+  });
 })();
 </script>
 </body>
