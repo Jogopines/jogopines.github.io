@@ -373,6 +373,69 @@ input, select, textarea { font-size:16px; }
   #filas .grupo-btn { padding:6px 8px; font-size:.9rem; }
 
 }
+
+/* ===== Mejoras finales: modo 3D único compacto, PLA fijo, 2x2 y bloqueo de fondo ===== */
+html.modal-abierto, body.modal-abierto {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+body.modal-abierto {
+  position: fixed !important;
+  left: 0; right: 0;
+  width: 100% !important;
+}
+dialog[open] {
+  overscroll-behavior: contain;
+}
+#f3DBox { display: none !important; }
+.form-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.form-head-row h2 { margin: 0; }
+.badge-pla-fixed {
+  background: #FFE5D1;
+  color: #A84A1E;
+  font-size: .72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+#formArt .form-art.modo-3d {
+  background: #FFF6EF;
+  border: 1.5px solid #ECC3A6;
+  border-radius: 18px;
+}
+#formArt .form-art.modo-3d h2 { color: #A84A1E; }
+#formArt .form-art.modo-3d input,
+#formArt .form-art.modo-3d select,
+#formArt .form-art.modo-3d textarea { border-color: #E7C9B4; }
+#formArt .form-art.modo-3d #fGuardar { background: #C25927; border-color: #C25927; }
+/* Asegurar que 15.00 jamás se corte en los steppers del teléfono */
+.num-ctrl, .num-stepper, .form-num {
+  min-width: 0;
+}
+.num-ctrl input, .num-stepper input, .form-num input {
+  min-width: 54px !important;
+  text-align: center !important;
+  font-variant-numeric: tabular-nums;
+}
+#fFlagsGrid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 7px !important;
+}
+#fFlagsGrid .form-flag:last-child { grid-column: auto !important; }
+#fFlagsGrid.tres .form-flag:last-child { grid-column: auto !important; }
+#formArt .form-art.modo-3d .form-flag:has(input:checked) {
+  background: #FFE5D1 !important;
+  border-color: #DE9E72 !important;
+  color: #A84A1E !important;
+}
 </style>
 <style>
 /* Inventario del catálogo */
@@ -898,12 +961,16 @@ const AJUSTES_BASE = {
   yappy: { activo: false, numero: "", nombre: "", qr: "Fotos/yappy-qr.png", texto: "Escanea el QR o envía el pago al número. Luego presiona «Ya pagué» para mandarnos tu comprobante por WhatsApp." },
   encargo: { activo: true, cargo: 1, modo: "pieza", maximo: 10, tiempo: "", texto: "Este pin está agotado por ahora, pero lo podemos conseguir para ti con un pedido especial." },
   broche: { activo: true, precio: 0.5, cantidad: 20, texto: "Broche trasero de mayor seguridad para evitar robos o pérdidas." },
+  aviso: { activo: true, texto: "", boton: "Ver Novedades →" },
+  comprimirFotos: true,
   colores: COLORES_BASE
 };
 
 function normalizar(d) {
   const aj = { ...AJUSTES_BASE, ...(d.ajustes || {}) };
   aj.broche = { ...AJUSTES_BASE.broche, ...((d.ajustes || {}).broche || {}) };
+  aj.aviso = { ...AJUSTES_BASE.aviso, ...((d.ajustes || {}).aviso || {}) };
+  if (typeof aj.comprimirFotos !== "boolean") aj.comprimirFotos = true;
   aj.colores = { ...COLORES_BASE, ...((d.ajustes || {}).colores || {}) };
   aj.encargo = { ...AJUSTES_BASE.encargo, ...((d.ajustes || {}).encargo || {}) };
   if ((d.ajustes || {}).encargoPorCategoria && typeof (d.ajustes || {}).encargoPorCategoria === "object") aj.encargoPorCategoria = { ...(d.ajustes || {}).encargoPorCategoria };
@@ -1073,6 +1140,50 @@ async function igualesFotos(a,b) {
   const u=new Uint8Array(x),v=new Uint8Array(y);
   return u.every((n,i)=>n===v[i]);
 }
+function fmtPeso(b) {
+  return b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+}
+async function comprimirFotoSiAplica(file) {
+  if (!file || (datos && datos.ajustes && datos.ajustes.comprimirFotos === false)) return { file, info: "" };
+  if (!/^image\//i.test(file.type || "") || /gif|svg\+xml/i.test(file.type || "")) return { file, info: "" };
+  try {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((res, rej) => {
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = () => rej(new Error("No se pudo leer la imagen"));
+        im.src = url;
+      });
+      const maxSide = 1024;
+      const w0 = img.naturalWidth || img.width;
+      const h0 = img.naturalHeight || img.height;
+      if (!w0 || !h0) return { file, info: "" };
+      if (w0 <= maxSide && h0 <= maxSide && file.size <= 160 * 1024) return { file, info: "" };
+      const scale = Math.min(1, maxSide / Math.max(w0, h0));
+      const w = Math.max(1, Math.round(w0 * scale));
+      const h = Math.max(1, Math.round(h0 * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return { file, info: "" };
+      const esPng = /image\/png/i.test(file.type);
+      const salidaTipo = esPng ? "image/png" : "image/jpeg";
+      if (!esPng) { ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h); }
+      ctx.drawImage(img, 0, 0, w, h);
+      const blob = await new Promise(res => canvas.toBlob(res, salidaTipo, esPng ? undefined : 0.86));
+      if (!blob || blob.size >= file.size) return { file, info: "" };
+      const nombreFinal = esPng ? file.name : (file.name.replace(/\.[^.]+$/, "") || "foto") + ".jpg";
+      const out = new File([blob], nombreFinal, { type: salidaTipo, lastModified: file.lastModified || Date.now() });
+      return { file: out, info: " · comprimida " + fmtPeso(file.size) + " → " + fmtPeso(out.size) };
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  } catch (err) {
+    return { file, info: "" };
+  }
+}
 async function elegirFoto(file, alRuta) {
   if (!file) return false;
   if (/\.heic$/i.test(file.name) || /heic|heif/i.test(file.type)) {
@@ -1082,13 +1193,14 @@ async function elegirFoto(file, alRuta) {
   const pedido = prompt("Subcarpeta del pedido dentro de Fotos", localStorage.getItem("jogo_pedido_movil") || "Pedido 11-26");
   if (pedido === null) return false;
   try {
-    const nombre = file.name.replace(/[^a-zA-Z0-9._-]/g, "_") || "foto.jpg";
+    const comp = await comprimirFotoSiAplica(file);
+    const nombre = comp.file.name.replace(/[^a-zA-Z0-9._-]/g, "_") || "foto.jpg";
     const ruta = rutaFotoValida("Fotos/" + pedido.trim().replace(/^\/+|\/+$/g, "") + "/" + Date.now() + "-" + crypto.randomUUID().slice(0, 8) + "-" + nombre);
     localStorage.setItem("jogo_pedido_movil", pedido.trim());
-    fotosPendientes.set(ruta, file);
+    fotosPendientes.set(ruta, comp.file);
     alRuta(ruta);
     cambio();
-    mensaje("Foto preparada para subir al publicar.");
+    mensaje("Foto preparada para subir al publicar" + comp.info + ".");
     return true;
   } catch (error) {
     mensaje("No se pudo preparar la foto: " + error.message, true);
@@ -1613,14 +1725,15 @@ function sincronizarCamposCat(catVal) {
   if (es3) $("fBroche").checked = false;
   if ($("fBrocheWrap")) $("fBrocheWrap").style.display = es3 ? "none" : "";
   if ($("fFlagsGrid")) $("fFlagsGrid").classList.toggle("tres", es3);
-  if ($("fEnCaminoLbl")) $("fEnCaminoLbl").textContent = es3 ? "En proceso" : "En camino";
-  if ($("fNotaCamino")) $("fNotaCamino").textContent = es3
-    ? "Si todavía quedan unidades, seguirán visibles como disponibles. Cuando termines de fabricarlas, desmarca «En proceso»."
-    : "Si todavía quedan unidades, seguirán apareciendo como disponibles. Cuando recibas la reposición, desmarca «En camino».";
+  const faCardM = document.querySelector("#formArt .form-art");
+  if (faCardM) faCardM.classList.toggle("modo-3d", es3);
+  if ($("fBadgePLA")) $("fBadgePLA").hidden = !es3;
+  if ($("fEnCaminoLbl")) $("fEnCaminoLbl").textContent = "🚚 En camino";
+  if ($("fNotaCamino")) $("fNotaCamino").textContent = "Si todavía quedan unidades, seguirán apareciendo como disponibles. Cuando recibas la reposición o pedido, desmarca «En camino».";
   if ($("f3DBox")) {
-    $("f3DBox").hidden = !es3;
-    $("f3DBox").style.display = es3 ? "" : "none";
-    $("f3DBox").open = es3;
+    $("f3DBox").hidden = true;
+    $("f3DBox").style.display = "none";
+    $("f3DBox").open = false;
   }
   if ($("fPiezasBox")) {
     $("fPiezasBox").hidden = !esPack;
@@ -1769,10 +1882,31 @@ function renderAjustes() {
   const medLbl = document.createElement("label"); medLbl.style.cssText = "display:flex;gap:8px;align-items:center";
   medLbl.append(medChk, "Mostrar las medidas en el catálogo");
 
+  if (!a.aviso || typeof a.aviso !== "object") a.aviso = { activo: true, texto: "", boton: "Ver Novedades →" };
+  const avBox = document.createElement("div");
+  const avAct = document.createElement("input"); avAct.type = "checkbox"; avAct.checked = a.aviso.activo !== false;
+  avAct.addEventListener("change", () => { a.aviso.activo = avAct.checked; cambio(); });
+  const avLbl = document.createElement("label"); avLbl.style.cssText = "display:flex;gap:8px;align-items:center;margin-bottom:8px";
+  avLbl.append(avAct, "Mostrar aviso superior en la web");
+  const avTxt = campo(a.aviso, "texto");
+  avTxt.placeholder = "ej. 🎁 Nuevo: 9 packs curados con descuento · 👕 3 suéteres XL con pin a elección";
+  const avBtn = campo(a.aviso, "boton");
+  avBtn.placeholder = "Ver Novedades →";
+  avBox.append(avLbl,
+    fila("Texto del aviso", avTxt, "Vacío = se mantiene el aviso actual del catálogo."),
+    fila("Texto del botón", avBtn, "Vacío = «Ver Novedades →»."));
+
+  const compChk = document.createElement("input"); compChk.type = "checkbox"; compChk.checked = a.comprimirFotos !== false;
+  compChk.addEventListener("change", () => { a.comprimirFotos = compChk.checked; cambio(); });
+  const compLbl = document.createElement("label"); compLbl.style.cssText = "display:flex;gap:8px;align-items:center";
+  compLbl.append(compChk, "Reducir y comprimir fotos al subir (máx. 1024 px, calidad 86 %)");
+
   c.append(
     fila("Nombre del negocio", campo(a, "negocio")),
     fila("Logo", campoFoto(a, "logo"), "Elige tu imagen con 📁. Si no se encuentra, el catálogo usa el logo de respaldo que lleva incluido."),
     fila("Líneas de la cabecera", lineas, "Una por renglón. La primera se ve más grande."),
+    fila("Aviso superior de la web", avBox, "Franja visible arriba del catálogo para promos, lanzamientos o avisos."),
+    fila("Compresión de fotos", compLbl, "Se omite si la foto ya pesa 160 KB o menos (≤ 1024 px), o si es GIF/SVG. Si es PNG, conserva la transparencia."),
     fila("Enlace de Instagram", campo(a, "instagram"), "Pega el enlace completo de tu perfil. Vacío = se oculta el botón."),
     fila("WhatsApp", wa, "Con código de país, ej. +507 6605-7804 (se guarda solo con números). Vacío = se ocultan WhatsApp y el botón Pedir."),
     fila("Símbolo de moneda", campo(a, "moneda", { clase: "num" })),
@@ -3035,5 +3169,33 @@ iniciarMovil();
 })();
 </script>
 
+
+<script>
+/* ---------- Bloqueo total de fondo al abrir cualquier ventana (<dialog>) ---------- */
+(function initModalScrollLock() {
+  let savedY = 0;
+  let locked = false;
+  function syncLock() {
+    const anyOpen = !!document.querySelector("dialog[open]");
+    if (anyOpen && !locked) {
+      locked = true;
+      savedY = window.scrollY || window.pageYOffset || 0;
+      document.documentElement.classList.add("modal-abierto");
+      document.body.classList.add("modal-abierto");
+      document.body.style.top = (-savedY) + "px";
+    } else if (!anyOpen && locked) {
+      locked = false;
+      document.documentElement.classList.remove("modal-abierto");
+      document.body.classList.remove("modal-abierto");
+      document.body.style.top = "";
+      window.scrollTo(0, savedY);
+    }
+  }
+  const obs = new MutationObserver(syncLock);
+  obs.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["open"] });
+  document.addEventListener("close", syncLock, true);
+  window.addEventListener("pageshow", syncLock);
+})();
+</script>
 </body>
 </html>

@@ -2428,7 +2428,7 @@ function decorarTarjeta(a) {
 const cartMascot = '<span class="capy-carrito" aria-hidden="true"><svg viewBox="0 0 200 150" focusable="false"><use href="#capy-v2-5"/><g class="capi-parpado"><ellipse cx="105.9" cy="43.8" rx="8" ry="6" fill="#fcae76"/><path d="M98.8 44.2 Q105.9 48.2 112.8 43.7" fill="none" stroke="#5b2c16" stroke-width="2.2" stroke-linecap="round"/></g></svg></span>';
 function estado(a) {
   const c = stockDe(a);
-  if (c <= 0 && a.enCamino) return { txt: es3D(a) ? "En proceso" : "En camino", cls: "camino" };
+  if (c <= 0 && a.enCamino) return { txt: "En camino", cls: "camino" };
   if (c <= 0) {
     if (es3D(a) && encargoPosible(a)) return { txt: "Bajo pedido", cls: "bajo-pedido" };
     return { txt: encargoPosible(a) ? "Agotado · por encargo" : "Agotado", cls: "agotado" };
@@ -3665,7 +3665,7 @@ function abrir(a, elOrigen, volverA = null) {
     const filas = [];
     if (a.subtipo) filas.push(`<div class="ficha-3d-fila"><b>Subtipo:</b> ${esc(a.subtipo)}</div>`);
     if (a.medidas) filas.push(`<div class="ficha-3d-fila"><b>Medidas:</b> ${esc(a.medidas)}</div>`);
-    if (a.material) filas.push(`<div class="ficha-3d-fila"><b>Material y acabado:</b> ${esc(a.material)}</div>`);
+    filas.push(`<div class="ficha-3d-fila"><b>Material:</b> ${esc(a.material || "PLA")}</div>`);
     const dispTxt = stock > 0
       ? (stock <= 3 ? `Disponible · Últimas ${stock} ${stock === 1 ? "unidad" : "unidades"}` : "Disponible · En stock")
       : (puedeEncargo ? (`Bajo pedido` + (pe.tiempo ? ` · Tiempo estimado: ${esc(pe.tiempo)}` : "")) : "Agotado por ahora");
@@ -3725,7 +3725,7 @@ function abrir(a, elOrigen, volverA = null) {
     ${a.piezas.map((p, i) => {
       const libre = libreP(p, i);
       const ag = agotada(p);
-      const nota = enCart(i) ? "En tu carrito" : ag ? (a.enCamino ? (es3D(a) ? "En proceso" : "En camino") : puedeEncargo ? "Agotado · se puede encargar" : "Agotado") : "";
+      const nota = enCart(i) ? "En tu carrito" : ag ? (a.enCamino ? "En camino" : puedeEncargo ? "Agotado · se puede encargar" : "Agotado") : "";
       const em = esc(emojiDe(a));
       const img = p.imagen
         ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" data-e="${em}" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=emo>'+this.dataset.e+'</span>'">`
@@ -3757,7 +3757,7 @@ function abrir(a, elOrigen, volverA = null) {
       if (unicas.length <= 1) return "";
       return `<div class="galeria-thumbs" id="galeriaThumbs">${unicas.map((src, idx) => `<button type="button" class="galeria-thumb${idx === 0 ? " activa" : ""}" data-src="${esc(src)}" aria-label="Ver foto ${idx + 1}"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`;
     })()}
-    <div class="meta"><span class="cat">${esc((cat.emoji ? cat.emoji + " " : "") + (a.categoria || ""))}</span><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stock > 0 ? `<span class="estado camino">${esPieza3D ? "En proceso" : "En camino"}</span>` : ""}</div>
+    <div class="meta"><span class="cat">${esc((cat.emoji ? cat.emoji + " " : "") + (a.categoria || ""))}</span><span class="estado ${e.cls}">${e.txt}</span>${a.enCamino && stock > 0 ? `<span class="estado camino">En camino</span>` : ""}</div>
     <h2>${esc(a.nombre)}</h2>
     <p style="margin-top:4px">${esc(a.descripcion)}</p>
     ${avisoCamino}
@@ -4540,7 +4540,23 @@ pintarAmbiente();
 
 <script>
 (function () {
+  var barra = document.querySelector(".barra-novedades");
+  var textoEl = barra ? barra.querySelector(".barra-texto") : null;
   var btn = document.getElementById("btnVerPacksBarra");
+  if (typeof AJUSTES !== "undefined" && AJUSTES && AJUSTES.aviso && typeof AJUSTES.aviso === "object") {
+    var av = AJUSTES.aviso;
+    if (av.activo === false) {
+      if (barra) barra.style.display = "none";
+    } else {
+      if (barra) barra.style.display = "";
+      if (textoEl && typeof av.texto === "string" && av.texto.trim()) {
+        textoEl.textContent = av.texto.trim();
+      }
+      if (btn && typeof av.boton === "string" && av.boton.trim()) {
+        btn.textContent = av.boton.trim();
+      }
+    }
+  }
   if (!btn) return;
   btn.addEventListener("click", function () {
     try {
