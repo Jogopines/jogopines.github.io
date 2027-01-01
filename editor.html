@@ -1200,7 +1200,7 @@ dialog#formArt textarea {
 }
 
 /* 7. AYUDA: secciones dentro de tarjetas cálidas decoradas */
-#t-ayuda.ayuda {
+#t-ayuda.ayuda:not([hidden]) {
   display: grid !important;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important;
   gap: 14px !important;
@@ -1231,6 +1231,212 @@ dialog#formArt textarea {
   #cats { grid-template-columns: 1fr !important; }
   #ajustes { columns: 1 !important; }
 }
+</style>
+
+<style id="taller-fixes-v4">
+/* ===== EMULACIÓN EXACTA 1:1 · OPCIÓN 2 «TALLER DE PINES» ===== */
+:root {
+  --bg: #F6F1E9;
+  --surface: #FFFFFF;
+  --top: #FBF0DF;
+  --berry: #6E2C42;
+  --berry-soft: #F7E8EE;
+  --berry-dark: #541F31;
+  --ink: #29202B;
+  --muted: #655866;
+  --line: #E3D6C4;
+  --apricot: #FFF3EA;
+  --apricot-line: #EBC1A0;
+  --apricot-ink: #A3471B;
+  --sage: #E7F4EC;
+  --sage-line: #A9D4BA;
+  --sage-ink: #1F5E3F;
+  --sky: #E9F2FB;
+  --sky-line: #A7C6E6;
+  --sky-ink: #214E80;
+  --honey: #FFF3D6;
+  --honey-line: #E6C478;
+  --honey-ink: #7F530C;
+}
+
+/* Seguridad absoluta de pestañas ocultas (CERO traslapes) */
+[hidden],
+section[hidden],
+#t-articulos[hidden],
+#t-categorias[hidden],
+#t-ajustes[hidden],
+#t-colores[hidden],
+#t-ayuda[hidden] {
+  display: none !important;
+}
+
+/* Scroll suave y fluido */
+html, body, .tabla {
+  scroll-behavior: smooth !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+.tabla { overscroll-behavior: contain !important; }
+
+/* Fondo exacto Opción 2: crema con puntos sutiles (.06) */
+body {
+  background-color: var(--bg) !important;
+  background-image: radial-gradient(rgba(110, 44, 66, 0.06) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  color: var(--ink) !important;
+}
+
+/* Cabecera durazno exacta Opción 2 */
+header, .arriba, .barra-principal, .top {
+  background: var(--top) !important;
+  border-bottom: 1.5px solid var(--line) !important;
+  box-shadow: 0 8px 24px rgba(41, 32, 43, 0.07) !important;
+}
+
+/* Pestañas exactas Opción 2: barra crema #FFFDF9 + activa en berry-soft #F7E8EE */
+.tabs {
+  background: #FFFDF9 !important;
+  border: 1px solid rgba(110, 44, 66, 0.11) !important;
+  border-radius: 12px !important;
+  padding: 5px 6px !important;
+  gap: 4px !important;
+}
+.tabs button {
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  font-weight: 600 !important;
+  border-radius: 9px !important;
+  padding: 6px 11px !important;
+  box-shadow: none !important;
+}
+.tabs button:hover {
+  background: #FAF4EC !important;
+  color: var(--berry) !important;
+}
+.tabs button.activa {
+  background: var(--berry-soft) !important;
+  border-color: #DCBAC7 !important;
+  color: var(--berry) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+/* Pastilla "GitHub conectado" estilo sage exacto */
+#ghEstado, .ok-pill {
+  background: var(--sage) !important;
+  border: 1px solid var(--sage-line) !important;
+  color: var(--sage-ink) !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+
+/* Encabezado de columnas exacto Opción 2: crema plano #F1E3CE */
+.tabla {
+  max-height: calc(100vh - 228px) !important;
+  min-height: 360px !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 2px 14px !important;
+}
+#tablaArt thead th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 30 !important;
+  background: #F1E3CE !important;
+  color: #54414B !important;
+  border-top: 1px solid var(--line) !important;
+  border-bottom: 1.5px solid var(--line) !important;
+  box-shadow: 0 2px 6px rgba(41,32,43,0.05) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  text-align: center !important;
+  padding: 8px 6px !important;
+}
+#tablaArt thead th:first-child { border-radius: 10px 0 0 10px !important; }
+#tablaArt thead th:last-child { border-radius: 0 10px 10px 0 !important; }
+
+/* Filas tarjeta limpias exactas Opción 2 */
+#tablaArt tbody tr:not(.grupo-fila) td {
+  background: var(--surface) !important;
+  border-top: 1px solid var(--line) !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: 0 1px 3px rgba(41, 32, 43, 0.04) !important;
+}
+#tablaArt tbody tr:not(.grupo-fila) td:first-child {
+  border-left: 1px solid var(--line) !important;
+  border-radius: 13px 0 0 13px !important;
+}
+#tablaArt tbody tr:not(.grupo-fila) td:last-child {
+  border-right: 1px solid var(--line) !important;
+  border-radius: 0 13px 13px 0 !important;
+}
+#tablaArt tbody tr:not(.grupo-fila):hover td {
+  background: #FFFDF9 !important;
+  border-color: #D7C6B2 !important;
+}
+
+/* Pastillas 2x2 de Opciones con los colores exactos de Opción 2 */
+#tablaArt .opc-celda label {
+  background: var(--bg) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+  border-radius: 8px !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+#tablaArt .opc-celda label:nth-child(1):has(input:checked) {
+  background: var(--honey) !important;
+  border-color: var(--honey-line) !important;
+  color: var(--honey-ink) !important;
+}
+#tablaArt .opc-celda label:nth-child(2):has(input:checked) {
+  background: var(--sky) !important;
+  border-color: var(--sky-line) !important;
+  color: var(--sky-ink) !important;
+}
+#tablaArt .opc-celda label:nth-child(3):has(input:checked) {
+  background: var(--apricot) !important;
+  border-color: var(--apricot-line) !important;
+  color: var(--apricot-ink) !important;
+}
+
+/* Pasteles armónicos por categoría (incluido 3D en apricot exacto Opción 2) */
+.chip[data-cat="packs"], tr.grupo-fila[data-cat="packs"] td, .fila-cat[data-cat="packs"] { --c-bg: #EFE7F4; --c-bd: #D3C3DF; --c-tx: #6E2C42; }
+.chip[data-cat="musica"], tr.grupo-fila[data-cat="musica"] td, .fila-cat[data-cat="musica"] { --c-bg: #F3EEFF; --c-bd: #D9CBF5; --c-tx: #5D3E99; }
+.chip[data-cat="anime"], tr.grupo-fila[data-cat="anime"] td, .fila-cat[data-cat="anime"] { --c-bg: #FFEDF3; --c-bd: #F4C8D8; --c-tx: #9E3860; }
+.chip[data-cat="juegos"], tr.grupo-fila[data-cat="juegos"] td, .fila-cat[data-cat="juegos"] { --c-bg: #EDF1FF; --c-bd: #C8D3F5; --c-tx: #3B4F9E; }
+.chip[data-cat="series"], tr.grupo-fila[data-cat="series"] td, .fila-cat[data-cat="series"] { --c-bg: #E9F2FB; --c-bd: #A7C6E6; --c-tx: #214E80; }
+.chip[data-cat="peliculas"], tr.grupo-fila[data-cat="peliculas"] td, .fila-cat[data-cat="peliculas"] { --c-bg: #FFF3D6; --c-bd: #E6C478; --c-tx: #7F530C; }
+.chip[data-cat="otros"], tr.grupo-fila[data-cat="otros"] td, .fila-cat[data-cat="otros"] { --c-bg: #E7F4EC; --c-bd: #A9D4BA; --c-tx: #1F5E3F; }
+.chip[data-cat="ropa"], tr.grupo-fila[data-cat="ropa"] td, .fila-cat[data-cat="ropa"] { --c-bg: #FFF0EA; --c-bd: #F0CABB; --c-tx: #9A4832; }
+.chip[data-cat="3d"], tr.grupo-fila[data-cat="3d"] td, .fila-cat[data-cat="3d"] { --c-bg: #FFF3EA; --c-bd: #EBC1A0; --c-tx: #A3471B; }
+
+.chip, .tabs button, #tablaArt tbody tr:not(.grupo-fila) td {
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+}
+.chip.activo {
+  background: var(--berry) !important;
+  border-color: var(--berry) !important;
+  color: #FFFFFF !important;
+}
+
+/* Botón Ver detalles pack exacto */
+.btn-ver-det-pack {
+  background: var(--berry-soft) !important;
+  border: 1px dashed #C793A5 !important;
+  color: var(--berry) !important;
+  border-radius: 9px !important;
+  padding: 5px 8px !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+}
+.btn-ver-det-pack:hover { background: #EED8E1 !important; }
 </style>
 </head>
 <body>
