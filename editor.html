@@ -1847,6 +1847,394 @@ label.chk-med { display: none !important; }
   display: flex;
   justify-content: space-between;
 }
+
+/* Ajustes v16: aire entre checkbox y Nombre, Precio sin recorte, 3D solo 2 toggles, PLA fijo */
+#tablaArt .opc-celda label.med-pill-v16:has(input:checked) {
+  background: var(--sage) !important;
+  border-color: var(--sage-line) !important;
+  color: var(--sage-ink) !important;
+}
+#tablaArt .opc-celda label.broche-pill-v16:has(input:checked) {
+  background: var(--berry-soft) !important;
+  border-color: #D9A7BA !important;
+  color: var(--berry) !important;
+}
+#tablaArt tr[data-cat="3d"] .opc-celda label.med-pill-v16,
+#tablaArt tr[data-cat="3d"] .opc-celda label.broche-pill-v16 {
+  display: none !important;
+}
+.pla-badge-v16 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 68px;
+  height: 32px;
+  border-radius: 8px;
+  background: #FFE9D9;
+  border: 1.2px solid #E7B48E;
+  color: #963E17;
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+#tablaArt tr[data-cat="3d"] td:nth-child(7) input,
+#tablaArt tr[data-cat="3d"] td:nth-child(7) label {
+  display: none !important;
+}
+#catModalBgV15 .pack-list-v16 {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+#catModalBgV15 .pack-list-row-v16 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #F6EEF9;
+  border: 1px solid #D6C2E2;
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  color: #442352;
+}
+
+/* ===== CORRECCIÓN DEFINITIVA COLUMNAS v16.1 (0 recortes, 0 capas pisadas) ===== */
+#tablaArt {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: separate !important;
+  border-spacing: 0 7px !important;
+}
+#tablaArt th,
+#tablaArt td {
+  overflow: visible !important;
+  box-sizing: border-box !important;
+  height: auto !important;
+}
+/* Anchos exactos que caben 100% dentro de la pantalla sin cortar Acción */
+#tablaArt th:nth-child(1),  #tablaArt td:nth-child(1)  { width: 48px !important;  text-align: center !important; padding: 8px 6px 8px 12px !important; }
+#tablaArt th:nth-child(2),  #tablaArt td:nth-child(2)  { width: 17% !important;   padding: 7px 6px 7px 14px !important; }
+#tablaArt th:nth-child(3),  #tablaArt td:nth-child(3)  { width: 102px !important; padding: 7px 4px !important; }
+#tablaArt th:nth-child(4),  #tablaArt td:nth-child(4)  { width: 112px !important; padding: 7px 4px !important; }
+#tablaArt th:nth-child(5),  #tablaArt td:nth-child(5)  { width: 112px !important; padding: 7px 4px !important; }
+#tablaArt th:nth-child(6),  #tablaArt td:nth-child(6)  { width: 168px !important; padding: 7px 4px !important; }
+#tablaArt th:nth-child(7),  #tablaArt td:nth-child(7)  { width: 106px !important; padding: 7px 4px !important; text-align: center !important; }
+#tablaArt th:nth-child(8),  #tablaArt td:nth-child(8)  { width: 88px !important;  padding: 7px 4px !important; text-align: center !important; }
+#tablaArt th:nth-child(9),  #tablaArt td:nth-child(9)  { width: auto !important;  padding: 7px 8px 7px 4px !important; }
+#tablaArt th:nth-child(10), #tablaArt td:nth-child(10) { width: 116px !important; padding: 7px 10px 7px 4px !important; text-align: center !important; }
+
+/* Banda de grupo limpia (sin doble caja vacía) */
+#tablaArt tbody tr.grupo-fila td {
+  width: auto !important;
+  padding: 0 !important;
+  height: auto !important;
+}
+#tablaArt tbody tr.grupo-fila .grupo-btn {
+  width: 100% !important;
+  padding: 8px 14px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Aire real entre casilla checkbox y Nombre */
+#tablaArt tbody tr:not(.grupo-fila) td:nth-child(1) input.chk-seleccion {
+  margin: 0 auto !important;
+  display: block !important;
+}
+#tablaArt tbody tr:not(.grupo-fila) td:nth-child(2) input {
+  width: 100% !important;
+  margin-left: 0 !important;
+}
+
+/* Steppers Precio (.precio-control) y Cantidad (.cant-step-v15) holgados sin recorte */
+#tablaArt .precio-control,
+#tablaArt .cant-step-v15 {
+  display: inline-grid !important;
+  grid-template-columns: 24px minmax(0, 1fr) 24px !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 104px !important;
+  height: 32px !important;
+  border: 1.2px solid #DECBB4 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  background: #FFFFFF !important;
+  gap: 0 !important;
+}
+#tablaArt .precio-control button,
+#tablaArt .cant-step-v15 button {
+  height: 100% !important;
+  width: 100% !important;
+  border: none !important;
+  background: #F5EBE0 !important;
+  color: var(--berry) !important;
+  font-weight: 800 !important;
+  font-size: 0.88rem !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+}
+#tablaArt .precio-control input,
+#tablaArt .cant-step-v15 input {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  border: none !important;
+  border-radius: 0 !important;
+  text-align: center !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  padding: 0 2px !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+/* Opciones 2x2 sin recorte */
+#tablaArt .opc-celda {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#tablaArt .opc-celda label {
+  min-width: 0 !important;
+  padding: 3px 4px !important;
+  font-size: 0.69rem !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Descripción compacta pegada a Foto */
+#tablaArt td:nth-child(9) input,
+#tablaArt td:nth-child(9) textarea {
+  width: 100% !important;
+  min-width: 0 !important;
+  display: block !important;
+}
+
+/* Botones Acción (👁 | ✏️ | ✕) 100% visibles, SIN capa blanca detrás */
+#tablaArt .acciones-fila {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#tablaArt .acciones-fila button.x,
+#tablaArt .acciones-fila button.editar-fila,
+#tablaArt .acciones-fila button.quitar-fila,
+#tablaArt .acciones-fila button.ver-web-v16 {
+  flex: 0 0 30px !important;
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  border: 1.2px solid #E2D3C2 !important;
+  background: transparent !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  font-size: 0.85rem !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+#tablaArt .acciones-fila button:hover {
+  background: var(--berry-soft) !important;
+  border-color: #D49BB0 !important;
+}
+
+
+/* ===== v17 FINAL APROBADO (exacto a boceto_articulos_v17_final.html) ===== */
+.layout {
+  width: 100% !important;
+  max-width: min(98vw, 1760px) !important;
+  padding: 0 18px 60px !important;
+}
+#tablaArt {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: separate !important;
+  border-spacing: 0 8px !important;
+  background: transparent !important;
+  border: none !important;
+  margin-top: 0 !important;
+}
+#tablaArt th,
+#tablaArt td {
+  overflow: visible !important;
+  box-sizing: border-box !important;
+  height: auto !important;
+  vertical-align: middle !important;
+}
+/* Proporciones exactas v17: suman limpio dentro de cualquier pantalla laptop */
+#tablaArt th:nth-child(1),  #tablaArt td:nth-child(1)  { width: 46px !important;  text-align: center !important; padding: 8px 8px 8px 12px !important; }
+#tablaArt th:nth-child(2),  #tablaArt td:nth-child(2)  { width: 17% !important;   padding: 8px 6px 8px 12px !important; }
+#tablaArt th:nth-child(3),  #tablaArt td:nth-child(3)  { width: 104px !important; padding: 8px 5px !important; }
+#tablaArt th:nth-child(4),  #tablaArt td:nth-child(4)  { width: 118px !important; padding: 8px 5px !important; }
+#tablaArt th:nth-child(5),  #tablaArt td:nth-child(5)  { width: 108px !important; padding: 8px 5px !important; }
+#tablaArt th:nth-child(6),  #tablaArt td:nth-child(6)  { width: 168px !important; padding: 8px 5px !important; }
+#tablaArt th:nth-child(7),  #tablaArt td:nth-child(7)  { width: 108px !important; padding: 8px 5px !important; text-align: center !important; }
+#tablaArt th:nth-child(8),  #tablaArt td:nth-child(8)  { width: 82px !important;  padding: 8px 4px !important; text-align: center !important; }
+#tablaArt th:nth-child(9),  #tablaArt td:nth-child(9)  { width: auto !important;  padding: 8px 6px 8px 4px !important; }
+#tablaArt th:nth-child(10), #tablaArt td:nth-child(10) { width: 112px !important; padding: 8px 12px 8px 4px !important; text-align: center !important; }
+
+/* Esquinas limpias sin recorte ni borde blanco detrás */
+#tablaArt tbody tr:not(.grupo-fila) td {
+  background: #FFFDFB !important;
+  border-top: 1.2px solid #E3D3C1 !important;
+  border-bottom: 1.2px solid #E3D3C1 !important;
+}
+#tablaArt tbody tr:not(.grupo-fila) td:first-child {
+  border-left: 4px solid #D3AFC2 !important;
+  border-radius: 13px 0 0 13px !important;
+}
+#tablaArt tbody tr:not(.grupo-fila) td:last-child {
+  border-right: 1.2px solid #E3D3C1 !important;
+  border-radius: 0 13px 13px 0 !important;
+}
+#tablaArt tbody tr[data-cat="3d"]:not(.grupo-fila) td {
+  background: #FFF8F2 !important;
+  border-top-color: #EBCBB2 !important;
+  border-bottom-color: #EBCBB2 !important;
+}
+#tablaArt tbody tr[data-cat="3d"]:not(.grupo-fila) td:first-child {
+  border-left: 4px solid #DC8353 !important;
+}
+#tablaArt tbody tr[data-cat="3d"]:not(.grupo-fila) td:last-child {
+  border-right-color: #EBCBB2 !important;
+}
+
+/* Banda de grupo limpia y redondeada */
+#tablaArt tbody tr.grupo-fila td {
+  width: auto !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  border: 1.2px solid var(--c-bd, #CFB8E0) !important;
+  border-left: 5px solid var(--c-tx, #612A70) !important;
+  background: var(--c-bg, #EFE4F6) !important;
+}
+#tablaArt tbody tr.grupo-fila .grupo-btn {
+  padding: 8px 14px !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Precio y Cantidad HOLGADOS (8.50 / 5.50 / 15.00 jamás se recortan) */
+#tablaArt .precio-control,
+#tablaArt .cant-step-v15 {
+  display: inline-grid !important;
+  grid-template-columns: 26px minmax(0, 1fr) 26px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 108px !important;
+  height: 32px !important;
+  border: 1.2px solid #DECBB4 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  background: #FFFFFF !important;
+  gap: 0 !important;
+}
+#tablaArt .precio-control input,
+#tablaArt .cant-step-v15 input {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  border: none !important;
+  padding: 0 2px !important;
+  text-align: center !important;
+  font-size: 0.81rem !important;
+  font-weight: 700 !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+/* Foto pegada a Descripción (compacta, sin hueco muerto) */
+#tablaArt td:nth-child(8) .foto-campo,
+#tablaArt td:nth-child(8) .foto-celda {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+}
+#tablaArt td:nth-child(9) input,
+#tablaArt td:nth-child(9) textarea {
+  width: 100% !important;
+  min-width: 0 !important;
+  display: block !important;
+}
+
+/* Botones Acción (👁 | ✏️ | ✕) TRANSPARENTES, 100% visibles, cero capa blanca */
+#tablaArt .acciones-fila {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#tablaArt .acciones-fila button,
+#tablaArt .acciones-fila button.x,
+#tablaArt .acciones-fila button.editar-fila,
+#tablaArt .acciones-fila button.quitar-fila,
+#tablaArt .acciones-fila button.ver-web-v16 {
+  flex: 0 0 30px !important;
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  border: 1.2px solid #E2D3C2 !important;
+  background: transparent !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  font-size: 0.85rem !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+#tablaArt .acciones-fila button:hover {
+  background: var(--berry-soft) !important;
+  border-color: #D49BB0 !important;
+}
+
+/* Opciones: no cortar ni pintar cajas extra */
+#tablaArt .opc-celda {
+  background: transparent !important;
+  border: none !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#tablaArt .opc-celda label {
+  margin: 0 !important;
+  padding: 4px 5px !important;
+  font-size: 0.7rem !important;
+  min-width: 0 !important;
+}
+
 </style>
 
 </head>
@@ -1897,7 +2285,7 @@ label.chk-med { display: none !important; }
       </div>
       </div></details></div>
       <div class="tabla"><table id="tablaArt" data-fotos="l">
-        <thead><tr><th><input type="checkbox" id="selTodosArt" class="chk-seleccion" title="Seleccionar todos los artículos visibles"></th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Cantidad</th><th>Opciones</th><th class="medidas">Medidas</th><th>Foto</th><th>Descripción</th><th></th></tr></thead>
+        <thead><tr><th><input type="checkbox" id="selTodosArt" class="chk-seleccion" title="Seleccionar todos los artículos visibles"></th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Cantidad</th><th>Opciones</th><th class="medidas">Medidas</th><th>Foto</th><th>Descripción</th><th>Acción</th></tr></thead>
         <tbody id="filas"></tbody>
       </table></div>
     </section>
