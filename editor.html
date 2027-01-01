@@ -435,6 +435,203 @@ dialog#lightbox .dlg-x-izq {
 dialog#inventario #invCerrar { display: none !important; }
 dialog .form-head-row { padding-left: 0; align-items: center; }
 dialog .form-art.modo-3d .dlg-x-izq { border-color: #E7C9B4; color: #A84A1E; }
+
+/* ===== TEMA COMPLETO: TALLER DE PINES (OPCIÓN 2) ===== */
+:root {
+  --fondo: #F6F1E9 !important;
+  --cabecera: #FBF0DF !important;
+  --tarjeta: #FFFFFF !important;
+  --acento: #6E2C42 !important;
+  --acento-suave: #F7E8EE !important;
+  --borde: #E3D6C4 !important;
+  --suave: #655866 !important;
+  --texto: #29202B !important;
+}
+body {
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif !important;
+  background-color: #F6F1E9 !important;
+  background-image: radial-gradient(rgba(110, 44, 66, .055) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  color: #29202B !important;
+}
+h1, h2, h3, .grupo-titulo, .form-head-row h2 {
+  font-family: "Fredoka", "DM Sans", sans-serif !important;
+}
+header, .cabecera, .barra-sup, .tabs {
+  background-color: #FBF0DF;
+}
+/* Pestañas con estética Taller de Pines */
+.tabs {
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  border: 1px solid #E3D6C4;
+  background: #FFFDF9 !important;
+  box-shadow: 0 2px 8px rgba(41, 32, 43, .04);
+}
+.tabs button {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: background .12s, color .12s;
+}
+.tabs button.activa {
+  background: #6E2C42 !important;
+  color: #fff !important;
+  border-color: #6E2C42 !important;
+}
+/* Cabecera principal pegajosa (sticky) */
+.arriba, .barra-principal, .top {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  box-shadow: 0 6px 18px rgba(41, 32, 43, .07);
+}
+/* Chips de categorías con toque cálido */
+.chip {
+  border-radius: 999px !important;
+  border-color: #E3D6C4 !important;
+  background: #FFFDF9 !important;
+  font-weight: 600 !important;
+}
+.chip.activo {
+  background: #6E2C42 !important;
+  border-color: #6E2C42 !important;
+  color: #fff !important;
+}
+/* Negocio y contacto en cuadrícula limpia de tarjetas */
+#ajustes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+#ajustes > .campo {
+  background: #FFFFFF;
+  border: 1px solid #E3D6C4;
+  border-radius: 15px;
+  padding: 13px 15px;
+  margin: 0 !important;
+  box-shadow: 0 2px 8px rgba(41, 32, 43, .04);
+}
+#ajustes > .campo > label {
+  font-family: "Fredoka", "DM Sans", sans-serif !important;
+  font-size: .96rem !important;
+  color: #6E2C42 !important;
+  margin-bottom: 6px !important;
+  display: block;
+}
+#ajustes input, #ajustes textarea, #ajustes select {
+  border-radius: 9px !important;
+  border-color: #E3D6C4 !important;
+  background: #FFFDFB;
+}
+/* Categorías en tarjetas */
+#cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 9px;
+}
+#cats .cat-fila, #cats > div {
+  background: #FFFFFF;
+  border: 1px solid #E3D6C4;
+  border-radius: 13px;
+  padding: 8px 10px;
+  box-shadow: 0 1px 4px rgba(41, 32, 43, .03);
+}
+/* Colores en tarjetas */
+#colores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 9px;
+}
+#colores > label {
+  background: #FFFFFF;
+  border: 1px solid #E3D6C4;
+  border-radius: 13px;
+  padding: 10px 12px;
+  box-shadow: 0 1px 4px rgba(41, 32, 43, .03);
+}
+/* Ayuda más cálida y legible */
+section[data-p="ayuda"] h3, #ayuda h3 {
+  color: #6E2C42 !important;
+  font-family: "Fredoka", "DM Sans", sans-serif !important;
+}
+/* Arreglo de cabecera del modal: título pegado a la X y PLA a la derecha */
+.form-head-row {
+  justify-content: flex-start !important;
+  gap: 10px !important;
+}
+.badge-pla-fixed {
+  margin-left: auto !important;
+}
+/* Decoración sutil en botones principales */
+button.principal, .btn-principal {
+  background: #6E2C42 !important;
+  border-color: #6E2C42 !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 6px rgba(110, 44, 66, .20);
+}
+/* Columna Estado (2x2) amplia para no recortar "En camino" */
+#tablaArt .opc-celda {
+  min-width: 186px !important;
+  gap: 4px 5px !important;
+}
+#tablaArt th {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  background: #F1E3CE !important;
+  color: #54414B !important;
+  text-align: center !important;
+  font-size: .74rem !important;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  border-bottom: 1.5px solid #DECDB6 !important;
+}
+#tablaArt tr.grupo-fila td {
+  background: linear-gradient(90deg, #F3EBF7 0%, #FFFBF6 100%) !important;
+  border-top: 2px solid #DECBE8 !important;
+  border-left: 4px solid #6E2C42 !important;
+  color: #6E2C42 !important;
+}
+/* Botón "Ver detalles" en medidas de packs */
+.btn-ver-det-pack {
+  width: 100%;
+  border: 1px dashed #6E2C42;
+  background: #F7E8EE;
+  color: #6E2C42;
+  border-radius: 8px;
+  padding: 5px 6px;
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-ver-det-pack:hover { background: #EED5DF; }
+dialog#dlgPackDet {
+  border: none; background: transparent; padding: 14px;
+  max-width: 440px; width: 100%;
+}
+dialog#dlgPackDet::backdrop { background: rgba(34,24,34,.46); backdrop-filter: blur(2px); }
+.pack-det-card {
+  background: #fff; border: 1.5px solid #E3D6C4; border-radius: 18px;
+  padding: 15px 16px; box-shadow: 0 18px 36px rgba(34,24,34,.2);
+}
+.pack-det-item {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 7px 10px; border-radius: 10px;
+  background: #F6F1E9; border: 1px solid #E3D6C4; margin-bottom: 6px;
+  font-size: .83rem;
+}
+.pack-det-med { color: #6E2C42; font-weight: 700; white-space: nowrap; font-size: .79rem; }
+/* En móvil, 1 columna limpia para Negocio, Categorías y Colores */
+@media (max-width: 680px) {
+  #ajustes, #cats, #colores { grid-template-columns: 1fr !important; }
+}
+/* Bandera sutil decorativa en la esquina del título */
+h1::before { content: "📌 "; }
 </style>
 <style>
 /* Inventario del catálogo */
@@ -572,6 +769,7 @@ dialog .form-art.modo-3d .dlg-x-izq { border-color: #E7C9B4; color: #A84A1E; }
   #invInforme th:last-child, #invInforme td:last-child { text-align: right; }
 }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -734,7 +932,7 @@ dialog .form-art.modo-3d .dlg-x-izq { border-color: #E7C9B4; color: #A84A1E; }
           <label class="check"><input type="checkbox" id="fEnCamino"> <span id="fEnCaminoLbl">🚚 En camino</span></label>
           <label class="check"><input type="checkbox" id="fVerMedidas"> 📏 Mostrar medidas</label>
           <label class="check"><input type="checkbox" id="fEncargo"> Encargo si se agota</label>
-          <label class="check" id="fBrocheWrap"><input type="checkbox" id="fBroche"> 🔒 Broche de seguridad</label>
+          <label class="check" id="fBrocheWrap"><input type="checkbox" id="fBroche"> 🔒 Broche</label>
         </div>
         <small class="nota-camino-form" id="fNotaCamino">Si todavía quedan unidades, seguirán apareciendo como disponibles. Cuando recibas la reposición, desmarca esta casilla.</small>
       </div>
@@ -882,7 +1080,7 @@ function controlPrecio(input, precioBase = () => 0) {
   grupo.append(boton(-1), input, boton(1));
   return grupo;
 }
-for (const id of ["fPrecio", "fPrecioPack"]) {
+for (const id of ["fPrecioPack"]) {
   const input = $(id);
   const label = input.parentElement;
   label.htmlFor = id;
@@ -1241,7 +1439,7 @@ function fijarMedidas(v) {
 $("medTop").addEventListener("change", () => { fijarMedidas($("medTop").checked); cambio(); });
 function tdMedidas(a) {
   const i = campo(a, "medidas"); i.placeholder = "ej. 3 × 2.5 cm";
-  const v = document.createElement("input"); v.type = "checkbox"; v.checked = a.verMedidas !== false; v.title = "Mostrar las medidas de este pin";
+  const v = document.createElement("input"); v.type = "checkbox"; v.checked = a.verMedidas !== false; v.title = "Mostrar medidas";
   v.addEventListener("change", () => { a.verMedidas = v.checked; cambio(); });
   const check = document.createElement("div"); check.className = "chk-celda"; check.append(v);
   const cont = document.createElement("div"); cont.className = "medidas-control"; cont.append(check, i);
@@ -1653,9 +1851,9 @@ function sincronizarCamposCat(catVal) {
     const nodo = lab && (lab.querySelector("span") || [...lab.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()));
     if (nodo) nodo.textContent = " " + texto + " ";
   };
-  rotular("fVerMedidas", es3 ? "Mostrar el tamaño" : "Mostrar las medidas de este pin");
+  rotular("fVerMedidas", es3 ? "Mostrar el tamaño" : "Mostrar medidas");
   rotular("fMedidas", es3 ? "Tamaño (opcional)" : "Medidas (opcional)");
-  rotular("fEncargo", es3 ? "Se puede encargar si se agota" : "Permitir pedido especial si se agota");
+  rotular("fEncargo", es3 ? "Se puede encargar si se agota" : "Encargo si se agota");
   $("fNombre").placeholder = es3 ? "ej. Figura de dragón" : "ej. Pin Snoopy durmiendo";
   $("formTitulo").textContent = (editando ? "Editar " : "Agregar ") + (es3 ? "pieza 3D" : "artículo");
   const esPack = !es3 || (Array.isArray(fPz) && fPz.length > 0);   // cualquier categoría de pines puede tener piezas
@@ -3001,6 +3199,40 @@ document.addEventListener("visibilitychange", () => {
       dlg.insertBefore(btn, dlg.firstChild);
     }
   });
+})();
+</script>
+<script>
+/* ---------- Botón "Ver detalles" para packs (medidas individuales de cada pin) ---------- */
+(function initPackDetailsHelper() {
+  if (document.getElementById("dlgPackDet")) return;
+  const dlg = document.createElement("dialog");
+  dlg.id = "dlgPackDet";
+  dlg.innerHTML = `<div class="pack-det-card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <button type="button" class="dlg-x-izq" style="position:static;float:none;margin:0" id="btnCerrarPackDet" aria-label="Cerrar">✕</button>
+      <h2 id="packDetTit" style="margin:0;font-size:1.05rem;color:#6E2C42">Medidas del pack</h2>
+    </div>
+    <div id="packDetLista"></div>
+  </div>`;
+  document.body.appendChild(dlg);
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.querySelector("#btnCerrarPackDet").addEventListener("click", () => dlg.close());
+
+  window.abrirDetallesPack = function(art) {
+    document.getElementById("packDetTit").textContent = (art.nombre || "Pack") + " · Medidas";
+    const list = document.getElementById("packDetLista");
+    const pz = Array.isArray(art.piezas) ? art.piezas : [];
+    if (!pz.length) {
+      list.innerHTML = '<div class="pack-det-item"><b>Sin piezas registradas</b><span class="pack-det-med">' + (art.medidas || "—") + '</span></div>';
+    } else {
+      list.innerHTML = pz.map(p => {
+        const nom = String(p.nombre || "Pin").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+        const med = String(p.medidas || art.medidas || "Sin medida").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+        return `<div class="pack-det-item"><b>${nom}</b><span class="pack-det-med">📏 ${med}</span></div>`;
+      }).join("");
+    }
+    dlg.showModal();
+  };
 })();
 </script>
 </body>
