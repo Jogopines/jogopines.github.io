@@ -2300,6 +2300,95 @@ label.chk-med { display: none !important; }
   object-fit: contain !important;
 }
 
+
+/* ===== v18 DEFINITIVO: 0 líneas en thead, 0 carpeta 📁 afuera, menú compacto en foto ===== */
+#tablaArt thead th {
+  border-left: none !important;
+  border-right: none !important;
+  box-shadow: 0 -8px 0 0 #EEDEC8, 2px 0 0 0 #EEDEC8 !important;
+}
+#tablaArt thead th:last-child {
+  box-shadow: 0 -8px 0 0 #EEDEC8 !important;
+}
+/* Ocultar COMPLETAMENTE el div .foto-campo (la carpeta 📁 que es un <label>) en la tabla */
+#tablaArt tbody tr:not(.grupo-fila) td:nth-child(8) .foto-campo {
+  display: none !important;
+}
+#tablaArt tbody tr:not(.grupo-fila) td:nth-child(8) .foto-celda {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  gap: 0 !important;
+}
+#tablaArt tbody tr:not(.grupo-fila) td:nth-child(8) img {
+  cursor: pointer !important;
+  margin: 0 auto !important;
+  display: block !important;
+  border-radius: 10px !important;
+}
+
+/* Menú compacto al tocar cualquier foto */
+#fotoMenuBgV18 {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: rgba(36, 22, 34, .52);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+#fotoMenuBgV18.open { display: flex; }
+.foto-menu-card-v18 {
+  width: 100%;
+  max-width: 440px;
+  background: #FFFBF5;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.foto-menu-card-v18 img {
+  max-width: 100%;
+  max-height: 50vh;
+  border-radius: 13px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  background: #F4EADF;
+}
+.foto-menu-actions-v18 {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+.foto-menu-actions-v18 button {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 8px 13px;
+  border: 1.2px solid var(--line);
+  background: #F5EADE;
+  color: var(--ink);
+  cursor: pointer;
+}
+.foto-menu-actions-v18 button.prim {
+  background: var(--berry);
+  border-color: var(--berry);
+  color: #FFFFFF;
+}
+.foto-menu-actions-v18 button.danger {
+  background: #FCE8EC;
+  border-color: #E3B5BF;
+  color: #8F223A;
+}
+
 </style>
 
 </head>
@@ -5269,10 +5358,77 @@ document.addEventListener("visibilitychange", () => {
     });
   }
 
+
+  function abrirFotoMenuV18(a, tr) {
+    let bg = document.getElementById("fotoMenuBgV18");
+    if (!bg) {
+      bg = document.createElement("div");
+      bg.id = "fotoMenuBgV18";
+      bg.innerHTML = `<div class="foto-menu-card-v18">
+        <div id="fmTitleV18" style="font-family:'Fredoka',sans-serif;font-size:1rem;color:var(--berry);text-align:center;font-weight:600"></div>
+        <img id="fmImgV18" src="" alt="">
+        <div id="fmNoImgV18" style="display:none;font-size:3rem;padding:24px 0">📌</div>
+        <div class="foto-menu-actions-v18">
+          <button type="button" class="prim" id="fmRepV18">🔄 Reemplazar foto</button>
+          <button type="button" class="danger" id="fmDelV18">🗑️ Quitar foto</button>
+          <button type="button" id="fmCloseV18">Cerrar</button>
+        </div>
+      </div>`;
+      document.body.appendChild(bg);
+      bg.addEventListener("click", e => { if (e.target === bg) bg.classList.remove("open"); });
+      document.getElementById("fmCloseV18").addEventListener("click", () => bg.classList.remove("open"));
+    }
+    const imgEl = document.getElementById("fmImgV18");
+    const noImg = document.getElementById("fmNoImgV18");
+    document.getElementById("fmTitleV18").textContent = a.nombre || "Foto del artículo";
+    const rowImg = tr.querySelector("td:nth-child(8) img");
+    if (a.imagen && rowImg && rowImg.src) {
+      imgEl.src = rowImg.src;
+      imgEl.style.display = "block";
+      noImg.style.display = "none";
+    } else {
+      imgEl.style.display = "none";
+      noImg.style.display = "block";
+    }
+    document.getElementById("fmRepV18").onclick = () => {
+      bg.classList.remove("open");
+      const fileInp = tr.querySelector('td:nth-child(8) input[type="file"]');
+      if (fileInp) fileInp.click();
+    };
+    document.getElementById("fmDelV18").onclick = () => {
+      a.imagen = "";
+      if (typeof cambio === "function") cambio();
+      if (typeof renderArticulos === "function") renderArticulos();
+      bg.classList.remove("open");
+    };
+    bg.classList.add("open");
+  }
+
+  function conectarFotoMenuV18() {
+    if (typeof visiblesActuales === "undefined" || !Array.isArray(visiblesActuales)) return;
+    const trs = Array.from(document.querySelectorAll("#filas tr:not(.grupo-fila)"));
+    trs.forEach((tr, i) => {
+      const a = visiblesActuales[i];
+      const tdFoto = tr.children[7];
+      if (!a || !tdFoto || tdFoto.dataset.v18Bound) return;
+      const mini = tdFoto.querySelector(".foto-celda > *:first-child");
+      if (mini) {
+        mini.title = "Toca para ver, reemplazar o quitar la foto";
+        mini.style.cursor = "pointer";
+        mini.addEventListener("click", ev => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          abrirFotoMenuV18(a, tr);
+        }, true);
+      }
+      tdFoto.dataset.v18Bound = "1";
+    });
+  }
+
   function runAll() {
     syncTopHeightV16();
     decorarFilasV16();
-    conectarFotoCompacta();
+    conectarFotoMenuV18();
     armarCabeceraV15();
     marcarFilasCat();
     decorarCantidadStepper();
