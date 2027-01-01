@@ -229,6 +229,409 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
 .opc-celda label { display:flex; gap:4px; align-items:center; white-space:nowrap }
 #f3DBox summary { list-style:none; cursor:default }
 @media(min-width:901px) { .chips { flex-wrap:wrap; overflow:visible; row-gap:5px } input.deslizador:has(+ .chips), .chips + input.deslizador { display:none !important } }
+
+/* ===== Mejoras finales: tabla PC 2x2, botones 34x34, modo 3D único y bloqueo de fondo ===== */
+html.modal-abierto, body.modal-abierto {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+body.modal-abierto {
+  position: fixed !important;
+  left: 0; right: 0;
+  width: 100% !important;
+}
+dialog[open] {
+  overscroll-behavior: contain;
+}
+/* Relación de tamaño de imagen + fila (s/m/l/xl) */
+#tablaArt[data-fotos="s"] td { padding-block: 3px; font-size: .80rem; }
+#tablaArt[data-fotos="m"] td { padding-block: 5px; font-size: .84rem; }
+#tablaArt[data-fotos="l"] td { padding-block: 7px; font-size: .87rem; }
+#tablaArt[data-fotos="xl"] td { padding-block: 9px; font-size: .91rem; }
+
+/* Casillas rápidas en cuadrícula compacta 2x2 */
+#tablaArt .opc-celda {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 6px;
+  align-items: center;
+  min-width: 152px;
+}
+#tablaArt .opc-celda label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: .74rem;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  padding: 3px 5px;
+  border: 1px solid #EAE0D2;
+  border-radius: 7px;
+  background: #FFFDFB;
+  cursor: pointer;
+}
+#tablaArt .opc-celda label:has(input:checked) {
+  background: #FFF2E8;
+  border-color: #E7BF9F;
+  color: #8A3B4E;
+}
+#tablaArt .opc-celda input { margin: 0; width: 14px; height: 14px; flex: none; }
+
+/* Botones de acción PAREJOS 34x34 en una sola línea */
+#tablaArt .acciones-fila {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  white-space: nowrap;
+}
+#tablaArt .acciones-fila .editar-fila,
+#tablaArt .acciones-fila .quitar-fila {
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  border-radius: 9px !important;
+  font-size: .90rem !important;
+  line-height: 1 !important;
+  flex: none !important;
+}
+
+/* Modal unificado compacto (PC + modo 3D sin caja encimada) */
+#f3DBox { display: none !important; }
+.form-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.form-head-row h2 { margin: 0; }
+.badge-pla-fixed {
+  background: #FFE5D1;
+  color: #A84A1E;
+  font-size: .73rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+#formArt .form-art.modo-3d {
+  background: #FFF6EF;
+  border: 1.5px solid #ECC3A6;
+  border-radius: 18px;
+}
+#formArt .form-art.modo-3d h2 { color: #A84A1E; }
+#formArt .form-art.modo-3d input,
+#formArt .form-art.modo-3d select,
+#formArt .form-art.modo-3d textarea { border-color: #E7C9B4; }
+.form-art .form-step-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.form-step {
+  display: grid;
+  grid-template-columns: 32px 1fr 32px;
+  align-items: center;
+  border: 1px solid var(--borde);
+  background: #fff;
+  border-radius: 9px;
+  overflow: hidden;
+  height: 36px;
+}
+.form-art.modo-3d .form-step { border-color: #E7C9B4; }
+.form-step button {
+  height: 100%;
+  border: none;
+  background: var(--fondo);
+  color: var(--texto);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0;
+}
+.form-art.modo-3d .form-step button { background: #FFEFE2; color: #A84A1E; }
+.form-step input {
+  width: 100% !important;
+  min-width: 0;
+  height: 100%;
+  border: none !important;
+  text-align: center;
+  font-weight: 700;
+  background: #fff !important;
+  padding: 0 4px !important;
+  font-variant-numeric: tabular-nums;
+}
+.form-flags-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--borde);
+}
+.form-art.modo-3d .form-flags-2x2 { border-top-color: #EDD0BC; }
+.form-flags-2x2 label.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 !important;
+  padding: 7px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: #fff;
+  font-size: .79rem;
+  font-weight: 600;
+  min-height: 36px;
+}
+.form-art.modo-3d .form-flags-2x2 label.check { border-color: #E7C9B4; color: #6B4937; }
+.form-art.modo-3d .form-flags-2x2 label.check:has(input:checked) {
+  background: #FFE5D1;
+  border-color: #DE9E72;
+  color: #A84A1E;
+}
+.form-art.modo-3d #fGuardar { background: #C25927; border-color: #C25927; }
+
+/* ===== Botón X fijo en esquina superior izquierda para todos los <dialog> ===== */
+dialog { position: fixed; }
+dialog h2, dialog h3 { outline: none; }
+.dlg-x-izq {
+  position: sticky;
+  top: 8px;
+  left: 8px;
+  float: left;
+  z-index: 30;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0;
+  margin: 0 8px 0 0;
+  border-radius: 10px;
+  border: 1px solid #DECBB5;
+  background: rgba(255, 255, 255, .94);
+  color: #8A3B4E;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(45, 38, 56, .12);
+  backdrop-filter: blur(4px);
+}
+.dlg-x-izq:hover { background: #FDECEE; border-color: #D98A95; color: #9E2A3B; }
+dialog#lightbox .dlg-x-izq {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  float: none;
+  margin: 0;
+}
+dialog#inventario #invCerrar { display: none !important; }
+dialog .form-head-row { padding-left: 0; align-items: center; }
+dialog .form-art.modo-3d .dlg-x-izq { border-color: #E7C9B4; color: #A84A1E; }
+
+/* ===== TEMA COMPLETO: TALLER DE PINES (OPCIÓN 2) ===== */
+:root {
+  --fondo: #F6F1E9 !important;
+  --cabecera: #FBF0DF !important;
+  --tarjeta: #FFFFFF !important;
+  --acento: #6E2C42 !important;
+  --acento-suave: #F7E8EE !important;
+  --borde: #E3D6C4 !important;
+  --suave: #655866 !important;
+  --texto: #29202B !important;
+}
+body {
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif !important;
+  background-color: #F6F1E9 !important;
+  background-image: radial-gradient(rgba(110, 44, 66, .055) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  color: #29202B !important;
+}
+h1, h2, h3, .grupo-titulo, .form-head-row h2 {
+  font-family: "Fredoka", "DM Sans", sans-serif !important;
+}
+header, .cabecera, .barra-sup, .tabs {
+  background-color: #FBF0DF;
+}
+/* Pestañas con estética Taller de Pines */
+.tabs {
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  border: 1px solid #E3D6C4;
+  background: #FFFDF9 !important;
+  box-shadow: 0 2px 8px rgba(41, 32, 43, .04);
+}
+.tabs button {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: background .12s, color .12s;
+}
+.tabs button.activa {
+  background: #6E2C42 !important;
+  color: #fff !important;
+  border-color: #6E2C42 !important;
+}
+/* Cabecera principal pegajosa (sticky) */
+.arriba, .barra-principal, .top {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  box-shadow: 0 6px 18px rgba(41, 32, 43, .07);
+}
+/* Chips de categorías con toque cálido */
+.chip {
+  border-radius: 999px !important;
+  border-color: #E3D6C4 !important;
+  background: #FFFDF9 !important;
+  font-weight: 600 !important;
+}
+.chip.activo {
+  background: #6E2C42 !important;
+  border-color: #6E2C42 !important;
+  color: #fff !important;
+}
+/* Negocio y contacto en cuadrícula limpia de tarjetas */
+#ajustes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+#ajustes > .campo {
+  background: #FFFFFF;
+  border: 1px solid #E3D6C4;
+  border-radius: 15px;
+  padding: 13px 15px;
+  margin: 0 !important;
+  box-shadow: 0 2px 8px rgba(41, 32, 43, .04);
+}
+#ajustes > .campo > label {
+  font-family: "Fredoka", "DM Sans", sans-serif !important;
+  font-size: .96rem !important;
+  color: #6E2C42 !important;
+  margin-bottom: 6px !important;
+  display: block;
+}
+#ajustes input, #ajustes textarea, #ajustes select {
+  border-radius: 9px !important;
+  border-color: #E3D6C4 !important;
+  background: #FFFDFB;
+}
+/* Categorías en tarjetas */
+#cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 9px;
+}
+#cats .cat-fila, #cats > div {
+  background: #FFFFFF;
+  border: 1px solid #E3D6C4;
+  border-radius: 13px;
+  padding: 8px 10px;
+  box-shadow: 0 1px 4px rgba(41, 32, 43, .03);
+}
+/* Colores en tarjetas */
+#colores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 9px;
+}
+#colores > label {
+  background: #FFFFFF;
+  border: 1px solid #E3D6C4;
+  border-radius: 13px;
+  padding: 10px 12px;
+  box-shadow: 0 1px 4px rgba(41, 32, 43, .03);
+}
+/* Ayuda más cálida y legible */
+section[data-p="ayuda"] h3, #ayuda h3 {
+  color: #6E2C42 !important;
+  font-family: "Fredoka", "DM Sans", sans-serif !important;
+}
+/* Arreglo de cabecera del modal: título pegado a la X y PLA a la derecha */
+.form-head-row {
+  justify-content: flex-start !important;
+  gap: 10px !important;
+}
+.badge-pla-fixed {
+  margin-left: auto !important;
+}
+/* Decoración sutil en botones principales */
+button.principal, .btn-principal {
+  background: #6E2C42 !important;
+  border-color: #6E2C42 !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 6px rgba(110, 44, 66, .20);
+}
+/* Columna Estado (2x2) amplia para no recortar "En camino" */
+#tablaArt .opc-celda {
+  min-width: 186px !important;
+  gap: 4px 5px !important;
+}
+#tablaArt th {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  background: #F1E3CE !important;
+  color: #54414B !important;
+  text-align: center !important;
+  font-size: .74rem !important;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  border-bottom: 1.5px solid #DECDB6 !important;
+}
+#tablaArt tr.grupo-fila td {
+  background: linear-gradient(90deg, #F3EBF7 0%, #FFFBF6 100%) !important;
+  border-top: 2px solid #DECBE8 !important;
+  border-left: 4px solid #6E2C42 !important;
+  color: #6E2C42 !important;
+}
+/* Botón "Ver detalles" en medidas de packs */
+.btn-ver-det-pack {
+  width: 100%;
+  border: 1px dashed #6E2C42;
+  background: #F7E8EE;
+  color: #6E2C42;
+  border-radius: 8px;
+  padding: 5px 6px;
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-ver-det-pack:hover { background: #EED5DF; }
+dialog#dlgPackDet {
+  border: none; background: transparent; padding: 14px;
+  max-width: 440px; width: 100%;
+}
+dialog#dlgPackDet::backdrop { background: rgba(34,24,34,.46); backdrop-filter: blur(2px); }
+.pack-det-card {
+  background: #fff; border: 1.5px solid #E3D6C4; border-radius: 18px;
+  padding: 15px 16px; box-shadow: 0 18px 36px rgba(34,24,34,.2);
+}
+.pack-det-item {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 7px 10px; border-radius: 10px;
+  background: #F6F1E9; border: 1px solid #E3D6C4; margin-bottom: 6px;
+  font-size: .83rem;
+}
+.pack-det-med { color: #6E2C42; font-weight: 700; white-space: nowrap; font-size: .79rem; }
+/* En móvil, 1 columna limpia para Negocio, Categorías y Colores */
+@media (max-width: 680px) {
+  #ajustes, #cats, #colores { grid-template-columns: 1fr !important; }
+}
+/* Bandera sutil decorativa en la esquina del título */
+h1::before { content: "📌 "; }
 </style>
 <style>
 /* Inventario del catálogo */
@@ -366,6 +769,1270 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
   #invInforme th:last-child, #invInforme td:last-child { text-align: right; }
 }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style id="taller-fixes-v3">
+/* ===== TALLER DE PINES v3 — COLORIDO, FIJO Y SIN RECORTES ===== */
+
+/* Fondo general más cálido y decorado (menos blanco vacío) */
+body {
+  background-color: #F4ECE0 !important;
+  background-image:
+    radial-gradient(rgba(110, 44, 66, 0.13) 1.3px, transparent 1.3px),
+    radial-gradient(rgba(232, 168, 124, 0.16) 1.2px, transparent 1.2px) !important;
+  background-size: 26px 26px !important;
+  background-position: 0 0, 13px 13px !important;
+}
+
+/* Cabecera superior pegajosa cálida con degradado durazno suave */
+header, .arriba, .barra-principal, .top {
+  background: linear-gradient(135deg, #FDECD7 0%, #F9E5EC 100%) !important;
+  border-bottom: 2px solid #E2CBB8 !important;
+  box-shadow: 0 6px 20px rgba(110, 44, 66, 0.09) !important;
+}
+.tabs {
+  background: linear-gradient(90deg, #FFF7EC 0%, #FDF2F5 100%) !important;
+  border: 1.5px solid #E2CBB8 !important;
+  padding: 6px 8px !important;
+  border-radius: 14px !important;
+}
+.tabs button {
+  color: #543D48 !important;
+  font-weight: 700 !important;
+  border-radius: 10px !important;
+  background: rgba(255,255,255,0.65) !important;
+  border: 1px solid transparent !important;
+}
+.tabs button:hover {
+  background: #FFF !important;
+  border-color: #DFC6D0 !important;
+}
+.tabs button.activa {
+  background: #6E2C42 !important;
+  color: #FFF !important;
+  box-shadow: 0 3px 10px rgba(110,44,66,0.22) !important;
+}
+
+/* 1. STICKY REAL: solo de Packs hacia abajo hace scroll */
+.tabla {
+  max-height: calc(100vh - 235px) !important;
+  min-height: 360px !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+  border-radius: 16px !important;
+  border: 1.5px solid #DFCCB6 !important;
+  background: rgba(251, 245, 236, 0.85) !important;
+  padding: 0 6px 10px !important;
+  box-shadow: inset 0 2px 10px rgba(110,44,66,0.04) !important;
+}
+#tablaArt {
+  table-layout: auto !important;
+  width: 100% !important;
+  min-width: 1060px !important;
+  border-collapse: separate !important;
+  border-spacing: 0 6px !important;
+  margin-top: 0 !important;
+}
+#tablaArt thead {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 30 !important;
+}
+#tablaArt thead th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 30 !important;
+  background: linear-gradient(180deg, #F6E4CE 0%, #EED8BF 100%) !important;
+  color: #543642 !important;
+  text-align: center !important;
+  font-size: 0.74rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  padding: 10px 6px !important;
+  border-bottom: 2px solid #D9BFA4 !important;
+  white-space: nowrap !important;
+  box-shadow: 0 3px 8px rgba(110,44,66,0.08) !important;
+}
+#tablaArt thead th:first-child { border-radius: 10px 0 0 8px !important; }
+#tablaArt thead th:last-child { border-radius: 0 10px 8px 0 !important; }
+
+#tablaArt th, #tablaArt td {
+  overflow: visible !important;
+  vertical-align: middle !important;
+}
+#tablaArt th:nth-child(1), #tablaArt td:nth-child(1) { width: 40px !important; min-width: 40px !important; text-align: center !important; }
+#tablaArt th:nth-child(2) { min-width: 185px !important; }
+#tablaArt th:nth-child(3) { width: 112px !important; min-width: 108px !important; }
+#tablaArt th:nth-child(4) { width: 108px !important; min-width: 102px !important; }
+#tablaArt th:nth-child(5) { width: 88px !important; min-width: 82px !important; }
+#tablaArt th:nth-child(6), #tablaArt td:nth-child(6) { width: 196px !important; min-width: 192px !important; }
+#tablaArt th:nth-child(7), #tablaArt td:nth-child(7) { width: 118px !important; min-width: 110px !important; text-align: center !important; }
+#tablaArt th:nth-child(8), #tablaArt td:nth-child(8) { width: 96px !important; min-width: 88px !important; text-align: center !important; }
+#tablaArt th:nth-child(9) { min-width: 190px !important; }
+#tablaArt th:nth-child(10), #tablaArt td:nth-child(10) { width: 84px !important; min-width: 80px !important; }
+
+#tablaArt .opc-celda {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(84px, 1fr)) !important;
+  gap: 5px 6px !important;
+  width: 100% !important;
+  min-width: 182px !important;
+}
+#tablaArt .opc-celda label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  padding: 4px 6px !important;
+  border-radius: 8px !important;
+  border: 1px solid #E3D6C4 !important;
+  background: #FFFBF5 !important;
+  color: #4D3F4C !important;
+  white-space: nowrap !important;
+}
+#tablaArt .opc-celda label:has(input:checked) {
+  background: #FFEEDB !important;
+  border-color: #E2A97E !important;
+  color: #6E2C42 !important;
+}
+#tablaArt tbody tr:not(.grupo-fila) td {
+  background: #FFFDF9 !important;
+  border-top: 1px solid #E6D8C6 !important;
+  border-bottom: 1px solid #E6D8C6 !important;
+}
+#tablaArt tbody tr:not(.grupo-fila):hover td {
+  background: #FFF8EE !important;
+}
+#tablaArt tbody tr:not(.grupo-fila) td:first-child { border-left: 1px solid #E6D8C6 !important; border-radius: 13px 0 0 13px !important; }
+#tablaArt tbody tr:not(.grupo-fila) td:last-child { border-right: 1px solid #E6D8C6 !important; border-radius: 0 13px 13px 0 !important; }
+#tablaArt tbody tr.fila-camino td { background: #EAF3FC !important; }
+#tablaArt td:nth-child(8) img {
+  width: 64px !important; height: 64px !important; object-fit: cover !important;
+  border-radius: 11px !important; border: 1.5px solid #DFCCB6 !important;
+}
+
+/* 2. COLORES POR CATEGORÍA (chips + franjas de tabla + filas de Categorías) */
+.chip[data-cat="packs"], tr.grupo-fila[data-cat="packs"] td, .fila-cat[data-cat="packs"] { --c-bg: #FFF0D8; --c-bd: #EBC38D; --c-tx: #7F4610; }
+.chip[data-cat="musica"], tr.grupo-fila[data-cat="musica"] td, .fila-cat[data-cat="musica"] { --c-bg: #EFE8FF; --c-bd: #CBB7F2; --c-tx: #52308F; }
+.chip[data-cat="anime"], tr.grupo-fila[data-cat="anime"] td, .fila-cat[data-cat="anime"] { --c-bg: #FFE6EF; --c-bd: #F0B4C9; --c-tx: #942653; }
+.chip[data-cat="juegos"], tr.grupo-fila[data-cat="juegos"] td, .fila-cat[data-cat="juegos"] { --c-bg: #E6ECFF; --c-bd: #B6C5F2; --c-tx: #2C4191; }
+.chip[data-cat="series"], tr.grupo-fila[data-cat="series"] td, .fila-cat[data-cat="series"] { --c-bg: #E3F3FC; --c-bd: #A9D4EC; --c-tx: #1A5A82; }
+.chip[data-cat="peliculas"], tr.grupo-fila[data-cat="peliculas"] td, .fila-cat[data-cat="peliculas"] { --c-bg: #FFF5D4; --c-bd: #E7CF83; --c-tx: #7A5406; }
+.chip[data-cat="otros"], tr.grupo-fila[data-cat="otros"] td, .fila-cat[data-cat="otros"] { --c-bg: #E3F6EE; --c-bd: #A6D9C2; --c-tx: #1B6345; }
+.chip[data-cat="ropa"], tr.grupo-fila[data-cat="ropa"] td, .fila-cat[data-cat="ropa"] { --c-bg: #FFE9E0; --c-bd: #ECB7A3; --c-tx: #943920; }
+.chip[data-cat="3d"], tr.grupo-fila[data-cat="3d"] td, .fila-cat[data-cat="3d"] { --c-bg: #DCEEFF; --c-bd: #9AC4EC; --c-tx: #164C7A; }
+
+.chip[data-cat] {
+  background: var(--c-bg) !important;
+  border: 1.5px solid var(--c-bd) !important;
+  color: var(--c-tx) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 5px rgba(41,32,43,0.05) !important;
+}
+.chip[data-cat].activo {
+  background: var(--c-tx) !important;
+  border-color: var(--c-tx) !important;
+  color: #FFF !important;
+  box-shadow: 0 3px 9px rgba(41,32,43,0.18) !important;
+}
+tr.grupo-fila[data-cat] td {
+  background: linear-gradient(90deg, var(--c-bg) 0%, #FFFDF9 100%) !important;
+  border-top: 2px solid var(--c-bd) !important;
+  border-bottom: 1.5px solid var(--c-bd) !important;
+  border-left: 5px solid var(--c-tx) !important;
+  color: var(--c-tx) !important;
+  font-family: "Fredoka", "DM Sans", sans-serif !important;
+  font-size: 0.96rem !important;
+  padding: 8px 12px !important;
+  border-radius: 10px !important;
+}
+
+/* 3. MODAL AGREGAR / EDITAR: más color, decoración y espacio bajo "Broche" */
+dialog#formArt form {
+  background: linear-gradient(180deg, #FDF6EE 0%, #F9EFF2 100%) !important;
+  border: 2px solid #E2CBB8 !important;
+  border-radius: 22px !important;
+  box-shadow: 0 22px 50px rgba(80, 32, 48, 0.25) !important;
+}
+dialog#formArt .form-head-row {
+  background: linear-gradient(135deg, #FCE7CE 0%, #F7DDE6 100%) !important;
+  margin: -18px -18px 14px -18px !important;
+  padding: 13px 16px !important;
+  border-bottom: 1.5px solid #E2CBB8 !important;
+  border-radius: 20px 20px 0 0 !important;
+}
+dialog#formArt .form-flags-grid,
+dialog#formArt #fFlagsGrid {
+  background: #FFFBF5 !important;
+  border: 1.5px solid #E6D2BE !important;
+  border-radius: 14px !important;
+  padding: 10px 12px !important;
+}
+dialog#formArt .nota-camino-form {
+  display: block !important;
+  margin: 14px 0 12px 0 !important;
+  padding: 9px 12px !important;
+  background: #FFF3E3 !important;
+  border: 1px dashed #DFAF82 !important;
+  border-radius: 10px !important;
+  color: #6B4A35 !important;
+  font-size: 0.81rem !important;
+  line-height: 1.38 !important;
+}
+dialog#formArt .f-img,
+dialog#formArt .foto-prev {
+  background: #FFFDF9 !important;
+  border: 2px dashed #DFC2A8 !important;
+  border-radius: 16px !important;
+  padding: 8px !important;
+}
+dialog#formArt input:not([type="checkbox"]),
+dialog#formArt select,
+dialog#formArt textarea {
+  background: #FFFDF9 !important;
+  border: 1.5px solid #E0CEBC !important;
+  border-radius: 10px !important;
+}
+
+/* 4. CATEGORÍAS: 2 columnas compactas para ver TODAS sin bajar */
+#cats {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  max-width: 1040px !important;
+  width: 100% !important;
+}
+#cats .fila-cat {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+  background: linear-gradient(90deg, var(--c-bg, #FFFBF5) 0%, #FFFFFF 38%) !important;
+  border: 1.5px solid var(--c-bd, #E3D6C4) !important;
+  border-left: 5px solid var(--c-tx, #6E2C42) !important;
+  border-radius: 13px !important;
+  padding: 8px 11px !important;
+  box-shadow: 0 2px 7px rgba(110,44,66,0.05) !important;
+  box-sizing: border-box !important;
+}
+#cats .fila-cat select {
+  width: 150px !important;
+  min-width: 120px !important;
+  flex: 0 0 auto !important;
+  border-radius: 9px !important;
+  border: 1.5px solid #E0CEBC !important;
+  padding: 6px 7px !important;
+  background: #FFF !important;
+}
+#cats .fila-cat input:not([type="checkbox"]) {
+  flex: 1 1 auto !important;
+  min-width: 100px !important;
+  border-radius: 9px !important;
+  border: 1.5px solid #E0CEBC !important;
+  padding: 6px 9px !important;
+  background: #FFF !important;
+}
+#cats .fila-cat label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  white-space: nowrap !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+}
+#agregarCat {
+  margin-top: 12px !important;
+  background: #6E2C42 !important;
+  color: #FFF !important;
+  border: none !important;
+  border-radius: 11px !important;
+  padding: 9px 15px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 3px 10px rgba(110,44,66,0.18) !important;
+}
+
+/* 5. NEGOCIO Y CONTACTO: masonry 2 columnas compacto, TODOS los .campo anidados apilados */
+#ajustes {
+  display: block !important;
+  columns: 2 390px !important;
+  column-gap: 16px !important;
+  width: 100% !important;
+  max-width: 1180px !important;
+}
+#ajustes > .campo {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  background: linear-gradient(180deg, #FFFDF9 0%, #FAF3EB 100%) !important;
+  border: 1.5px solid #E0CBB8 !important;
+  border-top: 4px solid #6E2C42 !important;
+  border-radius: 16px !important;
+  padding: 15px 17px !important;
+  margin: 0 0 16px 0 !important;
+  box-shadow: 0 4px 12px rgba(110,44,66,0.06) !important;
+  box-sizing: border-box !important;
+}
+/* Arreglo CRÍTICO: también los .campo ANIDADOS dentro de GitHub, Yappy, Broche, Pedidos */
+#ajustes .campo .campo {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 9px 11px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #EBDCC9 !important;
+  border-radius: 11px !important;
+  box-sizing: border-box !important;
+}
+#ajustes > .campo > label {
+  font-family: "Fredoka", "DM Sans", sans-serif !important;
+  font-size: 1.04rem !important;
+  font-weight: 600 !important;
+  color: #6E2C42 !important;
+  margin: 0 !important;
+  padding-bottom: 5px !important;
+  border-bottom: 1.5px dashed #E7D2C0 !important;
+}
+#ajustes .campo .campo > label {
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  color: #4D3842 !important;
+  margin: 0 !important;
+  border: none !important;
+  padding: 0 !important;
+}
+#ajustes input[type="text"],
+#ajustes input[type="url"],
+#ajustes input[type="number"],
+#ajustes input[type="tel"],
+#ajustes input[type="password"],
+#ajustes textarea,
+#ajustes select {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  padding: 8px 11px !important;
+  border-radius: 9px !important;
+  border: 1.5px solid #DECBB8 !important;
+  background: #FFFDFB !important;
+  font-size: 0.88rem !important;
+}
+#ajustes textarea { min-height: 70px !important; resize: vertical !important; }
+#ajustes label:has(input[type="checkbox"]) {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 0.86rem !important;
+  color: #29202B !important;
+}
+#ajustes input[type="checkbox"] { width: 18px !important; height: 18px !important; flex: 0 0 18px !important; accent-color: #6E2C42 !important; }
+#ajustes small, #ajustes .nota, #ajustes .pista {
+  display: block !important;
+  font-size: 0.77rem !important;
+  color: #655866 !important;
+  line-height: 1.38 !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+}
+#ajustes img {
+  max-width: 78px !important; max-height: 78px !important;
+  border-radius: 12px !important; border: 1.5px solid #DFCBB6 !important;
+}
+
+/* 6. COLORES: tarjetas tipo estudio de paleta con franja grande */
+#colores {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)) !important;
+  gap: 14px !important;
+  max-width: 980px !important;
+  width: 100% !important;
+}
+#colores > label, #colores > div {
+  background: #FFFFFF !important;
+  border: 1.5px solid #E2CBB8 !important;
+  border-radius: 16px !important;
+  padding: 0 0 12px 0 !important;
+  box-shadow: 0 4px 12px rgba(110,44,66,0.06) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 9px !important;
+  overflow: hidden !important;
+  text-align: center !important;
+  font-weight: 700 !important;
+  color: #3D2B35 !important;
+  font-size: 0.88rem !important;
+}
+#colores input[type="color"] {
+  width: 100% !important;
+  height: 72px !important;
+  border: none !important;
+  border-bottom: 1.5px solid #E6D6C6 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  background: transparent !important;
+}
+#colores input[type="color"]::-webkit-color-swatch-wrapper { padding: 0 !important; }
+#colores input[type="color"]::-webkit-color-swatch { border: none !important; }
+#restaurar {
+  background: #FFF7EC !important;
+  border: 1.5px solid #DFC4AA !important;
+  color: #6E2C42 !important;
+  border-radius: 11px !important;
+  padding: 9px 15px !important;
+  font-weight: 700 !important;
+}
+
+/* 7. AYUDA: secciones dentro de tarjetas cálidas decoradas */
+#t-ayuda.ayuda:not([hidden]) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important;
+  gap: 14px !important;
+  max-width: 1100px !important;
+  align-items: start !important;
+}
+#t-ayuda .ayuda-card {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FAF2E8 100%) !important;
+  border: 1.5px solid #E2CBB8 !important;
+  border-left: 5px solid #6E2C42 !important;
+  border-radius: 15px !important;
+  padding: 14px 16px !important;
+  box-shadow: 0 3px 10px rgba(110,44,66,0.06) !important;
+}
+#t-ayuda .ayuda-card h3 {
+  font-family: "Fredoka", "DM Sans", sans-serif !important;
+  color: #6E2C42 !important;
+  margin: 0 0 8px 0 !important;
+  font-size: 1.02rem !important;
+}
+#t-ayuda .ayuda-card p, #t-ayuda .ayuda-card li {
+  font-size: 0.87rem !important;
+  line-height: 1.48 !important;
+  color: #3E2F38 !important;
+}
+
+@media (max-width: 780px) {
+  #cats { grid-template-columns: 1fr !important; }
+  #ajustes { columns: 1 !important; }
+}
+</style>
+
+<style id="taller-fixes-v4">
+/* ===== EMULACIÓN EXACTA 1:1 · OPCIÓN 2 «TALLER DE PINES» ===== */
+:root {
+  --bg: #F6F1E9;
+  --surface: #FFFFFF;
+  --top: #FBF0DF;
+  --berry: #6E2C42;
+  --berry-soft: #F7E8EE;
+  --berry-dark: #541F31;
+  --ink: #29202B;
+  --muted: #655866;
+  --line: #E3D6C4;
+  --apricot: #FFF3EA;
+  --apricot-line: #EBC1A0;
+  --apricot-ink: #A3471B;
+  --sage: #E7F4EC;
+  --sage-line: #A9D4BA;
+  --sage-ink: #1F5E3F;
+  --sky: #E9F2FB;
+  --sky-line: #A7C6E6;
+  --sky-ink: #214E80;
+  --honey: #FFF3D6;
+  --honey-line: #E6C478;
+  --honey-ink: #7F530C;
+}
+
+/* Seguridad absoluta de pestañas ocultas (CERO traslapes) */
+[hidden],
+section[hidden],
+#t-articulos[hidden],
+#t-categorias[hidden],
+#t-ajustes[hidden],
+#t-colores[hidden],
+#t-ayuda[hidden] {
+  display: none !important;
+}
+
+/* Scroll suave y fluido */
+html, body, .tabla {
+  scroll-behavior: smooth !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+.tabla { overscroll-behavior: contain !important; }
+
+/* Fondo exacto Opción 2: crema con puntos sutiles (.06) */
+body {
+  background-color: var(--bg) !important;
+  background-image: radial-gradient(rgba(110, 44, 66, 0.06) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  color: var(--ink) !important;
+}
+
+/* Cabecera durazno exacta Opción 2 */
+header, .arriba, .barra-principal, .top {
+  background: var(--top) !important;
+  border-bottom: 1.5px solid var(--line) !important;
+  box-shadow: 0 8px 24px rgba(41, 32, 43, 0.07) !important;
+}
+
+/* Pestañas exactas Opción 2: barra crema #FFFDF9 + activa en berry-soft #F7E8EE */
+.tabs {
+  background: #FFFDF9 !important;
+  border: 1px solid rgba(110, 44, 66, 0.11) !important;
+  border-radius: 12px !important;
+  padding: 5px 6px !important;
+  gap: 4px !important;
+}
+.tabs button {
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  font-weight: 600 !important;
+  border-radius: 9px !important;
+  padding: 6px 11px !important;
+  box-shadow: none !important;
+}
+.tabs button:hover {
+  background: #FAF4EC !important;
+  color: var(--berry) !important;
+}
+.tabs button.activa {
+  background: var(--berry-soft) !important;
+  border-color: #DCBAC7 !important;
+  color: var(--berry) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+/* Pastilla "GitHub conectado" estilo sage exacto */
+#ghEstado, .ok-pill {
+  background: var(--sage) !important;
+  border: 1px solid var(--sage-line) !important;
+  color: var(--sage-ink) !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+
+/* Encabezado de columnas exacto Opción 2: crema plano #F1E3CE */
+.tabla {
+  max-height: calc(100vh - 228px) !important;
+  min-height: 360px !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 2px 14px !important;
+}
+#tablaArt thead th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 30 !important;
+  background: #F1E3CE !important;
+  color: #54414B !important;
+  border-top: 1px solid var(--line) !important;
+  border-bottom: 1.5px solid var(--line) !important;
+  box-shadow: 0 2px 6px rgba(41,32,43,0.05) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  text-align: center !important;
+  padding: 8px 6px !important;
+}
+#tablaArt thead th:first-child { border-radius: 10px 0 0 10px !important; }
+#tablaArt thead th:last-child { border-radius: 0 10px 10px 0 !important; }
+
+/* Filas tarjeta limpias exactas Opción 2 */
+#tablaArt tbody tr:not(.grupo-fila) td {
+  background: var(--surface) !important;
+  border-top: 1px solid var(--line) !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: 0 1px 3px rgba(41, 32, 43, 0.04) !important;
+}
+#tablaArt tbody tr:not(.grupo-fila) td:first-child {
+  border-left: 1px solid var(--line) !important;
+  border-radius: 13px 0 0 13px !important;
+}
+#tablaArt tbody tr:not(.grupo-fila) td:last-child {
+  border-right: 1px solid var(--line) !important;
+  border-radius: 0 13px 13px 0 !important;
+}
+#tablaArt tbody tr:not(.grupo-fila):hover td {
+  background: #FFFDF9 !important;
+  border-color: #D7C6B2 !important;
+}
+
+/* Pastillas 2x2 de Opciones con los colores exactos de Opción 2 */
+#tablaArt .opc-celda label {
+  background: var(--bg) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+  border-radius: 8px !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+#tablaArt .opc-celda label:nth-child(1):has(input:checked) {
+  background: var(--honey) !important;
+  border-color: var(--honey-line) !important;
+  color: var(--honey-ink) !important;
+}
+#tablaArt .opc-celda label:nth-child(2):has(input:checked) {
+  background: var(--sky) !important;
+  border-color: var(--sky-line) !important;
+  color: var(--sky-ink) !important;
+}
+#tablaArt .opc-celda label:nth-child(3):has(input:checked) {
+  background: var(--apricot) !important;
+  border-color: var(--apricot-line) !important;
+  color: var(--apricot-ink) !important;
+}
+
+/* Pasteles armónicos por categoría (incluido 3D en apricot exacto Opción 2) */
+.chip[data-cat="packs"], tr.grupo-fila[data-cat="packs"] td, .fila-cat[data-cat="packs"] { --c-bg: #EFE7F4; --c-bd: #D3C3DF; --c-tx: #6E2C42; }
+.chip[data-cat="musica"], tr.grupo-fila[data-cat="musica"] td, .fila-cat[data-cat="musica"] { --c-bg: #F3EEFF; --c-bd: #D9CBF5; --c-tx: #5D3E99; }
+.chip[data-cat="anime"], tr.grupo-fila[data-cat="anime"] td, .fila-cat[data-cat="anime"] { --c-bg: #FFEDF3; --c-bd: #F4C8D8; --c-tx: #9E3860; }
+.chip[data-cat="juegos"], tr.grupo-fila[data-cat="juegos"] td, .fila-cat[data-cat="juegos"] { --c-bg: #EDF1FF; --c-bd: #C8D3F5; --c-tx: #3B4F9E; }
+.chip[data-cat="series"], tr.grupo-fila[data-cat="series"] td, .fila-cat[data-cat="series"] { --c-bg: #E9F2FB; --c-bd: #A7C6E6; --c-tx: #214E80; }
+.chip[data-cat="peliculas"], tr.grupo-fila[data-cat="peliculas"] td, .fila-cat[data-cat="peliculas"] { --c-bg: #FFF3D6; --c-bd: #E6C478; --c-tx: #7F530C; }
+.chip[data-cat="otros"], tr.grupo-fila[data-cat="otros"] td, .fila-cat[data-cat="otros"] { --c-bg: #E7F4EC; --c-bd: #A9D4BA; --c-tx: #1F5E3F; }
+.chip[data-cat="ropa"], tr.grupo-fila[data-cat="ropa"] td, .fila-cat[data-cat="ropa"] { --c-bg: #FFF0EA; --c-bd: #F0CABB; --c-tx: #9A4832; }
+.chip[data-cat="3d"], tr.grupo-fila[data-cat="3d"] td, .fila-cat[data-cat="3d"] { --c-bg: #FFF3EA; --c-bd: #EBC1A0; --c-tx: #A3471B; }
+
+.chip, .tabs button, #tablaArt tbody tr:not(.grupo-fila) td {
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+}
+.chip.activo {
+  background: var(--berry) !important;
+  border-color: var(--berry) !important;
+  color: #FFFFFF !important;
+}
+
+/* Botón Ver detalles pack exacto */
+.btn-ver-det-pack {
+  background: var(--berry-soft) !important;
+  border: 1px dashed #C793A5 !important;
+  color: var(--berry) !important;
+  border-radius: 9px !important;
+  padding: 5px 8px !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+}
+.btn-ver-det-pack:hover { background: #EED8E1 !important; }
+</style>
+<style id="taller-fixes-v5">
+/* ===== V5: EXACTAMENTE COMO IMG_4741 & IMG_4742 ===== */
+
+/* 1. UN SOLO SCROLL EN TODA LA PÁGINA (elimina la barra doble interna de .tabla) */
+.tabla {
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+#tablaArt thead th {
+  position: sticky !important;
+  top: var(--sticky-top-h, 118px) !important;
+  z-index: 22 !important;
+  background: #F1E3CE !important;
+  color: #54414B !important;
+  border-top: 1px solid #E3D6C4 !important;
+  border-bottom: 1.5px solid #DECAB1 !important;
+  box-shadow: 0 3px 8px rgba(41, 32, 43, 0.06) !important;
+}
+@media (max-width: 1020px) {
+  .tabla { overflow-x: auto !important; }
+  #tablaArt thead th { top: 0 !important; }
+}
+
+/* 2. NEGOCIO Y CONTACTO: 3 columnas compactas con acentos de color (sin scroll eterno) */
+#ajustes {
+  display: grid !important;
+  columns: auto !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-items: start !important;
+  max-width: 1320px !important;
+  width: 100% !important;
+}
+#ajustes > .campo {
+  padding: 12px 13px !important;
+  margin: 0 !important;
+  gap: 7px !important;
+  border-radius: 15px !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #E3D6C4 !important;
+  box-shadow: 0 2px 8px rgba(41,32,43,0.04) !important;
+}
+#ajustes > .campo:nth-child(5n+1) { border-top: 4px solid #6E2C42 !important; }
+#ajustes > .campo:nth-child(5n+2) { border-top: 4px solid #C86432 !important; }
+#ajustes > .campo:nth-child(5n+3) { border-top: 4px solid #1F5E3F !important; }
+#ajustes > .campo:nth-child(5n+4) { border-top: 4px solid #214E80 !important; }
+#ajustes > .campo:nth-child(5n+5) { border-top: 4px solid #9A6B16 !important; }
+#ajustes > .campo > label {
+  font-size: 0.94rem !important;
+  padding-bottom: 4px !important;
+}
+#ajustes .campo .campo {
+  padding: 6px 8px !important;
+  gap: 3px !important;
+  border-radius: 9px !important;
+  background: #FCF8F3 !important;
+}
+#ajustes input[type="text"],
+#ajustes input[type="url"],
+#ajustes input[type="number"],
+#ajustes input[type="tel"],
+#ajustes input[type="password"],
+#ajustes textarea,
+#ajustes select {
+  padding: 6px 9px !important;
+  font-size: 0.82rem !important;
+}
+#ajustes textarea { min-height: 56px !important; }
+#ajustes small, #ajustes .nota, #ajustes .pista {
+  font-size: 0.72rem !important;
+  line-height: 1.3 !important;
+}
+
+/* 3. CATEGORÍAS: marco blanco limpio con las 9 en 2 columnas compactas */
+#t-categorias:not([hidden]) {
+  background: #FFFFFF !important;
+  border: 1.5px solid #E3D6C4 !important;
+  border-radius: 18px !important;
+  padding: 16px 18px !important;
+  max-width: 1080px !important;
+  box-shadow: 0 3px 12px rgba(41,32,43,0.05) !important;
+}
+
+/* 4. COLORES: Estudio 2 columnas (Paleta principal + Vista previa instantánea) */
+#t-colores:not([hidden]) .colores-studio {
+  display: grid !important;
+  grid-template-columns: 1.15fr 0.85fr !important;
+  gap: 14px !important;
+  max-width: 1120px !important;
+  align-items: start !important;
+}
+.colores-card {
+  background: #FFFFFF !important;
+  border: 1.5px solid #E3D6C4 !important;
+  border-radius: 18px !important;
+  padding: 15px 17px !important;
+  box-shadow: 0 3px 12px rgba(41,32,43,0.05) !important;
+}
+.colores-card h3 {
+  font-family: "Fredoka", "DM Sans", sans-serif !important;
+  color: #6E2C42 !important;
+  margin: 0 0 6px 0 !important;
+  font-size: 1.04rem !important;
+}
+#colores {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 9px !important;
+  max-width: none !important;
+}
+#colores > label, #colores > div {
+  flex-direction: row !important;
+  align-items: center !important;
+  text-align: left !important;
+  padding: 8px 10px !important;
+  border-radius: 12px !important;
+  background: #FCF8F3 !important;
+  border: 1.5px solid #E3D6C4 !important;
+  gap: 10px !important;
+  font-size: 0.83rem !important;
+}
+#colores input[type="color"] {
+  width: 38px !important;
+  height: 32px !important;
+  border-radius: 8px !important;
+  border: 1px solid #D8C5B0 !important;
+  flex: 0 0 38px !important;
+}
+.preview-mini {
+  border-radius: 14px;
+  border: 1.5px solid #E3D6C4;
+  overflow: hidden;
+  background: var(--pv-bg, #F6F1E9);
+}
+.preview-mini-top {
+  background: var(--pv-top, #FBF0DF);
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #E3D6C4;
+}
+.preview-mini-btn {
+  background: var(--pv-acc, #6E2C42);
+  color: #FFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.preview-mini-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px;
+}
+.preview-mini-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #3B2D36;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+/* 5. AYUDA: 3 columnas compactas con bordes cálidos */
+#t-ayuda.ayuda:not([hidden]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  max-width: 1280px !important;
+}
+#t-ayuda .ayuda-card {
+  padding: 12px 14px !important;
+  border-left: 4px solid #6E2C42 !important;
+}
+#t-ayuda .ayuda-card:nth-child(3n+2) { border-left-color: #C86432 !important; }
+#t-ayuda .ayuda-card:nth-child(3n+3) { border-left-color: #214E80 !important; }
+
+/* Ocultar el icono de carpeta amarillo en fila de descripción para verse tan limpio como el boceto */
+#tablaArt td:nth-child(9) button.carpeta,
+#tablaArt td:nth-child(9) .btn-foto-fila {
+  opacity: 0.45 !important;
+  transition: opacity 0.15s ease !important;
+}
+#tablaArt tbody tr:hover td:nth-child(9) button.carpeta,
+#tablaArt tbody tr:hover td:nth-child(9) .btn-foto-fila {
+  opacity: 1 !important;
+}
+
+@media (max-width: 980px) {
+  #ajustes { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #t-colores:not([hidden]) .colores-studio { grid-template-columns: 1fr !important; }
+  #t-ayuda.ayuda:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 680px) {
+  #ajustes, #t-ayuda.ayuda:not([hidden]), #colores { grid-template-columns: 1fr !important; }
+}
+</style>
+<style id="taller-fixes-v6">
+/* ===== V6: PULIDO FINAL SEGÚN IMG_4743 ===== */
+
+/* 1. STICKY REAL SIN CORTES: quitar overflow:hidden en ancestros de #tablaArt */
+main, #t-articulos, #t-articulos .tabla {
+  overflow: visible !important;
+}
+#tablaArt thead th {
+  position: sticky !important;
+  top: var(--sticky-top-h, 118px) !important;
+  z-index: 25 !important;
+  background: #F1E3CE !important;
+  color: #54414B !important;
+}
+@media (max-width: 1020px) {
+  #t-articulos .tabla { overflow-x: auto !important; }
+  #tablaArt thead th { top: 0 !important; }
+}
+
+/* 2. MODAL EDITAR / AGREGAR: más color, calidez y detalle decorativo */
+dialog#formArt form {
+  background: linear-gradient(160deg, #FFF7EE 0%, #FDF0F4 55%, #F4F7FC 100%) !important;
+  border: 2px solid #DEC0CE !important;
+}
+dialog#formArt .form-head-row {
+  background: linear-gradient(135deg, #FBDCC2 0%, #F4CBD9 100%) !important;
+  border-bottom: 2px solid #DEC0CE !important;
+}
+dialog#formArt .f-img,
+dialog#formArt .foto-prev {
+  background: linear-gradient(135deg, #FFF5E8 0%, #FCEBF1 100%) !important;
+  border: 2px dashed #C793A5 !important;
+}
+dialog#formArt #fFlagsGrid {
+  background: linear-gradient(135deg, #FFF9F0 0%, #F6EFF9 100%) !important;
+  border: 1.5px solid #DEC6D4 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8) !important;
+}
+dialog#formArt #fPiezasBox {
+  background: linear-gradient(135deg, #F3EEFF 0%, #FFF6EE 100%) !important;
+  border: 1.5px solid #CBB7E8 !important;
+  border-radius: 14px !important;
+}
+dialog#formArt #fPiezasBox > summary {
+  color: #563780 !important;
+  font-family: "Fredoka", "DM Sans", sans-serif !important;
+}
+
+/* 3. CATEGORÍAS: difuminado pastel suave de izquierda hacia el centro */
+#cats .fila-cat {
+  background: linear-gradient(90deg, var(--c-bg, #FBF0DF) 0%, var(--c-bg, #FBF0DF) 18%, #FFFDF9 62%, #FFFFFF 100%) !important;
+  border: 1.5px solid var(--c-bd, #E3D6C4) !important;
+  border-left: 6px solid var(--c-tx, #6E2C42) !important;
+}
+
+/* 4. NEGOCIO Y CONTACTO: 4 columnas compactas tipo ficha vertical */
+#ajustes {
+  display: grid !important;
+  columns: auto !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  align-items: start !important;
+  max-width: 1420px !important;
+}
+#ajustes > .campo {
+  padding: 10px 11px !important;
+  gap: 5px !important;
+  border-radius: 13px !important;
+}
+#ajustes > .campo > label {
+  font-size: 0.88rem !important;
+  padding-bottom: 3px !important;
+}
+#ajustes .campo .campo {
+  padding: 5px 7px !important;
+  gap: 2px !important;
+}
+#ajustes input[type="text"],
+#ajustes input[type="url"],
+#ajustes input[type="number"],
+#ajustes input[type="tel"],
+#ajustes input[type="password"],
+#ajustes textarea,
+#ajustes select {
+  padding: 5px 8px !important;
+  font-size: 0.79rem !important;
+}
+#ajustes textarea { min-height: 46px !important; }
+#ajustes small, #ajustes .nota, #ajustes .pista {
+  font-size: 0.69rem !important;
+  line-height: 1.26 !important;
+}
+#ajustes img { max-width: 58px !important; max-height: 58px !important; }
+
+/* 5. AYUDA: 4 columnas compactas */
+#t-ayuda.ayuda:not([hidden]) {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  max-width: 1420px !important;
+}
+#t-ayuda .ayuda-card {
+  padding: 10px 12px !important;
+}
+#t-ayuda .ayuda-card h3 {
+  font-size: 0.92rem !important;
+  margin-bottom: 5px !important;
+}
+#t-ayuda .ayuda-card p, #t-ayuda .ayuda-card li {
+  font-size: 0.79rem !important;
+  line-height: 1.38 !important;
+}
+
+@media (max-width: 1180px) {
+  #ajustes, #t-ayuda.ayuda:not([hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 900px) {
+  #ajustes, #t-ayuda.ayuda:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 640px) {
+  #ajustes, #t-ayuda.ayuda:not([hidden]) { grid-template-columns: 1fr !important; }
+}
+</style>
+<style id="taller-fixes-v7">
+/* ===== V7: STICKY REAL MULTI-BANDA + MASONRY 3 COLUMNAS EXACTO (IMG_4745) ===== */
+
+/* Ningún ancestro debe cortar sticky */
+html:not(.modal-abierto), body:not(.modal-abierto),
+.layout, #t-articulos, #t-articulos .tabla {
+  overflow: visible !important;
+}
+
+/* Banda 1: cabecera durazno pegada arriba del todo */
+.top {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 50 !important;
+  background: #FBF0DF !important;
+  border-bottom: 1.5px solid #E3D6C4 !important;
+  box-shadow: 0 4px 14px rgba(41, 32, 43, 0.07) !important;
+}
+
+/* Banda 2: chips + buscador pegados justo debajo de .top */
+#t-articulos .sticky-tools {
+  position: sticky !important;
+  top: var(--top-h, 96px) !important;
+  z-index: 40 !important;
+  background: #F6F1E9 !important;
+  padding-top: 8px !important;
+  padding-bottom: 6px !important;
+  border-bottom: 1px solid #E3D6C4 !important;
+}
+
+/* Banda 3: títulos de columna (#tablaArt thead th) pegados justo debajo de .sticky-tools */
+#tablaArt thead th {
+  position: sticky !important;
+  top: calc(var(--top-h, 96px) + var(--tools-h, 112px)) !important;
+  z-index: 30 !important;
+  background: #F1E3CE !important;
+  color: #54414B !important;
+  border-top: 1px solid #E3D6C4 !important;
+  border-bottom: 1.5px solid #DECAB1 !important;
+  box-shadow: 0 3px 8px rgba(41, 32, 43, 0.07) !important;
+}
+
+@media (max-width: 1020px) {
+  #t-articulos .tabla { overflow-x: auto !important; }
+  #t-articulos .sticky-tools, #tablaArt thead th { position: static !important; }
+}
+
+/* NEGOCIO Y CONTACTO: masonry 3 columnas compacto (cero huecos estirados, igual a IMG_4745) */
+#ajustes {
+  display: block !important;
+  columns: 3 !important;
+  column-gap: 13px !important;
+  max-width: 1360px !important;
+  width: 100% !important;
+}
+#ajustes > .campo {
+  display: flex !important;
+  flex-direction: column !important;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  width: 100% !important;
+  margin: 0 0 13px 0 !important;
+  padding: 11px 13px !important;
+  border-radius: 15px !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #E3D6C4 !important;
+  box-shadow: 0 2px 8px rgba(41,32,43,0.04) !important;
+}
+
+/* AYUDA: masonry 3 columnas compacto (igual a IMG_4745) */
+#t-ayuda.ayuda:not([hidden]) {
+  display: block !important;
+  columns: 3 !important;
+  column-gap: 13px !important;
+  max-width: 1360px !important;
+  width: 100% !important;
+}
+#t-ayuda .ayuda-card {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  margin: 0 0 13px 0 !important;
+  padding: 12px 14px !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #E3D6C4 !important;
+  border-left: 5px solid #6E2C42 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 8px rgba(41,32,43,0.04) !important;
+}
+
+@media (max-width: 1020px) {
+  #ajustes, #t-ayuda.ayuda:not([hidden]) { columns: 2 !important; }
+}
+@media (max-width: 640px) {
+  #ajustes, #t-ayuda.ayuda:not([hidden]) { columns: 1 !important; }
+}
+</style>
+<style id="taller-fixes-v8">
+/* ===== V8: CONTINUOUS SOLID STICKY BAR + FULL-CARD PASTEL GRADIENTS (media-8AB820F5 / media-C9620C85) ===== */
+
+/* 1. Barra de títulos de columna 100% continua (sin rayitas divisorias ni hueco) */
+#t-articulos .bulk-bar {
+  margin-bottom: 0 !important;
+  border-radius: 12px 12px 0 0 !important;
+  border-bottom: none !important;
+}
+#tablaArt thead th {
+  border-left: none !important;
+  border-right: none !important;
+  border-top: 1px solid #DECAB1 !important;
+  border-bottom: 1.5px solid #D9C1A4 !important;
+  background: #F1E3CE !important;
+  box-shadow: 2px 0 0 #F1E3CE, -2px 0 0 #F1E3CE, 0 3px 8px rgba(41, 32, 43, 0.06) !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+#tablaArt thead th:first-child {
+  border-radius: 10px 0 0 10px !important;
+  box-shadow: 2px 0 0 #F1E3CE, 0 3px 8px rgba(41, 32, 43, 0.06) !important;
+}
+#tablaArt thead th:last-child {
+  border-radius: 0 10px 10px 0 !important;
+  box-shadow: -2px 0 0 #F1E3CE, 0 3px 8px rgba(41, 32, 43, 0.06) !important;
+}
+
+/* 2. NEGOCIO Y CONTACTO: tarjetas completas en degradado pastel suave (igual a media-8AB820F5) */
+#ajustes > .campo {
+  border-top-width: 1.5px !important;
+  border-radius: 18px !important;
+  padding: 15px 16px !important;
+  box-shadow: 0 2px 10px rgba(41, 32, 43, 0.04) !important;
+}
+#ajustes > .campo:nth-child(6n+1) {
+  background: linear-gradient(160deg, #FFFDFB 0%, #FBF0EE 100%) !important;
+  border: 1.5px solid #E9D6D2 !important;
+}
+#ajustes > .campo:nth-child(6n+2) {
+  background: linear-gradient(160deg, #FFFDFB 0%, #FBF3E4 100%) !important;
+  border: 1.5px solid #EBDBC1 !important;
+}
+#ajustes > .campo:nth-child(6n+3) {
+  background: linear-gradient(160deg, #FFFDFB 0%, #EEF6F0 100%) !important;
+  border: 1.5px solid #CFE3D5 !important;
+}
+#ajustes > .campo:nth-child(6n+4) {
+  background: linear-gradient(160deg, #FFFDFB 0%, #EEF4FB 100%) !important;
+  border: 1.5px solid #D0DFEE !important;
+}
+#ajustes > .campo:nth-child(6n+5) {
+  background: linear-gradient(160deg, #FFFDFB 0%, #F4EFFB 100%) !important;
+  border: 1.5px solid #DFD4ED !important;
+}
+#ajustes > .campo:nth-child(6n+6) {
+  background: linear-gradient(160deg, #FFFDFB 0%, #FDF2E8 100%) !important;
+  border: 1.5px solid #EED9C6 !important;
+}
+#ajustes > .campo > label {
+  border-bottom: none !important;
+  padding-bottom: 2px !important;
+  color: #3D2833 !important;
+  font-size: 0.96rem !important;
+}
+#ajustes .campo .campo {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid rgba(110, 44, 66, 0.09) !important;
+}
+
+/* 3. AYUDA: tarjetas pastel completas suaves (igual a media-C9620C85) */
+#t-ayuda .ayuda-card {
+  border-left-width: 1.5px !important;
+  border-radius: 18px !important;
+  padding: 15px 16px !important;
+  box-shadow: 0 2px 10px rgba(41, 32, 43, 0.04) !important;
+}
+#t-ayuda .ayuda-card:nth-child(4n+1) {
+  background: linear-gradient(160deg, #FFFDFB 0%, #EEF3F9 100%) !important;
+  border: 1.5px solid #D5E0EE !important;
+}
+#t-ayuda .ayuda-card:nth-child(4n+2) {
+  background: linear-gradient(160deg, #FFFDFB 0%, #FBF2E6 100%) !important;
+  border: 1.5px solid #EBDAC5 !important;
+}
+#t-ayuda .ayuda-card:nth-child(4n+3) {
+  background: linear-gradient(160deg, #FFFDFB 0%, #EEF6F1 100%) !important;
+  border: 1.5px solid #CFE3D6 !important;
+}
+#t-ayuda .ayuda-card:nth-child(4n+4) {
+  background: linear-gradient(160deg, #FFFDFB 0%, #FBF0F4 100%) !important;
+  border: 1.5px solid #EBD5DE !important;
+}
+#t-ayuda .ayuda-card h3 {
+  color: #3D2833 !important;
+  font-size: 0.96rem !important;
+}
+</style>
+<style id="taller-fixes-v9">
+/* ===== V9: ENCABEZADO COMPACTO EXACTO DE OPCIÓN 2 (image_c15167.jpg) ===== */
+.top {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  grid-template-areas:
+    "brand barra"
+    "tabs tabs" !important;
+  align-items: center !important;
+  gap: 7px 14px !important;
+  padding: 9px 16px 8px !important;
+  background: #FBF0DF !important;
+  border-bottom: 1.5px solid #E3D6C4 !important;
+}
+.top > h1 {
+  grid-area: brand !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  font-family: "Fredoka", "DM Sans", sans-serif !important;
+  font-size: 1.15rem !important;
+  color: #6E2C42 !important;
+  white-space: nowrap !important;
+}
+.top > h1::before {
+  content: "📌" !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 11px !important;
+  background: #6E2C42 !important;
+  color: #FFF !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  font-size: 1rem !important;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18) !important;
+  flex: 0 0 34px !important;
+}
+.top > .barra {
+  grid-area: barra !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: wrap !important;
+  gap: 7px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.top > .barra #estado,
+.top > .barra #mensaje {
+  font-size: 0.75rem !important;
+  color: #655866 !important;
+}
+.top > .barra button {
+  padding: 6px 11px !important;
+  font-size: 0.8rem !important;
+  border-radius: 10px !important;
+}
+.top > nav.tabs {
+  grid-area: tabs !important;
+  background: #FFFDF9 !important;
+  border: 1px solid rgba(110, 44, 66, 0.1) !important;
+  border-radius: 12px !important;
+  padding: 5px 8px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+@media (max-width: 900px) {
+  .top {
+    grid-template-columns: 1fr !important;
+    grid-template-areas:
+      "brand"
+      "barra"
+      "tabs" !important;
+  }
+  .top > .barra { justify-content: flex-start !important; }
+}
+</style>
 </head>
 <body>
 
@@ -494,7 +2161,7 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
 
 <dialog id="formArt">
   <div class="form-art">
-    <h2 id="formTitulo">Agregar artículo</h2>
+    <div class="form-head-row"><h2 id="formTitulo">Agregar artículo</h2><span class="badge-pla-fixed" id="fBadgePLA" hidden>PLA</span></div>
     <div class="form-cuerpo">
       <div class="form-foto">
         <div class="form-prev" id="fPrev">📷</div>
@@ -503,7 +2170,7 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
       </div>
       <div class="form-campos">
         <label>Nombre *<input id="fNombre" placeholder="ej. Pin Snoopy durmiendo"></label>
-        <label>Nombre corto (solo editor)<input id="fAlias" placeholder="Ej. Cocodrilo Loki"></label>
+        <label>Alias / palabras de búsqueda<input id="fAlias" placeholder="Ej. Cocodrilo Loki"></label>
         <label>Categoría<select id="fCat"></select></label>
         <details class="pz-box" id="f3DBox" style="margin-top:10px" hidden>
       <summary onclick="return false">🧊 Datos de la pieza 3D</summary>
@@ -517,17 +2184,19 @@ tr.grupo-fila td { padding: 0; background: #F5EBDD; border-top: 3px solid var(--
       </div>
       <label style="display:block;margin-top:8px">Texto de encargo personalizado (opcional)<textarea id="fEncargoTexto" rows="2" placeholder="vacío = texto general de 3D"></textarea></label>
     </details>
-        <div class="dos">
-          <label>Precio<input id="fPrecio" type="number" min="0" step="0.01" placeholder="ej. 1.50"></label>
-          <label>Cantidad<input id="fCantidad" type="number" min="0" step="1"></label>
+        <div class="form-step-grid">
+          <label>Precio ($)<div class="form-step"><button type="button" id="fPrecioMenos" aria-label="Bajar precio">−</button><input id="fPrecio" type="number" min="0" step="0.01" placeholder="1.50"><button type="button" id="fPrecioMas" aria-label="Subir precio">+</button></div></label>
+          <label>Cantidad<div class="form-step"><button type="button" id="fCantidadMenos" aria-label="Bajar cantidad">−</button><input id="fCantidad" type="number" min="0" step="1"><button type="button" id="fCantidadMas" aria-label="Subir cantidad">+</button></div></label>
         </div>
         <label>Descripción<textarea id="fDesc" rows="3" placeholder="Una o dos líneas"></textarea></label>
         <label>Medidas (opcional)<input id="fMedidas" placeholder="ej. 3 × 2.5 cm"></label>
-        <label class="check"><input type="checkbox" id="fVerMedidas"> Mostrar las medidas de este pin</label>
-        <label class="check"><input type="checkbox" id="fNuevo"> ✨ Marcar como nuevo</label>
-        <label class="check"><input type="checkbox" id="fBroche"> Ofrece broche de seguridad</label>
-        <label class="check"><input type="checkbox" id="fEncargo"> Permitir pedido especial si se agota</label>
-        <label class="check"><input type="checkbox" id="fEnCamino"> <span id="fEnCaminoLbl">Viene en camino</span></label>
+        <div class="form-flags-2x2" id="fFlagsGrid">
+          <label class="check"><input type="checkbox" id="fNuevo"> ✨ Nuevo</label>
+          <label class="check"><input type="checkbox" id="fEnCamino"> <span id="fEnCaminoLbl">🚚 En camino</span></label>
+          <label class="check"><input type="checkbox" id="fVerMedidas"> 📏 Mostrar medidas</label>
+          <label class="check"><input type="checkbox" id="fEncargo"> Encargo si se agota</label>
+          <label class="check" id="fBrocheWrap"><input type="checkbox" id="fBroche"> 🔒 Broche</label>
+        </div>
         <small class="nota-camino-form" id="fNotaCamino">Si todavía quedan unidades, seguirán apareciendo como disponibles. Cuando recibas la reposición, desmarca esta casilla.</small>
       </div>
     </div>
@@ -674,7 +2343,7 @@ function controlPrecio(input, precioBase = () => 0) {
   grupo.append(boton(-1), input, boton(1));
   return grupo;
 }
-for (const id of ["fPrecio", "fPrecioPack"]) {
+for (const id of ["fPrecioPack"]) {
   const input = $(id);
   const label = input.parentElement;
   label.htmlFor = id;
@@ -716,16 +2385,19 @@ const AJUSTES_BASE = {
   yappy: { activo: false, numero: "", nombre: "", qr: "Fotos/yappy-qr.png", texto: "Escanea el QR o envía el pago al número. Luego presiona «Ya pagué» para mandarnos tu comprobante por WhatsApp." },
   encargo: { activo: true, cargo: 1, modo: "pieza", maximo: 10, tiempo: "", texto: "Este pin está agotado por ahora, pero lo podemos conseguir para ti con un pedido especial." },
   broche: { activo: true, precio: 0.5, cantidad: 20, texto: "Broche trasero de mayor seguridad para evitar robos o pérdidas." },
+  aviso: { activo: true, texto: "", boton: "Ver Novedades →" },
+  comprimirFotos: true,
   colores: COLORES_BASE
 };
 
 function normalizar(d) {
   const aj = { ...AJUSTES_BASE, ...(d.ajustes || {}) };
   aj.broche = { ...AJUSTES_BASE.broche, ...((d.ajustes || {}).broche || {}) };
+  aj.aviso = { ...AJUSTES_BASE.aviso, ...((d.ajustes || {}).aviso || {}) };
+  if (typeof aj.comprimirFotos !== "boolean") aj.comprimirFotos = true;
   aj.colores = { ...COLORES_BASE, ...((d.ajustes || {}).colores || {}) };
   aj.encargo = { ...AJUSTES_BASE.encargo, ...((d.ajustes || {}).encargo || {}) };
   if ((d.ajustes || {}).encargoPorCategoria && typeof (d.ajustes || {}).encargoPorCategoria === "object") aj.encargoPorCategoria = { ...(d.ajustes || {}).encargoPorCategoria };
-  if ((d.ajustes || {}).aviso) aj.aviso = { ...(d.ajustes || {}).aviso };
   aj.yappy = { ...AJUSTES_BASE.yappy, ...((d.ajustes || {}).yappy || {}) };
   aj.github = { ...AJUSTES_BASE.github, ...((d.ajustes || {}).github || {}) };
   const categorias = (d.categorias || []).map(c => typeof c === "string" ? { nombre: c, emoji: "" } : (c.oculta ? { nombre: c.nombre, emoji: c.emoji || "", oculta: true } : { nombre: c.nombre, emoji: c.emoji || "" }));
@@ -906,8 +2578,56 @@ async function igualesFotos(a,b) {
   const u=new Uint8Array(x),v=new Uint8Array(y);
   return u.every((n,i)=>n===v[i]);
 }
+function fmtPeso(b) {
+  return b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+}
+async function comprimirFotoSiAplica(file) {
+  if (!file || (datos && datos.ajustes && datos.ajustes.comprimirFotos === false)) return { file, info: "" };
+  if (!/^image\//i.test(file.type || "") || /gif|svg\+xml/i.test(file.type || "")) return { file, info: "" };
+  try {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((res, rej) => {
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = () => rej(new Error("No se pudo leer la imagen"));
+        im.src = url;
+      });
+      const maxSide = 1024;
+      const w0 = img.naturalWidth || img.width;
+      const h0 = img.naturalHeight || img.height;
+      if (!w0 || !h0) return { file, info: "" };
+      if (w0 <= maxSide && h0 <= maxSide && file.size <= 160 * 1024) return { file, info: "" };
+      const scale = Math.min(1, maxSide / Math.max(w0, h0));
+      const w = Math.max(1, Math.round(w0 * scale));
+      const h = Math.max(1, Math.round(h0 * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return { file, info: "" };
+      const esPng = /image\/png/i.test(file.type);
+      const salidaTipo = esPng ? "image/png" : "image/jpeg";
+      if (!esPng) { ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h); }
+      ctx.drawImage(img, 0, 0, w, h);
+      const blob = await new Promise(res => canvas.toBlob(res, salidaTipo, esPng ? undefined : 0.86));
+      if (!blob || blob.size >= file.size) return { file, info: "" };
+      const nombreFinal = esPng ? file.name : (file.name.replace(/\.[^.]+$/, "") || "foto") + ".jpg";
+      const out = new File([blob], nombreFinal, { type: salidaTipo, lastModified: file.lastModified || Date.now() });
+      return { file: out, info: " · comprimida " + fmtPeso(file.size) + " → " + fmtPeso(out.size) };
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  } catch (err) {
+    return { file, info: "" };
+  }
+}
 async function elegirFoto(file,alRuta) {
   if(!file)return false;
+  if(/\.heic$/i.test(file.name||"") || /heic|heif/i.test(file.type||"")) {
+    mensaje("Elige una foto JPEG, PNG, WebP o AVIF para que se vea en todos los dispositivos.", true);
+    return false;
+  }
   try {
     let ruta='';
     if(conectado) {
@@ -926,31 +2646,11 @@ async function elegirFoto(file,alRuta) {
       if(ruta===null)return false;
     }
     ruta=rutaFotoValida(ruta);
-    fotosPendientes.set(ruta,file); alRuta(ruta);
-    mensaje('Foto vinculada: '+ruta+(ghListo()?' · se subirá al presionar Publicar':''));
+    const comp=await comprimirFotoSiAplica(file);
+    fotosPendientes.set(ruta,comp.file); alRuta(ruta);
+    mensaje('Foto vinculada: '+ruta+comp.info+(ghListo()?' · se subirá al presionar Publicar':''));
     return true;
   } catch(error) { mensaje('No se vinculó la foto: '+error.message); return false; }
-}
-/* Reduce las fotos pesadas sin cambiarles el nombre ni el formato (AVIF no se toca) */
-async function aligerar(f) {
-  const ext = (f.name.match(/\.(jpe?g|png|webp)$/i) || [])[1];
-  if (!ext || f.size <= 250 * 1024) return f;
-  try {
-    const bmp = await createImageBitmap(f);
-    const k = Math.min(1, 1100 / Math.max(bmp.width, bmp.height));
-    const c = document.createElement("canvas");
-    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
-    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
-    const tipo = /png/i.test(ext) ? "image/png" : /webp/i.test(ext) ? "image/webp" : "image/jpeg";
-    const blob = await new Promise(r => c.toBlob(r, tipo, 0.82));
-    return blob && blob.size < f.size * 0.85 ? new File([blob], f.name, { type: tipo }) : f;
-  } catch (e) { return f; }
-}
-async function guardarEnRuta(ruta, archivo) {
-  const partes = rutaFotoValida(ruta).split('/'); let dir = carpeta;
-  for (const p of partes.slice(0, -1)) dir = await dir.getDirectoryHandle(p);
-  const w = await (await dir.getFileHandle(partes.at(-1))).createWritable();
-  await w.write(archivo); await w.close();
 }
 // Rebuild pending uploads from current references, including after reopening.
 async function prepararFotosPublicacion(base,sha,pref) {
@@ -968,11 +2668,6 @@ async function prepararFotosPublicacion(base,sha,pref) {
     if(!archivo) {
       if(!remoto.has(pref+ruta))throw new Error('Conecta la carpeta o vuelve a seleccionar '+ruta+' para poder subirla.');
       continue;
-    }
-    // Fotos nuevas que aún no están en GitHub: se aligeran antes de subirlas
-    if(!remoto.has(pref+ruta) && ruta!==datos.ajustes.logo && ruta!==datos.ajustes.yappy?.qr) {
-      const ligera=await aligerar(archivo);
-      if(ligera!==archivo) { if(conectado) await guardarEnRuta(ruta,ligera); archivo=ligera; fotosPendientes.set(ruta,ligera); }
     }
     const bytes=new Uint8Array(await archivo.arrayBuffer());
     const cabecera=new TextEncoder().encode('blob '+bytes.length+'\0');
@@ -1006,8 +2701,18 @@ function fijarMedidas(v) {
 }
 $("medTop").addEventListener("change", () => { fijarMedidas($("medTop").checked); cambio(); });
 function tdMedidas(a) {
+  const esPack = (typeof normTxt === "function" ? normTxt(a.categoria) : String(a.categoria || "").toLowerCase()) === "packs";
+  if (esPack && typeof window.abrirDetallesPack === "function") {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-ver-det-pack";
+    btn.textContent = "Ver detalles";
+    btn.title = "Ver las medidas individuales de cada pin del pack";
+    btn.addEventListener("click", () => window.abrirDetallesPack(a));
+    const td = celda(btn); td.className = "medidas"; return td;
+  }
   const i = campo(a, "medidas"); i.placeholder = "ej. 3 × 2.5 cm";
-  const v = document.createElement("input"); v.type = "checkbox"; v.checked = a.verMedidas !== false; v.title = "Mostrar las medidas de este pin";
+  const v = document.createElement("input"); v.type = "checkbox"; v.checked = a.verMedidas !== false; v.title = "Mostrar medidas";
   v.addEventListener("change", () => { a.verMedidas = v.checked; cambio(); });
   const check = document.createElement("div"); check.className = "chk-celda"; check.append(v);
   const cont = document.createElement("div"); cont.className = "medidas-control"; cont.append(check, i);
@@ -1187,7 +2892,7 @@ function crearFila(a) {
   });
 
   const esPack = Array.isArray(a.piezas) && a.piezas.length;
-  const ed = document.createElement("button"); ed.className = "x editar-fila"; ed.textContent = esPack ? "✏️ 📦" + a.piezas.length : "✏️";
+  const ed = document.createElement("button"); ed.className = "x editar-fila"; ed.textContent = "✏️";
   ed.title = esPack ? `Editar pack (${a.piezas.length} piezas)` : "Editar con el formulario completo";
   ed.addEventListener("click", () => abrirFormulario(a));
   const acciones = document.createElement("div"); acciones.className = "acciones-fila"; acciones.append(ed, x);
@@ -1419,23 +3124,24 @@ function sincronizarCamposCat(catVal) {
     const nodo = lab && (lab.querySelector("span") || [...lab.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()));
     if (nodo) nodo.textContent = " " + texto + " ";
   };
-  rotular("fVerMedidas", es3 ? "Mostrar el tamaño" : "Mostrar las medidas de este pin");
+  rotular("fVerMedidas", es3 ? "Mostrar el tamaño" : "Mostrar medidas");
   rotular("fMedidas", es3 ? "Tamaño (opcional)" : "Medidas (opcional)");
-  rotular("fEncargo", es3 ? "Se puede encargar si se agota" : "Permitir pedido especial si se agota");
+  rotular("fEncargo", es3 ? "Se puede encargar si se agota" : "Encargo si se agota");
   $("fNombre").placeholder = es3 ? "ej. Figura de dragón" : "ej. Pin Snoopy durmiendo";
   $("formTitulo").textContent = (editando ? "Editar " : "Agregar ") + (es3 ? "pieza 3D" : "artículo");
   const esPack = !es3 || (Array.isArray(fPz) && fPz.length > 0);   // cualquier categoría de pines puede tener piezas
   $("fBroche").disabled = es3;
   if (es3) $("fBroche").checked = false;
-  if ($("fBroche").parentElement) $("fBroche").parentElement.style.display = es3 ? "none" : "";
-  if ($("fEnCaminoLbl")) $("fEnCaminoLbl").textContent = es3 ? "En proceso" : "Viene en camino";
-  if ($("fNotaCamino")) $("fNotaCamino").textContent = es3
-    ? "Si todavía quedan unidades, seguirán visibles como disponibles. Cuando termines de fabricarlas, desmarca esta casilla."
-    : "Si todavía quedan unidades, seguirán apareciendo como disponibles. Cuando recibas la reposición, desmarca esta casilla.";
+  const faCard = document.querySelector("#formArt .form-art");
+  if (faCard) faCard.classList.toggle("modo-3d", es3);
+  if ($("fBadgePLA")) $("fBadgePLA").hidden = !es3;
+  if ($("fBrocheWrap")) $("fBrocheWrap").style.display = es3 ? "none" : "";
+  if ($("fEnCaminoLbl")) $("fEnCaminoLbl").textContent = "🚚 En camino";
+  if ($("fNotaCamino")) $("fNotaCamino").textContent = "Si todavía quedan unidades, seguirán apareciendo como disponibles. Cuando recibas la reposición o pedido, desmarca «En camino».";
   if ($("f3DBox")) {
-    $("f3DBox").hidden = !es3;
-    $("f3DBox").style.display = es3 ? "" : "none";
-    $("f3DBox").open = es3;
+    $("f3DBox").hidden = true;
+    $("f3DBox").style.display = "none";
+    $("f3DBox").open = false;
   }
   if ($("fPiezasBox")) {
     $("fPiezasBox").hidden = !esPack;
@@ -1496,10 +3202,6 @@ function fila(etiqueta, el, nota) {
 }
 function renderAjustes() {
   const a = datos.ajustes, c = $("ajustes"); c.innerHTML = "";
-  if (!a.aviso) a.aviso = { activo: true, texto: "🎁 Nuevo: 9 packs curados con descuento · 👕 3 suéteres XL con pin a elección" };
-  const avOn = document.createElement("input"); avOn.type = "checkbox"; avOn.checked = a.aviso.activo !== false;
-  avOn.addEventListener("change", () => { a.aviso.activo = avOn.checked; cambio(); });
-  c.append(fila("Mostrar aviso de arriba", avOn), fila("Texto del aviso", campo(a.aviso, "texto"), "La franja superior de la web. El botón sigue llevando a lo marcado como Nuevo."));
 
   const lineas = document.createElement("textarea"); lineas.rows = 4; lineas.value = (a.lineas || []).join("\n");
   lineas.addEventListener("input", () => { a.lineas = lineas.value.split("\n").map(s => s.trim()).filter(Boolean); cambio(); });
@@ -1588,10 +3290,31 @@ function renderAjustes() {
   const medLbl = document.createElement("label"); medLbl.style.cssText = "display:flex;gap:8px;align-items:center";
   medLbl.append(medChk, "Mostrar las medidas en el catálogo");
 
+  if (!a.aviso || typeof a.aviso !== "object") a.aviso = { activo: true, texto: "", boton: "Ver Novedades →" };
+  const avBox = document.createElement("div");
+  const avAct = document.createElement("input"); avAct.type = "checkbox"; avAct.checked = a.aviso.activo !== false;
+  avAct.addEventListener("change", () => { a.aviso.activo = avAct.checked; cambio(); });
+  const avLbl = document.createElement("label"); avLbl.style.cssText = "display:flex;gap:8px;align-items:center;margin-bottom:8px";
+  avLbl.append(avAct, "Mostrar aviso superior en la web");
+  const avTxt = campo(a.aviso, "texto");
+  avTxt.placeholder = "ej. 🎁 Nuevo: 9 packs curados con descuento · 👕 3 suéteres XL con pin a elección";
+  const avBtn = campo(a.aviso, "boton");
+  avBtn.placeholder = "Ver Novedades →";
+  avBox.append(avLbl,
+    fila("Texto del aviso", avTxt, "Vacío = se mantiene el aviso actual del catálogo."),
+    fila("Texto del botón", avBtn, "Vacío = «Ver Novedades →»."));
+
+  const compChk = document.createElement("input"); compChk.type = "checkbox"; compChk.checked = a.comprimirFotos !== false;
+  compChk.addEventListener("change", () => { a.comprimirFotos = compChk.checked; cambio(); });
+  const compLbl = document.createElement("label"); compLbl.style.cssText = "display:flex;gap:8px;align-items:center";
+  compLbl.append(compChk, "Reducir y comprimir fotos al subir (máx. 1024 px, calidad 86 %)");
+
   c.append(
     fila("Nombre del negocio", campo(a, "negocio")),
     fila("Logo", campoFoto(a, "logo"), "Elige tu imagen con 📁. Si no se encuentra, el catálogo usa el logo de respaldo que lleva incluido."),
     fila("Líneas de la cabecera", lineas, "Una por renglón. La primera se ve más grande."),
+    fila("Aviso superior de la web", avBox, "Franja visible arriba del catálogo para promos, lanzamientos o avisos."),
+    fila("Compresión de fotos", compLbl, "Se omite si la foto ya pesa 160 KB o menos (≤ 1024 px), o si es GIF/SVG. Si es PNG, conserva la transparencia."),
     fila("Enlace de Instagram", campo(a, "instagram"), "Pega el enlace completo de tu perfil. Vacío = se oculta el botón."),
     fila("WhatsApp", wa, "Con código de país, ej. +507 6605-7804 (se guarda solo con números). Vacío = se ocultan WhatsApp y el botón Pedir."),
     fila("Símbolo de moneda", campo(a, "moneda", { clase: "num" })),
@@ -2674,58 +4397,316 @@ document.addEventListener("visibilitychange", () => {
   $("invImprimir").addEventListener("click", imprimir);
 })();
 </script>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--cols:28px minmax(120px,1.45fr) 104px 104px 92px 176px 102px 66px minmax(110px,1.45fr) 78px}
-body{background:#F6F1E9;font-family:"DM Sans",system-ui,sans-serif;color:#29202B}
-h1,h2,.grupo-btn{font-family:Fredoka,sans-serif}
-#chips button{padding:3px 10px;font-size:12px;border:1px solid #E3D6C4;border-radius:99px}
-#chips button.on,#chips button[aria-pressed=true],#chips .activo{background:#6E2C42;color:#fff}
-@media(min-width:901px){
-#tablaArt,#tablaArt tbody,#tablaArt thead{display:block;width:100%;border:0;background:none;box-shadow:none}
-#tablaArt tr{display:grid;grid-template-columns:var(--cols);gap:8px;align-items:center;margin:0 0 6px;padding:7px 12px;background:#FFFDFA;border:1px solid #E3D6C4;border-radius:12px}
-#tablaArt thead tr{background:#F2E3CE;border-radius:0;text-align:center;font-size:12px}
-#tablaArt tr{height:auto!important}
-#tablaArt tr>th,#tablaArt tr>td{height:auto!important;display:block;width:auto!important;padding:0!important;border:0;min-width:0;text-align:center;background:none}
-#tablaArt tr>td[colspan]{grid-column:1/-1;text-align:left}
-#tablaArt tr:has(>td[colspan]){display:block;background:#F1E8F5;border-left:4px solid #6E2C42;margin-top:8px}
-#tablaArt input:not([type=checkbox]),#tablaArt select{width:100%;height:30px;border:1px solid #E3D6C4;border-radius:8px;background:#FFFDFA;font-size:12.5px}
-#tablaArt td:nth-child(4) button,#tablaArt td:nth-child(5) button{width:24px;height:30px;padding:0;flex:none}
-#tablaArt td:nth-child(4)>*,#tablaArt td:nth-child(5)>*{display:flex;gap:0;align-items:center}
-#tablaArt td:nth-child(4) input,#tablaArt td:nth-child(5) input{min-width:0;text-align:center;font-weight:700;padding:0}
-.opc-celda{grid-template-columns:1fr 1fr!important;gap:3px!important}
-.opc-celda label{justify-content:center;border:1px solid #E3D6C4;border-radius:7px;padding:2px;font-size:11px!important;font-weight:600;background:#fff;cursor:pointer}
-.opc-celda input{position:absolute;opacity:0;width:1px;height:1px}
-.opc-celda label:has(:checked){background:#FFF3D6;border-color:#E6C478;color:#7F530C}
-.opc-celda label.med:has(:checked){background:#E7F4EC;border-color:#A9D4BA;color:#1F5E3F}
-.opc-celda label:has(:focus-visible){outline:2px solid #6E2C42}
-#tablaArt td:nth-child(7)>*:not(.ver-det){width:100%}
-.ver-det{width:100%;height:28px;border:1px dashed #6E2C42;border-radius:8px;background:#F7E8EE;color:#541F31;font:700 12px "DM Sans",sans-serif;cursor:pointer}
-#tablaArt td:nth-child(8) img{width:54px;height:54px;object-fit:cover;border-radius:10px;cursor:pointer}
-#tablaArt td:nth-child(8) :is(button,label):not(:has(img)){display:none}
-#tablaArt .acciones-fila{display:flex!important;gap:5px;justify-content:center}
-#tablaArt .acciones-fila button{width:32px!important;min-width:0!important;height:32px;margin:0!important;padding:0!important;font-size:13px;white-space:nowrap}
-#tablaArt tr>td:nth-child(10){overflow:visible}
-.paso{display:flex;align-items:center}.paso button{width:24px;height:30px;flex:none;border:1px solid #E3D6C4;border-radius:8px;background:#F6F1E9;cursor:pointer}
-}
-</style>
+
 <script>
-document.querySelector("h1").textContent="📌 Taller Jogopines";
-(()=>{const vestir=()=>{document.querySelectorAll('#tablaArt tbody tr').forEach(tr=>{
-  const td=tr.children;if(td.length<10||tr.dataset.v)return;tr.dataset.v=1;
-  const opc=tr.querySelector('.opc-celda'),med=td[6].querySelector('input[type=checkbox]');
-  if(opc){opc.querySelectorAll('label').forEach(l=>{const t=l.lastChild;t.textContent=t.textContent.replace(/^ Nuevo$/,'✨ Nuevo').replace('En camino','🚚 Camino').replace(/^ Broche$/,'🔒 Broche')});
-    if(med){const viejo=med.closest('label'),l=document.createElement('label');l.className='med';l.append(med,'📏 Med.');opc.insertBefore(l,opc.children[2]||null);if(viejo&&viejo!==l)viejo.remove();}}
-  const cant=td[4].querySelector('input');
-  if(cant&&!td[4].querySelector('button')){const caja=document.createElement('div');caja.className='paso';cant.before(caja);
-    const paso=(t,d)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{cant.value=Math.max(0,(Number(cant.value)||0)+d);cant.dispatchEvent(new Event('input',{bubbles:true}));cant.dispatchEvent(new Event('change',{bubbles:true}));};return b;};
-    caja.append(paso('−',-1),cant,paso('+',1));}
-  const editar=td[9].querySelector('button');
-  if(editar&&/📦/.test(editar.textContent)){const b=document.createElement('button');b.type='button';b.className='ver-det';b.textContent='Ver detalles';b.onclick=()=>editar.click();[...td[6].children].forEach(x=>x.hidden=true);td[6].append(b);editar.textContent='✏️';}
-  const img=td[7].querySelector('img'),carpeta=[...td[7].querySelectorAll('button,label')].find(x=>!x.contains(img));
-  if(img&&carpeta){img.title='Cambiar foto';img.onclick=()=>carpeta.click();}
-});};
-new MutationObserver(vestir).observe(document.body,{childList:true,subtree:true});vestir();})();
+(function bindFormSteppersPC() {
+  function ajustar(id, delta, dec) {
+    const el = document.getElementById(id);
+    if (!el || el.disabled) return;
+    const cur = parseFloat(el.value) || 0;
+    const next = Math.max(0, Math.round((cur + delta) * 100) / 100);
+    el.value = dec > 0 ? next.toFixed(dec) : String(Math.round(next));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  const map = [
+    ["fPrecioMenos", "fPrecio", -0.5, 2],
+    ["fPrecioMas", "fPrecio", 0.5, 2],
+    ["fCantidadMenos", "fCantidad", -1, 0],
+    ["fCantidadMas", "fCantidad", 1, 0],
+  ];
+  map.forEach(([bid, iid, d, dec]) => {
+    const b = document.getElementById(bid);
+    if (b) b.addEventListener("click", () => ajustar(iid, d, dec));
+  });
+})();
+
+/* ---------- Bloqueo total de fondo al abrir cualquier ventana (<dialog>) ---------- */
+(function initModalScrollLock() {
+  let savedY = 0;
+  let locked = false;
+  function syncLock() {
+    const anyOpen = !!document.querySelector("dialog[open]");
+    if (anyOpen && !locked) {
+      locked = true;
+      savedY = window.scrollY || window.pageYOffset || 0;
+      document.documentElement.classList.add("modal-abierto");
+      document.body.classList.add("modal-abierto");
+      document.body.style.top = (-savedY) + "px";
+    } else if (!anyOpen && locked) {
+      locked = false;
+      document.documentElement.classList.remove("modal-abierto");
+      document.body.classList.remove("modal-abierto");
+      document.body.style.top = "";
+      window.scrollTo(0, savedY);
+    }
+  }
+  const obs = new MutationObserver(syncLock);
+  obs.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["open"] });
+  document.addEventListener("close", syncLock, true);
+  window.addEventListener("pageshow", syncLock);
+})();
+
+</script>
+<script>
+/* ---------- Botón X en esquina superior izquierda para todas las ventanas emergentes ---------- */
+(function initDialogCloseX() {
+  document.querySelectorAll("dialog").forEach(dlg => {
+    if (dlg.querySelector(".dlg-x-izq")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "dlg-x-izq";
+    btn.setAttribute("aria-label", "Cerrar ventana");
+    btn.title = "Cerrar";
+    btn.textContent = "✕";
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      dlg.close();
+    });
+    const head = dlg.querySelector(".form-head-row");
+    if (head) {
+      btn.style.position = "static";
+      btn.style.float = "none";
+      btn.style.flex = "none";
+      head.insertBefore(btn, head.firstChild);
+    } else {
+      dlg.insertBefore(btn, dlg.firstChild);
+    }
+  });
+})();
+</script>
+<script>
+/* ---------- Botón "Ver detalles" para packs (medidas individuales de cada pin) ---------- */
+(function initPackDetailsHelper() {
+  if (document.getElementById("dlgPackDet")) return;
+  const dlg = document.createElement("dialog");
+  dlg.id = "dlgPackDet";
+  dlg.innerHTML = `<div class="pack-det-card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <button type="button" class="dlg-x-izq" style="position:static;float:none;margin:0" id="btnCerrarPackDet" aria-label="Cerrar">✕</button>
+      <h2 id="packDetTit" style="margin:0;font-size:1.05rem;color:#6E2C42">Medidas del pack</h2>
+    </div>
+    <div id="packDetLista"></div>
+  </div>`;
+  document.body.appendChild(dlg);
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.querySelector("#btnCerrarPackDet").addEventListener("click", () => dlg.close());
+
+  window.abrirDetallesPack = function(art) {
+    document.getElementById("packDetTit").textContent = (art.nombre || "Pack") + " · Medidas";
+    const list = document.getElementById("packDetLista");
+    const pz = Array.isArray(art.piezas) ? art.piezas : [];
+    if (!pz.length) {
+      list.innerHTML = '<div class="pack-det-item"><b>Sin piezas registradas</b><span class="pack-det-med">' + (art.medidas || "—") + '</span></div>';
+    } else {
+      list.innerHTML = pz.map(p => {
+        const nom = String(p.nombre || "Pin").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+        const med = String(p.medidas || art.medidas || "Sin medida").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+        return `<div class="pack-det-item"><b>${nom}</b><span class="pack-det-med">📏 ${med}</span></div>`;
+      }).join("");
+    }
+    dlg.showModal();
+  };
+})();
+</script>
+<script id="taller-polish-js">
+(function () {
+  function catSlug(txt) {
+    const s = String(txt || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]/g, "");
+    if (s.includes("pack")) return "packs";
+    if (s.includes("music")) return "musica";
+    if (s.includes("anim")) return "anime";
+    if (s.includes("jueg") || s.includes("video")) return "juegos";
+    if (s.includes("seri")) return "series";
+    if (s.includes("peli")) return "peliculas";
+    if (s.includes("otro")) return "otros";
+    if (s.includes("ropa")) return "ropa";
+    if (s.includes("3d")) return "3d";
+    return "";
+  }
+
+  function pintarColores() {
+    document.querySelectorAll(".chip").forEach(el => {
+      const slug = catSlug(el.textContent);
+      if (slug) el.dataset.cat = slug;
+    });
+    document.querySelectorAll("#tablaArt tr.grupo-fila").forEach(tr => {
+      const slug = catSlug(tr.textContent);
+      if (slug) tr.dataset.cat = slug;
+    });
+    document.querySelectorAll("#cats .fila-cat").forEach(fila => {
+      const inp = fila.querySelector('input:not([type="checkbox"])');
+      const slug = catSlug(inp ? inp.value : fila.textContent);
+      if (slug) fila.dataset.cat = slug;
+    });
+  }
+
+  function decorarAyuda() {
+    const sec = document.getElementById("t-ayuda");
+    if (!sec || sec.dataset.decorated) return;
+    const hijos = Array.from(sec.children);
+    let card = null;
+    const cards = [];
+    hijos.forEach(el => {
+      if (el.tagName === "H3") {
+        card = document.createElement("div");
+        card.className = "ayuda-card";
+        card.appendChild(el);
+        cards.push(card);
+      } else if (card) {
+        card.appendChild(el);
+      } else {
+        card = document.createElement("div");
+        card.className = "ayuda-card";
+        card.appendChild(el);
+        cards.push(card);
+      }
+    });
+    sec.innerHTML = "";
+    cards.forEach(c => sec.appendChild(c));
+    sec.dataset.decorated = "1";
+  }
+
+  function init() {
+    pintarColores();
+    decorarAyuda();
+    const obs = new MutationObserver(() => pintarColores());
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script id="taller-v5-js">
+(function () {
+  function syncStickyTop() {
+    const hdr = document.querySelector("header, .arriba, .barra-principal, .top");
+    if (!hdr) return;
+    const h = Math.round(hdr.getBoundingClientRect().height);
+    if (h > 40 && h < 340) {
+      document.documentElement.style.setProperty("--sticky-top-h", h + "px");
+    }
+  }
+
+  function buildColoresStudio() {
+    const sec = document.getElementById("t-colores");
+    const grid = document.getElementById("colores");
+    const rest = document.getElementById("restaurar");
+    if (!sec || !grid || sec.dataset.studioReady) return;
+
+    const studio = document.createElement("div");
+    studio.className = "colores-studio";
+
+    const left = document.createElement("div");
+    left.className = "colores-card";
+    left.innerHTML = "<h3>🎨 Paleta principal</h3><p style='font-size:.8rem;color:#655866;margin:0 0 10px'>Toca cualquier muestra para ajustar el color y ver cómo queda al instante.</p>";
+    left.appendChild(grid);
+    if (rest && rest.parentElement) left.appendChild(rest.parentElement);
+
+    const right = document.createElement("div");
+    right.className = "colores-card";
+    right.innerHTML = `
+      <h3>👀 Vista previa instantánea</h3>
+      <div class="preview-mini" id="pvMini">
+        <div class="preview-mini-top">
+          <strong style="font-family:'Fredoka',sans-serif;color:#6E2C42;font-size:.95rem">📌 Jogopines</strong>
+          <span class="preview-mini-btn">Ver catálogo</span>
+        </div>
+        <div class="preview-mini-chips">
+          <span class="preview-mini-chip" id="pvP1" style="background:#FFDCE8">Pastel 1</span>
+          <span class="preview-mini-chip" id="pvP2" style="background:#DFF5EC">Pastel 2</span>
+          <span class="preview-mini-chip" id="pvP3" style="background:#FFEBD6">Pastel 3</span>
+          <span class="preview-mini-chip" id="pvP4" style="background:#DCEEFF">Pastel 4</span>
+          <span class="preview-mini-chip" id="pvP5" style="background:#EAE2FF">Pastel 5</span>
+        </div>
+      </div>
+    `;
+
+    studio.appendChild(left);
+    studio.appendChild(right);
+    const firstP = sec.querySelector("p");
+    if (firstP) firstP.remove();
+    sec.appendChild(studio);
+    sec.dataset.studioReady = "1";
+
+    function syncPreview() {
+      const inputs = Array.from(grid.querySelectorAll('input[type="color"]'));
+      const pv = document.getElementById("pvMini");
+      if (!pv || !inputs.length) return;
+      if (inputs[0]) pv.style.setProperty("--pv-bg", inputs[0].value);
+      if (inputs[1]) pv.style.setProperty("--pv-top", inputs[1].value);
+      if (inputs[2]) pv.style.setProperty("--pv-acc", inputs[2].value);
+      for (let i = 1; i <= 5; i++) {
+        const chip = document.getElementById("pvP" + i);
+        if (chip && inputs[i + 2]) chip.style.background = inputs[i + 2].value;
+      }
+    }
+    grid.addEventListener("input", syncPreview);
+    grid.addEventListener("change", syncPreview);
+    setTimeout(syncPreview, 120);
+  }
+
+  function init() {
+    syncStickyTop();
+    buildColoresStudio();
+    window.addEventListener("resize", syncStickyTop);
+    const hdr = document.querySelector("header, .arriba, .barra-principal, .top");
+    if (hdr && window.ResizeObserver) {
+      new ResizeObserver(syncStickyTop).observe(hdr);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script id="taller-v6-js">
+(function () {
+  function pinSticky() {
+    const hdr = document.querySelector("header, .arriba, .barra-principal, .top");
+    if (!hdr) return;
+    const h = Math.ceil(hdr.getBoundingClientRect().height);
+    if (h > 40 && h < 340) {
+      document.documentElement.style.setProperty("--sticky-top-h", h + "px");
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pinSticky);
+  else pinSticky();
+  window.addEventListener("load", pinSticky);
+  window.addEventListener("resize", pinSticky);
+  window.addEventListener("scroll", pinSticky, { passive: true });
+})();
+</script>
+<script id="taller-v7-js">
+(function () {
+  function syncBands() {
+    const topEl = document.querySelector(".top");
+    const toolsEl = document.querySelector("#t-articulos .sticky-tools");
+    if (topEl) {
+      const th = Math.round(topEl.getBoundingClientRect().height);
+      if (th > 20) document.documentElement.style.setProperty("--top-h", th + "px");
+    }
+    if (toolsEl) {
+      const sh = Math.round(toolsEl.getBoundingClientRect().height);
+      if (sh > 20) document.documentElement.style.setProperty("--tools-h", sh + "px");
+    }
+  }
+  function init() {
+    syncBands();
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(syncBands);
+      const topEl = document.querySelector(".top");
+      const toolsEl = document.querySelector("#t-articulos .sticky-tools");
+      if (topEl) ro.observe(topEl);
+      if (toolsEl) ro.observe(toolsEl);
+    }
+    window.addEventListener("resize", syncBands);
+    window.addEventListener("load", syncBands);
+    setTimeout(syncBands, 200);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
 </script>
 </body>
 </html>

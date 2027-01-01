@@ -373,6 +373,305 @@ input, select, textarea { font-size:16px; }
   #filas .grupo-btn { padding:6px 8px; font-size:.9rem; }
 
 }
+
+/* ===== Mejoras finales: modo 3D único compacto, PLA fijo, 2x2 y bloqueo de fondo ===== */
+html.modal-abierto, body.modal-abierto {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+body.modal-abierto {
+  position: fixed !important;
+  left: 0; right: 0;
+  width: 100% !important;
+}
+dialog[open] {
+  overscroll-behavior: contain;
+}
+#f3DBox { display: none !important; }
+.form-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.form-head-row h2 { margin: 0; }
+.badge-pla-fixed {
+  background: #FFE5D1;
+  color: #A84A1E;
+  font-size: .72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+#formArt .form-art.modo-3d {
+  background: #FFF6EF;
+  border: 1.5px solid #ECC3A6;
+  border-radius: 18px;
+}
+#formArt .form-art.modo-3d h2 { color: #A84A1E; }
+#formArt .form-art.modo-3d input,
+#formArt .form-art.modo-3d select,
+#formArt .form-art.modo-3d textarea { border-color: #E7C9B4; }
+#formArt .form-art.modo-3d #fGuardar { background: #C25927; border-color: #C25927; }
+/* Asegurar que 15.00 jamás se corte en los steppers del teléfono */
+.num-ctrl, .num-stepper, .form-num {
+  min-width: 0;
+}
+.num-ctrl input, .num-stepper input, .form-num input {
+  min-width: 54px !important;
+  text-align: center !important;
+  font-variant-numeric: tabular-nums;
+}
+#fFlagsGrid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 7px !important;
+}
+#fFlagsGrid .form-flag:last-child { grid-column: auto !important; }
+#fFlagsGrid.tres .form-flag:last-child { grid-column: auto !important; }
+#formArt .form-art.modo-3d .form-flag:has(input:checked) {
+  background: #FFE5D1 !important;
+  border-color: #DE9E72 !important;
+  color: #A84A1E !important;
+}
+
+/* ===== Botón X fijo en esquina superior izquierda para todos los <dialog> ===== */
+dialog { position: fixed; }
+dialog h2, dialog h3 { outline: none; }
+.dlg-x-izq {
+  position: sticky;
+  top: 8px;
+  left: 8px;
+  float: left;
+  z-index: 30;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0;
+  margin: 0 8px 0 0;
+  border-radius: 10px;
+  border: 1px solid #DECBB5;
+  background: rgba(255, 255, 255, .94);
+  color: #8A3B4E;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(45, 38, 56, .12);
+  backdrop-filter: blur(4px);
+}
+.dlg-x-izq:hover { background: #FDECEE; border-color: #D98A95; color: #9E2A3B; }
+dialog#lightbox .dlg-x-izq {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  float: none;
+  margin: 0;
+}
+dialog#inventario #invCerrar { display: none !important; }
+dialog .form-head-row { padding-left: 0; align-items: center; }
+dialog .form-art.modo-3d .dlg-x-izq { border-color: #E7C9B4; color: #A84A1E; }
+
+/* ===== TEMA COMPLETO: TALLER DE PINES (OPCIÓN 2) ===== */
+:root {
+  --fondo: #F6F1E9 !important;
+  --cabecera: #FBF0DF !important;
+  --tarjeta: #FFFFFF !important;
+  --acento: #6E2C42 !important;
+  --acento-suave: #F7E8EE !important;
+  --borde: #E3D6C4 !important;
+  --suave: #655866 !important;
+  --texto: #29202B !important;
+}
+body {
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif !important;
+  background-color: #F6F1E9 !important;
+  background-image: radial-gradient(rgba(110, 44, 66, .055) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  color: #29202B !important;
+}
+h1, h2, h3, .grupo-titulo, .form-head-row h2 {
+  font-family: "Fredoka", "DM Sans", sans-serif !important;
+}
+header, .cabecera, .barra-sup, .tabs {
+  background-color: #FBF0DF;
+}
+/* Pestañas con estética Taller de Pines */
+.tabs {
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  border: 1px solid #E3D6C4;
+  background: #FFFDF9 !important;
+  box-shadow: 0 2px 8px rgba(41, 32, 43, .04);
+}
+.tabs button {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: background .12s, color .12s;
+}
+.tabs button.activa {
+  background: #6E2C42 !important;
+  color: #fff !important;
+  border-color: #6E2C42 !important;
+}
+/* Cabecera principal pegajosa (sticky) */
+.arriba, .barra-principal, .top {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  box-shadow: 0 6px 18px rgba(41, 32, 43, .07);
+}
+/* Chips de categorías con toque cálido */
+.chip {
+  border-radius: 999px !important;
+  border-color: #E3D6C4 !important;
+  background: #FFFDF9 !important;
+  font-weight: 600 !important;
+}
+.chip.activo {
+  background: #6E2C42 !important;
+  border-color: #6E2C42 !important;
+  color: #fff !important;
+}
+/* Negocio y contacto en cuadrícula limpia de tarjetas */
+#ajustes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+#ajustes > .campo {
+  background: #FFFFFF;
+  border: 1px solid #E3D6C4;
+  border-radius: 15px;
+  padding: 13px 15px;
+  margin: 0 !important;
+  box-shadow: 0 2px 8px rgba(41, 32, 43, .04);
+}
+#ajustes > .campo > label {
+  font-family: "Fredoka", "DM Sans", sans-serif !important;
+  font-size: .96rem !important;
+  color: #6E2C42 !important;
+  margin-bottom: 6px !important;
+  display: block;
+}
+#ajustes input, #ajustes textarea, #ajustes select {
+  border-radius: 9px !important;
+  border-color: #E3D6C4 !important;
+  background: #FFFDFB;
+}
+/* Categorías en tarjetas */
+#cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 9px;
+}
+#cats .cat-fila, #cats > div {
+  background: #FFFFFF;
+  border: 1px solid #E3D6C4;
+  border-radius: 13px;
+  padding: 8px 10px;
+  box-shadow: 0 1px 4px rgba(41, 32, 43, .03);
+}
+/* Colores en tarjetas */
+#colores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 9px;
+}
+#colores > label {
+  background: #FFFFFF;
+  border: 1px solid #E3D6C4;
+  border-radius: 13px;
+  padding: 10px 12px;
+  box-shadow: 0 1px 4px rgba(41, 32, 43, .03);
+}
+/* Ayuda más cálida y legible */
+section[data-p="ayuda"] h3, #ayuda h3 {
+  color: #6E2C42 !important;
+  font-family: "Fredoka", "DM Sans", sans-serif !important;
+}
+/* Arreglo de cabecera del modal: título pegado a la X y PLA a la derecha */
+.form-head-row {
+  justify-content: flex-start !important;
+  gap: 10px !important;
+}
+.badge-pla-fixed {
+  margin-left: auto !important;
+}
+/* Decoración sutil en botones principales */
+button.principal, .btn-principal {
+  background: #6E2C42 !important;
+  border-color: #6E2C42 !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 6px rgba(110, 44, 66, .20);
+}
+/* Columna Estado (2x2) amplia para no recortar "En camino" */
+#tablaArt .opc-celda {
+  min-width: 186px !important;
+  gap: 4px 5px !important;
+}
+#tablaArt th {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  background: #F1E3CE !important;
+  color: #54414B !important;
+  text-align: center !important;
+  font-size: .74rem !important;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  border-bottom: 1.5px solid #DECDB6 !important;
+}
+#tablaArt tr.grupo-fila td {
+  background: linear-gradient(90deg, #F3EBF7 0%, #FFFBF6 100%) !important;
+  border-top: 2px solid #DECBE8 !important;
+  border-left: 4px solid #6E2C42 !important;
+  color: #6E2C42 !important;
+}
+/* Botón "Ver detalles" en medidas de packs */
+.btn-ver-det-pack {
+  width: 100%;
+  border: 1px dashed #6E2C42;
+  background: #F7E8EE;
+  color: #6E2C42;
+  border-radius: 8px;
+  padding: 5px 6px;
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-ver-det-pack:hover { background: #EED5DF; }
+dialog#dlgPackDet {
+  border: none; background: transparent; padding: 14px;
+  max-width: 440px; width: 100%;
+}
+dialog#dlgPackDet::backdrop { background: rgba(34,24,34,.46); backdrop-filter: blur(2px); }
+.pack-det-card {
+  background: #fff; border: 1.5px solid #E3D6C4; border-radius: 18px;
+  padding: 15px 16px; box-shadow: 0 18px 36px rgba(34,24,34,.2);
+}
+.pack-det-item {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 7px 10px; border-radius: 10px;
+  background: #F6F1E9; border: 1px solid #E3D6C4; margin-bottom: 6px;
+  font-size: .83rem;
+}
+.pack-det-med { color: #6E2C42; font-weight: 700; white-space: nowrap; font-size: .79rem; }
+/* En móvil, 1 columna limpia para Negocio, Categorías y Colores */
+@media (max-width: 680px) {
+  #ajustes, #cats, #colores { grid-template-columns: 1fr !important; }
+}
+/* Bandera sutil decorativa en la esquina del título */
+h1::before { content: "📌 "; }
 </style>
 <style>
 /* Inventario del catálogo */
@@ -510,6 +809,8 @@ input, select, textarea { font-size:16px; }
   #invInforme th:last-child, #invInforme td:last-child { text-align: right; }
 }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style id="taller-hidden-guard">[hidden], section[hidden] { display: none !important; } html, body { scroll-behavior: smooth; }</style>
 </head>
 <body>
 
@@ -898,16 +1199,19 @@ const AJUSTES_BASE = {
   yappy: { activo: false, numero: "", nombre: "", qr: "Fotos/yappy-qr.png", texto: "Escanea el QR o envía el pago al número. Luego presiona «Ya pagué» para mandarnos tu comprobante por WhatsApp." },
   encargo: { activo: true, cargo: 1, modo: "pieza", maximo: 10, tiempo: "", texto: "Este pin está agotado por ahora, pero lo podemos conseguir para ti con un pedido especial." },
   broche: { activo: true, precio: 0.5, cantidad: 20, texto: "Broche trasero de mayor seguridad para evitar robos o pérdidas." },
+  aviso: { activo: true, texto: "", boton: "Ver Novedades →" },
+  comprimirFotos: true,
   colores: COLORES_BASE
 };
 
 function normalizar(d) {
   const aj = { ...AJUSTES_BASE, ...(d.ajustes || {}) };
   aj.broche = { ...AJUSTES_BASE.broche, ...((d.ajustes || {}).broche || {}) };
+  aj.aviso = { ...AJUSTES_BASE.aviso, ...((d.ajustes || {}).aviso || {}) };
+  if (typeof aj.comprimirFotos !== "boolean") aj.comprimirFotos = true;
   aj.colores = { ...COLORES_BASE, ...((d.ajustes || {}).colores || {}) };
   aj.encargo = { ...AJUSTES_BASE.encargo, ...((d.ajustes || {}).encargo || {}) };
   if ((d.ajustes || {}).encargoPorCategoria && typeof (d.ajustes || {}).encargoPorCategoria === "object") aj.encargoPorCategoria = { ...(d.ajustes || {}).encargoPorCategoria };
-  if ((d.ajustes || {}).aviso) aj.aviso = { ...(d.ajustes || {}).aviso };
   aj.yappy = { ...AJUSTES_BASE.yappy, ...((d.ajustes || {}).yappy || {}) };
   aj.github = { ...AJUSTES_BASE.github, ...((d.ajustes || {}).github || {}) };
   const categorias = (d.categorias || []).map(c => typeof c === "string" ? { nombre: c, emoji: "" } : (c.oculta ? { nombre: c.nombre, emoji: c.emoji || "", oculta: true } : { nombre: c.nombre, emoji: c.emoji || "" }));
@@ -1074,6 +1378,50 @@ async function igualesFotos(a,b) {
   const u=new Uint8Array(x),v=new Uint8Array(y);
   return u.every((n,i)=>n===v[i]);
 }
+function fmtPeso(b) {
+  return b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+}
+async function comprimirFotoSiAplica(file) {
+  if (!file || (datos && datos.ajustes && datos.ajustes.comprimirFotos === false)) return { file, info: "" };
+  if (!/^image\//i.test(file.type || "") || /gif|svg\+xml/i.test(file.type || "")) return { file, info: "" };
+  try {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((res, rej) => {
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = () => rej(new Error("No se pudo leer la imagen"));
+        im.src = url;
+      });
+      const maxSide = 1024;
+      const w0 = img.naturalWidth || img.width;
+      const h0 = img.naturalHeight || img.height;
+      if (!w0 || !h0) return { file, info: "" };
+      if (w0 <= maxSide && h0 <= maxSide && file.size <= 160 * 1024) return { file, info: "" };
+      const scale = Math.min(1, maxSide / Math.max(w0, h0));
+      const w = Math.max(1, Math.round(w0 * scale));
+      const h = Math.max(1, Math.round(h0 * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return { file, info: "" };
+      const esPng = /image\/png/i.test(file.type);
+      const salidaTipo = esPng ? "image/png" : "image/jpeg";
+      if (!esPng) { ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h); }
+      ctx.drawImage(img, 0, 0, w, h);
+      const blob = await new Promise(res => canvas.toBlob(res, salidaTipo, esPng ? undefined : 0.86));
+      if (!blob || blob.size >= file.size) return { file, info: "" };
+      const nombreFinal = esPng ? file.name : (file.name.replace(/\.[^.]+$/, "") || "foto") + ".jpg";
+      const out = new File([blob], nombreFinal, { type: salidaTipo, lastModified: file.lastModified || Date.now() });
+      return { file: out, info: " · comprimida " + fmtPeso(file.size) + " → " + fmtPeso(out.size) };
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  } catch (err) {
+    return { file, info: "" };
+  }
+}
 async function elegirFoto(file, alRuta) {
   if (!file) return false;
   if (/\.heic$/i.test(file.name) || /heic|heif/i.test(file.type)) {
@@ -1083,39 +1431,19 @@ async function elegirFoto(file, alRuta) {
   const pedido = prompt("Subcarpeta del pedido dentro de Fotos", localStorage.getItem("jogo_pedido_movil") || "Pedido 11-26");
   if (pedido === null) return false;
   try {
-    const nombre = file.name.replace(/[^a-zA-Z0-9._-]/g, "_") || "foto.jpg";
+    const comp = await comprimirFotoSiAplica(file);
+    const nombre = comp.file.name.replace(/[^a-zA-Z0-9._-]/g, "_") || "foto.jpg";
     const ruta = rutaFotoValida("Fotos/" + pedido.trim().replace(/^\/+|\/+$/g, "") + "/" + Date.now() + "-" + crypto.randomUUID().slice(0, 8) + "-" + nombre);
     localStorage.setItem("jogo_pedido_movil", pedido.trim());
-    fotosPendientes.set(ruta, await aligerar(file));
+    fotosPendientes.set(ruta, comp.file);
     alRuta(ruta);
     cambio();
-    mensaje("Foto preparada para subir al publicar.");
+    mensaje("Foto preparada para subir al publicar" + comp.info + ".");
     return true;
   } catch (error) {
     mensaje("No se pudo preparar la foto: " + error.message, true);
     return false;
   }
-}
-/* Reduce las fotos pesadas sin cambiarles el nombre ni el formato (AVIF no se toca) */
-async function aligerar(f) {
-  const ext = (f.name.match(/\.(jpe?g|png|webp)$/i) || [])[1];
-  if (!ext || f.size <= 250 * 1024) return f;
-  try {
-    const bmp = await createImageBitmap(f);
-    const k = Math.min(1, 1100 / Math.max(bmp.width, bmp.height));
-    const c = document.createElement("canvas");
-    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
-    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
-    const tipo = /png/i.test(ext) ? "image/png" : /webp/i.test(ext) ? "image/webp" : "image/jpeg";
-    const blob = await new Promise(r => c.toBlob(r, tipo, 0.82));
-    return blob && blob.size < f.size * 0.85 ? new File([blob], f.name, { type: tipo }) : f;
-  } catch (e) { return f; }
-}
-async function guardarEnRuta(ruta, archivo) {
-  const partes = rutaFotoValida(ruta).split('/'); let dir = carpeta;
-  for (const p of partes.slice(0, -1)) dir = await dir.getDirectoryHandle(p);
-  const w = await (await dir.getFileHandle(partes.at(-1))).createWritable();
-  await w.write(archivo); await w.close();
 }
 // Rebuild pending uploads from current references, including after reopening.
 async function prepararFotosPublicacion(base,sha,pref) {
@@ -1133,11 +1461,6 @@ async function prepararFotosPublicacion(base,sha,pref) {
     if(!archivo) {
       if(!remoto.has(pref+ruta))throw new Error('Conecta la carpeta o vuelve a seleccionar '+ruta+' para poder subirla.');
       continue;
-    }
-    // Fotos nuevas que aún no están en GitHub: se aligeran antes de subirlas
-    if(!remoto.has(pref+ruta) && ruta!==datos.ajustes.logo && ruta!==datos.ajustes.yappy?.qr) {
-      const ligera=await aligerar(archivo);
-      if(ligera!==archivo) { if(conectado) await guardarEnRuta(ruta,ligera); archivo=ligera; fotosPendientes.set(ruta,ligera); }
     }
     const bytes=new Uint8Array(await archivo.arrayBuffer());
     const cabecera=new TextEncoder().encode('blob '+bytes.length+'\0');
@@ -1640,14 +1963,15 @@ function sincronizarCamposCat(catVal) {
   if (es3) $("fBroche").checked = false;
   if ($("fBrocheWrap")) $("fBrocheWrap").style.display = es3 ? "none" : "";
   if ($("fFlagsGrid")) $("fFlagsGrid").classList.toggle("tres", es3);
-  if ($("fEnCaminoLbl")) $("fEnCaminoLbl").textContent = es3 ? "En proceso" : "En camino";
-  if ($("fNotaCamino")) $("fNotaCamino").textContent = es3
-    ? "Si todavía quedan unidades, seguirán visibles como disponibles. Cuando termines de fabricarlas, desmarca «En proceso»."
-    : "Si todavía quedan unidades, seguirán apareciendo como disponibles. Cuando recibas la reposición, desmarca «En camino».";
+  const faCardM = document.querySelector("#formArt .form-art");
+  if (faCardM) faCardM.classList.toggle("modo-3d", es3);
+  if ($("fBadgePLA")) $("fBadgePLA").hidden = !es3;
+  if ($("fEnCaminoLbl")) $("fEnCaminoLbl").textContent = "🚚 En camino";
+  if ($("fNotaCamino")) $("fNotaCamino").textContent = "Si todavía quedan unidades, seguirán apareciendo como disponibles. Cuando recibas la reposición o pedido, desmarca «En camino».";
   if ($("f3DBox")) {
-    $("f3DBox").hidden = !es3;
-    $("f3DBox").style.display = es3 ? "" : "none";
-    $("f3DBox").open = es3;
+    $("f3DBox").hidden = true;
+    $("f3DBox").style.display = "none";
+    $("f3DBox").open = false;
   }
   if ($("fPiezasBox")) {
     $("fPiezasBox").hidden = !esPack;
@@ -1708,10 +2032,6 @@ function fila(etiqueta, el, nota) {
 }
 function renderAjustes() {
   const a = datos.ajustes, c = $("ajustes"); c.innerHTML = "";
-  if (!a.aviso) a.aviso = { activo: true, texto: "🎁 Nuevo: 9 packs curados con descuento · 👕 3 suéteres XL con pin a elección" };
-  const avOn = document.createElement("input"); avOn.type = "checkbox"; avOn.checked = a.aviso.activo !== false;
-  avOn.addEventListener("change", () => { a.aviso.activo = avOn.checked; cambio(); });
-  c.append(fila("Mostrar aviso de arriba", avOn), fila("Texto del aviso", campo(a.aviso, "texto"), "La franja superior de la web. El botón sigue llevando a lo marcado como Nuevo."));
 
   const lineas = document.createElement("textarea"); lineas.rows = 4; lineas.value = (a.lineas || []).join("\n");
   lineas.addEventListener("input", () => { a.lineas = lineas.value.split("\n").map(s => s.trim()).filter(Boolean); cambio(); });
@@ -1800,10 +2120,31 @@ function renderAjustes() {
   const medLbl = document.createElement("label"); medLbl.style.cssText = "display:flex;gap:8px;align-items:center";
   medLbl.append(medChk, "Mostrar las medidas en el catálogo");
 
+  if (!a.aviso || typeof a.aviso !== "object") a.aviso = { activo: true, texto: "", boton: "Ver Novedades →" };
+  const avBox = document.createElement("div");
+  const avAct = document.createElement("input"); avAct.type = "checkbox"; avAct.checked = a.aviso.activo !== false;
+  avAct.addEventListener("change", () => { a.aviso.activo = avAct.checked; cambio(); });
+  const avLbl = document.createElement("label"); avLbl.style.cssText = "display:flex;gap:8px;align-items:center;margin-bottom:8px";
+  avLbl.append(avAct, "Mostrar aviso superior en la web");
+  const avTxt = campo(a.aviso, "texto");
+  avTxt.placeholder = "ej. 🎁 Nuevo: 9 packs curados con descuento · 👕 3 suéteres XL con pin a elección";
+  const avBtn = campo(a.aviso, "boton");
+  avBtn.placeholder = "Ver Novedades →";
+  avBox.append(avLbl,
+    fila("Texto del aviso", avTxt, "Vacío = se mantiene el aviso actual del catálogo."),
+    fila("Texto del botón", avBtn, "Vacío = «Ver Novedades →»."));
+
+  const compChk = document.createElement("input"); compChk.type = "checkbox"; compChk.checked = a.comprimirFotos !== false;
+  compChk.addEventListener("change", () => { a.comprimirFotos = compChk.checked; cambio(); });
+  const compLbl = document.createElement("label"); compLbl.style.cssText = "display:flex;gap:8px;align-items:center";
+  compLbl.append(compChk, "Reducir y comprimir fotos al subir (máx. 1024 px, calidad 86 %)");
+
   c.append(
     fila("Nombre del negocio", campo(a, "negocio")),
     fila("Logo", campoFoto(a, "logo"), "Elige tu imagen con 📁. Si no se encuentra, el catálogo usa el logo de respaldo que lleva incluido."),
     fila("Líneas de la cabecera", lineas, "Una por renglón. La primera se ve más grande."),
+    fila("Aviso superior de la web", avBox, "Franja visible arriba del catálogo para promos, lanzamientos o avisos."),
+    fila("Compresión de fotos", compLbl, "Se omite si la foto ya pesa 160 KB o menos (≤ 1024 px), o si es GIF/SVG. Si es PNG, conserva la transparencia."),
     fila("Enlace de Instagram", campo(a, "instagram"), "Pega el enlace completo de tu perfil. Vacío = se oculta el botón."),
     fila("WhatsApp", wa, "Con código de país, ej. +507 6605-7804 (se guarda solo con números). Vacío = se ocultan WhatsApp y el botón Pedir."),
     fila("Símbolo de moneda", campo(a, "moneda", { clase: "num" })),
@@ -3066,5 +3407,94 @@ iniciarMovil();
 })();
 </script>
 
+
+<script>
+/* ---------- Bloqueo total de fondo al abrir cualquier ventana (<dialog>) ---------- */
+(function initModalScrollLock() {
+  let savedY = 0;
+  let locked = false;
+  function syncLock() {
+    const anyOpen = !!document.querySelector("dialog[open]");
+    if (anyOpen && !locked) {
+      locked = true;
+      savedY = window.scrollY || window.pageYOffset || 0;
+      document.documentElement.classList.add("modal-abierto");
+      document.body.classList.add("modal-abierto");
+      document.body.style.top = (-savedY) + "px";
+    } else if (!anyOpen && locked) {
+      locked = false;
+      document.documentElement.classList.remove("modal-abierto");
+      document.body.classList.remove("modal-abierto");
+      document.body.style.top = "";
+      window.scrollTo(0, savedY);
+    }
+  }
+  const obs = new MutationObserver(syncLock);
+  obs.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["open"] });
+  document.addEventListener("close", syncLock, true);
+  window.addEventListener("pageshow", syncLock);
+})();
+</script>
+<script>
+/* ---------- Botón X en esquina superior izquierda para todas las ventanas emergentes ---------- */
+(function initDialogCloseX() {
+  document.querySelectorAll("dialog").forEach(dlg => {
+    if (dlg.querySelector(".dlg-x-izq")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "dlg-x-izq";
+    btn.setAttribute("aria-label", "Cerrar ventana");
+    btn.title = "Cerrar";
+    btn.textContent = "✕";
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      dlg.close();
+    });
+    const head = dlg.querySelector(".form-head-row");
+    if (head) {
+      btn.style.position = "static";
+      btn.style.float = "none";
+      btn.style.flex = "none";
+      head.insertBefore(btn, head.firstChild);
+    } else {
+      dlg.insertBefore(btn, dlg.firstChild);
+    }
+  });
+})();
+</script>
+<script>
+/* ---------- Botón "Ver detalles" para packs (medidas individuales de cada pin) ---------- */
+(function initPackDetailsHelper() {
+  if (document.getElementById("dlgPackDet")) return;
+  const dlg = document.createElement("dialog");
+  dlg.id = "dlgPackDet";
+  dlg.innerHTML = `<div class="pack-det-card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <button type="button" class="dlg-x-izq" style="position:static;float:none;margin:0" id="btnCerrarPackDet" aria-label="Cerrar">✕</button>
+      <h2 id="packDetTit" style="margin:0;font-size:1.05rem;color:#6E2C42">Medidas del pack</h2>
+    </div>
+    <div id="packDetLista"></div>
+  </div>`;
+  document.body.appendChild(dlg);
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.querySelector("#btnCerrarPackDet").addEventListener("click", () => dlg.close());
+
+  window.abrirDetallesPack = function(art) {
+    document.getElementById("packDetTit").textContent = (art.nombre || "Pack") + " · Medidas";
+    const list = document.getElementById("packDetLista");
+    const pz = Array.isArray(art.piezas) ? art.piezas : [];
+    if (!pz.length) {
+      list.innerHTML = '<div class="pack-det-item"><b>Sin piezas registradas</b><span class="pack-det-med">' + (art.medidas || "—") + '</span></div>';
+    } else {
+      list.innerHTML = pz.map(p => {
+        const nom = String(p.nombre || "Pin").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+        const med = String(p.medidas || art.medidas || "Sin medida").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+        return `<div class="pack-det-item"><b>${nom}</b><span class="pack-det-med">📏 ${med}</span></div>`;
+      }).join("");
+    }
+    dlg.showModal();
+  };
+})();
+</script>
 </body>
 </html>
