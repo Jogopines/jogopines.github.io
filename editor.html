@@ -2524,113 +2524,6 @@ html, body {
   color: var(--berry) !important;
 }
 </style>
-<style id="taller-v16-fix">
-/* ===== 1. CATEGORÍAS: color pastel MATE sólido completo (SIN degradado) ===== */
-#cats .fila-cat {
-  background-image: none !important;
-  box-shadow: none !important;
-  border: 1.2px solid var(--line) !important;
-  border-left-width: 5px !important;
-}
-#cats .fila-cat[data-cat="packs"]     { background: #EFE4F6 !important; border-color: #D4C1E3 !important; border-left-color: #6E2940 !important; }
-#cats .fila-cat[data-cat="musica"]    { background: #ECE4FF !important; border-color: #C9B7F0 !important; border-left-color: #5A389A !important; }
-#cats .fila-cat[data-cat="anime"]     { background: #FFE4EE !important; border-color: #EEB8CB !important; border-left-color: #9C305B !important; }
-#cats .fila-cat[data-cat="juegos"]    { background: #E5ECFF !important; border-color: #B5C4EC !important; border-left-color: #34489A !important; }
-#cats .fila-cat[data-cat="series"]    { background: #E1EFFC !important; border-color: #A5C6E4 !important; border-left-color: #1F4D7E !important; }
-#cats .fila-cat[data-cat="peliculas"] { background: #FFEFCC !important; border-color: #E5C682 !important; border-left-color: #80520B !important; }
-#cats .fila-cat[data-cat="otros"]     { background: #E0F3E7 !important; border-color: #A0D2B3 !important; border-left-color: #1B5B3B !important; }
-#cats .fila-cat[data-cat="ropa"]      { background: #FFEAE0 !important; border-color: #EBC0AE !important; border-left-color: #99432A !important; }
-#cats .fila-cat[data-cat="3d"]        { background: #FFE7D6 !important; border-color: #E8B692 !important; border-left-color: #A6481E !important; }
-
-/* Botón X art. ▾ más visible en cada fila de categoría */
-#cats .fila-cat .cat-n-btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 4px !important;
-  font: inherit !important;
-  font-size: .78rem !important;
-  font-weight: 700 !important;
-  color: #3D2B3F !important;
-  background: rgba(255,255,255,.88) !important;
-  border: 1.2px solid rgba(83,67,86,.24) !important;
-  padding: 5px 11px !important;
-  border-radius: 999px !important;
-  cursor: pointer !important;
-  white-space: nowrap !important;
-  flex: none !important;
-}
-#cats .fila-cat .cat-n-btn:hover,
-#cats .fila-cat .cat-n-btn.open {
-  background: var(--berry) !important;
-  color: #FFFFFF !important;
-  border-color: var(--berry) !important;
-}
-
-/* ===== 2. NEGOCIO Y CONTACTO: 8 tarjetas compactas separadas, SIN huecos muertos ===== */
-#ajustes {
-  max-width: 1180px !important;
-  margin: 0 auto !important;
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 14px !important;
-  align-items: start !important; /* evita estirar tarjetas cortas con huecos muertos */
-}
-@media (max-width: 960px) { #ajustes { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
-@media (max-width: 600px) { #ajustes { grid-template-columns: 1fr !important; } }
-
-#ajustes .neg-card-v15 {
-  padding: 13px 15px !important;
-  gap: 8px !important;
-}
-#ajustes .neg-card-v15 .ayuda {
-  font-size: .68rem !important;
-  line-height: 1.32 !important;
-  opacity: .85 !important;
-}
-#ajustes .neg-card-v15 .campo > label {
-  font-size: .72rem !important;
-  margin-bottom: 1px !important;
-}
-#ajustes .neg-card-v15 input:not([type="checkbox"]),
-#ajustes .neg-card-v15 textarea,
-#ajustes .neg-card-v15 select {
-  padding: 5px 8px !important;
-  font-size: .78rem !important;
-}
-
-/* ===== 3. AYUDA: 4 tarjetas compactas, cortas y uniformes ===== */
-#t-ayuda.ayuda:not([hidden]) {
-  max-width: 1200px !important;
-  margin: 16px auto 40px !important;
-  padding: 0 16px !important;
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 16px !important;
-  align-items: stretch !important;
-}
-@media (max-width: 1020px) { #t-ayuda.ayuda:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
-@media (max-width: 560px)  { #t-ayuda.ayuda:not([hidden]) { grid-template-columns: 1fr !important; } }
-
-#t-ayuda .ayuda-card {
-  min-height: 165px !important;
-  padding: 16px !important;
-  border-radius: 16px !important;
-  box-shadow: none !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 7px !important;
-}
-#t-ayuda .ayuda-card h3 {
-  font-family: "Fredoka", sans-serif !important;
-  font-size: .98rem !important;
-  margin: 0 !important;
-}
-#t-ayuda .ayuda-card p {
-  font-size: .81rem !important;
-  line-height: 1.48 !important;
-  margin: 0 !important;
-}
-</style>
 </head>
 <body>
 
@@ -5429,7 +5322,7 @@ document.addEventListener("visibilitychange", () => {
 
   function abrirModalArticulo(art, catEmoji) {
     const bg = ensurePinModal();
-    const mon = (typeof datos !== "undefined" && datos.ajustes && datos.ajustes.moneda) || "$";
+    const mon = (window.datos && datos.ajustes && datos.ajustes.moneda) || "$";
     const media = bg.querySelector("#tpmMedia");
     if (art.foto) {
       media.innerHTML = `<img src="${art.foto}" alt="">`;
@@ -5448,7 +5341,7 @@ document.addEventListener("visibilitychange", () => {
   }
 
   function enriquecerCategorias() {
-    if (typeof datos === "undefined" || !datos || !Array.isArray(datos.articulos)) return;
+    if (typeof window.datos === "undefined" || !datos || !Array.isArray(datos.articulos)) return;
     document.querySelectorAll("#cats .fila-cat").forEach(fila => {
       const inp = fila.querySelector('input:not([type="checkbox"])');
       const nombre = inp ? inp.value.trim() : "";
@@ -5524,112 +5417,6 @@ document.addEventListener("visibilitychange", () => {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
   setTimeout(() => { agruparAjustes(); enriquecerCategorias(); syncBulkVisible(); }, 250);
-})();
-</script>
-<script id="taller-v16-js">
-(function () {
-  // 1. Separar Negocio y contacto en 8 tarjetas compactas equilibradas (sin huecos muertos)
-  function reagrupar8() {
-    const cont = document.getElementById("ajustes");
-    if (!cont || cont.dataset.v16Done === "1") return;
-    // Recolectar todos los .campo (incluidos los ya movidos dentro de .neg-card-v15)
-    const todos = Array.from(cont.querySelectorAll(".neg-card-v15 > .campo, :scope > .campo"));
-    if (todos.length < 6) return;
-
-    const defs = [
-      { key: "identidad", cls: "c-rose",  ico: "🏪", t: "Identidad de la tienda", s: "Logo, nombre y cabecera", match: s => s.includes("nombre del negocio") || s.includes("logo") || s.includes("cabecera") || s.includes("moneda") },
-      { key: "aviso",     cls: "c-honey", ico: "📣", t: "Aviso superior de la web", s: "Franja editable arriba", match: s => s.includes("aviso superior") },
-      { key: "fotos",     cls: "c-sage",  ico: "🖼️", t: "Fotos y catálogo", s: "Compresión, carrito y hoja", match: s => s.includes("compresi") || s.includes("carrito") || s.includes("selección en packs") || s.includes("hoja de cálculo") },
-      { key: "contacto",  cls: "c-sky",   ico: "💬", t: "Contacto y redes", s: "Vacío = se oculta el botón", match: s => s.includes("instagram") || s.includes("whatsapp") },
-      { key: "broche",    cls: "c-peach", ico: "🔒", t: "Broche de seguridad", s: "Precio, stock y texto", match: s => s.includes("broche de seguridad") },
-      { key: "encargos",  cls: "c-honey", ico: "📦", t: "Pedidos especiales", s: "Pines agotados por encargo", match: s => s.includes("pedidos especiales") || s.includes("agotad") },
-      { key: "yappy",     cls: "c-lav",   ico: "💳", t: "Pago con Yappy", s: "Número, QR e instrucciones", match: s => s.includes("yappy") },
-      { key: "github",    cls: "c-sky",   ico: "🚀", t: "Publicar en GitHub", s: "Repositorio y conexión", match: s => s.includes("github") }
-    ];
-
-    const buckets = {};
-    defs.forEach(d => buckets[d.key] = []);
-    todos.forEach(el => {
-      const lbl = el.querySelector(":scope > label");
-      const title = (lbl ? lbl.textContent : "").toLowerCase();
-      if (title.includes("medidas de los pines")) { el.style.display = "none"; return; }
-      const d = defs.find(x => x.match(title));
-      buckets[d ? d.key : "fotos"].push(el);
-    });
-
-    cont.innerHTML = "";
-    defs.forEach(d => {
-      if (!buckets[d.key].length) return;
-      const card = document.createElement("div");
-      card.className = "neg-card-v15 " + d.cls;
-      card.innerHTML = `<div class="neg-card-h"><div class="neg-ico">${d.ico}</div><div><h2>${d.t}</h2><p>${d.s}</p></div></div>`;
-      buckets[d.key].forEach(el => card.appendChild(el));
-      cont.appendChild(card);
-    });
-    cont.dataset.v16Done = "1";
-  }
-
-  // 2. Condesar Ayuda en exactamente 4 tarjetas cortas y parejas (formato v15)
-  function condensarAyuda() {
-    const sec = document.getElementById("t-ayuda");
-    if (!sec || sec.dataset.v16Ayuda === "1") return;
-    sec.innerHTML = `
-      <div class="ayuda-card">
-        <h3>📸 Subir y editar fotos</h3>
-        <p>Toca cualquier <b>foto</b> en la tabla para cambiarla, verla grande o quitarla. Al subir una nueva, se reduce sola a <code>1024 px</code> para que la web cargue rápido.</p>
-      </div>
-      <div class="ayuda-card">
-        <h3>🧊 Piezas 3D en PLA</h3>
-        <p>Al elegir categoría <code>3D</code>, el formulario pasa al editor compacto en tono durazno con <b>PLA</b> fijo, <b>En camino</b> y sin broche.</p>
-      </div>
-      <div class="ayuda-card">
-        <h3>🎁 Packs y medidas</h3>
-        <p>En packs, <b>Ver detalles</b> muestra las medidas de cada pin individual. El switch <b>📏 Med.</b> controla la visibilidad fila por fila.</p>
-      </div>
-      <div class="ayuda-card">
-        <h3>🚀 Publicar y respaldar</h3>
-        <p>Pulsa <b>Publicar</b> arriba para subir tus cambios directo a GitHub. Corre <code>Respaldar_Jogopines.bat</code> una vez al mes.</p>
-      </div>
-    `;
-    sec.dataset.v16Ayuda = "1";
-  }
-
-  // 3. Re-ejecutar slug de color + botón de conteo en Categorías sin depender de window.datos
-  function catSlug(txt) {
-    const s = String(txt || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    if (s.includes("pack")) return "packs";
-    if (s.includes("music")) return "musica";
-    if (s.includes("anim")) return "anime";
-    if (s.includes("jueg") || s.includes("video")) return "juegos";
-    if (s.includes("seri")) return "series";
-    if (s.includes("peli")) return "peliculas";
-    if (s.includes("otro")) return "otros";
-    if (s.includes("ropa")) return "ropa";
-    if (s.includes("3d")) return "3d";
-    return "";
-  }
-
-  function refrescarCats() {
-    document.querySelectorAll("#cats .fila-cat").forEach(fila => {
-      const inp = fila.querySelector('input:not([type="checkbox"])');
-      const nombre = inp ? inp.value.trim() : "";
-      const slug = catSlug(nombre || fila.textContent);
-      if (slug) fila.dataset.cat = slug;
-    });
-  }
-
-  function init() {
-    reagrupar8();
-    condensarAyuda();
-    refrescarCats();
-    const cats = document.getElementById("cats");
-    if (cats) new MutationObserver(() => setTimeout(refrescarCats, 30)).observe(cats, { childList: true });
-    const tabs = document.getElementById("tabs");
-    if (tabs) tabs.addEventListener("click", () => setTimeout(() => { reagrupar8(); condensarAyuda(); refrescarCats(); }, 40));
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
-  setTimeout(init, 300);
 })();
 </script>
 </body>
