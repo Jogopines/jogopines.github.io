@@ -1042,6 +1042,739 @@ nav.tabs button.activa {
 #t-ayuda .ayuda-m-card h3 { font-family: "Fredoka", sans-serif !important; color: var(--berry) !important; margin: 0 0 4px !important; font-size: .92rem !important; }
 #t-ayuda .ayuda-m-card p, #t-ayuda .ayuda-m-card ol { font-size: .78rem !important; line-height: 1.45 !important; margin: 0 !important; color: #3D3040 !important; }
 </style>
+<style id="jogopines-movil-v25">
+/* =========================================================
+   Editor Jogopines Móvil v25 · Opción A (App con barra inferior)
+   - Solo 3 pestañas: Artículos · Categorías · Negocio
+   - Cero scroll horizontal · Anti-zoom iOS (16px + manipulation)
+   - Todos los botones, textos y emojis centrados y alineados
+   - Categorías colapsadas por defecto con tarjetillas tipo web
+   - Conserva 100% de piezas[], precioPack, fotos[], GitHub API
+   ========================================================= */
+:root {
+  --v25-bg: #F6EFE6;
+  --v25-head: #EEDEC8;
+  --v25-card: #FFFFFF;
+  --v25-soft: #FFFBF6;
+  --v25-ink: #3B2820;
+  --v25-muted: #7C665B;
+  --v25-line: #E3D3C3;
+  --v25-accent: #7A2E44;
+  --v25-accent-soft: #F4E1E6;
+  --v25-ok: #256846;
+  --v25-ok-soft: #E4F2E9;
+  --v25-danger: #9B2C2C;
+  --v25-danger-soft: #FCE8E8;
+  --v25-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --v25-nav-h: 64px;
+}
+
+html, body {
+  overflow-x: clip !important;
+  max-width: 100vw !important;
+  background: var(--v25-bg) !important;
+  color: var(--v25-ink) !important;
+  touch-action: manipulation !important;
+  -webkit-text-size-adjust: 100% !important;
+}
+
+body {
+  padding-bottom: calc(var(--v25-nav-h) + env(safe-area-inset-bottom, 0px) + 22px) !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+/* Anti-zoom iOS obligatorio en todos los controles */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  font-size: 16px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Ocultar pestañas eliminadas en móvil y asegurar aislamiento de [hidden] */
+section[id^="t-"][hidden],
+section#t-colores,
+section#t-ayuda,
+#tabs button[data-t="colores"],
+#tabs button[data-t="ayuda"] {
+  display: none !important;
+}
+
+/* ========== CABECERA COMPACTA ========== */
+.top {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 60 !important;
+  background: var(--v25-head) !important;
+  border-bottom: 1px solid #DEC9B0 !important;
+  padding: 10px 12px 10px !important;
+  box-shadow: 0 2px 10px rgba(59, 40, 32, 0.06) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+.top h1 {
+  font-size: 16px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  text-align: center !important;
+  color: var(--v25-ink) !important;
+  line-height: 1.2 !important;
+}
+.top .barra {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+.top .barra #publicar,
+.top .barra #ghEstado {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  height: 40px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 0 10px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.top .barra #publicar {
+  background: var(--v25-accent) !important;
+  color: #FFF !important;
+  border: 1px solid var(--v25-accent) !important;
+}
+.top .barra #ghEstado {
+  background: var(--v25-ok-soft) !important;
+  color: var(--v25-ok) !important;
+  border: 1px solid #B7DAC3 !important;
+}
+#conectar, #reconectar, #vista, #estado {
+  display: none !important;
+}
+#mensaje:not(:empty) {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--v25-accent) !important;
+}
+
+/* ========== BARRA INFERIOR FIJA TIPO APP (3 PESTAÑAS) ========== */
+#tabs.tabs {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 90 !important;
+  margin: 0 !important;
+  padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+  height: auto !important;
+  min-height: var(--v25-nav-h) !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 6px !important;
+  background: rgba(255, 251, 246, 0.96) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-top: 1px solid var(--v25-line) !important;
+  box-shadow: 0 -4px 18px rgba(59, 40, 32, 0.08) !important;
+  overflow: visible !important;
+  transition: transform .24s var(--v25-ease), opacity .2s var(--v25-ease) !important;
+}
+body.v25-kb-open #tabs.tabs {
+  transform: translateY(115%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+#tabs.tabs button {
+  margin: 0 !important;
+  padding: 8px 6px !important;
+  min-height: 48px !important;
+  border-radius: 14px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--v25-muted) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  transition: background .18s var(--v25-ease), color .18s var(--v25-ease), transform .14s var(--v25-ease) !important;
+}
+#tabs.tabs button:active {
+  transform: scale(0.95) !important;
+}
+#tabs.tabs button.activa {
+  background: var(--v25-accent-soft) !important;
+  color: var(--v25-accent) !important;
+  border-color: #E2BCC8 !important;
+}
+#tabs.tabs button .v25-ni {
+  font-size: 18px !important;
+  line-height: 1 !important;
+  display: block !important;
+}
+
+/* ========== LAYOUT GENERAL SIN DESBORDE ========== */
+.layout {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 10px 10px 16px !important;
+  margin: 0 !important;
+}
+.layout > div,
+section[id^="t-"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* ========== CENTRADO GENERAL DE BOTONES Y CONTROLES ========== */
+button {
+  touch-action: manipulation !important;
+  transition: transform .13s var(--v25-ease), background-color .16s var(--v25-ease), border-color .16s var(--v25-ease) !important;
+}
+button:active {
+  transform: scale(0.96);
+}
+#t-articulos .sticky-tools {
+  background: rgba(246, 239, 230, 0.96) !important;
+  backdrop-filter: blur(8px) !important;
+  padding: 8px 0 8px !important;
+  margin: 0 0 8px !important;
+  border-bottom: 1px solid rgba(227,211,195,.75) !important;
+}
+#t-articulos .herr.principal-busqueda {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  width: 100% !important;
+}
+#t-articulos .busqueda {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  position: relative !important;
+}
+#t-articulos .busqueda input {
+  width: 100% !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  padding: 0 34px 0 12px !important;
+}
+#t-articulos #borrarBusqueda {
+  position: absolute !important;
+  right: 6px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+#t-articulos #agregar {
+  flex: 0 0 auto !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  padding: 0 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  background: var(--v25-accent) !important;
+  color: #FFF !important;
+  border: none !important;
+}
+
+/* Chips de filtro: envuelven limpio sin scroll horizontal */
+#t-articulos .deslizador { display: none !important; }
+#t-articulos .chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  overflow: visible !important;
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+}
+#t-articulos .chips button {
+  padding: 6px 10px !important;
+  min-height: 32px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+/* Tarjetas de artículos sin recortes */
+#tablaArt {
+  display: block !important;
+  width: 100% !important;
+}
+#tablaArt tbody,
+#tablaArt tr {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+#tablaArt tr {
+  border-radius: 16px !important;
+  border: 1px solid var(--v25-line) !important;
+  margin-bottom: 10px !important;
+  padding: 10px !important;
+  background: var(--v25-card) !important;
+  box-shadow: 0 2px 8px rgba(59, 40, 32, 0.05) !important;
+}
+#tablaArt td {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+#tablaArt input[type="text"],
+#tablaArt textarea,
+#tablaArt select {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+#tablaArt button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+
+/* ========== MODAL FORMULARIO / BOTTOM SHEET ALINEADO ========== */
+#formArt {
+  border-radius: 22px 22px 0 0 !important;
+  padding: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  max-height: 92dvh !important;
+  background: var(--v25-soft) !important;
+}
+#formArt .form-cab,
+#formArt header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+#formArt button,
+.fila-cat button,
+#fFlagsGrid label,
+.cerrar,
+.btn-x {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+/* Todos los botones de cierre/basura perfectamente centrados */
+button[aria-label*="Cerrar"],
+button[aria-label*="Quitar"],
+button[aria-label*="Eliminar"],
+button[aria-label*="Borrar"],
+.btn-borrar,
+.btn-elim {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+}
+/* Grid 2x2 de flags (Nuevo / En camino / Tamaño / Encargable) misma altura */
+#fFlagsGrid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+}
+#fFlagsGrid label {
+  min-height: 44px !important;
+  padding: 8px 10px !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-align: left !important;
+  margin: 0 !important;
+  height: 100% !important;
+}
+#fFlagsGrid input[type="checkbox"] {
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+}
+#fPrecioMenos, #fPrecioMas, #fCantidadMenos, #fCantidadMas {
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border-radius: 11px !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+/* Piezas dentro del formulario */
+#fPiezasBox {
+  border-radius: 14px !important;
+  padding: 10px !important;
+  background: #FFFBF6 !important;
+  border: 1px solid var(--v25-line) !important;
+}
+#fPiezas input {
+  font-size: 16px !important;
+}
+
+/* ========== CATEGORÍAS v25 (SIEMPRE COLAPSADAS AL ENTRAR) ========== */
+#t-categorias > p {
+  font-size: 12.5px !important;
+  line-height: 1.38 !important;
+  color: var(--v25-muted) !important;
+  background: var(--v25-soft) !important;
+  border: 1px solid var(--v25-line) !important;
+  border-radius: 13px !important;
+  padding: 10px 12px !important;
+  margin: 0 0 10px !important;
+  max-width: 100% !important;
+}
+#cats {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 9px !important;
+}
+#cats .fila-cat {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--cat-border, var(--v25-line)) !important;
+  background: var(--cat-bg, #F4ECE2) !important;
+  margin: 0 !important;
+  box-shadow: 0 2px 7px rgba(59,40,32,.05) !important;
+}
+#cats .fila-cat select {
+  width: 58px !important;
+  flex: 0 0 58px !important;
+  height: 40px !important;
+  padding: 0 4px !important;
+  border-radius: 11px !important;
+  text-align: center !important;
+  background: rgba(255,255,255,.9) !important;
+}
+#cats .fila-cat input[type="text"],
+#cats .fila-cat input:not([type="checkbox"]) {
+  flex: 1 1 120px !important;
+  min-width: 0 !important;
+  height: 40px !important;
+  padding: 0 10px !important;
+  border-radius: 11px !important;
+  font-weight: 700 !important;
+  background: rgba(255,255,255,.92) !important;
+}
+#cats .fila-cat label {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 6px 9px !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.8) !important;
+  border: 1px solid rgba(59,40,32,.12) !important;
+}
+#cats .fila-cat .v25-cat-tog {
+  flex: 0 0 auto !important;
+  height: 36px !important;
+  padding: 0 10px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(59,40,32,.15) !important;
+  background: #FFF !important;
+  color: var(--v25-ink) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  cursor: pointer !important;
+}
+#cats .fila-cat .v25-cat-tog .chev {
+  display: inline-block !important;
+  transition: transform .26s var(--v25-ease) !important;
+}
+#cats .fila-cat.v25-open .v25-cat-tog .chev {
+  transform: rotate(180deg) !important;
+}
+#cats .v25-cat-drawer {
+  width: 100% !important;
+  display: grid !important;
+  grid-template-rows: 0fr !important;
+  transition: grid-template-rows .3s var(--v25-ease) !important;
+}
+#cats .fila-cat.v25-open .v25-cat-drawer {
+  grid-template-rows: 1fr !important;
+}
+#cats .v25-cat-inner {
+  overflow: hidden !important;
+  min-height: 0 !important;
+}
+#cats .v25-mini-grid {
+  padding-top: 10px !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+}
+.v25-mini-card {
+  background: #FFF !important;
+  border: 1px solid var(--v25-line) !important;
+  border-radius: 13px !important;
+  padding: 8px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  cursor: pointer !important;
+  text-align: left !important;
+}
+.v25-mini-thumb {
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 9px !important;
+  background: var(--cat-bg, #F2EAE0) !important;
+  overflow: hidden !important;
+  display: grid !important;
+  place-items: center !important;
+  position: relative !important;
+}
+.v25-mini-thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+.v25-mini-name {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: var(--v25-ink) !important;
+  line-height: 1.2 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+.v25-mini-foot {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-top: auto !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  color: var(--v25-accent) !important;
+}
+.v25-mini-edit {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 8px !important;
+  border: none !important;
+  background: var(--v25-accent-soft) !important;
+  color: var(--v25-accent) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+}
+#agregarCat {
+  width: 100% !important;
+  height: 44px !important;
+  margin-top: 10px !important;
+  border-radius: 13px !important;
+  background: var(--v25-accent) !important;
+  color: #FFF !important;
+  border: none !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Modal de ficha tipo web desde Categorías */
+#v25DetailBg {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(42, 33, 29, 0.5) !important;
+  backdrop-filter: blur(3px) !important;
+  z-index: 200 !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
+}
+#v25DetailBg.open {
+  display: flex !important;
+}
+.v25-detail-card {
+  width: 100% !important;
+  max-width: 350px !important;
+  background: #FFF !important;
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  box-shadow: 0 20px 56px rgba(42,33,29,.28) !important;
+}
+.v25-detail-img {
+  width: 100% !important;
+  height: 200px !important;
+  background: #F4ECE2 !important;
+  position: relative !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+}
+.v25-detail-img img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+.v25-detail-x {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: rgba(255,255,255,.94) !important;
+  color: var(--v25-ink) !important;
+  font-size: 20px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15) !important;
+}
+.v25-detail-body {
+  padding: 14px 16px 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+.v25-detail-title {
+  margin: 0 !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  color: var(--v25-ink) !important;
+}
+.v25-detail-desc {
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  color: var(--v25-muted) !important;
+  line-height: 1.4 !important;
+}
+.v25-detail-meta {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+  padding: 10px !important;
+  border-radius: 12px !important;
+  background: #F6EFE6 !important;
+  font-size: 12.5px !important;
+}
+.v25-detail-meta span { display: block !important; font-size: 10.5px !important; color: var(--v25-muted) !important; font-weight: 700 !important; }
+.v25-detail-actions {
+  display: flex !important;
+  gap: 8px !important;
+  margin-top: 4px !important;
+}
+.v25-detail-actions button {
+  height: 44px !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+
+/* ========== NEGOCIO Y CONTACTO: ACORDEONES COLAPSADOS ========== */
+#ajustes details {
+  border-radius: 16px !important;
+  margin-bottom: 9px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--v25-line) !important;
+  box-shadow: 0 2px 7px rgba(59,40,32,.05) !important;
+}
+#ajustes details > summary {
+  padding: 13px 14px !important;
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+  list-style: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  cursor: pointer !important;
+}
+#ajustes details > summary::-webkit-details-marker { display: none !important; }
+
+/* Respetar accesibilidad de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -3886,5 +4619,197 @@ iniciarMovil();
   setTimeout(init, 250);
 })();
 </script>
+<script id="jogopines-movil-v25-js">
+(function() {
+  const CAT_PALETTE = {
+    'Packs':     { emoji: '🎁', bg: '#FCE8D8', border: '#EBC8AF' },
+    '3D':        { emoji: '🧊', bg: '#DDE7F0', border: '#B9CCE0' },
+    'Música':    { emoji: '🎵', bg: '#E8E0F4', border: '#D9CDEC' },
+    'Anime':     { emoji: '🌸', bg: '#F7E0EA', border: '#EFCBD9' },
+    'Juegos':    { emoji: '🎮', bg: '#E3EFD8', border: '#CEE2C2' },
+    'Series':    { emoji: '📺', bg: '#DCEAF7', border: '#C8DCEC' },
+    'Películas': { emoji: '🎬', bg: '#F7E8CB', border: '#EBD9AF' },
+    'Ropa':      { emoji: '👕', bg: '#D5F0EA', border: '#BCE3DA' },
+    'Otros':     { emoji: '✨', bg: '#E9E4DC', border: '#D9D0C5' }
+  };
+
+  /* 1. Barra inferior de 3 pestañas con iconos */
+  function decorateBottomNav() {
+    const map = {
+      articulos: ['📦', 'Artículos'],
+      categorias: ['🗂️', 'Categorías'],
+      ajustes: ['🏪', 'Negocio']
+    };
+    document.querySelectorAll('#tabs button').forEach(btn => {
+      const t = btn.dataset.t;
+      if (map[t] && !btn.querySelector('.v25-ni')) {
+        btn.innerHTML = `<span class="v25-ni">${map[t][0]}</span><span>${map[t][1]}</span>`;
+      }
+    });
+  }
+
+  /* 2. Ocultar barra inferior cuando se enfoca un input (evita fallo de Safari iOS) */
+  document.addEventListener('focusin', e => {
+    if (e.target && e.target.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select')) {
+      document.body.classList.add('v25-kb-open');
+    }
+  });
+  document.addEventListener('focusout', () => {
+    setTimeout(() => {
+      const ae = document.activeElement;
+      if (!ae || !ae.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select')) {
+        document.body.classList.remove('v25-kb-open');
+      }
+    }, 120);
+  });
+
+  /* 3. Modal de ficha tipo web al tocar tarjetilla en Categorías */
+  function ensureDetailModal() {
+    if (document.getElementById('v25DetailBg')) return;
+    const bg = document.createElement('div');
+    bg.id = 'v25DetailBg';
+    bg.innerHTML = `
+      <div class="v25-detail-card" role="dialog" aria-modal="true">
+        <div class="v25-detail-img" id="v25DtImgWrap">
+          <button type="button" class="v25-detail-x" id="v25DtClose" aria-label="Cerrar">×</button>
+          <div id="v25DtMedia"></div>
+        </div>
+        <div class="v25-detail-body">
+          <h3 class="v25-detail-title" id="v25DtName"></h3>
+          <p class="v25-detail-desc" id="v25DtDesc"></p>
+          <div class="v25-detail-meta">
+            <div><span>Precio</span><strong id="v25DtPrice"></strong></div>
+            <div><span>Stock</span><strong id="v25DtStock"></strong></div>
+            <div><span>Medidas / info</span><strong id="v25DtMed"></strong></div>
+            <div><span>Variantes</span><strong id="v25DtVar"></strong></div>
+          </div>
+          <div class="v25-detail-actions">
+            <button type="button" id="v25DtCancel" style="flex:0 0 92px;background:#FFF;border:1px solid #E3D3C3;color:#3B2820;">Cerrar</button>
+            <button type="button" id="v25DtEdit" style="flex:1;background:#7A2E44;border:none;color:#FFF;">✏️ Editar artículo</button>
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(bg);
+    const close = () => bg.classList.remove('open');
+    bg.addEventListener('click', e => { if (e.target === bg) close(); });
+    document.getElementById('v25DtClose').addEventListener('click', close);
+    document.getElementById('v25DtCancel').addEventListener('click', close);
+  }
+
+  function openDetail(art) {
+    ensureDetailModal();
+    const bg = document.getElementById('v25DetailBg');
+    const pal = CAT_PALETTE[art.categoria] || { emoji: '📌', bg: '#F4ECE2' };
+    document.getElementById('v25DtImgWrap').style.background = pal.bg;
+    const media = document.getElementById('v25DtMedia');
+    media.innerHTML = art.imagen
+      ? `<img src="${art.imagen}" alt="" onerror="this.remove();this.parentNode.textContent='${pal.emoji}'">`
+      : `<span style="font-size:56px">${pal.emoji}</span>`;
+    document.getElementById('v25DtName').textContent = art.nombre || 'Sin nombre';
+    document.getElementById('v25DtDesc').textContent = art.descripcion || 'Sin descripción todavía.';
+    document.getElementById('v25DtPrice').textContent = '$' + (Number(art.precio) || 0).toFixed(2);
+    document.getElementById('v25DtStock').textContent = (Number(art.cantidad) || 0) === 0 ? 'Agotado' : `${art.cantidad} disp.`;
+    document.getElementById('v25DtMed').textContent = art.categoria === '3D' ? (art.medidas ? `${art.medidas} · PLA` : 'PLA') : (art.medidas || '—');
+    const pCount = (art.piezas && art.piezas.length) ? art.piezas.length : 0;
+    document.getElementById('v25DtVar').textContent = pCount ? `${pCount} pzas${art.precioPack ? ' · Pack $' + Number(art.precioPack).toFixed(2) : ''}` : 'Individual';
+    const edBtn = document.getElementById('v25DtEdit');
+    edBtn.onclick = () => {
+      bg.classList.remove('open');
+      if (typeof abrirFormulario === 'function') abrirFormulario(art);
+    };
+    bg.classList.add('open');
+  }
+
+  /* 4. Decorar filas de Categorías: TODAS colapsadas al entrar */
+  function enhanceCategories() {
+    const cont = document.getElementById('cats');
+    if (!cont || typeof datos === 'undefined' || !datos || !Array.isArray(datos.articulos)) return;
+    cont.querySelectorAll('.fila-cat').forEach(row => {
+      if (row.dataset.v25cat === '1') return;
+      row.dataset.v25cat = '1';
+      const inp = row.querySelector('input[type="text"], input:not([type="checkbox"])');
+      const catName = inp ? inp.value.trim() : '';
+      const pal = CAT_PALETTE[catName] || { emoji: '📌', bg: '#F4ECE2', border: '#E3D3C3' };
+      row.style.setProperty('--cat-bg', pal.bg);
+      row.style.setProperty('--cat-border', pal.border);
+
+      const items = datos.articulos.filter(a => a.categoria === catName);
+      const togBtn = document.createElement('button');
+      togBtn.type = 'button';
+      togBtn.className = 'v25-cat-tog';
+      togBtn.innerHTML = `<span>${items.length} art.</span><span class="chev">▾</span>`;
+
+      const drawer = document.createElement('div');
+      drawer.className = 'v25-cat-drawer';
+      const inner = document.createElement('div');
+      inner.className = 'v25-cat-inner';
+      const grid = document.createElement('div');
+      grid.className = 'v25-mini-grid';
+
+      items.forEach(a => {
+        const card = document.createElement('div');
+        card.className = 'v25-mini-card';
+        card.innerHTML = `
+          <div class="v25-mini-thumb">
+            ${a.imagen ? `<img src="${a.imagen}" loading="lazy" alt="" onerror="this.remove();this.parentNode.textContent='${pal.emoji}'">` : `<span style="font-size:28px">${pal.emoji}</span>`}
+          </div>
+          <div class="v25-mini-name">${(a.nombre || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}</div>
+          <div class="v25-mini-foot">
+            <span>$${(Number(a.precio) || 0).toFixed(2)}</span>
+            <button type="button" class="v25-mini-edit" aria-label="Editar">✏️</button>
+          </div>`;
+        card.addEventListener('click', e => {
+          if (e.target.closest('.v25-mini-edit')) {
+            e.stopPropagation();
+            if (typeof abrirFormulario === 'function') abrirFormulario(a);
+            return;
+          }
+          openDetail(a);
+        });
+        grid.appendChild(card);
+      });
+      if (!items.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;font-size:12px;color:#7C665B;padding:12px 4px;">Sin artículos en esta categoría.</div>`;
+      }
+      inner.appendChild(grid);
+      drawer.appendChild(inner);
+
+      togBtn.addEventListener('click', () => {
+        row.classList.toggle('v25-open');
+      });
+
+      /* Insertar botón antes del drawer; SIEMPRE inicia colapsado */
+      row.appendChild(togBtn);
+      row.appendChild(drawer);
+    });
+  }
+
+  /* 5. Asegurar que todos los acordeones de Negocio inicien cerrados */
+  function collapseBusiness() {
+    document.querySelectorAll('#ajustes details[open]').forEach(d => d.removeAttribute('open'));
+  }
+
+  /* Hook seguro tras renderCategorias / renderAjustes */
+  if (typeof renderCategorias === 'function') {
+    const _origRC = renderCategorias;
+    window.renderCategorias = function() {
+      const r = _origRC.apply(this, arguments);
+      enhanceCategories();
+      return r;
+    };
+  }
+
+  function initV25() {
+    decorateBottomNav();
+    enhanceCategories();
+    collapseBusiness();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV25);
+  else initV25();
+  setTimeout(initV25, 250);
+  setTimeout(enhanceCategories, 800);
+})();
+</script>
+
 </body>
 </html>
