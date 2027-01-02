@@ -69,6 +69,17 @@ const AJUSTES = {
   "analitica": {
     "activo": true,
     "goatcounter": "jogopines"
+  },
+  "coloresCat": {
+    "Packs": "#ECE0F2",
+    "Música": "#ECE5FF",
+    "Anime": "#FFE4EE",
+    "Juegos": "#E6ECFF",
+    "Series": "#E2EFFB",
+    "Películas": "#FFEFCC",
+    "Otros": "#E0F3E7",
+    "Ropa": "#FFEAE2",
+    "3D": "#F5DFD0"
   }
 };
 
