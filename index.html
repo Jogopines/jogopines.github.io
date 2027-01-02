@@ -1928,6 +1928,45 @@ dialog.pz-lightbox.abierto .pz-lightbox-card { transform: scale(1); opacity: 1; 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Fredoka:wght@700&display=swap" rel="stylesheet">
+
+<style id="carrito-fluido-v25">
+  /* Drawer del carrito 100% GPU-composited (sin reflow de las 180+ tarjetas) */
+  .carrito-abierto {
+    padding-right: 0 !important;
+  }
+  .panel-carrito,
+  #panelCarrito {
+    transform: translate3d(104%, 0, 0) !important;
+    will-change: transform;
+    contain: layout paint style;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: transform .36s cubic-bezier(.22, 1, .36, 1),
+                visibility 0s linear .36s !important;
+  }
+  .panel-carrito.abierto,
+  #panelCarrito.abierto {
+    transform: translate3d(0, 0, 0) !important;
+    visibility: visible !important;
+    transition: transform .40s cubic-bezier(.22, 1, .36, 1),
+                visibility 0s linear 0s !important;
+  }
+  /* Suavizado del botón flotante del carrito y botones internos */
+  .btn-carrito {
+    transition: transform .22s cubic-bezier(.22, 1, .36, 1),
+                opacity .22s cubic-bezier(.22, 1, .36, 1) !important;
+    will-change: transform;
+  }
+  .btn-carrito:active {
+    transform: scale(.95) !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel-carrito, #panelCarrito, .btn-carrito {
+      transition: none !important;
+    }
+  }
+</style>
+
 </head>
 
 <body>
