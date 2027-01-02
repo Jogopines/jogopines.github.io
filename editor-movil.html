@@ -1042,7 +1042,7 @@ nav.tabs button.activa {
 #t-ayuda .ayuda-m-card h3 { font-family: "Fredoka", sans-serif !important; color: var(--berry) !important; margin: 0 0 4px !important; font-size: .92rem !important; }
 #t-ayuda .ayuda-m-card p, #t-ayuda .ayuda-m-card ol { font-size: .78rem !important; line-height: 1.45 !important; margin: 0 !important; color: #3D3040 !important; }
 </style>
-<style id="jogopines-movil-v25-1">
+<style id="jogopines-movil-v25-2">
 :root {
   --m-bg: #F6EFE6;
   --m-head: #EEDEC8;
@@ -1061,6 +1061,7 @@ nav.tabs button.activa {
   --m-nav-h: 64px;
 }
 
+/* Carga suave y cero parpadeo de la versión vieja */
 html, body {
   overflow-x: clip !important;
   max-width: 100vw !important;
@@ -1070,8 +1071,11 @@ html, body {
   -webkit-text-size-adjust: 100% !important;
 }
 body {
-  padding-bottom: calc(var(--m-nav-h) + env(safe-area-inset-bottom, 0px) + 22px) !important;
+  opacity: 0;
+  transition: opacity 0.24s var(--m-ease);
+  padding-bottom: calc(var(--m-nav-h) + env(safe-area-inset-bottom, 0px) + 34px) !important;
 }
+body.v25-ready { opacity: 1; }
 *, *::before, *::after { box-sizing: border-box !important; }
 
 /* Anti-zoom iOS */
@@ -1082,11 +1086,16 @@ select, textarea {
   max-width: 100% !important;
 }
 
-/* Eliminar visual y estructuralmente Colores y Ayuda en móvil */
+/* Ocultar desde el milisegundo 0 la UI vieja y pestañas removidas */
 #t-colores, #t-ayuda,
 section[id^="t-"][hidden],
 #tabs button[data-t="colores"],
-#tabs button[data-t="ayuda"] {
+#tabs button[data-t="ayuda"],
+#t-articulos > .sticky-tools,
+#t-articulos > #tablaArt,
+#t-articulos > .table-wrap,
+#t-articulos > table,
+#conectar, #reconectar, #vista, #estado {
   display: none !important;
 }
 
@@ -1146,7 +1155,6 @@ section[id^="t-"][hidden],
   color: var(--m-ok) !important;
   border: 1px solid #B7DAC3 !important;
 }
-#conectar, #reconectar, #vista, #estado { display: none !important; }
 #mensaje:not(:empty) {
   display: block !important;
   text-align: center !important;
@@ -1155,28 +1163,36 @@ section[id^="t-"][hidden],
   color: var(--m-accent) !important;
 }
 
-/* Barra inferior fija: EXACTAMENTE 3 pestañas */
+/* Barra inferior fija: 100% OPACA + falda sólida inferior (cero corte atrás de Safari!) */
 #tabs.tabs {
   position: fixed !important;
   left: 0 !important;
   right: 0 !important;
   bottom: 0 !important;
-  z-index: 90 !important;
+  z-index: 95 !important;
   margin: 0 !important;
-  padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 6px 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
   display: grid !important;
   grid-template-columns: repeat(3, 1fr) !important;
-  grid-auto-rows: auto !important;
   gap: 6px !important;
-  background: rgba(255,251,246,.97) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
+  background: #FFFBF6 !important;
   border-top: 1px solid var(--m-line) !important;
   box-shadow: 0 -4px 18px rgba(59,40,32,.08) !important;
   transition: transform .22s var(--m-ease), opacity .18s var(--m-ease) !important;
 }
+#tabs.tabs::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: -48px;
+  height: 52px;
+  background: #FFFBF6;
+  pointer-events: none;
+  z-index: -1;
+}
 body.v25-kb-open #tabs.tabs {
-  transform: translateY(115%) !important;
+  transform: translateY(140%) !important;
   opacity: 0 !important;
   pointer-events: none !important;
 }
@@ -1207,14 +1223,6 @@ body.v25-kb-open #tabs.tabs {
 }
 #tabs.tabs button .v25-ni { font-size: 18px !important; line-height: 1 !important; }
 
-/* Ocultar barra vieja de Artículos y tabla gigante (reemplazada por #v25ArtRoot) */
-#t-articulos > .sticky-tools,
-#t-articulos > #tablaArt,
-#t-articulos > .table-wrap,
-#t-articulos > table {
-  display: none !important;
-}
-
 .layout {
   display: block !important;
   padding: 10px 10px 16px !important;
@@ -1222,163 +1230,76 @@ body.v25-kb-open #tabs.tabs {
   max-width: 100% !important;
 }
 
-/* ========== TAB 1: LISTA COMPACTA OPCIÓN A (#v25ArtRoot) ========== */
-#v25ArtRoot {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+/* Transición suave al cambiar de pestaña */
+section[id^="t-"]:not([hidden]) {
+  animation: v25FadeUp .22s var(--m-ease);
 }
+@keyframes v25FadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== TAB 1: LISTA COMPACTA OPCIÓN A ========== */
+#v25ArtRoot { display: flex; flex-direction: column; gap: 10px; }
 .v25-tools {
-  background: rgba(246,239,230,.96);
+  background: var(--m-bg);
   border-bottom: 1px solid rgba(227,211,195,.7);
   padding: 2px 0 10px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-.v25-search-row {
-  display: flex;
-  gap: 7px;
-  align-items: center;
-}
-.v25-search-wrap {
-  flex: 1;
-  min-width: 0;
-  position: relative;
-}
+.v25-search-row { display: flex; gap: 7px; align-items: center; }
+.v25-search-wrap { flex: 1; min-width: 0; position: relative; }
 .v25-search-wrap input {
-  width: 100%;
-  height: 42px;
-  border-radius: 12px;
-  border: 1px solid var(--m-line);
-  background: #FFF;
-  padding: 0 34px 0 12px;
-  color: var(--m-ink);
+  width: 100%; height: 42px; border-radius: 12px; border: 1px solid var(--m-line);
+  background: #FFF; padding: 0 34px 0 12px; color: var(--m-ink);
 }
 .v25-search-x {
-  position: absolute;
-  right: 6px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: none;
-  background: #EFE4D7;
-  color: var(--m-muted);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  font-size: 16px;
-  line-height: 1;
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; border-radius: 50%; border: none; background: #EFE4D7;
+  color: var(--m-muted); display: none; align-items: center; justify-content: center;
+  padding: 0; font-size: 16px; line-height: 1;
 }
 .v25-search-x.show { display: inline-flex; }
 .v25-btn-new {
-  flex: 0 0 auto;
-  height: 42px;
-  padding: 0 13px;
-  border-radius: 12px;
-  border: none;
-  background: var(--m-accent);
-  color: #FFF;
-  font-size: 13px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  white-space: nowrap;
+  flex: 0 0 auto; height: 42px; padding: 0 13px; border-radius: 12px; border: none;
+  background: var(--m-accent); color: #FFF; font-size: 13px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
 }
 .v25-cat-sel {
-  width: 100%;
-  height: 40px;
-  border-radius: 11px;
-  border: 1px solid var(--m-line);
-  background: #FFF;
-  color: var(--m-ink);
-  font-weight: 600;
-  padding: 0 10px;
+  width: 100%; height: 40px; border-radius: 11px; border: 1px solid var(--m-line);
+  background: #FFF; color: var(--m-ink); font-weight: 600; padding: 0 10px;
 }
-.v25-status-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
+.v25-status-row { display: flex; flex-wrap: wrap; gap: 5px; }
 .v25-sp {
-  border: 1px solid var(--m-line);
-  background: var(--m-soft);
-  color: var(--m-muted);
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 6px 10px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  line-height: 1;
+  border: 1px solid var(--m-line); background: var(--m-soft); color: var(--m-muted);
+  font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; line-height: 1;
 }
-.v25-sp.active {
-  background: var(--m-ink);
-  color: #FFF;
-  border-color: var(--m-ink);
-}
-.v25-meta {
-  font-size: 12px;
-  color: var(--m-muted);
-  padding: 0 2px;
-}
+.v25-sp.active { background: var(--m-ink); color: #FFF; border-color: var(--m-ink); }
+.v25-meta { font-size: 12px; color: var(--m-muted); padding: 0 2px; }
 .v25-card {
-  background: #FFF;
-  border: 1px solid var(--m-line);
-  border-left: 5px solid var(--cb, #DEC9B0);
-  border-radius: 16px;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
+  background: #FFF; border: 1px solid var(--m-line); border-left: 5px solid var(--cb, #DEC9B0);
+  border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 9px;
   box-shadow: 0 2px 8px rgba(59,40,32,.05);
 }
-.v25-card-top {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
+.v25-card-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .v25-thumb {
-  width: 54px;
-  height: 54px;
-  border-radius: 12px;
-  background: var(--cbg, #F2EAE0);
-  border: 1px solid var(--cb, #DEC9B0);
-  flex-shrink: 0;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  font-size: 24px;
+  width: 54px; height: 54px; border-radius: 12px; background: var(--cbg, #F2EAE0);
+  border: 1px solid var(--cb, #DEC9B0); flex-shrink: 0; overflow: hidden;
+  display: grid; place-items: center; font-size: 24px;
 }
 .v25-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .v25-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .v25-name {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--m-ink);
-  line-height: 1.22;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  font-size: 14px; font-weight: 700; color: var(--m-ink); line-height: 1.22;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .v25-tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .v25-tag {
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--cbg, #F2EAE0);
-  border: 1px solid var(--cb, #DEC9B0);
-  color: var(--m-ink);
+  font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--cbg, #F2EAE0); border: 1px solid var(--cb, #DEC9B0); color: var(--m-ink);
 }
 .v25-tag.pack { background: #FCE8D8; border-color: #EBC8AF; color: #7C3D12; }
 .v25-tag.set  { background: #EEE8F8; border-color: #D2C4E8; color: #4A3175; }
@@ -1387,96 +1308,42 @@ body.v25-kb-open #tabs.tabs {
 .v25-tag.new  { background: #FFF2CC; border-color: #EAD28B; color: #7C5800; }
 .v25-tag.pla  { background: #DDE7F0; border-color: #B9CCE0; color: #244563; }
 .v25-edit-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  border: 1px solid var(--m-line);
-  background: var(--m-soft);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 17px;
-  line-height: 1;
-  padding: 0;
-  flex-shrink: 0;
+  width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--m-line);
+  background: var(--m-soft); display: inline-flex; align-items: center; justify-content: center;
+  font-size: 17px; line-height: 1; padding: 0; flex-shrink: 0;
 }
 .v25-ctrls {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  padding-top: 8px;
-  border-top: 1px dashed #E8DACB;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  padding-top: 8px; border-top: 1px dashed #E8DACB;
 }
 .v25-step-box { display: flex; flex-direction: column; gap: 3px; }
 .v25-step-lbl { font-size: 10.5px; font-weight: 700; color: var(--m-muted); display: flex; justify-content: space-between; }
 .v25-step {
-  height: 38px;
-  background: #F7F0E8;
-  border: 1px solid #E4D4C3;
-  border-radius: 11px;
-  padding: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2px;
+  height: 38px; background: #F7F0E8; border: 1px solid #E4D4C3; border-radius: 11px;
+  padding: 2px; display: flex; align-items: center; justify-content: space-between; gap: 2px;
 }
 .v25-step button {
-  width: 34px;
-  height: 32px;
-  border: none;
-  border-radius: 9px;
-  background: #FFF;
-  color: var(--m-ink);
-  font-size: 18px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  line-height: 1;
-  flex-shrink: 0;
+  width: 34px; height: 32px; border: none; border-radius: 9px; background: #FFF; color: var(--m-ink);
+  font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; line-height: 1; flex-shrink: 0;
 }
-.v25-step span {
-  flex: 1;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--m-ink);
-}
+.v25-step span { flex: 1; text-align: center; font-size: 14px; font-weight: 800; color: var(--m-ink); }
 .v25-step span.zero { color: var(--m-danger); }
 
-/* Piezas inline drawer en tarjeta */
 .v25-pz-tog {
-  width: 100%;
-  border: 1px solid #E4D4C3;
-  background: #FAF4ED;
-  color: var(--m-ink);
-  border-radius: 10px;
-  padding: 7px 10px;
-  font-size: 12px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  width: 100%; border: 1px solid #E4D4C3; background: #FAF4ED; color: var(--m-ink);
+  border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: space-between;
 }
 .v25-pz-tog .chev { transition: transform .24s var(--m-ease); display: inline-block; }
 .v25-card.pz-open .v25-pz-tog .chev { transform: rotate(180deg); }
-.v25-pz-drawer {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows .26s var(--m-ease);
-}
+.v25-pz-drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .26s var(--m-ease); }
 .v25-card.pz-open .v25-pz-drawer { grid-template-rows: 1fr; }
 .v25-pz-inner { overflow: hidden; min-height: 0; }
 .v25-pz-list { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; }
 .v25-pz-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--m-soft);
-  border: 1px solid #E8DACB;
-  border-radius: 10px;
-  padding: 6px 8px;
+  display: flex; align-items: center; gap: 8px; background: var(--m-soft);
+  border: 1px solid #E8DACB; border-radius: 10px; padding: 6px 8px;
 }
 .v25-pz-info { flex: 1; min-width: 0; }
 .v25-pz-name { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1489,225 +1356,119 @@ body.v25-kb-open #tabs.tabs {
 .v25-pz-st span { min-width: 22px; text-align: center; font-size: 12.5px; font-weight: 800; }
 .v25-pz-st span.zero { color: var(--m-danger); }
 
-/* ========== TAB 2: CATEGORÍAS (1 SOLA FILA LIMPIA, COLAPSADAS AL ENTRAR) ========== */
+/* ========== TAB 2: CATEGORÍAS (1 SOLA FILA LIMPIA, COLAPSADAS) ========== */
 #t-categorias > p {
-  font-size: 12.5px !important;
-  line-height: 1.38 !important;
-  background: var(--m-soft) !important;
-  border: 1px solid var(--m-line) !important;
-  border-radius: 13px !important;
-  padding: 10px 12px !important;
-  margin: 0 0 10px !important;
+  font-size: 12.5px !important; line-height: 1.38 !important; background: var(--m-soft) !important;
+  border: 1px solid var(--m-line) !important; border-radius: 13px !important;
+  padding: 10px 12px !important; margin: 0 0 10px !important;
 }
 #cats { display: flex !important; flex-direction: column !important; gap: 9px !important; }
 #cats .fila-cat {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 0 !important;
-  padding: 10px !important;
-  border-radius: 16px !important;
+  display: flex !important; flex-direction: column !important; gap: 0 !important;
+  padding: 10px !important; border-radius: 16px !important;
   border: 1px solid var(--cb, var(--m-line)) !important;
-  background: var(--cbg, #F4ECE2) !important;
-  margin: 0 !important;
+  background: var(--cbg, #F4ECE2) !important; margin: 0 !important;
   box-shadow: 0 2px 7px rgba(59,40,32,.05) !important;
 }
-.v25-cat-head {
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  gap: 8px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-}
-.v25-cat-head select { display: none !important; } /* adiós al "(personalizado)" recortado! */
+.v25-cat-head { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; gap: 8px !important; width: 100% !important; min-width: 0 !important; }
+.v25-cat-head select { display: none !important; }
 .v25-cat-emoji {
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
-  border-radius: 12px;
-  border: 1px solid rgba(59,40,32,.14);
-  background: rgba(255,255,255,.92);
-  font-size: 20px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  line-height: 1;
+  width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px;
+  border: 1px solid rgba(59,40,32,.14); background: rgba(255,255,255,.92);
+  font-size: 20px; display: inline-flex; align-items: center; justify-content: center; padding: 0; line-height: 1;
 }
-.v25-cat-head input[type="text"],
-.v25-cat-head input:not([type="checkbox"]) {
-  flex: 1 1 0 !important;
-  min-width: 0 !important;
-  height: 40px !important;
-  border-radius: 11px !important;
-  padding: 0 10px !important;
-  font-weight: 700 !important;
-  background: rgba(255,255,255,.92) !important;
-  border: 1px solid rgba(59,40,32,.12) !important;
+.v25-cat-head input[type="text"], .v25-cat-head input:not([type="checkbox"]) {
+  flex: 1 1 0 !important; min-width: 0 !important; height: 40px !important;
+  border-radius: 11px !important; padding: 0 10px !important; font-weight: 700 !important;
+  background: rgba(255,255,255,.92) !important; border: 1px solid rgba(59,40,32,.12) !important;
 }
 .v25-cat-head label {
-  flex: 0 0 auto !important;
-  margin: 0 !important;
-  height: 36px !important;
-  padding: 0 8px !important;
-  border-radius: 999px !important;
-  background: rgba(255,255,255,.85) !important;
-  border: 1px solid rgba(59,40,32,.12) !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 4px !important;
-  font-size: 11.5px !important;
-  font-weight: 700 !important;
-  white-space: nowrap !important;
+  flex: 0 0 auto !important; margin: 0 !important; height: 36px !important; padding: 0 8px !important;
+  border-radius: 999px !important; background: rgba(255,255,255,.85) !important;
+  border: 1px solid rgba(59,40,32,.12) !important; display: inline-flex !important;
+  align-items: center !important; gap: 4px !important; font-size: 11.5px !important;
+  font-weight: 700 !important; white-space: nowrap !important;
 }
 .v25-cat-head .v25-cat-tog {
-  flex: 0 0 auto !important;
-  height: 36px !important;
-  padding: 0 9px !important;
-  border-radius: 10px !important;
-  border: 1px solid rgba(59,40,32,.14) !important;
-  background: #FFF !important;
-  color: var(--m-ink) !important;
-  font-size: 12px !important;
-  font-weight: 700 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 3px !important;
-  white-space: nowrap !important;
+  flex: 0 0 auto !important; height: 36px !important; padding: 0 9px !important;
+  border-radius: 10px !important; border: 1px solid rgba(59,40,32,.14) !important;
+  background: #FFF !important; color: var(--m-ink) !important; font-size: 12px !important;
+  font-weight: 700 !important; display: inline-flex !important; align-items: center !important;
+  justify-content: center !important; gap: 3px !important; white-space: nowrap !important;
 }
 .v25-cat-head .v25-cat-tog .chev { transition: transform .26s var(--m-ease); display: inline-block; }
 .fila-cat.v25-open .v25-cat-tog .chev { transform: rotate(180deg); }
-.v25-cat-head button.cerrar,
-.v25-cat-head button.borrar,
-.v25-cat-head button[aria-label*="Quitar"],
-.v25-cat-head button[aria-label*="Eliminar"] {
-  display: none !important;
-}
-.v25-cat-drawer {
-  width: 100%;
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows .28s var(--m-ease);
-}
+.v25-cat-head button.cerrar, .v25-cat-head button.borrar,
+.v25-cat-head button[aria-label*="Quitar"], .v25-cat-head button[aria-label*="Eliminar"] { display: none !important; }
+.v25-cat-drawer { width: 100%; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s var(--m-ease); }
 .fila-cat.v25-open .v25-cat-drawer { grid-template-rows: 1fr; }
 .v25-cat-inner { overflow: hidden; min-height: 0; }
-.v25-mini-grid {
-  padding-top: 10px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.v25-mini-card {
-  background: #FFF;
-  border: 1px solid var(--m-line);
-  border-radius: 13px;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.v25-mini-thumb {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 9px;
-  background: var(--cbg, #F2EAE0);
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  font-size: 28px;
-}
+.v25-mini-grid { padding-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.v25-mini-card { background: #FFF; border: 1px solid var(--m-line); border-radius: 13px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+.v25-mini-thumb { width: 100%; aspect-ratio: 1 / 1; border-radius: 9px; background: var(--cbg, #F2EAE0); overflow: hidden; display: grid; place-items: center; font-size: 28px; }
 .v25-mini-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.v25-mini-name {
-  font-size: 12px; font-weight: 700; line-height: 1.2;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-.v25-mini-foot {
-  display: flex; align-items: center; justify-content: space-between; margin-top: auto;
-  font-size: 12.5px; font-weight: 800; color: var(--m-accent);
-}
-.v25-mini-edit {
-  width: 28px; height: 28px; border-radius: 8px; border: none;
-  background: var(--m-accent-soft); color: var(--m-accent);
-  display: inline-flex; align-items: center; justify-content: center; padding: 0; font-size: 13px; line-height: 1;
-}
+.v25-mini-name { font-size: 12px; font-weight: 700; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.v25-mini-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; font-size: 12.5px; font-weight: 800; color: var(--m-accent); }
+.v25-mini-edit { width: 28px; height: 28px; border-radius: 8px; border: none; background: var(--m-accent-soft); color: var(--m-accent); display: inline-flex; align-items: center; justify-content: center; padding: 0; font-size: 13px; line-height: 1; }
 #agregarCat {
   width: 100% !important; height: 44px !important; margin-top: 10px !important;
-  border-radius: 13px !important; background: var(--m-accent) !important; color: #FFF !important; border: none !important;
-  font-size: 14px !important; font-weight: 700 !important;
+  border-radius: 13px !important; background: var(--m-accent) !important; color: #FFF !important;
+  border: none !important; font-size: 14px !important; font-weight: 700 !important;
   display: inline-flex !important; align-items: center !important; justify-content: center !important;
 }
 
-/* ========== TAB 3: NEGOCIO EN ACORDEONES COLAPSADOS (.neg-card-m) ========== */
+/* ========== TAB 3: NEGOCIO (CÓDIGO DE COLORES PC v24 + FILTROS + ACORDEONES) ========== */
+#v25BizLegend {
+  display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px;
+}
+.v25-bl {
+  font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 999px;
+  border: 1px solid var(--gb, var(--m-line)); background: var(--gbg, #FFF); color: var(--gtx, var(--m-ink));
+  display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+}
+.v25-bl.active { box-shadow: 0 0 0 2px var(--gtx, var(--m-ink)) inset; }
 #ajustes .neg-card-m {
-  border-radius: 16px !important;
-  padding: 0 !important;
-  margin-bottom: 9px !important;
-  overflow: hidden !important;
-  border: 1px solid var(--m-line) !important;
+  border-radius: 16px !important; padding: 0 !important; margin-bottom: 9px !important;
+  overflow: hidden !important; background: var(--gbg, #FFF) !important;
+  border: 1px solid var(--gb, var(--m-line)) !important;
+  box-shadow: 0 2px 7px rgba(59,40,32,.05) !important;
 }
-#ajustes .neg-card-m > h2 {
-  margin: 0 !important;
-  padding: 13px 14px !important;
-  font-size: 14.5px !important;
-  font-weight: 800 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  cursor: pointer !important;
-  user-select: none !important;
+#ajustes .neg-card-m.v25-hide { display: none !important; }
+.v25-neg-head {
+  width: 100%; border: none; background: transparent; padding: 12px 13px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; cursor: pointer;
 }
-#ajustes .neg-card-m > h2::after {
-  content: '▾';
-  font-size: 13px;
-  transition: transform .25s var(--m-ease);
+.v25-neg-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.v25-neg-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.v25-neg-top strong { font-size: 14px; color: var(--m-ink); }
+.v25-neg-pill {
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: rgba(255,255,255,.8); color: var(--gtx, var(--m-ink)); border: 1px solid var(--gb, var(--m-line));
 }
-#ajustes .neg-card-m.v25-open > h2::after { transform: rotate(180deg); }
-#ajustes .neg-card-m .v25-neg-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows .28s var(--m-ease);
-}
-#ajustes .neg-card-m.v25-open .v25-neg-body { grid-template-rows: 1fr; }
-#ajustes .neg-card-m .v25-neg-inner { overflow: hidden; min-height: 0; }
-#ajustes .neg-card-m .v25-neg-pad { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 10px; }
+.v25-neg-sub { font-size: 11.5px; color: var(--m-muted); line-height: 1.25; }
+.v25-neg-chev { font-size: 13px; color: var(--gtx, var(--m-ink)); transition: transform .25s var(--m-ease); flex-shrink: 0; }
+.neg-card-m.v25-open .v25-neg-chev { transform: rotate(180deg); }
+.v25-neg-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s var(--m-ease); }
+.neg-card-m.v25-open .v25-neg-body { grid-template-rows: 1fr; }
+.v25-neg-inner { overflow: hidden; min-height: 0; }
+.v25-neg-pad { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 10px; }
 
-/* ========== FORMULARIO REAL (#formArt) CENTRADO Y SIN RECORTE ========== */
-#fFlagsGrid {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
-  gap: 8px !important;
-  align-items: stretch !important;
-}
+/* Formulario real (#formArt) centrado */
+#fFlagsGrid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; align-items: stretch !important; }
 #fFlagsGrid label {
-  min-height: 44px !important;
-  padding: 8px 10px !important;
-  border-radius: 12px !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 7px !important;
-  font-size: 12.5px !important;
-  font-weight: 700 !important;
-  line-height: 1.15 !important;
-  margin: 0 !important;
+  min-height: 44px !important; padding: 8px 10px !important; border-radius: 12px !important;
+  display: flex !important; align-items: center !important; gap: 7px !important;
+  font-size: 12.5px !important; font-weight: 700 !important; line-height: 1.15 !important; margin: 0 !important;
 }
-#formArt button {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  line-height: 1 !important;
-}
+#formArt button { display: inline-flex !important; align-items: center !important; justify-content: center !important; line-height: 1 !important; }
 
-/* Modal de ficha tipo web desde Categorías */
+/* Modales */
 #v25DetailBg, #v25EmojiBg {
   position: fixed; inset: 0; background: rgba(42,33,29,.5); backdrop-filter: blur(3px);
   z-index: 220; display: none; align-items: center; justify-content: center; padding: 16px;
 }
 #v25DetailBg.open, #v25EmojiBg.open { display: flex; }
-.v25-modal {
-  width: 100%; max-width: 345px; background: #FFF; border-radius: 22px; overflow: hidden;
-  box-shadow: 0 20px 56px rgba(42,33,29,.28);
-}
+.v25-modal { width: 100%; max-width: 345px; background: #FFF; border-radius: 22px; overflow: hidden; box-shadow: 0 20px 56px rgba(42,33,29,.28); }
 .v25-dt-top { height: 190px; background: #F4ECE2; position: relative; display: grid; place-items: center; overflow: hidden; }
 .v25-dt-top img { width: 100%; height: 100%; object-fit: cover; }
 .v25-x {
@@ -4570,7 +4331,7 @@ iniciarMovil();
   setTimeout(init, 250);
 })();
 </script>
-<script id="jogopines-movil-v25-1-js">
+<script id="jogopines-movil-v25-2-js">
 (function() {
   const CAT_PAL = {
     'Packs':     { e: '🎁', bg: '#FCE8D8', b: '#EBC8AF' },
@@ -4583,14 +4344,26 @@ iniciarMovil();
     'Ropa':      { e: '👕', bg: '#D5F0EA', b: '#BCE3DA' },
     'Otros':     { e: '✨', bg: '#E9E4DC', b: '#D9D0C5' }
   };
+  const BIZ_GROUPS = {
+    tienda:   { label: 'Tienda y web',     bg: '#F8E8EC', b: '#E6C7D0', tx: '#6E2940' },
+    contacto: { label: 'Contacto y redes', bg: '#E5F0FA', b: '#BFD6EA', tx: '#1D4970' },
+    pagos:    { label: 'Pagos y ventas',   bg: '#E4F2E9', b: '#BDDAC7', tx: '#1D5C3B' },
+    tecnico:  { label: 'Técnico y fotos',  bg: '#EEE8F8', b: '#D2C4E8', tx: '#4A3175' }
+  };
+  const BIZ_META = [
+    { match: 'identidad', g: 'tienda',   sub: 'Logo, nombre, líneas de cabecera y moneda.' },
+    { match: 'aviso',     g: 'tienda',   sub: 'Franja superior de novedades y botón de enlace.' },
+    { match: 'fotos',     g: 'tecnico',  sub: 'Compresión de fotos, carrito, packs y hoja de cálculo.' },
+    { match: 'contacto',  g: 'contacto', sub: 'WhatsApp e Instagram visibles para pedidos.' },
+    { match: 'broche',    g: 'pagos',    sub: 'Precio de broche de seguridad y encargos agotados.' },
+    { match: 'yappy',     g: 'pagos',    sub: 'Datos de Yappy, QR de pago y conexión GitHub.' }
+  ];
   const EMOJIS = ['🎁','🧊','🎵','🌸','🎮','📺','🎬','👕','✨','📌','🔥','⭐','🏆','💎','🧸','🎨','🚀','☕'];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
   const money = v => '$' + (Number(v) || 0).toFixed(2);
   const norm = s => (typeof normTxt === 'function' ? normTxt(s) : String(s || '').toLowerCase());
+  const mState = { q: '', cat: 'Todas', st: 'todos', openPz: new Set(), bizFilter: 'all' };
 
-  const mState = { q: '', cat: 'Todas', st: 'todos', openPz: new Set() };
-
-  /* 1. Dejar EXACTAMENTE 3 pestañas en la barra inferior */
   function fixBottomBar() {
     const tabs = document.getElementById('tabs');
     if (!tabs) return;
@@ -4598,13 +4371,10 @@ iniciarMovil();
     const map = { articulos: ['📦','Artículos'], categorias: ['🗂️','Categorías'], ajustes: ['🏪','Negocio'] };
     tabs.querySelectorAll('button').forEach(b => {
       const m = map[b.dataset.t];
-      if (m && !b.querySelector('.v25-ni')) {
-        b.innerHTML = `<span class="v25-ni">${m[0]}</span><span>${m[1]}</span>`;
-      }
+      if (m && !b.querySelector('.v25-ni')) b.innerHTML = `<span class="v25-ni">${m[0]}</span><span>${m[1]}</span>`;
     });
   }
 
-  /* 2. Ocultar barra inferior cuando abre teclado iOS */
   document.addEventListener('focusin', e => {
     if (e.target && e.target.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select')) {
       document.body.classList.add('v25-kb-open');
@@ -4619,7 +4389,6 @@ iniciarMovil();
     }, 120);
   });
 
-  /* 3. Lista compacta Opción A para Artículos conectada al datos.articulos real */
   function ensureArtRoot() {
     const sec = document.getElementById('t-articulos');
     if (!sec || document.getElementById('v25ArtRoot')) return;
@@ -4646,29 +4415,20 @@ iniciarMovil();
       <div class="v25-meta" id="v25Meta"></div>
       <div id="v25Cards" style="display:flex;flex-direction:column;gap:9px;"></div>`;
     sec.prepend(root);
-
     document.getElementById('v25Q').addEventListener('input', e => {
       mState.q = e.target.value;
       document.getElementById('v25QX').classList.toggle('show', !!mState.q);
       renderV25Articles();
     });
     document.getElementById('v25QX').addEventListener('click', () => {
-      mState.q = '';
-      document.getElementById('v25Q').value = '';
+      mState.q = ''; document.getElementById('v25Q').value = '';
       document.getElementById('v25QX').classList.remove('show');
       renderV25Articles();
     });
-    document.getElementById('v25Cat').addEventListener('change', e => {
-      mState.cat = e.target.value;
-      renderV25Articles();
-    });
-    document.getElementById('v25New').addEventListener('click', () => {
-      const realAdd = document.getElementById('agregar');
-      if (realAdd) realAdd.click();
-    });
+    document.getElementById('v25Cat').addEventListener('change', e => { mState.cat = e.target.value; renderV25Articles(); });
+    document.getElementById('v25New').addEventListener('click', () => { const a = document.getElementById('agregar'); if (a) a.click(); });
     document.getElementById('v25St').addEventListener('click', e => {
-      const b = e.target.closest('.v25-sp');
-      if (!b) return;
+      const b = e.target.closest('.v25-sp'); if (!b) return;
       mState.st = b.dataset.st;
       document.querySelectorAll('#v25St .v25-sp').forEach(x => x.classList.toggle('active', x === b));
       renderV25Articles();
@@ -4682,11 +4442,7 @@ iniciarMovil();
     const cats = (datos.categorias || []).map(c => c.nombre);
     const prev = mState.cat;
     sel.innerHTML = `<option value="Todas">Todas las categorías (${datos.articulos.length})</option>` +
-      cats.map(cn => {
-        const pal = CAT_PAL[cn] || { e: '📌' };
-        const n = datos.articulos.filter(a => a.categoria === cn).length;
-        return `<option value="${esc(cn)}">${pal.e} ${esc(cn)} (${n})</option>`;
-      }).join('');
+      cats.map(cn => `<option value="${esc(cn)}">${(CAT_PAL[cn]||{e:'📌'}).e} ${esc(cn)} (${datos.articulos.filter(a=>a.categoria===cn).length})</option>`).join('');
     sel.value = cats.includes(prev) ? prev : 'Todas';
 
     const q = norm(mState.q.trim());
@@ -4699,7 +4455,6 @@ iniciarMovil();
       if (q && !norm(`${a.nombre} ${a.alias} ${a.categoria}`).includes(q)) return false;
       return true;
     });
-
     document.getElementById('v25Meta').textContent = `Mostrando ${list.length} de ${datos.articulos.length} artículos`;
     const box = document.getElementById('v25Cards');
     box.innerHTML = '';
@@ -4707,17 +4462,14 @@ iniciarMovil();
       box.innerHTML = `<div style="text-align:center;padding:28px 12px;color:#7C665B;font-size:13.5px;">No hay artículos con ese filtro.</div>`;
       return;
     }
-
     list.forEach(a => {
       const idx = datos.articulos.indexOf(a);
       const pal = CAT_PAL[a.categoria] || { e: '📌', bg: '#F2EAE0', b: '#DBCBB8' };
       const pCount = (a.piezas && a.piezas.length) ? a.piezas.length : 0;
-      const isOpen = mState.openPz.has(idx);
       const card = document.createElement('article');
-      card.className = 'v25-card' + (isOpen ? ' pz-open' : '');
+      card.className = 'v25-card' + (mState.openPz.has(idx) ? ' pz-open' : '');
       card.style.setProperty('--cbg', pal.bg);
       card.style.setProperty('--cb', pal.b);
-
       const tags = [
         `<span class="v25-tag">${pal.e} ${esc(a.categoria)}</span>`,
         a.categoria === '3D' ? `<span class="v25-tag pla">PLA</span>` : '',
@@ -4726,146 +4478,63 @@ iniciarMovil();
         (Number(a.cantidad) || 0) === 0 ? `<span class="v25-tag out">Agotado</span>` : '',
         pCount ? `<span class="v25-tag ${a.categoria === 'Packs' ? 'pack' : 'set'}">${a.categoria === 'Packs' ? '🎁' : '🧩'} ${pCount} pzas${a.precioPack ? ' · ' + money(a.precioPack) : ''}</span>` : ''
       ].join('');
-
       const pzHtml = pCount ? `
         <button type="button" class="v25-pz-tog" data-pztog="${idx}">
-          <span>${a.categoria === 'Packs' ? '🎁 Contenido del pack' : '🧩 Piezas individuales'} (${pCount})</span>
-          <span class="chev">▾</span>
+          <span>${a.categoria === 'Packs' ? '🎁 Contenido del pack' : '🧩 Piezas individuales'} (${pCount})</span><span class="chev">▾</span>
         </button>
         <div class="v25-pz-drawer"><div class="v25-pz-inner"><div class="v25-pz-list">
           ${a.piezas.map((p, pi) => `
             <div class="v25-pz-row">
-              <div class="v25-pz-info">
-                <div class="v25-pz-name">${esc(p.nombre)}</div>
-                <div class="v25-pz-sub">${money(p.precio)}${p.medidas ? ' · ' + esc(p.medidas) : ''}</div>
-              </div>
-              <div class="v25-pz-st">
-                <button type="button" data-pzd="${idx}:${pi}:-1">−</button>
-                <span class="${(Number(p.cantidad)||0) === 0 ? 'zero' : ''}">${Number(p.cantidad)||0}</span>
-                <button type="button" data-pzd="${idx}:${pi}:1">+</button>
-              </div>
+              <div class="v25-pz-info"><div class="v25-pz-name">${esc(p.nombre)}</div><div class="v25-pz-sub">${money(p.precio)}${p.medidas ? ' · ' + esc(p.medidas) : ''}</div></div>
+              <div class="v25-pz-st"><button type="button" data-pzd="${idx}:${pi}:-1">−</button><span class="${(Number(p.cantidad)||0)===0?'zero':''}">${Number(p.cantidad)||0}</span><button type="button" data-pzd="${idx}:${pi}:1">+</button></div>
             </div>`).join('')}
         </div></div></div>` : '';
-
       card.innerHTML = `
         <div class="v25-card-top">
-          <div class="v25-thumb" data-dt="${idx}">
-            ${a.imagen ? `<img src="${esc(a.imagen)}" loading="lazy" alt="" onerror="this.remove();this.parentNode.textContent='${pal.e}'">` : pal.e}
-          </div>
-          <div class="v25-info">
-            <div class="v25-name">${esc(a.nombre)}</div>
-            <div class="v25-tags">${tags}</div>
-          </div>
+          <div class="v25-thumb" data-dt="${idx}">${a.imagen ? `<img src="${esc(a.imagen)}" loading="lazy" alt="" onerror="this.remove();this.parentNode.textContent='${pal.e}'">` : pal.e}</div>
+          <div class="v25-info"><div class="v25-name">${esc(a.nombre)}</div><div class="v25-tags">${tags}</div></div>
           <button type="button" class="v25-edit-btn" data-ed="${idx}" aria-label="Editar">✏️</button>
         </div>
         <div class="v25-ctrls">
-          <div class="v25-step-box">
-            <div class="v25-step-lbl"><span>Precio</span><span>$0.25</span></div>
-            <div class="v25-step">
-              <button type="button" data-pd="${idx}:-0.25">−</button>
-              <span>${money(a.precio)}</span>
-              <button type="button" data-pd="${idx}:0.25">+</button>
-            </div>
-          </div>
-          <div class="v25-step-box">
-            <div class="v25-step-lbl"><span>Stock</span><span>${(Number(a.cantidad)||0) === 0 ? 'agotado' : 'disp.'}</span></div>
-            <div class="v25-step">
-              <button type="button" data-sd="${idx}:-1">−</button>
-              <span class="${(Number(a.cantidad)||0) === 0 ? 'zero' : ''}">${Number(a.cantidad)||0}</span>
-              <button type="button" data-sd="${idx}:1">+</button>
-            </div>
-          </div>
-        </div>
-        ${pzHtml}`;
+          <div class="v25-step-box"><div class="v25-step-lbl"><span>Precio</span><span>$0.25</span></div>
+            <div class="v25-step"><button type="button" data-pd="${idx}:-0.25">−</button><span>${money(a.precio)}</span><button type="button" data-pd="${idx}:0.25">+</button></div></div>
+          <div class="v25-step-box"><div class="v25-step-lbl"><span>Stock</span><span>${(Number(a.cantidad)||0)===0?'agotado':'disp.'}</span></div>
+            <div class="v25-step"><button type="button" data-sd="${idx}:-1">−</button><span class="${(Number(a.cantidad)||0)===0?'zero':''}">${Number(a.cantidad)||0}</span><button type="button" data-sd="${idx}:1">+</button></div></div>
+        </div>${pzHtml}`;
       box.appendChild(card);
     });
   }
 
   document.addEventListener('click', e => {
     const ed = e.target.closest('#v25Cards [data-ed]');
-    if (ed) {
-      const a = datos.articulos[Number(ed.dataset.ed)];
-      if (a && typeof abrirFormulario === 'function') abrirFormulario(a);
-      return;
-    }
+    if (ed) { const a = datos.articulos[Number(ed.dataset.ed)]; if (a && typeof abrirFormulario === 'function') abrirFormulario(a); return; }
     const dt = e.target.closest('#v25Cards [data-dt]');
-    if (dt) {
-      const a = datos.articulos[Number(dt.dataset.dt)];
-      if (a) openDetail(a);
-      return;
-    }
+    if (dt) { const a = datos.articulos[Number(dt.dataset.dt)]; if (a) openDetail(a); return; }
     const pd = e.target.closest('#v25Cards [data-pd]');
-    if (pd) {
-      const [i, d] = pd.dataset.pd.split(':');
-      const a = datos.articulos[Number(i)];
-      a.precio = Math.max(0, Math.round(((Number(a.precio) || 0) + parseFloat(d)) * 100) / 100);
-      if (typeof cambio === 'function') cambio();
-      renderV25Articles();
-      return;
-    }
+    if (pd) { const [i,d] = pd.dataset.pd.split(':'); const a = datos.articulos[Number(i)]; a.precio = Math.max(0, Math.round(((Number(a.precio)||0)+parseFloat(d))*100)/100); if (typeof cambio==='function') cambio(); renderV25Articles(); return; }
     const sd = e.target.closest('#v25Cards [data-sd]');
-    if (sd) {
-      const [i, d] = sd.dataset.sd.split(':');
-      const a = datos.articulos[Number(i)];
-      a.cantidad = Math.max(0, (Number(a.cantidad) || 0) + parseInt(d, 10));
-      if (typeof cambio === 'function') cambio();
-      renderV25Articles();
-      return;
-    }
+    if (sd) { const [i,d] = sd.dataset.sd.split(':'); const a = datos.articulos[Number(i)]; a.cantidad = Math.max(0,(Number(a.cantidad)||0)+parseInt(d,10)); if (typeof cambio==='function') cambio(); renderV25Articles(); return; }
     const pzt = e.target.closest('#v25Cards [data-pztog]');
-    if (pzt) {
-      const i = Number(pzt.dataset.pztog);
-      if (mState.openPz.has(i)) mState.openPz.delete(i); else mState.openPz.add(i);
-      renderV25Articles();
-      return;
-    }
+    if (pzt) { const i = Number(pzt.dataset.pztog); if (mState.openPz.has(i)) mState.openPz.delete(i); else mState.openPz.add(i); renderV25Articles(); return; }
     const pzd = e.target.closest('#v25Cards [data-pzd]');
-    if (pzd) {
-      const [i, pi, d] = pzd.dataset.pzd.split(':');
-      const p = datos.articulos[Number(i)].piezas[Number(pi)];
-      p.cantidad = Math.max(0, (Number(p.cantidad) || 0) + parseInt(d, 10));
-      if (typeof cambio === 'function') cambio();
-      renderV25Articles();
-    }
+    if (pzd) { const [i,pi,d] = pzd.dataset.pzd.split(':'); const p = datos.articulos[Number(i)].piezas[Number(pi)]; p.cantidad = Math.max(0,(Number(p.cantidad)||0)+parseInt(d,10)); if (typeof cambio==='function') cambio(); renderV25Articles(); }
   });
 
-  /* 4. Modales: Ficha tipo web y selector de Emoji para Categorías */
   function ensureModals() {
     if (!document.getElementById('v25DetailBg')) {
-      const d = document.createElement('div');
-      d.id = 'v25DetailBg';
-      d.innerHTML = `<div class="v25-modal">
-        <div class="v25-dt-top" id="v25DtTop"><button type="button" class="v25-x" id="v25DtX">×</button><div id="v25DtMed"></div></div>
-        <div class="v25-dt-body">
-          <h3 style="margin:0;font-size:17px" id="v25DtName"></h3>
-          <p style="margin:0;font-size:13.5px;color:#7C665B" id="v25DtDesc"></p>
-          <div class="v25-dt-meta">
-            <div><span>Precio</span><strong id="v25DtPr"></strong></div>
-            <div><span>Stock</span><strong id="v25DtSt"></strong></div>
-            <div><span>Medidas</span><strong id="v25DtSz"></strong></div>
-            <div><span>Tipo</span><strong id="v25DtVr"></strong></div>
-          </div>
-          <div style="display:flex;gap:8px;margin-top:4px;">
-            <button type="button" id="v25DtCl" style="height:44px;padding:0 14px;border-radius:12px;border:1px solid #E3D3C3;background:#FFF;font-weight:700;">Cerrar</button>
-            <button type="button" id="v25DtEd" style="flex:1;height:44px;border-radius:12px;border:none;background:#7A2E44;color:#FFF;font-weight:700;">✏️ Editar artículo</button>
-          </div>
-        </div></div>`;
+      const d = document.createElement('div'); d.id = 'v25DetailBg';
+      d.innerHTML = `<div class="v25-modal"><div class="v25-dt-top" id="v25DtTop"><button type="button" class="v25-x" id="v25DtX">×</button><div id="v25DtMed"></div></div>
+        <div class="v25-dt-body"><h3 style="margin:0;font-size:17px" id="v25DtName"></h3><p style="margin:0;font-size:13.5px;color:#7C665B" id="v25DtDesc"></p>
+        <div class="v25-dt-meta"><div><span>Precio</span><strong id="v25DtPr"></strong></div><div><span>Stock</span><strong id="v25DtSt"></strong></div><div><span>Medidas</span><strong id="v25DtSz"></strong></div><div><span>Tipo</span><strong id="v25DtVr"></strong></div></div>
+        <div style="display:flex;gap:8px;margin-top:4px;"><button type="button" id="v25DtCl" style="height:44px;padding:0 14px;border-radius:12px;border:1px solid #E3D3C3;background:#FFF;font-weight:700;">Cerrar</button><button type="button" id="v25DtEd" style="flex:1;height:44px;border-radius:12px;border:none;background:#7A2E44;color:#FFF;font-weight:700;">✏️ Editar artículo</button></div></div></div>`;
       document.body.appendChild(d);
       const cl = () => d.classList.remove('open');
       d.addEventListener('click', e => { if (e.target === d) cl(); });
-      document.getElementById('v25DtX').onclick = cl;
-      document.getElementById('v25DtCl').onclick = cl;
+      document.getElementById('v25DtX').onclick = cl; document.getElementById('v25DtCl').onclick = cl;
     }
     if (!document.getElementById('v25EmojiBg')) {
-      const eb = document.createElement('div');
-      eb.id = 'v25EmojiBg';
-      eb.innerHTML = `<div class="v25-modal">
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #E3D3C3;">
-          <strong>Elige un emoji</strong>
-          <button type="button" id="v25EmX" style="width:32px;height:32px;border-radius:50%;border:1px solid #E3D3C3;background:#FFF;font-size:18px;display:inline-flex;align-items:center;justify-content:center;padding:0;">×</button>
-        </div>
-        <div class="v25-emoji-grid" id="v25EmGrid"></div>
-      </div>`;
+      const eb = document.createElement('div'); eb.id = 'v25EmojiBg';
+      eb.innerHTML = `<div class="v25-modal"><div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #E3D3C3;"><strong>Elige un emoji</strong><button type="button" id="v25EmX" style="width:32px;height:32px;border-radius:50%;border:1px solid #E3D3C3;background:#FFF;font-size:18px;display:inline-flex;align-items:center;justify-content:center;padding:0;">×</button></div><div class="v25-emoji-grid" id="v25EmGrid"></div></div>`;
       document.body.appendChild(eb);
       const cl = () => eb.classList.remove('open');
       eb.addEventListener('click', e => { if (e.target === eb) cl(); });
@@ -4877,9 +4546,7 @@ iniciarMovil();
     ensureModals();
     const pal = CAT_PAL[a.categoria] || { e: '📌', bg: '#F4ECE2' };
     document.getElementById('v25DtTop').style.background = pal.bg;
-    document.getElementById('v25DtMed').innerHTML = a.imagen
-      ? `<img src="${esc(a.imagen)}" alt="" onerror="this.remove();this.parentNode.textContent='${pal.e}'">`
-      : `<span style="font-size:56px">${pal.e}</span>`;
+    document.getElementById('v25DtMed').innerHTML = a.imagen ? `<img src="${esc(a.imagen)}" alt="" onerror="this.remove();this.parentNode.textContent='${pal.e}'">` : `<span style="font-size:56px">${pal.e}</span>`;
     document.getElementById('v25DtName').textContent = a.nombre || 'Sin nombre';
     document.getElementById('v25DtDesc').textContent = a.descripcion || 'Sin descripción todavía.';
     document.getElementById('v25DtPr').textContent = money(a.precio);
@@ -4887,10 +4554,7 @@ iniciarMovil();
     document.getElementById('v25DtSz').textContent = a.categoria === '3D' ? (a.medidas ? `${a.medidas} · PLA` : 'PLA') : (a.medidas || '—');
     const pc = (a.piezas && a.piezas.length) ? a.piezas.length : 0;
     document.getElementById('v25DtVr').textContent = pc ? `${pc} pzas${a.precioPack ? ' · ' + money(a.precioPack) : ''}` : 'Individual';
-    document.getElementById('v25DtEd').onclick = () => {
-      document.getElementById('v25DetailBg').classList.remove('open');
-      if (typeof abrirFormulario === 'function') abrirFormulario(a);
-    };
+    document.getElementById('v25DtEd').onclick = () => { document.getElementById('v25DetailBg').classList.remove('open'); if (typeof abrirFormulario==='function') abrirFormulario(a); };
     document.getElementById('v25DetailBg').classList.add('open');
   }
 
@@ -4899,17 +4563,14 @@ iniciarMovil();
     const grid = document.getElementById('v25EmGrid');
     grid.innerHTML = EMOJIS.map(em => `<button type="button" class="v25-em-opt" data-em="${em}">${em}</button>`).join('');
     grid.onclick = e => {
-      const b = e.target.closest('[data-em]');
-      if (!b) return;
-      catObj.emoji = b.dataset.em;
-      btnEl.textContent = b.dataset.em;
+      const b = e.target.closest('[data-em]'); if (!b) return;
+      catObj.emoji = b.dataset.em; btnEl.textContent = b.dataset.em;
       if (typeof cambio === 'function') cambio();
       document.getElementById('v25EmojiBg').classList.remove('open');
     };
     document.getElementById('v25EmojiBg').classList.add('open');
   }
 
-  /* 5. Categorías: 1 sola fila limpia, TODAS colapsadas al entrar */
   function enhanceCategories() {
     const cont = document.getElementById('cats');
     if (!cont || typeof datos === 'undefined' || !datos || !Array.isArray(datos.articulos)) return;
@@ -4920,85 +4581,84 @@ iniciarMovil();
       const inp = row.querySelector('input[type="text"], input:not([type="checkbox"])');
       const name = inp ? inp.value.trim() : (catObj ? catObj.nombre : '');
       const pal = CAT_PAL[name] || { e: (catObj && catObj.emoji) || '📌', bg: '#F4ECE2', b: '#E3D3C3' };
-      row.style.setProperty('--cbg', pal.bg);
-      row.style.setProperty('--cb', pal.b);
-
-      const head = document.createElement('div');
-      head.className = 'v25-cat-head';
-      const emBtn = document.createElement('button');
-      emBtn.type = 'button';
-      emBtn.className = 'v25-cat-emoji';
+      row.style.setProperty('--cbg', pal.bg); row.style.setProperty('--cb', pal.b);
+      const head = document.createElement('div'); head.className = 'v25-cat-head';
+      const emBtn = document.createElement('button'); emBtn.type = 'button'; emBtn.className = 'v25-cat-emoji';
       emBtn.textContent = (catObj && catObj.emoji) ? catObj.emoji : pal.e;
       emBtn.onclick = () => { if (catObj) openEmojiPicker(catObj, emBtn); };
-
-      const existing = Array.from(row.childNodes);
       head.appendChild(emBtn);
-      existing.forEach(n => head.appendChild(n));
-
+      Array.from(row.childNodes).forEach(n => head.appendChild(n));
       const items = datos.articulos.filter(a => a.categoria === name);
-      const tog = document.createElement('button');
-      tog.type = 'button';
-      tog.className = 'v25-cat-tog';
+      const tog = document.createElement('button'); tog.type = 'button'; tog.className = 'v25-cat-tog';
       tog.innerHTML = `<span>${items.length} art.</span><span class="chev">▾</span>`;
       head.appendChild(tog);
-
-      const drawer = document.createElement('div');
-      drawer.className = 'v25-cat-drawer';
-      const inner = document.createElement('div');
-      inner.className = 'v25-cat-inner';
-      const grid = document.createElement('div');
-      grid.className = 'v25-mini-grid';
+      const drawer = document.createElement('div'); drawer.className = 'v25-cat-drawer';
+      const inner = document.createElement('div'); inner.className = 'v25-cat-inner';
+      const grid = document.createElement('div'); grid.className = 'v25-mini-grid';
       items.forEach(a => {
-        const card = document.createElement('div');
-        card.className = 'v25-mini-card';
-        card.innerHTML = `
-          <div class="v25-mini-thumb">${a.imagen ? `<img src="${esc(a.imagen)}" loading="lazy" alt="" onerror="this.remove();this.parentNode.textContent='${pal.e}'">` : pal.e}</div>
-          <div class="v25-mini-name">${esc(a.nombre)}</div>
-          <div class="v25-mini-foot"><span>${money(a.precio)}</span><button type="button" class="v25-mini-edit">✏️</button></div>`;
+        const card = document.createElement('div'); card.className = 'v25-mini-card';
+        card.innerHTML = `<div class="v25-mini-thumb">${a.imagen ? `<img src="${esc(a.imagen)}" loading="lazy" alt="" onerror="this.remove();this.parentNode.textContent='${pal.e}'">` : pal.e}</div><div class="v25-mini-name">${esc(a.nombre)}</div><div class="v25-mini-foot"><span>${money(a.precio)}</span><button type="button" class="v25-mini-edit">✏️</button></div>`;
         card.addEventListener('click', e => {
-          if (e.target.closest('.v25-mini-edit')) {
-            e.stopPropagation();
-            if (typeof abrirFormulario === 'function') abrirFormulario(a);
-            return;
-          }
+          if (e.target.closest('.v25-mini-edit')) { e.stopPropagation(); if (typeof abrirFormulario==='function') abrirFormulario(a); return; }
           openDetail(a);
         });
         grid.appendChild(card);
       });
-      inner.appendChild(grid);
-      drawer.appendChild(inner);
+      inner.appendChild(grid); drawer.appendChild(inner);
       tog.onclick = () => row.classList.toggle('v25-open');
-
-      row.innerHTML = '';
-      row.appendChild(head);
-      row.appendChild(drawer);
+      row.innerHTML = ''; row.appendChild(head); row.appendChild(drawer);
     });
   }
 
-  /* 6. Negocio: convertir .neg-card-m en acordeones colapsados por defecto */
+  /* Negocio: acordeones colapsados por defecto + código de colores PC v24 + leyenda de filtros + resumen 1 línea */
   function enhanceBusiness() {
+    const sec = document.getElementById('t-ajustes');
     const cont = document.getElementById('ajustes');
-    if (!cont) return;
+    if (!sec || !cont) return;
+    if (!document.getElementById('v25BizLegend')) {
+      const leg = document.createElement('div'); leg.id = 'v25BizLegend';
+      leg.innerHTML = `<button type="button" class="v25-bl active" data-g="all" style="--gbg:#FFF;--gb:#D6C4B2;--gtx:#3B2820">Todos</button>` +
+        Object.entries(BIZ_GROUPS).map(([id,g]) => `<button type="button" class="v25-bl" data-g="${id}" style="--gbg:${g.bg};--gb:${g.b};--gtx:${g.tx}">${g.label}</button>`).join('');
+      sec.prepend(leg);
+      leg.addEventListener('click', e => {
+        const b = e.target.closest('.v25-bl'); if (!b) return;
+        mState.bizFilter = b.dataset.g;
+        leg.querySelectorAll('.v25-bl').forEach(x => x.classList.toggle('active', x === b));
+        cont.querySelectorAll('.neg-card-m').forEach(c => {
+          c.classList.toggle('v25-hide', mState.bizFilter !== 'all' && c.dataset.v25g !== mState.bizFilter);
+        });
+      });
+    }
     cont.querySelectorAll('.neg-card-m').forEach(card => {
       if (card.dataset.v25b === '1') return;
       card.dataset.v25b = '1';
-      const h2 = card.querySelector('h2');
-      if (!h2) return;
-      const bodyWrap = document.createElement('div');
-      bodyWrap.className = 'v25-neg-body';
-      const inner = document.createElement('div');
-      inner.className = 'v25-neg-inner';
-      const pad = document.createElement('div');
-      pad.className = 'v25-neg-pad';
-      Array.from(card.childNodes).forEach(n => { if (n !== h2) pad.appendChild(n); });
-      inner.appendChild(pad);
-      bodyWrap.appendChild(inner);
-      card.appendChild(bodyWrap);
-      h2.addEventListener('click', () => card.classList.toggle('v25-open'));
+      const h2 = card.querySelector('h2'); if (!h2) return;
+      const titleText = h2.textContent.trim();
+      const meta = BIZ_META.find(m => titleText.toLowerCase().includes(m.match)) || { g: 'tecnico', sub: 'Configuración de este apartado.' };
+      const grp = BIZ_GROUPS[meta.g];
+      card.dataset.v25g = meta.g;
+      card.style.setProperty('--gbg', grp.bg);
+      card.style.setProperty('--gb', grp.b);
+      card.style.setProperty('--gtx', grp.tx);
+      const rest = Array.from(card.childNodes).filter(n => n !== h2);
+      const head = document.createElement('button'); head.type = 'button'; head.className = 'v25-neg-head';
+      head.innerHTML = `<div class="v25-neg-left"><div class="v25-neg-top"><strong>${esc(titleText)}</strong><span class="v25-neg-pill">${grp.label}</span></div><div class="v25-neg-sub">${esc(meta.sub)}</div></div><span class="v25-neg-chev">▾</span>`;
+      const body = document.createElement('div'); body.className = 'v25-neg-body';
+      const inner = document.createElement('div'); inner.className = 'v25-neg-inner';
+      const pad = document.createElement('div'); pad.className = 'v25-neg-pad';
+      rest.forEach(n => pad.appendChild(n));
+      inner.appendChild(pad); body.appendChild(inner);
+      card.innerHTML = ''; card.appendChild(head); card.appendChild(body);
+      head.addEventListener('click', () => card.classList.toggle('v25-open'));
     });
   }
 
-  /* Hooks seguros tras render original */
+  /* Observar #ajustes para atrapar .neg-card-m al instante en que agruparAjustesMovil() las cree */
+  const adjEl = document.getElementById('ajustes');
+  if (adjEl && window.MutationObserver) {
+    new MutationObserver(() => enhanceBusiness()).observe(adjEl, { childList: true });
+  }
+
   if (typeof renderArticulos === 'function') {
     const _oA = renderArticulos;
     window.renderArticulos = function() { const r = _oA.apply(this, arguments); renderV25Articles(); return r; };
@@ -5013,11 +4673,12 @@ iniciarMovil();
     renderV25Articles();
     enhanceCategories();
     enhanceBusiness();
+    document.body.classList.add('v25-ready');
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
-  setTimeout(boot, 300);
-  setTimeout(boot, 900);
+  boot();
+  document.addEventListener('DOMContentLoaded', boot);
+  setTimeout(boot, 180);
+  setTimeout(enhanceBusiness, 600);
 })();
 </script>
 
