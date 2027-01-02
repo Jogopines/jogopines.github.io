@@ -1522,6 +1522,117 @@ section[id^="t-"]:not([hidden]) {
 }
 </style>
 
+<style id="jogopines-movil-v25-4">
+/* =========================================================
+   v25.4 · App Shell nativo (100dvh flex-column)
+   Elimina 100% el bug de Safari iOS con position:fixed:
+   - html/body quedan fijos (la ventana nunca hace scroll)
+   - SOLO .layout hace scroll en el medio
+   - .top y #tabs.tabs son hijos flex normales (NO fixed)
+   - Imposible que la barra inferior se parta, desaparezca o
+     deje pasar contenido por detrás al bajar rápido o lento.
+   ========================================================= */
+html {
+  height: 100% !important;
+  height: 100dvh !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  position: fixed !important;
+  inset: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #FFFBF6 !important;
+}
+body {
+  height: 100% !important;
+  height: 100dvh !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  position: fixed !important;
+  inset: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #F6EFE6 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+#v25AppShell {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  background: #F6EFE6 !important;
+}
+
+#v25AppShell > .top {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  z-index: 10 !important;
+  background: #EEDEC8 !important;
+  border-bottom: 1px solid #DEC9B0 !important;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 10px !important;
+  box-shadow: 0 2px 10px rgba(59,40,32,.06) !important;
+}
+
+#v25AppShell > .layout {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-y: contain !important;
+  padding: 10px 10px 24px !important;
+  margin: 0 !important;
+  background: #F6EFE6 !important;
+  display: block !important;
+}
+
+/* Barra inferior como hijo flex normal: UNA SOLA PIEZA SÓLIDA */
+#v25AppShell > #tabs.tabs {
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  z-index: 20 !important;
+  margin: 0 !important;
+  padding: 7px 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 6px !important;
+  background: #FFFBF6 !important;
+  border-top: 1px solid #E3D3C3 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 -2px 12px rgba(59,40,32,.06) !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  will-change: auto !important;
+  contain: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transition: none !important;
+}
+#v25AppShell > #tabs.tabs::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Cuando se enfoca un input en móvil, esconder la barra limpia sin saltar */
+body.v25-kb-open #v25AppShell > #tabs.tabs {
+  display: none !important;
+}
+</style>
+
 </head>
 <body>
 
@@ -4745,6 +4856,50 @@ iniciarMovil();
   document.addEventListener('DOMContentLoaded', boot);
   setTimeout(boot, 180);
   setTimeout(enhanceBusiness, 600);
+})();
+</script>
+
+<script id="jogopines-movil-v25-4-js">
+(function() {
+  function mountAppShell() {
+    if (document.getElementById('v25AppShell')) return;
+    const top = document.querySelector('.top');
+    const layout = document.querySelector('.layout');
+    const tabs = document.getElementById('tabs');
+    if (!top || !layout || !tabs) return;
+
+    const shell = document.createElement('div');
+    shell.id = 'v25AppShell';
+    document.body.insertBefore(shell, document.body.firstChild);
+    shell.appendChild(top);
+    shell.appendChild(layout);
+    shell.appendChild(tabs);
+
+    // Al cambiar de pestaña, volver suavemente arriba dentro de .layout (no window)
+    tabs.addEventListener('click', e => {
+      if (e.target.closest('button')) {
+        layout.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    // Sincronizar altura exacta con visualViewport en iOS (cuando se abre teclado o barra)
+    if (window.visualViewport) {
+      const syncH = () => {
+        const h = Math.round(window.visualViewport.height);
+        document.documentElement.style.height = h + 'px';
+        document.body.style.height = h + 'px';
+        shell.style.height = h + 'px';
+      };
+      window.visualViewport.addEventListener('resize', syncH);
+      window.visualViewport.addEventListener('scroll', () => {
+        if (window.scrollY !== 0) window.scrollTo(0, 0);
+      });
+      syncH();
+    }
+  }
+
+  mountAppShell();
+  document.addEventListener('DOMContentLoaded', mountAppShell);
 })();
 </script>
 
