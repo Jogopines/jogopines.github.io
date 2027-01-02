@@ -1171,30 +1171,27 @@ section[id^="t-"][hidden],
   bottom: 0 !important;
   z-index: 95 !important;
   margin: 0 !important;
-  padding: 6px 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 7px 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
   display: grid !important;
   grid-template-columns: repeat(3, 1fr) !important;
   gap: 6px !important;
   background: #FFFBF6 !important;
   border-top: 1px solid var(--m-line) !important;
-  box-shadow: 0 -4px 18px rgba(59,40,32,.08) !important;
-  transition: transform .22s var(--m-ease), opacity .18s var(--m-ease) !important;
-}
-#tabs.tabs::after {
-  content: "";
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: -48px;
-  height: 52px;
-  background: #FFFBF6;
-  pointer-events: none;
-  z-index: -1;
+  border-radius: 0 !important;
+  /* Misma capa GPU que la barra: nunca se parte ni deja hueco abajo al bajar rápido */
+  box-shadow: 0 -4px 16px rgba(59,40,32,.07), 0 80px 0 80px #FFFBF6 !important;
+  transform: translate3d(0, 0, 0) !important;
+  -webkit-transform: translate3d(0, 0, 0) !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+  will-change: transform !important;
+  contain: layout style !important;
+  transition: opacity .18s var(--m-ease) !important;
 }
 body.v25-kb-open #tabs.tabs {
-  transform: translateY(140%) !important;
   opacity: 0 !important;
   pointer-events: none !important;
+  visibility: hidden !important;
 }
 #tabs.tabs button[data-t="articulos"],
 #tabs.tabs button[data-t="categorias"],
@@ -1481,6 +1478,44 @@ section[id^="t-"]:not([hidden]) {
 .v25-dt-meta span { display: block; font-size: 10.5px; color: var(--m-muted); font-weight: 700; }
 .v25-emoji-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; padding: 14px; }
 .v25-em-opt { height: 44px; border-radius: 11px; border: 1px solid var(--m-line); background: #FFF; font-size: 22px; display: grid; place-items: center; }
+
+
+/* Estados de inventario en Categorías (igual que el catálogo web) */
+.v25-mini-card.v25-agotado {
+  background: #F6F1EC !important;
+  border-color: #E2D5C8 !important;
+}
+.v25-mini-card.v25-agotado .v25-mini-thumb img,
+.v25-mini-card.v25-agotado .v25-mini-thumb > span:not(.v25-mini-badge) {
+  filter: grayscale(0.78) opacity(0.55) !important;
+}
+.v25-mini-card.v25-agotado .v25-mini-name {
+  color: #8A776D !important;
+}
+.v25-mini-card.v25-agotado .v25-mini-foot > span {
+  color: #9A857A !important;
+}
+.v25-mini-card.v25-encamino .v25-mini-thumb img,
+.v25-mini-card.v25-encamino .v25-mini-thumb > span:not(.v25-mini-badge) {
+  opacity: 0.78 !important;
+}
+.v25-mini-thumb { position: relative !important; }
+.v25-mini-badge {
+  position: absolute !important;
+  top: 5px !important;
+  left: 5px !important;
+  font-size: 9.5px !important;
+  font-weight: 800 !important;
+  padding: 2px 6px !important;
+  border-radius: 999px !important;
+  line-height: 1.15 !important;
+  z-index: 2 !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,.12) !important;
+}
+.v25-mini-badge.out { background: #FCE8E8 !important; color: #9B2C2C !important; border: 1px solid #EBC0C0 !important; }
+.v25-mini-badge.way { background: #E3EEFA !important; color: #1C4C7D !important; border: 1px solid #BFD6EA !important; }
+.v25-mini-badge.ok  { background: rgba(255,255,255,.92) !important; color: #256846 !important; border: 1px solid rgba(37,104,70,.22) !important; }
+.v25-dt-top.v25-agotado img { filter: grayscale(0.75) opacity(0.6) !important; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -4511,13 +4546,13 @@ iniciarMovil();
     const dt = e.target.closest('#v25Cards [data-dt]');
     if (dt) { const a = datos.articulos[Number(dt.dataset.dt)]; if (a) openDetail(a); return; }
     const pd = e.target.closest('#v25Cards [data-pd]');
-    if (pd) { const [i,d] = pd.dataset.pd.split(':'); const a = datos.articulos[Number(i)]; a.precio = Math.max(0, Math.round(((Number(a.precio)||0)+parseFloat(d))*100)/100); if (typeof cambio==='function') cambio(); renderV25Articles(); return; }
+    if (pd) { const [i,d] = pd.dataset.pd.split(':'); const a = datos.articulos[Number(i)]; a.precio = Math.max(0, Math.round(((Number(a.precio)||0)+parseFloat(d))*100)/100); if (typeof cambio==='function') cambio(); renderV25Articles(); refreshV25Cats(); return; }
     const sd = e.target.closest('#v25Cards [data-sd]');
-    if (sd) { const [i,d] = sd.dataset.sd.split(':'); const a = datos.articulos[Number(i)]; a.cantidad = Math.max(0,(Number(a.cantidad)||0)+parseInt(d,10)); if (typeof cambio==='function') cambio(); renderV25Articles(); return; }
+    if (sd) { const [i,d] = sd.dataset.sd.split(':'); const a = datos.articulos[Number(i)]; a.cantidad = Math.max(0,(Number(a.cantidad)||0)+parseInt(d,10)); if (typeof cambio==='function') cambio(); renderV25Articles(); refreshV25Cats(); return; }
     const pzt = e.target.closest('#v25Cards [data-pztog]');
     if (pzt) { const i = Number(pzt.dataset.pztog); if (mState.openPz.has(i)) mState.openPz.delete(i); else mState.openPz.add(i); renderV25Articles(); return; }
     const pzd = e.target.closest('#v25Cards [data-pzd]');
-    if (pzd) { const [i,pi,d] = pzd.dataset.pzd.split(':'); const p = datos.articulos[Number(i)].piezas[Number(pi)]; p.cantidad = Math.max(0,(Number(p.cantidad)||0)+parseInt(d,10)); if (typeof cambio==='function') cambio(); renderV25Articles(); }
+    if (pzd) { const [i,pi,d] = pzd.dataset.pzd.split(':'); const p = datos.articulos[Number(i)].piezas[Number(pi)]; p.cantidad = Math.max(0,(Number(p.cantidad)||0)+parseInt(d,10)); if (typeof cambio==='function') cambio(); renderV25Articles(); refreshV25Cats(); }
   });
 
   function ensureModals() {
@@ -4545,7 +4580,7 @@ iniciarMovil();
   function openDetail(a) {
     ensureModals();
     const pal = CAT_PAL[a.categoria] || { e: '📌', bg: '#F4ECE2' };
-    document.getElementById('v25DtTop').style.background = pal.bg;
+    const dtTop = document.getElementById('v25DtTop'); dtTop.style.background = pal.bg; dtTop.classList.toggle('v25-agotado', (Number(a.cantidad)||0) === 0 && !a.enCamino);
     document.getElementById('v25DtMed').innerHTML = a.imagen ? `<img src="${esc(a.imagen)}" alt="" onerror="this.remove();this.parentNode.textContent='${pal.e}'">` : `<span style="font-size:56px">${pal.e}</span>`;
     document.getElementById('v25DtName').textContent = a.nombre || 'Sin nombre';
     document.getElementById('v25DtDesc').textContent = a.descripcion || 'Sin descripción todavía.';
@@ -4569,6 +4604,25 @@ iniciarMovil();
       document.getElementById('v25EmojiBg').classList.remove('open');
     };
     document.getElementById('v25EmojiBg').classList.add('open');
+  }
+
+
+  function refreshV25Cats() {
+    const cont = document.getElementById('cats');
+    if (!cont) return;
+    const opened = new Set();
+    cont.querySelectorAll('.fila-cat.v25-open').forEach((r, i) => {
+      const inp = r.querySelector('input[type="text"], input:not([type="checkbox"])');
+      if (inp) opened.add(inp.value.trim());
+    });
+    cont.querySelectorAll('.fila-cat').forEach(r => { delete r.dataset.v25c; });
+    enhanceCategories();
+    if (opened.size) {
+      cont.querySelectorAll('.fila-cat').forEach(r => {
+        const inp = r.querySelector('input[type="text"], input:not([type="checkbox"])');
+        if (inp && opened.has(inp.value.trim())) r.classList.add('v25-open');
+      });
+    }
   }
 
   function enhanceCategories() {
@@ -4596,8 +4650,20 @@ iniciarMovil();
       const inner = document.createElement('div'); inner.className = 'v25-cat-inner';
       const grid = document.createElement('div'); grid.className = 'v25-mini-grid';
       items.forEach(a => {
-        const card = document.createElement('div'); card.className = 'v25-mini-card';
-        card.innerHTML = `<div class="v25-mini-thumb">${a.imagen ? `<img src="${esc(a.imagen)}" loading="lazy" alt="" onerror="this.remove();this.parentNode.textContent='${pal.e}'">` : pal.e}</div><div class="v25-mini-name">${esc(a.nombre)}</div><div class="v25-mini-foot"><span>${money(a.precio)}</span><button type="button" class="v25-mini-edit">✏️</button></div>`;
+        const qty = Number(a.cantidad) || 0;
+        const isOut = qty === 0 && !a.enCamino;
+        const isWay = qty === 0 && !!a.enCamino;
+        const card = document.createElement('div');
+        card.className = 'v25-mini-card' + (isOut ? ' v25-agotado' : isWay ? ' v25-encamino' : '');
+        const badgeHtml = isOut
+          ? `<span class="v25-mini-badge out">Agotado</span>`
+          : isWay
+            ? `<span class="v25-mini-badge way">🚚 En camino</span>`
+            : `<span class="v25-mini-badge ok">${qty} disp.</span>`;
+        const mediaHtml = a.imagen
+          ? `<img src="${esc(a.imagen)}" loading="lazy" alt="" onerror="this.remove();this.parentNode.insertAdjacentHTML('beforeend','<span>${pal.e}</span>')">`
+          : `<span>${pal.e}</span>`;
+        card.innerHTML = `<div class="v25-mini-thumb">${badgeHtml}${mediaHtml}</div><div class="v25-mini-name">${esc(a.nombre)}</div><div class="v25-mini-foot"><span>${money(a.precio)}</span><button type="button" class="v25-mini-edit" aria-label="Editar">✏️</button></div>`;
         card.addEventListener('click', e => {
           if (e.target.closest('.v25-mini-edit')) { e.stopPropagation(); if (typeof abrirFormulario==='function') abrirFormulario(a); return; }
           openDetail(a);
