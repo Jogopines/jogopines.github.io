@@ -2930,8 +2930,14 @@ label.chk-med { display: none !important; }
     margin: 0 !important;
     padding: 0 !important;
   }
-  #t-ayuda,
-  #t-ayuda.ayuda {
+  #t-categorias[hidden],
+  #t-ajustes[hidden],
+  #t-colores[hidden],
+  #t-ayuda[hidden] {
+    display: none !important;
+  }
+  #t-ayuda:not([hidden]),
+  #t-ayuda.ayuda:not([hidden]) {
     display: block !important;
     grid-template-columns: none !important;
     columns: auto !important;
@@ -3302,6 +3308,103 @@ label.chk-med { display: none !important; }
     height: 19px;
     border-radius: 50%;
     border: 1px solid rgba(41,31,43,.14);
+  }
+</style>
+
+
+<style id="jogopines-v24">
+  :root {
+    --g-web: #F8E8EC;      --g-web-line: #E6C7D0;   --g-web-ink: #6E2940;
+    --g-social: #E5F0FA;   --g-social-line: #BFD6EA;--g-social-ink: #1D4970;
+    --g-pay: #E4F2E9;      --g-pay-line: #BDDAC7;   --g-pay-ink: #1D5C3B;
+    --g-tech: #EEE8F8;     --g-tech-line: #D2C4E8;  --g-tech-ink: #4A3175;
+  }
+
+  /* Bloqueo absoluto de pestañas ocultas */
+  section[id^="t-"][hidden] {
+    display: none !important;
+  }
+
+  /* Leyenda / filtro por código de colores en Negocio y contacto */
+  .v24-legend {
+    background: var(--surface, #FFFBF5);
+    border: 1px solid var(--line, #DCCBBD);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .v24-legend-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted, #625464);
+    margin-right: 4px;
+  }
+  .v24-leg-pill {
+    border: 1.5px solid var(--line, #DCCBBD);
+    background: #FFFFFF;
+    color: var(--ink, #291F2B);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.77rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+  }
+  .v24-leg-pill:hover { transform: translateY(-1px); }
+  .v24-leg-pill.active { border-color: var(--berry, #6E2940); box-shadow: 0 0 0 2px rgba(110,41,64,.14); }
+  .v24-leg-pill[data-g="web"]    { background: var(--g-web);    border-color: var(--g-web-line);    color: var(--g-web-ink); }
+  .v24-leg-pill[data-g="social"] { background: var(--g-social); border-color: var(--g-social-line); color: var(--g-social-ink); }
+  .v24-leg-pill[data-g="pay"]    { background: var(--g-pay);    border-color: var(--g-pay-line);    color: var(--g-pay-ink); }
+  .v24-leg-pill[data-g="tech"]   { background: var(--g-tech);   border-color: var(--g-tech-line);   color: var(--g-tech-ink); }
+  .v24-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+  /* Colores por grupo funcional en acordeones de #ajustes */
+  #ajustes .v23-acc-card[data-g="web"]    { background: var(--g-web) !important;    border-color: var(--g-web-line) !important; }
+  #ajustes .v23-acc-card[data-g="social"] { background: var(--g-social) !important; border-color: var(--g-social-line) !important; }
+  #ajustes .v23-acc-card[data-g="pay"]    { background: var(--g-pay) !important;    border-color: var(--g-pay-line) !important; }
+  #ajustes .v23-acc-card[data-g="tech"]   { background: var(--g-tech) !important;   border-color: var(--g-tech-line) !important; }
+  #ajustes .v23-acc-card.v24-hidden { display: none !important; }
+
+  .v24-head-text {
+    min-width: 0;
+    flex: 1;
+  }
+  .v24-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .v24-tag {
+    font-size: 0.67rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.76);
+    border: 1px solid rgba(41,31,43,.09);
+    white-space: nowrap;
+  }
+  #ajustes .v23-acc-card[data-g="web"] .v24-tag    { color: var(--g-web-ink); }
+  #ajustes .v23-acc-card[data-g="social"] .v24-tag { color: var(--g-social-ink); }
+  #ajustes .v23-acc-card[data-g="pay"] .v24-tag    { color: var(--g-pay-ink); }
+  #ajustes .v23-acc-card[data-g="tech"] .v24-tag   { color: var(--g-tech-ink); }
+
+  .v24-sub {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted, #625464);
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 </style>
 
@@ -6617,11 +6720,52 @@ document.addEventListener("visibilitychange", () => {
   }
 
   /* ───── 3. NEGOCIO Y CONTACTO: 2 columnas independientes de acordeones contraídos ───── */
+  function metaAjusteV24(title) {
+    const t = String(title || "").toLowerCase();
+    if (t.includes("whatsapp")) return { g: "social", tag: "Contacto y redes", sub: "Número con código de país para el botón de pedir" };
+    if (t.includes("instagram")) return { g: "social", tag: "Contacto y redes", sub: "URL completa del perfil para el botón social" };
+    if (t.includes("yappy")) return { g: "pay", tag: "Pagos y ventas", sub: "Número, titular y código QR al finalizar compra" };
+    if (t.includes("moneda")) return { g: "pay", tag: "Pagos y ventas", sub: "Signo que acompaña todos los precios ($)" };
+    if (t.includes("broche")) return { g: "pay", tag: "Pagos y ventas", sub: "Activar extra, precio por pieza y stock disponible" };
+    if (t.includes("pedido") || t.includes("especial") || t.includes("agotado")) return { g: "pay", tag: "Pagos y ventas", sub: "Encargos bajo pedido, cargo extra, límite y días" };
+    if (t.includes("compresi")) return { g: "tech", tag: "Técnico y fotos", sub: "Tamaño máximo (px) y calidad al subir imágenes" };
+    if (t.includes("hoja") || t.includes("inventario") || t.includes("sheet")) return { g: "tech", tag: "Técnico y fotos", sub: "Enlace Apps Script para sincronizar stock" };
+    if (t.includes("github") || t.includes("publicar")) return { g: "tech", tag: "Técnico y fotos", sub: "Usuario, repositorio y rama de publicación directa" };
+    if (t.includes("logo")) return { g: "web", tag: "Tienda y web", sub: "Imagen circular de la tienda y archivo de respaldo" };
+    if (t.includes("cabecera") || t.includes("línea")) return { g: "web", tag: "Tienda y web", sub: "Frases cortas debajo del logo en la página principal" };
+    if (t.includes("aviso")) return { g: "web", tag: "Tienda y web", sub: "Franja de novedades, texto del aviso y botón" };
+    if (t.includes("carrito")) return { g: "web", tag: "Tienda y web", sub: "Mostrar u ocultar el resumen lateral del pedido" };
+    if (t.includes("pack")) return { g: "web", tag: "Tienda y web", sub: "Cómo se marca visualmente cada pin elegido" };
+    if (t.includes("medida")) return { g: "web", tag: "Tienda y web", sub: "Mostrar u ocultar tamaños en todas las tarjetas" };
+    if (t.includes("nombre")) return { g: "web", tag: "Tienda y web", sub: "Título principal que aparece en la pestaña y cabecera" };
+    return { g: "web", tag: "Tienda y web", sub: "Ajuste general de la tienda" };
+  }
+
   function buildAjustesV23() {
     const aj = document.getElementById("ajustes");
     if (!aj || aj.querySelector(".v23-acc-cols")) return;
     const campos = Array.from(aj.children).filter(el => el.classList.contains("campo"));
     if (!campos.length) return;
+
+    const counts = { all: campos.length, web: 0, social: 0, pay: 0, tech: 0 };
+    const metas = campos.map(c => {
+      const lbl = c.querySelector("label");
+      const title = lbl ? lbl.textContent.trim() : "Ajuste";
+      const m = metaAjusteV24(title);
+      counts[m.g] = (counts[m.g] || 0) + 1;
+      return { title, ...m };
+    });
+
+    const legend = document.createElement("div");
+    legend.className = "v24-legend";
+    legend.innerHTML = `
+      <span class="v24-legend-title">Código de colores (toca para filtrar):</span>
+      <button type="button" class="v24-leg-pill active" data-g="all">Todos (${counts.all})</button>
+      <button type="button" class="v24-leg-pill" data-g="web"><span class="v24-dot" style="background:#C26A85"></span> Tienda y web (${counts.web})</button>
+      <button type="button" class="v24-leg-pill" data-g="social"><span class="v24-dot" style="background:#4A86B8"></span> Contacto y redes (${counts.social})</button>
+      <button type="button" class="v24-leg-pill" data-g="pay"><span class="v24-dot" style="background:#3F8F63"></span> Pagos y ventas (${counts.pay})</button>
+      <button type="button" class="v24-leg-pill" data-g="tech"><span class="v24-dot" style="background:#7B5EAE"></span> Técnico y fotos (${counts.tech})</button>
+    `;
 
     const cols = document.createElement("div");
     cols.className = "v23-acc-cols";
@@ -6629,15 +6773,15 @@ document.addEventListener("visibilitychange", () => {
     const cRight = document.createElement("div"); cRight.className = "v23-acc-col";
 
     campos.forEach((campo, idx) => {
-      const lbl = campo.querySelector("label");
-      const title = lbl ? lbl.textContent.trim() : `Ajuste ${idx + 1}`;
+      const m = metas[idx];
       const card = document.createElement("div");
-      card.className = "v23-acc-card " + ACC_CLASSES[idx % ACC_CLASSES.length];
+      card.className = "v23-acc-card";
+      card.dataset.g = m.g;
 
       const head = document.createElement("button");
       head.type = "button";
       head.className = "v23-acc-head";
-      head.innerHTML = `<strong>${esc(title)}</strong><span class="v23-acc-chev">▾</span>`;
+      head.innerHTML = `<div class="v24-head-text"><div class="v24-title-row"><strong>${esc(m.title)}</strong><span class="v24-tag">${esc(m.tag)}</span></div><span class="v24-sub">${esc(m.sub)}</span></div><span class="v23-acc-chev">▾</span>`;
       head.addEventListener("click", () => card.classList.toggle("open"));
 
       const panel = document.createElement("div");
@@ -6655,8 +6799,18 @@ document.addEventListener("visibilitychange", () => {
       else cRight.appendChild(card);
     });
 
+    legend.querySelectorAll(".v24-leg-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        const g = pill.dataset.g;
+        legend.querySelectorAll(".v24-leg-pill").forEach(p => p.classList.toggle("active", p === pill));
+        cols.querySelectorAll(".v23-acc-card").forEach(c => {
+          c.classList.toggle("v24-hidden", g !== "all" && c.dataset.g !== g);
+        });
+      });
+    });
+
     cols.append(cLeft, cRight);
-    aj.appendChild(cols);
+    aj.append(legend, cols);
     aj.dataset.v23Done = "1";
   }
 
