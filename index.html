@@ -2002,6 +2002,17 @@ const LOGO_RESPALDO = "data:image/webp;base64,UklGRhxKAABXRUJQVlA4WAoAAAAQAAAAZw
 
 // Colores elegidos en el editor
 Object.entries(AJUSTES.colores || {}).forEach(([k, v]) => document.documentElement.style.setProperty("--" + k, v));
+// Colores por categoría (incluye Packs, 3D y categorías personalizadas)
+if (AJUSTES.coloresCat && typeof AJUSTES.coloresCat === "object") {
+  const stCat = document.getElementById("colores-cat-v23") || Object.assign(document.createElement("style"), { id: "colores-cat-v23" });
+  stCat.textContent = Object.entries(AJUSTES.coloresCat)
+    .filter(([, hex]) => /^#[0-9a-fA-F]{6}$/.test(String(hex || "").trim()))
+    .map(([cat, hex]) => {
+      const c = String(cat).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+      return `.articulo[data-categoria="${c}"]{background:${hex};border-color:color-mix(in srgb,${hex} 82%,#6E5566)}`;
+    }).join("\n");
+  if (!stCat.parentNode) document.head.appendChild(stCat);
+}
 
 // Cabecera: logo (si falla, se muestra el nombre en texto), líneas y enlaces
 document.title = negocio;
