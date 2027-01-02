@@ -2920,6 +2920,29 @@ label.chk-med { display: none !important; }
   }
 
   /* ───── NEGOCIO Y CONTACTO + AYUDA: 2 columnas independientes, todo contraído al inicio ───── */
+  #ajustes {
+    display: block !important;
+    columns: auto !important;
+    column-count: unset !important;
+    grid-template-columns: none !important;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #t-ayuda,
+  #t-ayuda.ayuda {
+    display: block !important;
+    grid-template-columns: none !important;
+    columns: auto !important;
+    width: 100% !important;
+    max-width: min(96vw, 1340px) !important;
+  }
+  .v23-acc-cols {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
   .v23-acc-cols {
     display: flex !important;
     gap: 14px !important;
@@ -6596,7 +6619,7 @@ document.addEventListener("visibilitychange", () => {
   /* ───── 3. NEGOCIO Y CONTACTO: 2 columnas independientes de acordeones contraídos ───── */
   function buildAjustesV23() {
     const aj = document.getElementById("ajustes");
-    if (!aj || aj.dataset.v23Done) return;
+    if (!aj || aj.querySelector(".v23-acc-cols")) return;
     const campos = Array.from(aj.children).filter(el => el.classList.contains("campo"));
     if (!campos.length) return;
 
@@ -6640,7 +6663,7 @@ document.addEventListener("visibilitychange", () => {
   /* ───── 4. AYUDA: 2 columnas independientes, TODAS contraídas por defecto ───── */
   function buildAyudaV23() {
     const sec = document.getElementById("t-ayuda");
-    if (!sec || sec.dataset.v23Done) return;
+    if (!sec || sec.querySelector(".v23-acc-cols")) return;
     // Puede venir con <h3>/<p> originales o ya envuelto por decorarAyuda
     const cardsData = [];
     const oldCards = sec.querySelectorAll(":scope > .ayuda-card");
